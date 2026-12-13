@@ -380,8 +380,16 @@ async function runSmoke(): Promise<void> {
     }
     const privateParams = new URLSearchParams(privateCall.body);
     const privateMsg = privateParams.get("message");
-    if (!privateMsg?.includes("SAVE50") || !privateMsg?.includes("https://shop.example.com/promo")) {
-      throw new Error(`Assertion failed: Incorrect private DM message: ${privateMsg}`);
+    const trackedLink = await prisma.trackedLink.findFirst({
+      where: { automationId },
+    });
+    if (
+      !trackedLink ||
+      trackedLink.destinationUrl !== "https://shop.example.com/promo" ||
+      !privateMsg?.includes("SAVE50") ||
+      !privateMsg?.includes(`/r/${trackedLink.shortCode}`)
+    ) {
+      throw new Error(`Assertion failed: Incorrect private DM message or tracked link: ${privateMsg}`);
     }
     console.log("[Smoke Test] Assertion passed: Private reply called with expected message + link.");
 
