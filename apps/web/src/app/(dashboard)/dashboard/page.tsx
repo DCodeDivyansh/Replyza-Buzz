@@ -6,6 +6,8 @@ import { motion } from "motion/react";
 import { useAuth } from "@/hooks/use-auth";
 import { apiRequest, ApiClientError } from "@/lib/api-client";
 import type {
+  AnalyticsOverview,
+  AnalyticsRankings,
   Automation,
   ExecutionListResponse,
   ExecutionRecord,
@@ -33,6 +35,9 @@ import {
   MessageSquare,
   Link2Off,
   RefreshCw,
+  Download,
+  MousePointerClick,
+  BarChart3,
 } from "lucide-react";
 
 interface BrokenProductAlert {
@@ -62,6 +67,9 @@ export default function DashboardPage() {
   const [swapTarget, setSwapTarget] = useState<BrokenProductAlert | null>(null);
   const [swapUrl, setSwapUrl] = useState("");
   const [isSwapping, setIsSwapping] = useState(false);
+  const [analyticsRange, setAnalyticsRange] = useState<"7d" | "30d" | "90d">("30d");
+  const [analyticsOverview, setAnalyticsOverview] = useState<AnalyticsOverview | null>(null);
+  const [analyticsRankings, setAnalyticsRankings] = useState<AnalyticsRankings | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -100,6 +108,21 @@ export default function DashboardPage() {
       cancelled = true;
     };
   }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all([
+      apiRequest<AnalyticsOverview>(`/analytics/overview?range=${analyticsRange}`).catch(() => null),
+      apiRequest<AnalyticsRankings>(`/analytics/rankings?range=${analyticsRange}`).catch(() => null),
+    ]).then(([ov, rk]) => {
+      if (cancelled) return;
+      if (ov?.data) setAnalyticsOverview(ov.data);
+      if (rk?.data) setAnalyticsRankings(rk.data);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [analyticsRange]);
 
   const handleQuickToggle = async (auto: Automation) => {
     const next = auto.status === "ACTIVE" ? "PAUSED" : "ACTIVE";
@@ -297,6 +320,31 @@ export default function DashboardPage() {
           </div>
         </form>
       </Modal>
+
+      {linkAlerts &&
+        linkAlerts.ownerAlerts.filter(
+          (a) => a.type === "PRICE_CHANGED" || a.type === "OUT_OF_STOCK" || a.type === "BINDING_FAILED"
+        ).length > 0 && (
+          <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 space-y-1.5">
+            <p className="text-xs font-semibold text-amber-900 flex items-center gap-1.5">
+              <AlertTriangle className="h-4 w-4 shrink-0" />
+              Product &amp; Automation Alerts
+            </p>
+            {linkAlerts.ownerAlerts
+              .filter(
+                (a) =>
+                  a.type === "PRICE_CHANGED" ||
+                  a.type === "OUT_OF_STOCK" ||
+                  a.type === "BINDING_FAILED"
+              )
+              .slice(0, 5)
+              .map((alert) => (
+                <p key={alert.id} className="text-xs text-amber-800">
+                  • <span className="font-semibold">{alert.title}:</span> {alert.message}
+                </p>
+              ))}
+          </div>
+        )}
 
       {/* 4-Column KPI Stat Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -521,6 +569,146 @@ export default function DashboardPage() {
             </div>
           )}
         </div>
+      </div>
+
+      {/* Funnel Analytics, Rankings & CSV Export */}
+      <div className="rounded-2xl border border-[#E6DFD8] bg-[#FFFFFF] p-5 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="font-mono-num text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6E655F]">
+              FUNNEL ANALYTICS
+            </p>
+            <h3 className="font-display text-sm sm:text-base font-bold text-[#161413] flex items-center gap-2">
+              <BarChart3 className="h-4 w-4 text-[#E1306C]" />
+              Conversion &amp; Click Tracking
+            </h3>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="inline-flex rounded-full border border-[#E6DFD8] bg-[#FAF8F5] p-0.5 text-xs">
+              {(["7d", "30d", "90d"] as const).map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => setAnalyticsRange(r)}
+                  className={`rounded-full px-3 py-1 font-semibold cursor-pointer ${
+                    analyticsRange === r
+                      ? "bg-[#161413] text-white"
+                      : "text-[#6E655F] hover:text-[#161413]"
+                  }`}
+                >
+                  {r}
+                </button>
+              ))}
+            </div>
+            <a
+              href={`/api/proxy/analytics/export?range=${analyticsRange}`}
+              download={`replyza-analytics-${analyticsRange}.csv`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#E6DFD8] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#161413] hover:bg-[#FAF8F5]"
+            >
+              <Download className="h-3.5 w-3.5" />
+              Export CSV
+            </a>
+          </div>
+        </div>
+
+        {analyticsOverview && (
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            {[
+              { label: "Comments", value: analyticsOverview.commentsReceived },
+              { label: "DMs Sent", value: analyticsOverview.dmsSent },
+              { label: "Delivered", value: analyticsOverview.dmsDelivered },
+              { label: "Read", value: analyticsOverview.dmsRead },
+              {
+                label: `Link Clicks (${analyticsOverview.ctrPct}% CTR)`,
+                value: analyticsOverview.linkClicks,
+                icon: MousePointerClick,
+              },
+            ].map((item) => (
+              <div
+                key={item.label}
+                className="rounded-xl border border-[#E6DFD8] bg-[#FAF8F5] p-3.5"
+              >
+                <p className="text-[11px] font-medium text-[#6E655F]">{item.label}</p>
+                <p className="font-mono-num text-xl font-bold text-[#161413] mt-1">
+                  {item.value}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {analyticsRankings && (
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div className="rounded-xl border border-[#E6DFD8] p-4 space-y-2.5">
+              <h4 className="text-xs font-bold text-[#161413]">Top Posts / Reels</h4>
+              {analyticsRankings.topPosts.length === 0 ? (
+                <p className="text-xs text-[#6E655F]">No post data in this range.</p>
+              ) : (
+                <div className="space-y-2">
+                  {analyticsRankings.topPosts.slice(0, 5).map((p) => (
+                    <div
+                      key={p.automationId}
+                      className="flex items-center justify-between text-xs border-b border-[#E6DFD8]/60 pb-1.5 last:border-0"
+                    >
+                      <span className="font-medium text-[#161413] truncate pr-2">
+                        {p.name}
+                      </span>
+                      <span className="font-mono-num text-[11px] text-[#6E655F] shrink-0">
+                        {p.clicks} clicks ({p.ctrPct}%)
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="rounded-xl border border-[#E6DFD8] p-4 space-y-2.5">
+              <h4 className="text-xs font-bold text-[#161413]">Top Products</h4>
+              {analyticsRankings.topProducts.length === 0 ? (
+                <p className="text-xs text-[#6E655F]">No product clicks in this range.</p>
+              ) : (
+                <div className="space-y-2">
+                  {analyticsRankings.topProducts.slice(0, 5).map((prod) => (
+                    <div
+                      key={prod.productId}
+                      className="flex items-center justify-between text-xs border-b border-[#E6DFD8]/60 pb-1.5 last:border-0"
+                    >
+                      <span className="font-medium text-[#161413] truncate pr-2">
+                        {prod.name}
+                      </span>
+                      <span className="font-mono-num text-[11px] text-[#6E655F] shrink-0">
+                        {prod.clicks} clicks
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="rounded-xl border border-[#E6DFD8] p-4 space-y-2.5">
+              <h4 className="text-xs font-bold text-[#161413]">Best Posting Times (UTC)</h4>
+              {analyticsRankings.bestHours.length === 0 ? (
+                <p className="text-xs text-[#6E655F]">Not enough activity yet.</p>
+              ) : (
+                <div className="space-y-2">
+                  {analyticsRankings.bestHours.map((h) => (
+                    <div
+                      key={h.hourUtc}
+                      className="flex items-center justify-between text-xs border-b border-[#E6DFD8]/60 pb-1.5 last:border-0"
+                    >
+                      <span className="font-medium text-[#161413]">
+                        {String(h.hourUtc).padStart(2, "0")}:00 UTC
+                      </span>
+                      <span className="font-mono-num text-[11px] text-[#6E655F]">
+                        {h.count} comments
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

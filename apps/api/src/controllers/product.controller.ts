@@ -27,6 +27,7 @@ import {
   swapProductLink,
   verifyAndPersistProductLink,
 } from "../services/link-health.service";
+import { syncProductPriceAndStock } from "../services/product-sync.service";
 
 const uuidRegex = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
 
@@ -258,6 +259,22 @@ export const getLinkHealthAlertsController: RequestHandler = async (req, res, ne
   try {
     const alerts = await getLinkHealthAlerts(req.user!.id);
     res.status(200).json({ success: true, data: alerts });
+  } catch (err) {
+    handleProductError(res, err, next);
+  }
+};
+
+export const syncProductNowController: RequestHandler = async (req, res, next) => {
+  try {
+    if (!isValidUuid(req.params.id)) {
+      res.status(400).json({ success: false, message: "Invalid product ID" });
+      return;
+    }
+    const updated = await syncProductPriceAndStock(
+      req.params.id as string,
+      req.user!.id
+    );
+    res.status(200).json({ success: true, data: updated });
   } catch (err) {
     handleProductError(res, err, next);
   }

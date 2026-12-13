@@ -20,8 +20,18 @@ export type AffiliateProductModel = runtime.Types.Result.DefaultSelection<Prisma
 
 export type AggregateAffiliateProduct = {
   _count: AffiliateProductCountAggregateOutputType | null
+  _avg: AffiliateProductAvgAggregateOutputType | null
+  _sum: AffiliateProductSumAggregateOutputType | null
   _min: AffiliateProductMinAggregateOutputType | null
   _max: AffiliateProductMaxAggregateOutputType | null
+}
+
+export type AffiliateProductAvgAggregateOutputType = {
+  priceChangeThresholdPct: number | null
+}
+
+export type AffiliateProductSumAggregateOutputType = {
+  priceChangeThresholdPct: number | null
 }
 
 export type AffiliateProductMinAggregateOutputType = {
@@ -47,6 +57,11 @@ export type AffiliateProductMinAggregateOutputType = {
   affiliateNetwork: $Enums.AffiliateNetwork | null
   lastCheckedAt: Date | null
   lastCheckError: string | null
+  stockStatus: $Enums.StockStatus | null
+  previousPrice: string | null
+  lastSyncedAt: Date | null
+  outOfStockBehavior: $Enums.OutOfStockBehavior | null
+  priceChangeThresholdPct: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -74,6 +89,11 @@ export type AffiliateProductMaxAggregateOutputType = {
   affiliateNetwork: $Enums.AffiliateNetwork | null
   lastCheckedAt: Date | null
   lastCheckError: string | null
+  stockStatus: $Enums.StockStatus | null
+  previousPrice: string | null
+  lastSyncedAt: Date | null
+  outOfStockBehavior: $Enums.OutOfStockBehavior | null
+  priceChangeThresholdPct: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -101,11 +121,24 @@ export type AffiliateProductCountAggregateOutputType = {
   affiliateNetwork: number
   lastCheckedAt: number
   lastCheckError: number
+  stockStatus: number
+  previousPrice: number
+  lastSyncedAt: number
+  outOfStockBehavior: number
+  priceChangeThresholdPct: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
+
+export type AffiliateProductAvgAggregateInputType = {
+  priceChangeThresholdPct?: true
+}
+
+export type AffiliateProductSumAggregateInputType = {
+  priceChangeThresholdPct?: true
+}
 
 export type AffiliateProductMinAggregateInputType = {
   id?: true
@@ -130,6 +163,11 @@ export type AffiliateProductMinAggregateInputType = {
   affiliateNetwork?: true
   lastCheckedAt?: true
   lastCheckError?: true
+  stockStatus?: true
+  previousPrice?: true
+  lastSyncedAt?: true
+  outOfStockBehavior?: true
+  priceChangeThresholdPct?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -157,6 +195,11 @@ export type AffiliateProductMaxAggregateInputType = {
   affiliateNetwork?: true
   lastCheckedAt?: true
   lastCheckError?: true
+  stockStatus?: true
+  previousPrice?: true
+  lastSyncedAt?: true
+  outOfStockBehavior?: true
+  priceChangeThresholdPct?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -184,6 +227,11 @@ export type AffiliateProductCountAggregateInputType = {
   affiliateNetwork?: true
   lastCheckedAt?: true
   lastCheckError?: true
+  stockStatus?: true
+  previousPrice?: true
+  lastSyncedAt?: true
+  outOfStockBehavior?: true
+  priceChangeThresholdPct?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -227,6 +275,18 @@ export type AffiliateProductAggregateArgs<ExtArgs extends runtime.Types.Extensio
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: AffiliateProductAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: AffiliateProductSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: AffiliateProductMinAggregateInputType
@@ -257,6 +317,8 @@ export type AffiliateProductGroupByArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   _count?: AffiliateProductCountAggregateInputType | true
+  _avg?: AffiliateProductAvgAggregateInputType
+  _sum?: AffiliateProductSumAggregateInputType
   _min?: AffiliateProductMinAggregateInputType
   _max?: AffiliateProductMaxAggregateInputType
 }
@@ -284,9 +346,16 @@ export type AffiliateProductGroupByOutputType = {
   affiliateNetwork: $Enums.AffiliateNetwork
   lastCheckedAt: Date | null
   lastCheckError: string | null
+  stockStatus: $Enums.StockStatus
+  previousPrice: string | null
+  lastSyncedAt: Date | null
+  outOfStockBehavior: $Enums.OutOfStockBehavior
+  priceChangeThresholdPct: number
   createdAt: Date
   updatedAt: Date
   _count: AffiliateProductCountAggregateOutputType | null
+  _avg: AffiliateProductAvgAggregateOutputType | null
+  _sum: AffiliateProductSumAggregateOutputType | null
   _min: AffiliateProductMinAggregateOutputType | null
   _max: AffiliateProductMaxAggregateOutputType | null
 }
@@ -332,10 +401,16 @@ export type AffiliateProductWhereInput = {
   affiliateNetwork?: Prisma.EnumAffiliateNetworkFilter<"AffiliateProduct"> | $Enums.AffiliateNetwork
   lastCheckedAt?: Prisma.DateTimeNullableFilter<"AffiliateProduct"> | Date | string | null
   lastCheckError?: Prisma.StringNullableFilter<"AffiliateProduct"> | string | null
+  stockStatus?: Prisma.EnumStockStatusFilter<"AffiliateProduct"> | $Enums.StockStatus
+  previousPrice?: Prisma.StringNullableFilter<"AffiliateProduct"> | string | null
+  lastSyncedAt?: Prisma.DateTimeNullableFilter<"AffiliateProduct"> | Date | string | null
+  outOfStockBehavior?: Prisma.EnumOutOfStockBehaviorFilter<"AffiliateProduct"> | $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: Prisma.IntFilter<"AffiliateProduct"> | number
   createdAt?: Prisma.DateTimeFilter<"AffiliateProduct"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AffiliateProduct"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   automationProducts?: Prisma.AutomationProductListRelationFilter
+  trackedLinks?: Prisma.TrackedLinkListRelationFilter
 }
 
 export type AffiliateProductOrderByWithRelationInput = {
@@ -361,10 +436,16 @@ export type AffiliateProductOrderByWithRelationInput = {
   affiliateNetwork?: Prisma.SortOrder
   lastCheckedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   lastCheckError?: Prisma.SortOrderInput | Prisma.SortOrder
+  stockStatus?: Prisma.SortOrder
+  previousPrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastSyncedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  outOfStockBehavior?: Prisma.SortOrder
+  priceChangeThresholdPct?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   automationProducts?: Prisma.AutomationProductOrderByRelationAggregateInput
+  trackedLinks?: Prisma.TrackedLinkOrderByRelationAggregateInput
 }
 
 export type AffiliateProductWhereUniqueInput = Prisma.AtLeast<{
@@ -393,10 +474,16 @@ export type AffiliateProductWhereUniqueInput = Prisma.AtLeast<{
   affiliateNetwork?: Prisma.EnumAffiliateNetworkFilter<"AffiliateProduct"> | $Enums.AffiliateNetwork
   lastCheckedAt?: Prisma.DateTimeNullableFilter<"AffiliateProduct"> | Date | string | null
   lastCheckError?: Prisma.StringNullableFilter<"AffiliateProduct"> | string | null
+  stockStatus?: Prisma.EnumStockStatusFilter<"AffiliateProduct"> | $Enums.StockStatus
+  previousPrice?: Prisma.StringNullableFilter<"AffiliateProduct"> | string | null
+  lastSyncedAt?: Prisma.DateTimeNullableFilter<"AffiliateProduct"> | Date | string | null
+  outOfStockBehavior?: Prisma.EnumOutOfStockBehaviorFilter<"AffiliateProduct"> | $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: Prisma.IntFilter<"AffiliateProduct"> | number
   createdAt?: Prisma.DateTimeFilter<"AffiliateProduct"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AffiliateProduct"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   automationProducts?: Prisma.AutomationProductListRelationFilter
+  trackedLinks?: Prisma.TrackedLinkListRelationFilter
 }, "id">
 
 export type AffiliateProductOrderByWithAggregationInput = {
@@ -422,11 +509,18 @@ export type AffiliateProductOrderByWithAggregationInput = {
   affiliateNetwork?: Prisma.SortOrder
   lastCheckedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   lastCheckError?: Prisma.SortOrderInput | Prisma.SortOrder
+  stockStatus?: Prisma.SortOrder
+  previousPrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastSyncedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  outOfStockBehavior?: Prisma.SortOrder
+  priceChangeThresholdPct?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.AffiliateProductCountOrderByAggregateInput
+  _avg?: Prisma.AffiliateProductAvgOrderByAggregateInput
   _max?: Prisma.AffiliateProductMaxOrderByAggregateInput
   _min?: Prisma.AffiliateProductMinOrderByAggregateInput
+  _sum?: Prisma.AffiliateProductSumOrderByAggregateInput
 }
 
 export type AffiliateProductScalarWhereWithAggregatesInput = {
@@ -455,6 +549,11 @@ export type AffiliateProductScalarWhereWithAggregatesInput = {
   affiliateNetwork?: Prisma.EnumAffiliateNetworkWithAggregatesFilter<"AffiliateProduct"> | $Enums.AffiliateNetwork
   lastCheckedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AffiliateProduct"> | Date | string | null
   lastCheckError?: Prisma.StringNullableWithAggregatesFilter<"AffiliateProduct"> | string | null
+  stockStatus?: Prisma.EnumStockStatusWithAggregatesFilter<"AffiliateProduct"> | $Enums.StockStatus
+  previousPrice?: Prisma.StringNullableWithAggregatesFilter<"AffiliateProduct"> | string | null
+  lastSyncedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AffiliateProduct"> | Date | string | null
+  outOfStockBehavior?: Prisma.EnumOutOfStockBehaviorWithAggregatesFilter<"AffiliateProduct"> | $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: Prisma.IntWithAggregatesFilter<"AffiliateProduct"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AffiliateProduct"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"AffiliateProduct"> | Date | string
 }
@@ -481,10 +580,16 @@ export type AffiliateProductCreateInput = {
   affiliateNetwork?: $Enums.AffiliateNetwork
   lastCheckedAt?: Date | string | null
   lastCheckError?: string | null
+  stockStatus?: $Enums.StockStatus
+  previousPrice?: string | null
+  lastSyncedAt?: Date | string | null
+  outOfStockBehavior?: $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutAffiliateProductsInput
   automationProducts?: Prisma.AutomationProductCreateNestedManyWithoutAffiliateProductInput
+  trackedLinks?: Prisma.TrackedLinkCreateNestedManyWithoutProductInput
 }
 
 export type AffiliateProductUncheckedCreateInput = {
@@ -510,9 +615,15 @@ export type AffiliateProductUncheckedCreateInput = {
   affiliateNetwork?: $Enums.AffiliateNetwork
   lastCheckedAt?: Date | string | null
   lastCheckError?: string | null
+  stockStatus?: $Enums.StockStatus
+  previousPrice?: string | null
+  lastSyncedAt?: Date | string | null
+  outOfStockBehavior?: $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   automationProducts?: Prisma.AutomationProductUncheckedCreateNestedManyWithoutAffiliateProductInput
+  trackedLinks?: Prisma.TrackedLinkUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type AffiliateProductUpdateInput = {
@@ -537,10 +648,16 @@ export type AffiliateProductUpdateInput = {
   affiliateNetwork?: Prisma.EnumAffiliateNetworkFieldUpdateOperationsInput | $Enums.AffiliateNetwork
   lastCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stockStatus?: Prisma.EnumStockStatusFieldUpdateOperationsInput | $Enums.StockStatus
+  previousPrice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  outOfStockBehavior?: Prisma.EnumOutOfStockBehaviorFieldUpdateOperationsInput | $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutAffiliateProductsNestedInput
   automationProducts?: Prisma.AutomationProductUpdateManyWithoutAffiliateProductNestedInput
+  trackedLinks?: Prisma.TrackedLinkUpdateManyWithoutProductNestedInput
 }
 
 export type AffiliateProductUncheckedUpdateInput = {
@@ -566,9 +683,15 @@ export type AffiliateProductUncheckedUpdateInput = {
   affiliateNetwork?: Prisma.EnumAffiliateNetworkFieldUpdateOperationsInput | $Enums.AffiliateNetwork
   lastCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stockStatus?: Prisma.EnumStockStatusFieldUpdateOperationsInput | $Enums.StockStatus
+  previousPrice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  outOfStockBehavior?: Prisma.EnumOutOfStockBehaviorFieldUpdateOperationsInput | $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   automationProducts?: Prisma.AutomationProductUncheckedUpdateManyWithoutAffiliateProductNestedInput
+  trackedLinks?: Prisma.TrackedLinkUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type AffiliateProductCreateManyInput = {
@@ -594,6 +717,11 @@ export type AffiliateProductCreateManyInput = {
   affiliateNetwork?: $Enums.AffiliateNetwork
   lastCheckedAt?: Date | string | null
   lastCheckError?: string | null
+  stockStatus?: $Enums.StockStatus
+  previousPrice?: string | null
+  lastSyncedAt?: Date | string | null
+  outOfStockBehavior?: $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -620,6 +748,11 @@ export type AffiliateProductUpdateManyMutationInput = {
   affiliateNetwork?: Prisma.EnumAffiliateNetworkFieldUpdateOperationsInput | $Enums.AffiliateNetwork
   lastCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stockStatus?: Prisma.EnumStockStatusFieldUpdateOperationsInput | $Enums.StockStatus
+  previousPrice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  outOfStockBehavior?: Prisma.EnumOutOfStockBehaviorFieldUpdateOperationsInput | $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -647,6 +780,11 @@ export type AffiliateProductUncheckedUpdateManyInput = {
   affiliateNetwork?: Prisma.EnumAffiliateNetworkFieldUpdateOperationsInput | $Enums.AffiliateNetwork
   lastCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stockStatus?: Prisma.EnumStockStatusFieldUpdateOperationsInput | $Enums.StockStatus
+  previousPrice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  outOfStockBehavior?: Prisma.EnumOutOfStockBehaviorFieldUpdateOperationsInput | $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -684,8 +822,17 @@ export type AffiliateProductCountOrderByAggregateInput = {
   affiliateNetwork?: Prisma.SortOrder
   lastCheckedAt?: Prisma.SortOrder
   lastCheckError?: Prisma.SortOrder
+  stockStatus?: Prisma.SortOrder
+  previousPrice?: Prisma.SortOrder
+  lastSyncedAt?: Prisma.SortOrder
+  outOfStockBehavior?: Prisma.SortOrder
+  priceChangeThresholdPct?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type AffiliateProductAvgOrderByAggregateInput = {
+  priceChangeThresholdPct?: Prisma.SortOrder
 }
 
 export type AffiliateProductMaxOrderByAggregateInput = {
@@ -711,6 +858,11 @@ export type AffiliateProductMaxOrderByAggregateInput = {
   affiliateNetwork?: Prisma.SortOrder
   lastCheckedAt?: Prisma.SortOrder
   lastCheckError?: Prisma.SortOrder
+  stockStatus?: Prisma.SortOrder
+  previousPrice?: Prisma.SortOrder
+  lastSyncedAt?: Prisma.SortOrder
+  outOfStockBehavior?: Prisma.SortOrder
+  priceChangeThresholdPct?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -738,8 +890,17 @@ export type AffiliateProductMinOrderByAggregateInput = {
   affiliateNetwork?: Prisma.SortOrder
   lastCheckedAt?: Prisma.SortOrder
   lastCheckError?: Prisma.SortOrder
+  stockStatus?: Prisma.SortOrder
+  previousPrice?: Prisma.SortOrder
+  lastSyncedAt?: Prisma.SortOrder
+  outOfStockBehavior?: Prisma.SortOrder
+  priceChangeThresholdPct?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type AffiliateProductSumOrderByAggregateInput = {
+  priceChangeThresholdPct?: Prisma.SortOrder
 }
 
 export type AffiliateProductNullableScalarRelationFilter = {
@@ -801,6 +962,14 @@ export type EnumAffiliateNetworkFieldUpdateOperationsInput = {
   set?: $Enums.AffiliateNetwork
 }
 
+export type EnumStockStatusFieldUpdateOperationsInput = {
+  set?: $Enums.StockStatus
+}
+
+export type EnumOutOfStockBehaviorFieldUpdateOperationsInput = {
+  set?: $Enums.OutOfStockBehavior
+}
+
 export type AffiliateProductCreateNestedOneWithoutAutomationProductsInput = {
   create?: Prisma.XOR<Prisma.AffiliateProductCreateWithoutAutomationProductsInput, Prisma.AffiliateProductUncheckedCreateWithoutAutomationProductsInput>
   connectOrCreate?: Prisma.AffiliateProductCreateOrConnectWithoutAutomationProductsInput
@@ -815,6 +984,22 @@ export type AffiliateProductUpdateOneWithoutAutomationProductsNestedInput = {
   delete?: Prisma.AffiliateProductWhereInput | boolean
   connect?: Prisma.AffiliateProductWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.AffiliateProductUpdateToOneWithWhereWithoutAutomationProductsInput, Prisma.AffiliateProductUpdateWithoutAutomationProductsInput>, Prisma.AffiliateProductUncheckedUpdateWithoutAutomationProductsInput>
+}
+
+export type AffiliateProductCreateNestedOneWithoutTrackedLinksInput = {
+  create?: Prisma.XOR<Prisma.AffiliateProductCreateWithoutTrackedLinksInput, Prisma.AffiliateProductUncheckedCreateWithoutTrackedLinksInput>
+  connectOrCreate?: Prisma.AffiliateProductCreateOrConnectWithoutTrackedLinksInput
+  connect?: Prisma.AffiliateProductWhereUniqueInput
+}
+
+export type AffiliateProductUpdateOneWithoutTrackedLinksNestedInput = {
+  create?: Prisma.XOR<Prisma.AffiliateProductCreateWithoutTrackedLinksInput, Prisma.AffiliateProductUncheckedCreateWithoutTrackedLinksInput>
+  connectOrCreate?: Prisma.AffiliateProductCreateOrConnectWithoutTrackedLinksInput
+  upsert?: Prisma.AffiliateProductUpsertWithoutTrackedLinksInput
+  disconnect?: Prisma.AffiliateProductWhereInput | boolean
+  delete?: Prisma.AffiliateProductWhereInput | boolean
+  connect?: Prisma.AffiliateProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AffiliateProductUpdateToOneWithWhereWithoutTrackedLinksInput, Prisma.AffiliateProductUpdateWithoutTrackedLinksInput>, Prisma.AffiliateProductUncheckedUpdateWithoutTrackedLinksInput>
 }
 
 export type AffiliateProductCreateWithoutUserInput = {
@@ -839,9 +1024,15 @@ export type AffiliateProductCreateWithoutUserInput = {
   affiliateNetwork?: $Enums.AffiliateNetwork
   lastCheckedAt?: Date | string | null
   lastCheckError?: string | null
+  stockStatus?: $Enums.StockStatus
+  previousPrice?: string | null
+  lastSyncedAt?: Date | string | null
+  outOfStockBehavior?: $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   automationProducts?: Prisma.AutomationProductCreateNestedManyWithoutAffiliateProductInput
+  trackedLinks?: Prisma.TrackedLinkCreateNestedManyWithoutProductInput
 }
 
 export type AffiliateProductUncheckedCreateWithoutUserInput = {
@@ -866,9 +1057,15 @@ export type AffiliateProductUncheckedCreateWithoutUserInput = {
   affiliateNetwork?: $Enums.AffiliateNetwork
   lastCheckedAt?: Date | string | null
   lastCheckError?: string | null
+  stockStatus?: $Enums.StockStatus
+  previousPrice?: string | null
+  lastSyncedAt?: Date | string | null
+  outOfStockBehavior?: $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   automationProducts?: Prisma.AutomationProductUncheckedCreateNestedManyWithoutAffiliateProductInput
+  trackedLinks?: Prisma.TrackedLinkUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type AffiliateProductCreateOrConnectWithoutUserInput = {
@@ -923,6 +1120,11 @@ export type AffiliateProductScalarWhereInput = {
   affiliateNetwork?: Prisma.EnumAffiliateNetworkFilter<"AffiliateProduct"> | $Enums.AffiliateNetwork
   lastCheckedAt?: Prisma.DateTimeNullableFilter<"AffiliateProduct"> | Date | string | null
   lastCheckError?: Prisma.StringNullableFilter<"AffiliateProduct"> | string | null
+  stockStatus?: Prisma.EnumStockStatusFilter<"AffiliateProduct"> | $Enums.StockStatus
+  previousPrice?: Prisma.StringNullableFilter<"AffiliateProduct"> | string | null
+  lastSyncedAt?: Prisma.DateTimeNullableFilter<"AffiliateProduct"> | Date | string | null
+  outOfStockBehavior?: Prisma.EnumOutOfStockBehaviorFilter<"AffiliateProduct"> | $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: Prisma.IntFilter<"AffiliateProduct"> | number
   createdAt?: Prisma.DateTimeFilter<"AffiliateProduct"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AffiliateProduct"> | Date | string
 }
@@ -949,9 +1151,15 @@ export type AffiliateProductCreateWithoutAutomationProductsInput = {
   affiliateNetwork?: $Enums.AffiliateNetwork
   lastCheckedAt?: Date | string | null
   lastCheckError?: string | null
+  stockStatus?: $Enums.StockStatus
+  previousPrice?: string | null
+  lastSyncedAt?: Date | string | null
+  outOfStockBehavior?: $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutAffiliateProductsInput
+  trackedLinks?: Prisma.TrackedLinkCreateNestedManyWithoutProductInput
 }
 
 export type AffiliateProductUncheckedCreateWithoutAutomationProductsInput = {
@@ -977,8 +1185,14 @@ export type AffiliateProductUncheckedCreateWithoutAutomationProductsInput = {
   affiliateNetwork?: $Enums.AffiliateNetwork
   lastCheckedAt?: Date | string | null
   lastCheckError?: string | null
+  stockStatus?: $Enums.StockStatus
+  previousPrice?: string | null
+  lastSyncedAt?: Date | string | null
+  outOfStockBehavior?: $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  trackedLinks?: Prisma.TrackedLinkUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type AffiliateProductCreateOrConnectWithoutAutomationProductsInput = {
@@ -1019,9 +1233,15 @@ export type AffiliateProductUpdateWithoutAutomationProductsInput = {
   affiliateNetwork?: Prisma.EnumAffiliateNetworkFieldUpdateOperationsInput | $Enums.AffiliateNetwork
   lastCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stockStatus?: Prisma.EnumStockStatusFieldUpdateOperationsInput | $Enums.StockStatus
+  previousPrice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  outOfStockBehavior?: Prisma.EnumOutOfStockBehaviorFieldUpdateOperationsInput | $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutAffiliateProductsNestedInput
+  trackedLinks?: Prisma.TrackedLinkUpdateManyWithoutProductNestedInput
 }
 
 export type AffiliateProductUncheckedUpdateWithoutAutomationProductsInput = {
@@ -1047,8 +1267,162 @@ export type AffiliateProductUncheckedUpdateWithoutAutomationProductsInput = {
   affiliateNetwork?: Prisma.EnumAffiliateNetworkFieldUpdateOperationsInput | $Enums.AffiliateNetwork
   lastCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stockStatus?: Prisma.EnumStockStatusFieldUpdateOperationsInput | $Enums.StockStatus
+  previousPrice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  outOfStockBehavior?: Prisma.EnumOutOfStockBehaviorFieldUpdateOperationsInput | $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  trackedLinks?: Prisma.TrackedLinkUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type AffiliateProductCreateWithoutTrackedLinksInput = {
+  id?: string
+  name: string
+  brand?: string | null
+  description?: string | null
+  imageUrl?: string | null
+  affiliateUrl: string
+  originalUrl?: string | null
+  price?: string | null
+  discountPrice?: string | null
+  discountInfo?: string | null
+  couponCode?: string | null
+  affiliatePartner?: string | null
+  category?: string | null
+  ctaLabel?: string
+  notes?: string | null
+  status?: $Enums.ProductStatus
+  linkStatus?: $Enums.LinkStatus
+  isAffiliateLink?: boolean
+  affiliateNetwork?: $Enums.AffiliateNetwork
+  lastCheckedAt?: Date | string | null
+  lastCheckError?: string | null
+  stockStatus?: $Enums.StockStatus
+  previousPrice?: string | null
+  lastSyncedAt?: Date | string | null
+  outOfStockBehavior?: $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutAffiliateProductsInput
+  automationProducts?: Prisma.AutomationProductCreateNestedManyWithoutAffiliateProductInput
+}
+
+export type AffiliateProductUncheckedCreateWithoutTrackedLinksInput = {
+  id?: string
+  userId: string
+  name: string
+  brand?: string | null
+  description?: string | null
+  imageUrl?: string | null
+  affiliateUrl: string
+  originalUrl?: string | null
+  price?: string | null
+  discountPrice?: string | null
+  discountInfo?: string | null
+  couponCode?: string | null
+  affiliatePartner?: string | null
+  category?: string | null
+  ctaLabel?: string
+  notes?: string | null
+  status?: $Enums.ProductStatus
+  linkStatus?: $Enums.LinkStatus
+  isAffiliateLink?: boolean
+  affiliateNetwork?: $Enums.AffiliateNetwork
+  lastCheckedAt?: Date | string | null
+  lastCheckError?: string | null
+  stockStatus?: $Enums.StockStatus
+  previousPrice?: string | null
+  lastSyncedAt?: Date | string | null
+  outOfStockBehavior?: $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  automationProducts?: Prisma.AutomationProductUncheckedCreateNestedManyWithoutAffiliateProductInput
+}
+
+export type AffiliateProductCreateOrConnectWithoutTrackedLinksInput = {
+  where: Prisma.AffiliateProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.AffiliateProductCreateWithoutTrackedLinksInput, Prisma.AffiliateProductUncheckedCreateWithoutTrackedLinksInput>
+}
+
+export type AffiliateProductUpsertWithoutTrackedLinksInput = {
+  update: Prisma.XOR<Prisma.AffiliateProductUpdateWithoutTrackedLinksInput, Prisma.AffiliateProductUncheckedUpdateWithoutTrackedLinksInput>
+  create: Prisma.XOR<Prisma.AffiliateProductCreateWithoutTrackedLinksInput, Prisma.AffiliateProductUncheckedCreateWithoutTrackedLinksInput>
+  where?: Prisma.AffiliateProductWhereInput
+}
+
+export type AffiliateProductUpdateToOneWithWhereWithoutTrackedLinksInput = {
+  where?: Prisma.AffiliateProductWhereInput
+  data: Prisma.XOR<Prisma.AffiliateProductUpdateWithoutTrackedLinksInput, Prisma.AffiliateProductUncheckedUpdateWithoutTrackedLinksInput>
+}
+
+export type AffiliateProductUpdateWithoutTrackedLinksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiliateUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  originalUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountPrice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  couponCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiliatePartner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ctaLabel?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  linkStatus?: Prisma.EnumLinkStatusFieldUpdateOperationsInput | $Enums.LinkStatus
+  isAffiliateLink?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  affiliateNetwork?: Prisma.EnumAffiliateNetworkFieldUpdateOperationsInput | $Enums.AffiliateNetwork
+  lastCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastCheckError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stockStatus?: Prisma.EnumStockStatusFieldUpdateOperationsInput | $Enums.StockStatus
+  previousPrice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  outOfStockBehavior?: Prisma.EnumOutOfStockBehaviorFieldUpdateOperationsInput | $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutAffiliateProductsNestedInput
+  automationProducts?: Prisma.AutomationProductUpdateManyWithoutAffiliateProductNestedInput
+}
+
+export type AffiliateProductUncheckedUpdateWithoutTrackedLinksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiliateUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  originalUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountPrice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  couponCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiliatePartner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ctaLabel?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  linkStatus?: Prisma.EnumLinkStatusFieldUpdateOperationsInput | $Enums.LinkStatus
+  isAffiliateLink?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  affiliateNetwork?: Prisma.EnumAffiliateNetworkFieldUpdateOperationsInput | $Enums.AffiliateNetwork
+  lastCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastCheckError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stockStatus?: Prisma.EnumStockStatusFieldUpdateOperationsInput | $Enums.StockStatus
+  previousPrice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  outOfStockBehavior?: Prisma.EnumOutOfStockBehaviorFieldUpdateOperationsInput | $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  automationProducts?: Prisma.AutomationProductUncheckedUpdateManyWithoutAffiliateProductNestedInput
 }
 
 export type AffiliateProductCreateManyUserInput = {
@@ -1073,6 +1447,11 @@ export type AffiliateProductCreateManyUserInput = {
   affiliateNetwork?: $Enums.AffiliateNetwork
   lastCheckedAt?: Date | string | null
   lastCheckError?: string | null
+  stockStatus?: $Enums.StockStatus
+  previousPrice?: string | null
+  lastSyncedAt?: Date | string | null
+  outOfStockBehavior?: $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1099,9 +1478,15 @@ export type AffiliateProductUpdateWithoutUserInput = {
   affiliateNetwork?: Prisma.EnumAffiliateNetworkFieldUpdateOperationsInput | $Enums.AffiliateNetwork
   lastCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stockStatus?: Prisma.EnumStockStatusFieldUpdateOperationsInput | $Enums.StockStatus
+  previousPrice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  outOfStockBehavior?: Prisma.EnumOutOfStockBehaviorFieldUpdateOperationsInput | $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   automationProducts?: Prisma.AutomationProductUpdateManyWithoutAffiliateProductNestedInput
+  trackedLinks?: Prisma.TrackedLinkUpdateManyWithoutProductNestedInput
 }
 
 export type AffiliateProductUncheckedUpdateWithoutUserInput = {
@@ -1126,9 +1511,15 @@ export type AffiliateProductUncheckedUpdateWithoutUserInput = {
   affiliateNetwork?: Prisma.EnumAffiliateNetworkFieldUpdateOperationsInput | $Enums.AffiliateNetwork
   lastCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stockStatus?: Prisma.EnumStockStatusFieldUpdateOperationsInput | $Enums.StockStatus
+  previousPrice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  outOfStockBehavior?: Prisma.EnumOutOfStockBehaviorFieldUpdateOperationsInput | $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   automationProducts?: Prisma.AutomationProductUncheckedUpdateManyWithoutAffiliateProductNestedInput
+  trackedLinks?: Prisma.TrackedLinkUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type AffiliateProductUncheckedUpdateManyWithoutUserInput = {
@@ -1153,6 +1544,11 @@ export type AffiliateProductUncheckedUpdateManyWithoutUserInput = {
   affiliateNetwork?: Prisma.EnumAffiliateNetworkFieldUpdateOperationsInput | $Enums.AffiliateNetwork
   lastCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stockStatus?: Prisma.EnumStockStatusFieldUpdateOperationsInput | $Enums.StockStatus
+  previousPrice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  outOfStockBehavior?: Prisma.EnumOutOfStockBehaviorFieldUpdateOperationsInput | $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1164,10 +1560,12 @@ export type AffiliateProductUncheckedUpdateManyWithoutUserInput = {
 
 export type AffiliateProductCountOutputType = {
   automationProducts: number
+  trackedLinks: number
 }
 
 export type AffiliateProductCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   automationProducts?: boolean | AffiliateProductCountOutputTypeCountAutomationProductsArgs
+  trackedLinks?: boolean | AffiliateProductCountOutputTypeCountTrackedLinksArgs
 }
 
 /**
@@ -1185,6 +1583,13 @@ export type AffiliateProductCountOutputTypeDefaultArgs<ExtArgs extends runtime.T
  */
 export type AffiliateProductCountOutputTypeCountAutomationProductsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AutomationProductWhereInput
+}
+
+/**
+ * AffiliateProductCountOutputType without action
+ */
+export type AffiliateProductCountOutputTypeCountTrackedLinksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TrackedLinkWhereInput
 }
 
 
@@ -1211,10 +1616,16 @@ export type AffiliateProductSelect<ExtArgs extends runtime.Types.Extensions.Inte
   affiliateNetwork?: boolean
   lastCheckedAt?: boolean
   lastCheckError?: boolean
+  stockStatus?: boolean
+  previousPrice?: boolean
+  lastSyncedAt?: boolean
+  outOfStockBehavior?: boolean
+  priceChangeThresholdPct?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   automationProducts?: boolean | Prisma.AffiliateProduct$automationProductsArgs<ExtArgs>
+  trackedLinks?: boolean | Prisma.AffiliateProduct$trackedLinksArgs<ExtArgs>
   _count?: boolean | Prisma.AffiliateProductCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["affiliateProduct"]>
 
@@ -1241,6 +1652,11 @@ export type AffiliateProductSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   affiliateNetwork?: boolean
   lastCheckedAt?: boolean
   lastCheckError?: boolean
+  stockStatus?: boolean
+  previousPrice?: boolean
+  lastSyncedAt?: boolean
+  outOfStockBehavior?: boolean
+  priceChangeThresholdPct?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1269,6 +1685,11 @@ export type AffiliateProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   affiliateNetwork?: boolean
   lastCheckedAt?: boolean
   lastCheckError?: boolean
+  stockStatus?: boolean
+  previousPrice?: boolean
+  lastSyncedAt?: boolean
+  outOfStockBehavior?: boolean
+  priceChangeThresholdPct?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1297,14 +1718,20 @@ export type AffiliateProductSelectScalar = {
   affiliateNetwork?: boolean
   lastCheckedAt?: boolean
   lastCheckError?: boolean
+  stockStatus?: boolean
+  previousPrice?: boolean
+  lastSyncedAt?: boolean
+  outOfStockBehavior?: boolean
+  priceChangeThresholdPct?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AffiliateProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "name" | "brand" | "description" | "imageUrl" | "affiliateUrl" | "originalUrl" | "price" | "discountPrice" | "discountInfo" | "couponCode" | "affiliatePartner" | "category" | "ctaLabel" | "notes" | "status" | "linkStatus" | "isAffiliateLink" | "affiliateNetwork" | "lastCheckedAt" | "lastCheckError" | "createdAt" | "updatedAt", ExtArgs["result"]["affiliateProduct"]>
+export type AffiliateProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "name" | "brand" | "description" | "imageUrl" | "affiliateUrl" | "originalUrl" | "price" | "discountPrice" | "discountInfo" | "couponCode" | "affiliatePartner" | "category" | "ctaLabel" | "notes" | "status" | "linkStatus" | "isAffiliateLink" | "affiliateNetwork" | "lastCheckedAt" | "lastCheckError" | "stockStatus" | "previousPrice" | "lastSyncedAt" | "outOfStockBehavior" | "priceChangeThresholdPct" | "createdAt" | "updatedAt", ExtArgs["result"]["affiliateProduct"]>
 export type AffiliateProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   automationProducts?: boolean | Prisma.AffiliateProduct$automationProductsArgs<ExtArgs>
+  trackedLinks?: boolean | Prisma.AffiliateProduct$trackedLinksArgs<ExtArgs>
   _count?: boolean | Prisma.AffiliateProductCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AffiliateProductIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1319,6 +1746,7 @@ export type $AffiliateProductPayload<ExtArgs extends runtime.Types.Extensions.In
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     automationProducts: Prisma.$AutomationProductPayload<ExtArgs>[]
+    trackedLinks: Prisma.$TrackedLinkPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1343,6 +1771,11 @@ export type $AffiliateProductPayload<ExtArgs extends runtime.Types.Extensions.In
     affiliateNetwork: $Enums.AffiliateNetwork
     lastCheckedAt: Date | null
     lastCheckError: string | null
+    stockStatus: $Enums.StockStatus
+    previousPrice: string | null
+    lastSyncedAt: Date | null
+    outOfStockBehavior: $Enums.OutOfStockBehavior
+    priceChangeThresholdPct: number
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["affiliateProduct"]>
@@ -1741,6 +2174,7 @@ export interface Prisma__AffiliateProductClient<T, Null = never, ExtArgs extends
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   automationProducts<T extends Prisma.AffiliateProduct$automationProductsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AffiliateProduct$automationProductsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AutomationProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  trackedLinks<T extends Prisma.AffiliateProduct$trackedLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AffiliateProduct$trackedLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TrackedLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1792,6 +2226,11 @@ export interface AffiliateProductFieldRefs {
   readonly affiliateNetwork: Prisma.FieldRef<"AffiliateProduct", 'AffiliateNetwork'>
   readonly lastCheckedAt: Prisma.FieldRef<"AffiliateProduct", 'DateTime'>
   readonly lastCheckError: Prisma.FieldRef<"AffiliateProduct", 'String'>
+  readonly stockStatus: Prisma.FieldRef<"AffiliateProduct", 'StockStatus'>
+  readonly previousPrice: Prisma.FieldRef<"AffiliateProduct", 'String'>
+  readonly lastSyncedAt: Prisma.FieldRef<"AffiliateProduct", 'DateTime'>
+  readonly outOfStockBehavior: Prisma.FieldRef<"AffiliateProduct", 'OutOfStockBehavior'>
+  readonly priceChangeThresholdPct: Prisma.FieldRef<"AffiliateProduct", 'Int'>
   readonly createdAt: Prisma.FieldRef<"AffiliateProduct", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"AffiliateProduct", 'DateTime'>
 }
@@ -2216,6 +2655,30 @@ export type AffiliateProduct$automationProductsArgs<ExtArgs extends runtime.Type
   take?: number
   skip?: number
   distinct?: Prisma.AutomationProductScalarFieldEnum | Prisma.AutomationProductScalarFieldEnum[]
+}
+
+/**
+ * AffiliateProduct.trackedLinks
+ */
+export type AffiliateProduct$trackedLinksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TrackedLink
+   */
+  select?: Prisma.TrackedLinkSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TrackedLink
+   */
+  omit?: Prisma.TrackedLinkOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TrackedLinkInclude<ExtArgs> | null
+  where?: Prisma.TrackedLinkWhereInput
+  orderBy?: Prisma.TrackedLinkOrderByWithRelationInput | Prisma.TrackedLinkOrderByWithRelationInput[]
+  cursor?: Prisma.TrackedLinkWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TrackedLinkScalarFieldEnum | Prisma.TrackedLinkScalarFieldEnum[]
 }
 
 /**

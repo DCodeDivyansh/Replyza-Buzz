@@ -1,4 +1,7 @@
+import crypto from "node:crypto";
+import { prisma } from "@replyza/database";
 import { interpolateVariables, type InterpolationContext } from "@replyza/shared";
+import { workerEnv } from "../config/env";
 import {
   sendDirectMessage,
   sendGenericTemplateMessage,
@@ -9,6 +12,8 @@ import {
 } from "./instagram-graph.service";
 
 export interface DeliverableProduct {
+  id?: string;
+  affiliateProductId?: string | null;
   name: string;
   imageUrl?: string | null;
   description?: string | null;
@@ -19,7 +24,15 @@ export interface DeliverableProduct {
   customMessage?: string | null;
   couponCode?: string | null;
   brand?: string | null;
+  stockStatus?: "IN_STOCK" | "OUT_OF_STOCK" | "UNKNOWN";
+  outOfStockBehavior?: "PAUSE" | "SHOW_UNAVAILABLE" | "SWAP_ALTERNATIVE";
+  unavailable?: boolean;
 }
+
+export type CarouselChoiceModeType =
+  | "SEND_ALL"
+  | "ASK_IN_DM"
+  | "COMMENT_NUMBER_OR_ASK";
 
 export type ProductDeliveryModeType =
   | "SINGLE_MESSAGE"
@@ -29,6 +42,7 @@ export type ProductDeliveryModeType =
 
 export interface DeliverProductsParams {
   executionId: string;
+  automationId?: string;
   instagramUserId: string;
   accessToken: string;
   isPrivateReply: boolean;
@@ -38,6 +52,8 @@ export interface DeliverProductsParams {
   dmLink?: string | null;
   products: DeliverableProduct[];
   productDeliveryMode: ProductDeliveryModeType;
+  carouselChoiceMode?: CarouselChoiceModeType;
+  requestedProductIndex?: number | null;
   productIntroText?: string | null;
   productClosingText?: string | null;
   followUpEnabled?: boolean;
@@ -67,6 +83,9 @@ function buildProductContext(
 
 function formatProductLine(p: DeliverableProduct, index: number, numbered: boolean): string {
   const prefix = numbered ? `${index + 1}. ` : "";
+  if (p.unavailable) {
+    return `${prefix}${p.name}\nCurrently unavailable`;
+  }
   const priceTag = p.discountPrice
     ? p.price
       ? ` (${p.discountPrice} — was ${p.price})`
@@ -104,11 +123,133 @@ function formatSingleMessageText(params: DeliverProductsParams): string {
   return `${intro}\n\n${productLines}${closing}`.slice(0, 1000);
 }
 
+async function getOrCreateTrackedUrl(
+  automationId: string,
+  productId: string | null | undefined,
+  destinationUrl: string
+): Promise<string> {
+  if (!destinationUrl.startsWith("http://") && !destinationUrl.startsWith("https://")) {
+    return destinationUrl;
+  }
+  if (destinationUrl.startsWith(`${workerEnv.publicApiUrl}/r/`)) {
+    return destinationUrl;
+  }
+  try {
+    const existing = await prisma.trackedLink.findFirst({
+      where: {
+        automationId,
+        productId: productId ?? null,
+        destinationUrl,
+      },
+      select: { shortCode: true },
+    });
+    if (existing) {
+      return `${workerEnv.publicApiUrl}/r/${existing.shortCode}`;
+    }
+    const shortCode = crypto.randomBytes(5).toString("base64url");
+    await prisma.trackedLink.create({
+      data: {
+        shortCode,
+        automationId,
+        productId: productId ?? null,
+        destinationUrl,
+      },
+    });
+    return `${workerEnv.publicApiUrl}/r/${shortCode}`;
+  } catch {
+    return destinationUrl;
+  }
+}
+
+function applyOutOfStockPolicy(
+  products: DeliverableProduct[]
+): { products: DeliverableProduct[]; skippedAll: boolean } {
+  if (products.length === 0) return { products, skippedAll: false };
+
+  const processed: DeliverableProduct[] = [];
+  for (const p of products) {
+    if (p.stockStatus === "OUT_OF_STOCK") {
+      if (p.outOfStockBehavior === "PAUSE") {
+        continue;
+      }
+      processed.push({ ...p, unavailable: true });
+      continue;
+    }
+    processed.push(p);
+  }
+
+  return {
+    products: processed,
+    skippedAll: processed.length === 0,
+  };
+}
+
 /**
  * Delivers single or multiple product links via Instagram's official Messaging API,
  * respecting Meta's Private Reply vs. 24-hour IGSID messaging constraints.
  */
-export async function deliverProducts(params: DeliverProductsParams): Promise<string> {
+export async function deliverProducts(rawParams: DeliverProductsParams): Promise<string> {
+  let effectiveProducts = rawParams.products;
+  let effectiveDmLink = rawParams.dmLink ?? null;
+
+  // Feature 5: If a specific 1-based product index was requested in comment, send ONLY that product
+  if (
+    rawParams.requestedProductIndex != null &&
+    rawParams.requestedProductIndex >= 1 &&
+    effectiveProducts[rawParams.requestedProductIndex - 1]
+  ) {
+    effectiveProducts = [effectiveProducts[rawParams.requestedProductIndex - 1]];
+  }
+
+  // Feature 4: Respect outOfStockBehavior
+  const stockResult = applyOutOfStockPolicy(effectiveProducts);
+  if (stockResult.skippedAll) {
+    return "SKIPPED_OUT_OF_STOCK";
+  }
+  effectiveProducts = stockResult.products;
+
+  // Feature 8: Wrap outgoing URLs in tracked /r/:shortCode redirect links
+  if (rawParams.automationId) {
+    effectiveProducts = await Promise.all(
+      effectiveProducts.map(async (p) =>
+        p.unavailable
+          ? p
+          : {
+              ...p,
+              affiliateUrl: await getOrCreateTrackedUrl(
+                rawParams.automationId!,
+                p.affiliateProductId,
+                p.affiliateUrl
+              ),
+            }
+      )
+    );
+    if (effectiveDmLink) {
+      effectiveDmLink = await getOrCreateTrackedUrl(
+        rawParams.automationId,
+        null,
+        effectiveDmLink
+      );
+    }
+  }
+
+  const effectiveChoiceMode = rawParams.carouselChoiceMode ?? "SEND_ALL";
+  const effectiveDeliveryMode: ProductDeliveryModeType =
+    rawParams.selectedProductIndex === undefined &&
+    rawParams.requestedProductIndex == null &&
+    effectiveProducts.length > 1 &&
+    (effectiveChoiceMode === "ASK_IN_DM" ||
+      effectiveChoiceMode === "COMMENT_NUMBER_OR_ASK")
+      ? "SELECTION_PROMPT"
+      : rawParams.productDeliveryMode;
+
+  const params: DeliverProductsParams = {
+    ...rawParams,
+    products: effectiveProducts,
+    dmLink: effectiveDmLink,
+    productDeliveryMode: effectiveDeliveryMode,
+  };
+
   const {
     executionId,
     instagramUserId,

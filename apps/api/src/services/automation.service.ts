@@ -2,6 +2,8 @@
 import { prisma } from "@replyza/database";
 import { decryptToken } from "@replyza/shared";
 import { env } from "../config/env";
+import { features } from "../config/features";
+import { enqueueAutomationExecution } from "../queues/automation.queue";
 import {
   scheduleBindingPollJob,
   cancelBindingPollJob,
@@ -173,12 +175,16 @@ export async function createAutomation(
         keywordMatchMode: input.keywordMatchMode ?? "CONTAINS",
         keywordMatchLogic: input.keywordMatchLogic ?? "ANY_KEYWORD",
         keywords: input.keywords,
+        intentDetectionEnabled: input.intentDetectionEnabled ?? true,
+        customIntentPhrases: input.customIntentPhrases ?? [],
+        excludedPhrases: input.excludedPhrases ?? [],
         publicReplyEnabled: input.publicReplyEnabled ?? true,
         publicReplyText: input.publicReplyText,
         publicReplyVariations: input.publicReplyVariations ?? [],
         dmMessageText: input.dmMessageText,
         dmLink: effectiveDmLink,
         productDeliveryMode: input.productDeliveryMode ?? "SINGLE_MESSAGE",
+        carouselChoiceMode: input.carouselChoiceMode ?? "SEND_ALL",
         productIntroText: input.productIntroText ?? null,
         productClosingText: input.productClosingText ?? null,
         deliveryMode: effectiveDeliveryMode,
@@ -1205,4 +1211,189 @@ export async function sendTestDm(
     previewText,
     note: `Preview rendered for @${account.username}. Provide a test recipient IG-scoped ID to dispatch via Meta Graph API.`,
   };
+}
+
+export async function listFlaggedComments(
+  userId: string,
+  status?: "PENDING" | "APPROVED_AND_SENT" | "DISMISSED"
+) {
+  return prisma.flaggedComment.findMany({
+    where: {
+      instagramAccount: { userId },
+      ...(status ? { status } : {}),
+    },
+    include: {
+      automation: {
+        select: { id: true, name: true, mediaId: true },
+      },
+      instagramAccount: {
+        select: { id: true, username: true },
+      },
+    },
+    orderBy: { createdAt: "desc" },
+    take: 100,
+  });
+}
+
+export async function approveFlaggedComment(userId: string, flaggedId: string) {
+  const flagged = await prisma.flaggedComment.findFirst({
+    where: {
+      id: flaggedId,
+      instagramAccount: { userId },
+    },
+    include: {
+      automation: {
+        select: { id: true, mediaId: true },
+      },
+    },
+  });
+
+  if (!flagged) {
+    throw new AutomationError("Flagged comment not found", 404);
+  }
+  if (flagged.status !== "PENDING") {
+    return flagged;
+  }
+
+  const outboxJobs: Array<{ id: string; actionType?: "PUBLIC_REPLY" | "HOOK_DM" }> = [];
+  let executionId = "";
+  let webhookEventId = "";
+
+  await prisma.$transaction(async (tx) => {
+    const we = await tx.webhookEvent.upsert({
+      where: {
+        instagramAccountId_commentId: {
+          instagramAccountId: flagged.instagramAccountId,
+          commentId: flagged.commentId,
+        },
+      },
+      create: {
+        instagramAccountId: flagged.instagramAccountId,
+        commentId: flagged.commentId,
+        mediaId: flagged.automation.mediaId ?? "manual_approve",
+        commenterInstagramId: flagged.commenterInstagramId,
+        commenterUsername: flagged.commenterHandle,
+        commentText: flagged.commentText,
+        eventPayload: { flaggedCommentId: flagged.id },
+        status: "PROCESSING",
+      },
+      update: {},
+      select: { id: true },
+    });
+    webhookEventId = we.id;
+
+    const execution = await tx.automationExecution.upsert({
+      where: { webhookEventId: we.id },
+      create: {
+        automationId: flagged.automationId,
+        webhookEventId: we.id,
+        commenterIgsid: flagged.commenterInstagramId,
+        commentReceivedAt: flagged.createdAt,
+        status: "PENDING",
+      },
+      update: {},
+      select: { id: true },
+    });
+    executionId = execution.id;
+
+    await tx.deliveryAction.createMany({
+      data: [
+        { executionId, actionType: "PUBLIC_REPLY", status: "PENDING" },
+        { executionId, actionType: "HOOK_DM", status: "PENDING" },
+      ],
+      skipDuplicates: true,
+    });
+
+    if (features.INDEPENDENT_ACTIONS) {
+      for (const actionType of ["PUBLIC_REPLY", "HOOK_DM"] as const) {
+        const ob = await tx.outboxEvent.upsert({
+          where: {
+            eventType_aggregateId: {
+              eventType: "AUTOMATION_ACTION",
+              aggregateId: `${executionId}:${actionType}`,
+            },
+          },
+          create: {
+            eventType: "AUTOMATION_ACTION",
+            aggregateId: `${executionId}:${actionType}`,
+            payload: {
+              executionId,
+              automationId: flagged.automationId,
+              webhookEventId,
+              actionType,
+            },
+            status: "PENDING",
+          },
+          update: {},
+          select: { id: true },
+        });
+        outboxJobs.push({ id: ob.id, actionType });
+      }
+    } else {
+      const ob = await tx.outboxEvent.upsert({
+        where: {
+          eventType_aggregateId: {
+            eventType: "AUTOMATION_EXECUTION",
+            aggregateId: executionId,
+          },
+        },
+        create: {
+          eventType: "AUTOMATION_EXECUTION",
+          aggregateId: executionId,
+          payload: {
+            executionId,
+            automationId: flagged.automationId,
+            webhookEventId,
+          },
+          status: "PENDING",
+        },
+        update: {},
+        select: { id: true },
+      });
+      outboxJobs.push({ id: ob.id });
+    }
+
+    await tx.flaggedComment.update({
+      where: { id: flagged.id },
+      data: { status: "APPROVED_AND_SENT" },
+    });
+  });
+
+  for (const job of outboxJobs) {
+    try {
+      await enqueueAutomationExecution({
+        executionId,
+        automationId: flagged.automationId,
+        webhookEventId,
+        actionType: job.actionType,
+      });
+      await prisma.outboxEvent.update({
+        where: { id: job.id },
+        data: { status: "DISPATCHED", dispatchedAt: new Date() },
+      });
+    } catch {
+      // Outbox dispatcher will retry
+    }
+  }
+
+  return prisma.flaggedComment.findUnique({ where: { id: flagged.id } });
+}
+
+export async function dismissFlaggedComment(userId: string, flaggedId: string) {
+  const flagged = await prisma.flaggedComment.findFirst({
+    where: {
+      id: flaggedId,
+      instagramAccount: { userId },
+    },
+    select: { id: true },
+  });
+
+  if (!flagged) {
+    throw new AutomationError("Flagged comment not found", 404);
+  }
+
+  return prisma.flaggedComment.update({
+    where: { id: flagged.id },
+    data: { status: "DISMISSED" },
+  });
 }

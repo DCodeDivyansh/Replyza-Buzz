@@ -13,6 +13,7 @@ import {
   importProductUrlController,
   listProductsController,
   swapProductLinkController,
+  syncProductNowController,
   updateProductController,
 } from "../controllers/product.controller";
 
@@ -31,6 +32,7 @@ router.get("/:id", getProductController);
 router.patch("/:id", updateProductController);
 router.patch("/:id/swap-link", swapProductLinkController);
 router.post("/:id/check-link", checkProductLinkController);
+router.post("/:id/sync-now", syncProductNowController);
 router.post("/:id/duplicate", duplicateProductController);
 router.delete("/:id", deleteProductController);
 

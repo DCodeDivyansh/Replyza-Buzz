@@ -39,6 +39,10 @@ interface StepTriggerProps {
   onChangeKeywordMatchMode: (v: KeywordMatchMode) => void;
   keywordMatchLogic: KeywordMatchLogic;
   onChangeKeywordMatchLogic: (v: KeywordMatchLogic) => void;
+  intentDetectionEnabled?: boolean;
+  onChangeIntentDetectionEnabled?: (v: boolean) => void;
+  customIntentPhrases?: string[];
+  onChangeCustomIntentPhrases?: (next: string[]) => void;
   publicReplyEnabled: boolean;
   onChangePublicReplyEnabled: (v: boolean) => void;
   publicReplyText: string;
@@ -74,6 +78,10 @@ export function StepTrigger({
   onChangeKeywordMatchMode,
   keywordMatchLogic,
   onChangeKeywordMatchLogic,
+  intentDetectionEnabled = true,
+  onChangeIntentDetectionEnabled,
+  customIntentPhrases = [],
+  onChangeCustomIntentPhrases,
   publicReplyEnabled,
   onChangePublicReplyEnabled,
   publicReplyText,
@@ -82,6 +90,16 @@ export function StepTrigger({
   onChangePublicReplyVariations,
 }: StepTriggerProps) {
   const [keywordInput, setKeywordInput] = useState("");
+  const [intentPhraseInput, setIntentPhraseInput] = useState("");
+
+  const addIntentPhrase = (raw: string) => {
+    const clean = raw.replace(/,/g, "").trim();
+    if (!clean || !onChangeCustomIntentPhrases) return;
+    if (!customIntentPhrases.includes(clean)) {
+      onChangeCustomIntentPhrases([...customIntentPhrases, clean]);
+    }
+    setIntentPhraseInput("");
+  };
 
   const addKeywordToken = (raw: string) => {
     const clean = raw.replace(/,/g, "").trim();
@@ -399,6 +417,69 @@ export function StepTrigger({
                 <option value="ALL_KEYWORDS">Match ALL keywords</option>
               </select>
             </div>
+
+            {onChangeIntentDetectionEnabled && (
+              <div className="rounded-xl border border-[#E6DFD8] bg-[#FAF8F5] p-3.5 space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-semibold text-[#161413]">
+                      Smart Intent Detection
+                    </p>
+                    <p className="text-[11px] text-[#6E655F]">
+                      Auto-detect &ldquo;pp&rdquo;, &ldquo;link pls&rdquo;, &ldquo;price batao&rdquo;, typos, and buying emojis while holding ambiguous comments for review.
+                    </p>
+                  </div>
+                  <input
+                    type="checkbox"
+                    checked={intentDetectionEnabled}
+                    onChange={(e) => onChangeIntentDetectionEnabled(e.target.checked)}
+                    className="h-4 w-4 rounded border-[#E6DFD8] text-[#E1306C]"
+                  />
+                </div>
+
+                {intentDetectionEnabled && onChangeCustomIntentPhrases && (
+                  <div className="space-y-1.5 pt-1">
+                    <p className="text-[11px] font-semibold text-[#6E655F]">
+                      Custom Intent Phrases (optional)
+                    </p>
+                    <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-[#E6DFD8] bg-white p-2">
+                      {customIntentPhrases.map((phrase) => (
+                        <span
+                          key={phrase}
+                          className="inline-flex items-center gap-1 rounded-full bg-[#F7F1EC] px-2.5 py-0.5 text-[11px] font-semibold text-[#161413]"
+                        >
+                          {phrase}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onChangeCustomIntentPhrases(
+                                customIntentPhrases.filter((p) => p !== phrase)
+                              )
+                            }
+                            className="text-[#6E655F] hover:text-[#161413] cursor-pointer"
+                          >
+                            <X className="h-3 w-3" />
+                          </button>
+                        </span>
+                      ))}
+                      <input
+                        value={intentPhraseInput}
+                        onChange={(e) => setIntentPhraseInput(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === ",") {
+                            e.preventDefault();
+                            addIntentPhrase(intentPhraseInput);
+                          }
+                        }}
+                        onBlur={() => addIntentPhrase(intentPhraseInput)}
+                        placeholder="Add phrase (e.g. send outfit) + Enter"
+                        className="flex-1 min-w-[140px] bg-transparent text-xs text-[#161413] placeholder:text-[#8C8A84] focus:outline-none"
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         )}
       </div>

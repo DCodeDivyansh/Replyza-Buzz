@@ -29,11 +29,13 @@ export type AggregateAutomationExecution = {
 export type AutomationExecutionAvgAggregateOutputType = {
   retryCount: number | null
   followCheckRetryCount: number | null
+  requestedProductIndex: number | null
 }
 
 export type AutomationExecutionSumAggregateOutputType = {
   retryCount: number | null
   followCheckRetryCount: number | null
+  requestedProductIndex: number | null
 }
 
 export type AutomationExecutionMinAggregateOutputType = {
@@ -63,6 +65,11 @@ export type AutomationExecutionMinAggregateOutputType = {
   conversationState: $Enums.ConversationState | null
   commenterIgsid: string | null
   tapEventMid: string | null
+  requestedProductIndex: number | null
+  commentReceivedAt: Date | null
+  dmSentAt: Date | null
+  dmDeliveredAt: Date | null
+  dmReadAt: Date | null
 }
 
 export type AutomationExecutionMaxAggregateOutputType = {
@@ -92,6 +99,11 @@ export type AutomationExecutionMaxAggregateOutputType = {
   conversationState: $Enums.ConversationState | null
   commenterIgsid: string | null
   tapEventMid: string | null
+  requestedProductIndex: number | null
+  commentReceivedAt: Date | null
+  dmSentAt: Date | null
+  dmDeliveredAt: Date | null
+  dmReadAt: Date | null
 }
 
 export type AutomationExecutionCountAggregateOutputType = {
@@ -121,6 +133,11 @@ export type AutomationExecutionCountAggregateOutputType = {
   conversationState: number
   commenterIgsid: number
   tapEventMid: number
+  requestedProductIndex: number
+  commentReceivedAt: number
+  dmSentAt: number
+  dmDeliveredAt: number
+  dmReadAt: number
   _all: number
 }
 
@@ -128,11 +145,13 @@ export type AutomationExecutionCountAggregateOutputType = {
 export type AutomationExecutionAvgAggregateInputType = {
   retryCount?: true
   followCheckRetryCount?: true
+  requestedProductIndex?: true
 }
 
 export type AutomationExecutionSumAggregateInputType = {
   retryCount?: true
   followCheckRetryCount?: true
+  requestedProductIndex?: true
 }
 
 export type AutomationExecutionMinAggregateInputType = {
@@ -162,6 +181,11 @@ export type AutomationExecutionMinAggregateInputType = {
   conversationState?: true
   commenterIgsid?: true
   tapEventMid?: true
+  requestedProductIndex?: true
+  commentReceivedAt?: true
+  dmSentAt?: true
+  dmDeliveredAt?: true
+  dmReadAt?: true
 }
 
 export type AutomationExecutionMaxAggregateInputType = {
@@ -191,6 +215,11 @@ export type AutomationExecutionMaxAggregateInputType = {
   conversationState?: true
   commenterIgsid?: true
   tapEventMid?: true
+  requestedProductIndex?: true
+  commentReceivedAt?: true
+  dmSentAt?: true
+  dmDeliveredAt?: true
+  dmReadAt?: true
 }
 
 export type AutomationExecutionCountAggregateInputType = {
@@ -220,6 +249,11 @@ export type AutomationExecutionCountAggregateInputType = {
   conversationState?: true
   commenterIgsid?: true
   tapEventMid?: true
+  requestedProductIndex?: true
+  commentReceivedAt?: true
+  dmSentAt?: true
+  dmDeliveredAt?: true
+  dmReadAt?: true
   _all?: true
 }
 
@@ -336,6 +370,11 @@ export type AutomationExecutionGroupByOutputType = {
   conversationState: $Enums.ConversationState | null
   commenterIgsid: string | null
   tapEventMid: string | null
+  requestedProductIndex: number | null
+  commentReceivedAt: Date | null
+  dmSentAt: Date | null
+  dmDeliveredAt: Date | null
+  dmReadAt: Date | null
   _count: AutomationExecutionCountAggregateOutputType | null
   _avg: AutomationExecutionAvgAggregateOutputType | null
   _sum: AutomationExecutionSumAggregateOutputType | null
@@ -388,6 +427,11 @@ export type AutomationExecutionWhereInput = {
   conversationState?: Prisma.EnumConversationStateNullableFilter<"AutomationExecution"> | $Enums.ConversationState | null
   commenterIgsid?: Prisma.StringNullableFilter<"AutomationExecution"> | string | null
   tapEventMid?: Prisma.StringNullableFilter<"AutomationExecution"> | string | null
+  requestedProductIndex?: Prisma.IntNullableFilter<"AutomationExecution"> | number | null
+  commentReceivedAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
+  dmSentAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
+  dmDeliveredAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
+  dmReadAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
   automation?: Prisma.XOR<Prisma.AutomationScalarRelationFilter, Prisma.AutomationWhereInput>
   webhookEvent?: Prisma.XOR<Prisma.WebhookEventScalarRelationFilter, Prisma.WebhookEventWhereInput>
   messagingEvents?: Prisma.MessagingWebhookEventListRelationFilter
@@ -421,6 +465,11 @@ export type AutomationExecutionOrderByWithRelationInput = {
   conversationState?: Prisma.SortOrderInput | Prisma.SortOrder
   commenterIgsid?: Prisma.SortOrderInput | Prisma.SortOrder
   tapEventMid?: Prisma.SortOrderInput | Prisma.SortOrder
+  requestedProductIndex?: Prisma.SortOrderInput | Prisma.SortOrder
+  commentReceivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  dmSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  dmDeliveredAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  dmReadAt?: Prisma.SortOrderInput | Prisma.SortOrder
   automation?: Prisma.AutomationOrderByWithRelationInput
   webhookEvent?: Prisma.WebhookEventOrderByWithRelationInput
   messagingEvents?: Prisma.MessagingWebhookEventOrderByRelationAggregateInput
@@ -457,6 +506,11 @@ export type AutomationExecutionWhereUniqueInput = Prisma.AtLeast<{
   followCheckError?: Prisma.StringNullableFilter<"AutomationExecution"> | string | null
   conversationState?: Prisma.EnumConversationStateNullableFilter<"AutomationExecution"> | $Enums.ConversationState | null
   commenterIgsid?: Prisma.StringNullableFilter<"AutomationExecution"> | string | null
+  requestedProductIndex?: Prisma.IntNullableFilter<"AutomationExecution"> | number | null
+  commentReceivedAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
+  dmSentAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
+  dmDeliveredAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
+  dmReadAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
   automation?: Prisma.XOR<Prisma.AutomationScalarRelationFilter, Prisma.AutomationWhereInput>
   webhookEvent?: Prisma.XOR<Prisma.WebhookEventScalarRelationFilter, Prisma.WebhookEventWhereInput>
   messagingEvents?: Prisma.MessagingWebhookEventListRelationFilter
@@ -490,6 +544,11 @@ export type AutomationExecutionOrderByWithAggregationInput = {
   conversationState?: Prisma.SortOrderInput | Prisma.SortOrder
   commenterIgsid?: Prisma.SortOrderInput | Prisma.SortOrder
   tapEventMid?: Prisma.SortOrderInput | Prisma.SortOrder
+  requestedProductIndex?: Prisma.SortOrderInput | Prisma.SortOrder
+  commentReceivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  dmSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  dmDeliveredAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  dmReadAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.AutomationExecutionCountOrderByAggregateInput
   _avg?: Prisma.AutomationExecutionAvgOrderByAggregateInput
   _max?: Prisma.AutomationExecutionMaxOrderByAggregateInput
@@ -527,6 +586,11 @@ export type AutomationExecutionScalarWhereWithAggregatesInput = {
   conversationState?: Prisma.EnumConversationStateNullableWithAggregatesFilter<"AutomationExecution"> | $Enums.ConversationState | null
   commenterIgsid?: Prisma.StringNullableWithAggregatesFilter<"AutomationExecution"> | string | null
   tapEventMid?: Prisma.StringNullableWithAggregatesFilter<"AutomationExecution"> | string | null
+  requestedProductIndex?: Prisma.IntNullableWithAggregatesFilter<"AutomationExecution"> | number | null
+  commentReceivedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AutomationExecution"> | Date | string | null
+  dmSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AutomationExecution"> | Date | string | null
+  dmDeliveredAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AutomationExecution"> | Date | string | null
+  dmReadAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AutomationExecution"> | Date | string | null
 }
 
 export type AutomationExecutionCreateInput = {
@@ -554,6 +618,11 @@ export type AutomationExecutionCreateInput = {
   conversationState?: $Enums.ConversationState | null
   commenterIgsid?: string | null
   tapEventMid?: string | null
+  requestedProductIndex?: number | null
+  commentReceivedAt?: Date | string | null
+  dmSentAt?: Date | string | null
+  dmDeliveredAt?: Date | string | null
+  dmReadAt?: Date | string | null
   automation: Prisma.AutomationCreateNestedOneWithoutExecutionsInput
   webhookEvent: Prisma.WebhookEventCreateNestedOneWithoutExecutionInput
   messagingEvents?: Prisma.MessagingWebhookEventCreateNestedManyWithoutExecutionInput
@@ -587,6 +656,11 @@ export type AutomationExecutionUncheckedCreateInput = {
   conversationState?: $Enums.ConversationState | null
   commenterIgsid?: string | null
   tapEventMid?: string | null
+  requestedProductIndex?: number | null
+  commentReceivedAt?: Date | string | null
+  dmSentAt?: Date | string | null
+  dmDeliveredAt?: Date | string | null
+  dmReadAt?: Date | string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedCreateNestedManyWithoutExecutionInput
   deliveryActions?: Prisma.DeliveryActionUncheckedCreateNestedManyWithoutExecutionInput
 }
@@ -616,6 +690,11 @@ export type AutomationExecutionUpdateInput = {
   conversationState?: Prisma.NullableEnumConversationStateFieldUpdateOperationsInput | $Enums.ConversationState | null
   commenterIgsid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tapEventMid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestedProductIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  commentReceivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   automation?: Prisma.AutomationUpdateOneRequiredWithoutExecutionsNestedInput
   webhookEvent?: Prisma.WebhookEventUpdateOneRequiredWithoutExecutionNestedInput
   messagingEvents?: Prisma.MessagingWebhookEventUpdateManyWithoutExecutionNestedInput
@@ -649,6 +728,11 @@ export type AutomationExecutionUncheckedUpdateInput = {
   conversationState?: Prisma.NullableEnumConversationStateFieldUpdateOperationsInput | $Enums.ConversationState | null
   commenterIgsid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tapEventMid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestedProductIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  commentReceivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedUpdateManyWithoutExecutionNestedInput
   deliveryActions?: Prisma.DeliveryActionUncheckedUpdateManyWithoutExecutionNestedInput
 }
@@ -680,6 +764,11 @@ export type AutomationExecutionCreateManyInput = {
   conversationState?: $Enums.ConversationState | null
   commenterIgsid?: string | null
   tapEventMid?: string | null
+  requestedProductIndex?: number | null
+  commentReceivedAt?: Date | string | null
+  dmSentAt?: Date | string | null
+  dmDeliveredAt?: Date | string | null
+  dmReadAt?: Date | string | null
 }
 
 export type AutomationExecutionUpdateManyMutationInput = {
@@ -707,6 +796,11 @@ export type AutomationExecutionUpdateManyMutationInput = {
   conversationState?: Prisma.NullableEnumConversationStateFieldUpdateOperationsInput | $Enums.ConversationState | null
   commenterIgsid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tapEventMid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestedProductIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  commentReceivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type AutomationExecutionUncheckedUpdateManyInput = {
@@ -736,6 +830,11 @@ export type AutomationExecutionUncheckedUpdateManyInput = {
   conversationState?: Prisma.NullableEnumConversationStateFieldUpdateOperationsInput | $Enums.ConversationState | null
   commenterIgsid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tapEventMid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestedProductIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  commentReceivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type AutomationExecutionListRelationFilter = {
@@ -780,11 +879,17 @@ export type AutomationExecutionCountOrderByAggregateInput = {
   conversationState?: Prisma.SortOrder
   commenterIgsid?: Prisma.SortOrder
   tapEventMid?: Prisma.SortOrder
+  requestedProductIndex?: Prisma.SortOrder
+  commentReceivedAt?: Prisma.SortOrder
+  dmSentAt?: Prisma.SortOrder
+  dmDeliveredAt?: Prisma.SortOrder
+  dmReadAt?: Prisma.SortOrder
 }
 
 export type AutomationExecutionAvgOrderByAggregateInput = {
   retryCount?: Prisma.SortOrder
   followCheckRetryCount?: Prisma.SortOrder
+  requestedProductIndex?: Prisma.SortOrder
 }
 
 export type AutomationExecutionMaxOrderByAggregateInput = {
@@ -814,6 +919,11 @@ export type AutomationExecutionMaxOrderByAggregateInput = {
   conversationState?: Prisma.SortOrder
   commenterIgsid?: Prisma.SortOrder
   tapEventMid?: Prisma.SortOrder
+  requestedProductIndex?: Prisma.SortOrder
+  commentReceivedAt?: Prisma.SortOrder
+  dmSentAt?: Prisma.SortOrder
+  dmDeliveredAt?: Prisma.SortOrder
+  dmReadAt?: Prisma.SortOrder
 }
 
 export type AutomationExecutionMinOrderByAggregateInput = {
@@ -843,11 +953,17 @@ export type AutomationExecutionMinOrderByAggregateInput = {
   conversationState?: Prisma.SortOrder
   commenterIgsid?: Prisma.SortOrder
   tapEventMid?: Prisma.SortOrder
+  requestedProductIndex?: Prisma.SortOrder
+  commentReceivedAt?: Prisma.SortOrder
+  dmSentAt?: Prisma.SortOrder
+  dmDeliveredAt?: Prisma.SortOrder
+  dmReadAt?: Prisma.SortOrder
 }
 
 export type AutomationExecutionSumOrderByAggregateInput = {
   retryCount?: Prisma.SortOrder
   followCheckRetryCount?: Prisma.SortOrder
+  requestedProductIndex?: Prisma.SortOrder
 }
 
 export type AutomationExecutionScalarRelationFilter = {
@@ -945,6 +1061,14 @@ export type NullableEnumConversationStateFieldUpdateOperationsInput = {
   set?: $Enums.ConversationState | null
 }
 
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type AutomationExecutionCreateNestedOneWithoutDeliveryActionsInput = {
   create?: Prisma.XOR<Prisma.AutomationExecutionCreateWithoutDeliveryActionsInput, Prisma.AutomationExecutionUncheckedCreateWithoutDeliveryActionsInput>
   connectOrCreate?: Prisma.AutomationExecutionCreateOrConnectWithoutDeliveryActionsInput
@@ -1000,6 +1124,11 @@ export type AutomationExecutionCreateWithoutAutomationInput = {
   conversationState?: $Enums.ConversationState | null
   commenterIgsid?: string | null
   tapEventMid?: string | null
+  requestedProductIndex?: number | null
+  commentReceivedAt?: Date | string | null
+  dmSentAt?: Date | string | null
+  dmDeliveredAt?: Date | string | null
+  dmReadAt?: Date | string | null
   webhookEvent: Prisma.WebhookEventCreateNestedOneWithoutExecutionInput
   messagingEvents?: Prisma.MessagingWebhookEventCreateNestedManyWithoutExecutionInput
   deliveryActions?: Prisma.DeliveryActionCreateNestedManyWithoutExecutionInput
@@ -1031,6 +1160,11 @@ export type AutomationExecutionUncheckedCreateWithoutAutomationInput = {
   conversationState?: $Enums.ConversationState | null
   commenterIgsid?: string | null
   tapEventMid?: string | null
+  requestedProductIndex?: number | null
+  commentReceivedAt?: Date | string | null
+  dmSentAt?: Date | string | null
+  dmDeliveredAt?: Date | string | null
+  dmReadAt?: Date | string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedCreateNestedManyWithoutExecutionInput
   deliveryActions?: Prisma.DeliveryActionUncheckedCreateNestedManyWithoutExecutionInput
 }
@@ -1091,6 +1225,11 @@ export type AutomationExecutionScalarWhereInput = {
   conversationState?: Prisma.EnumConversationStateNullableFilter<"AutomationExecution"> | $Enums.ConversationState | null
   commenterIgsid?: Prisma.StringNullableFilter<"AutomationExecution"> | string | null
   tapEventMid?: Prisma.StringNullableFilter<"AutomationExecution"> | string | null
+  requestedProductIndex?: Prisma.IntNullableFilter<"AutomationExecution"> | number | null
+  commentReceivedAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
+  dmSentAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
+  dmDeliveredAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
+  dmReadAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
 }
 
 export type AutomationExecutionCreateWithoutWebhookEventInput = {
@@ -1118,6 +1257,11 @@ export type AutomationExecutionCreateWithoutWebhookEventInput = {
   conversationState?: $Enums.ConversationState | null
   commenterIgsid?: string | null
   tapEventMid?: string | null
+  requestedProductIndex?: number | null
+  commentReceivedAt?: Date | string | null
+  dmSentAt?: Date | string | null
+  dmDeliveredAt?: Date | string | null
+  dmReadAt?: Date | string | null
   automation: Prisma.AutomationCreateNestedOneWithoutExecutionsInput
   messagingEvents?: Prisma.MessagingWebhookEventCreateNestedManyWithoutExecutionInput
   deliveryActions?: Prisma.DeliveryActionCreateNestedManyWithoutExecutionInput
@@ -1149,6 +1293,11 @@ export type AutomationExecutionUncheckedCreateWithoutWebhookEventInput = {
   conversationState?: $Enums.ConversationState | null
   commenterIgsid?: string | null
   tapEventMid?: string | null
+  requestedProductIndex?: number | null
+  commentReceivedAt?: Date | string | null
+  dmSentAt?: Date | string | null
+  dmDeliveredAt?: Date | string | null
+  dmReadAt?: Date | string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedCreateNestedManyWithoutExecutionInput
   deliveryActions?: Prisma.DeliveryActionUncheckedCreateNestedManyWithoutExecutionInput
 }
@@ -1194,6 +1343,11 @@ export type AutomationExecutionUpdateWithoutWebhookEventInput = {
   conversationState?: Prisma.NullableEnumConversationStateFieldUpdateOperationsInput | $Enums.ConversationState | null
   commenterIgsid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tapEventMid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestedProductIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  commentReceivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   automation?: Prisma.AutomationUpdateOneRequiredWithoutExecutionsNestedInput
   messagingEvents?: Prisma.MessagingWebhookEventUpdateManyWithoutExecutionNestedInput
   deliveryActions?: Prisma.DeliveryActionUpdateManyWithoutExecutionNestedInput
@@ -1225,6 +1379,11 @@ export type AutomationExecutionUncheckedUpdateWithoutWebhookEventInput = {
   conversationState?: Prisma.NullableEnumConversationStateFieldUpdateOperationsInput | $Enums.ConversationState | null
   commenterIgsid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tapEventMid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestedProductIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  commentReceivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedUpdateManyWithoutExecutionNestedInput
   deliveryActions?: Prisma.DeliveryActionUncheckedUpdateManyWithoutExecutionNestedInput
 }
@@ -1254,6 +1413,11 @@ export type AutomationExecutionCreateWithoutDeliveryActionsInput = {
   conversationState?: $Enums.ConversationState | null
   commenterIgsid?: string | null
   tapEventMid?: string | null
+  requestedProductIndex?: number | null
+  commentReceivedAt?: Date | string | null
+  dmSentAt?: Date | string | null
+  dmDeliveredAt?: Date | string | null
+  dmReadAt?: Date | string | null
   automation: Prisma.AutomationCreateNestedOneWithoutExecutionsInput
   webhookEvent: Prisma.WebhookEventCreateNestedOneWithoutExecutionInput
   messagingEvents?: Prisma.MessagingWebhookEventCreateNestedManyWithoutExecutionInput
@@ -1286,6 +1450,11 @@ export type AutomationExecutionUncheckedCreateWithoutDeliveryActionsInput = {
   conversationState?: $Enums.ConversationState | null
   commenterIgsid?: string | null
   tapEventMid?: string | null
+  requestedProductIndex?: number | null
+  commentReceivedAt?: Date | string | null
+  dmSentAt?: Date | string | null
+  dmDeliveredAt?: Date | string | null
+  dmReadAt?: Date | string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedCreateNestedManyWithoutExecutionInput
 }
 
@@ -1330,6 +1499,11 @@ export type AutomationExecutionUpdateWithoutDeliveryActionsInput = {
   conversationState?: Prisma.NullableEnumConversationStateFieldUpdateOperationsInput | $Enums.ConversationState | null
   commenterIgsid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tapEventMid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestedProductIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  commentReceivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   automation?: Prisma.AutomationUpdateOneRequiredWithoutExecutionsNestedInput
   webhookEvent?: Prisma.WebhookEventUpdateOneRequiredWithoutExecutionNestedInput
   messagingEvents?: Prisma.MessagingWebhookEventUpdateManyWithoutExecutionNestedInput
@@ -1362,6 +1536,11 @@ export type AutomationExecutionUncheckedUpdateWithoutDeliveryActionsInput = {
   conversationState?: Prisma.NullableEnumConversationStateFieldUpdateOperationsInput | $Enums.ConversationState | null
   commenterIgsid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tapEventMid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestedProductIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  commentReceivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedUpdateManyWithoutExecutionNestedInput
 }
 
@@ -1390,6 +1569,11 @@ export type AutomationExecutionCreateWithoutMessagingEventsInput = {
   conversationState?: $Enums.ConversationState | null
   commenterIgsid?: string | null
   tapEventMid?: string | null
+  requestedProductIndex?: number | null
+  commentReceivedAt?: Date | string | null
+  dmSentAt?: Date | string | null
+  dmDeliveredAt?: Date | string | null
+  dmReadAt?: Date | string | null
   automation: Prisma.AutomationCreateNestedOneWithoutExecutionsInput
   webhookEvent: Prisma.WebhookEventCreateNestedOneWithoutExecutionInput
   deliveryActions?: Prisma.DeliveryActionCreateNestedManyWithoutExecutionInput
@@ -1422,6 +1606,11 @@ export type AutomationExecutionUncheckedCreateWithoutMessagingEventsInput = {
   conversationState?: $Enums.ConversationState | null
   commenterIgsid?: string | null
   tapEventMid?: string | null
+  requestedProductIndex?: number | null
+  commentReceivedAt?: Date | string | null
+  dmSentAt?: Date | string | null
+  dmDeliveredAt?: Date | string | null
+  dmReadAt?: Date | string | null
   deliveryActions?: Prisma.DeliveryActionUncheckedCreateNestedManyWithoutExecutionInput
 }
 
@@ -1466,6 +1655,11 @@ export type AutomationExecutionUpdateWithoutMessagingEventsInput = {
   conversationState?: Prisma.NullableEnumConversationStateFieldUpdateOperationsInput | $Enums.ConversationState | null
   commenterIgsid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tapEventMid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestedProductIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  commentReceivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   automation?: Prisma.AutomationUpdateOneRequiredWithoutExecutionsNestedInput
   webhookEvent?: Prisma.WebhookEventUpdateOneRequiredWithoutExecutionNestedInput
   deliveryActions?: Prisma.DeliveryActionUpdateManyWithoutExecutionNestedInput
@@ -1498,6 +1692,11 @@ export type AutomationExecutionUncheckedUpdateWithoutMessagingEventsInput = {
   conversationState?: Prisma.NullableEnumConversationStateFieldUpdateOperationsInput | $Enums.ConversationState | null
   commenterIgsid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tapEventMid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestedProductIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  commentReceivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveryActions?: Prisma.DeliveryActionUncheckedUpdateManyWithoutExecutionNestedInput
 }
 
@@ -1527,6 +1726,11 @@ export type AutomationExecutionCreateManyAutomationInput = {
   conversationState?: $Enums.ConversationState | null
   commenterIgsid?: string | null
   tapEventMid?: string | null
+  requestedProductIndex?: number | null
+  commentReceivedAt?: Date | string | null
+  dmSentAt?: Date | string | null
+  dmDeliveredAt?: Date | string | null
+  dmReadAt?: Date | string | null
 }
 
 export type AutomationExecutionUpdateWithoutAutomationInput = {
@@ -1554,6 +1758,11 @@ export type AutomationExecutionUpdateWithoutAutomationInput = {
   conversationState?: Prisma.NullableEnumConversationStateFieldUpdateOperationsInput | $Enums.ConversationState | null
   commenterIgsid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tapEventMid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestedProductIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  commentReceivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   webhookEvent?: Prisma.WebhookEventUpdateOneRequiredWithoutExecutionNestedInput
   messagingEvents?: Prisma.MessagingWebhookEventUpdateManyWithoutExecutionNestedInput
   deliveryActions?: Prisma.DeliveryActionUpdateManyWithoutExecutionNestedInput
@@ -1585,6 +1794,11 @@ export type AutomationExecutionUncheckedUpdateWithoutAutomationInput = {
   conversationState?: Prisma.NullableEnumConversationStateFieldUpdateOperationsInput | $Enums.ConversationState | null
   commenterIgsid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tapEventMid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestedProductIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  commentReceivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedUpdateManyWithoutExecutionNestedInput
   deliveryActions?: Prisma.DeliveryActionUncheckedUpdateManyWithoutExecutionNestedInput
 }
@@ -1615,6 +1829,11 @@ export type AutomationExecutionUncheckedUpdateManyWithoutAutomationInput = {
   conversationState?: Prisma.NullableEnumConversationStateFieldUpdateOperationsInput | $Enums.ConversationState | null
   commenterIgsid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tapEventMid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestedProductIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  commentReceivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -1684,6 +1903,11 @@ export type AutomationExecutionSelect<ExtArgs extends runtime.Types.Extensions.I
   conversationState?: boolean
   commenterIgsid?: boolean
   tapEventMid?: boolean
+  requestedProductIndex?: boolean
+  commentReceivedAt?: boolean
+  dmSentAt?: boolean
+  dmDeliveredAt?: boolean
+  dmReadAt?: boolean
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
   webhookEvent?: boolean | Prisma.WebhookEventDefaultArgs<ExtArgs>
   messagingEvents?: boolean | Prisma.AutomationExecution$messagingEventsArgs<ExtArgs>
@@ -1718,6 +1942,11 @@ export type AutomationExecutionSelectCreateManyAndReturn<ExtArgs extends runtime
   conversationState?: boolean
   commenterIgsid?: boolean
   tapEventMid?: boolean
+  requestedProductIndex?: boolean
+  commentReceivedAt?: boolean
+  dmSentAt?: boolean
+  dmDeliveredAt?: boolean
+  dmReadAt?: boolean
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
   webhookEvent?: boolean | Prisma.WebhookEventDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["automationExecution"]>
@@ -1749,6 +1978,11 @@ export type AutomationExecutionSelectUpdateManyAndReturn<ExtArgs extends runtime
   conversationState?: boolean
   commenterIgsid?: boolean
   tapEventMid?: boolean
+  requestedProductIndex?: boolean
+  commentReceivedAt?: boolean
+  dmSentAt?: boolean
+  dmDeliveredAt?: boolean
+  dmReadAt?: boolean
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
   webhookEvent?: boolean | Prisma.WebhookEventDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["automationExecution"]>
@@ -1780,9 +2014,14 @@ export type AutomationExecutionSelectScalar = {
   conversationState?: boolean
   commenterIgsid?: boolean
   tapEventMid?: boolean
+  requestedProductIndex?: boolean
+  commentReceivedAt?: boolean
+  dmSentAt?: boolean
+  dmDeliveredAt?: boolean
+  dmReadAt?: boolean
 }
 
-export type AutomationExecutionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "automationId" | "webhookEventId" | "status" | "publicReplyStatus" | "privateReplyStatus" | "metaReplyId" | "metaPrivateReplyId" | "errorMessage" | "startedAt" | "leaseExpiresAt" | "leaseToken" | "completedAt" | "createdAt" | "retryCount" | "lastAttemptAt" | "followCheckStatus" | "followCheckSentAt" | "followCheckVerifiedAt" | "followCheckRetryCount" | "metaFollowCheckReplyId" | "followVerificationOutcome" | "followCheckError" | "conversationState" | "commenterIgsid" | "tapEventMid", ExtArgs["result"]["automationExecution"]>
+export type AutomationExecutionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "automationId" | "webhookEventId" | "status" | "publicReplyStatus" | "privateReplyStatus" | "metaReplyId" | "metaPrivateReplyId" | "errorMessage" | "startedAt" | "leaseExpiresAt" | "leaseToken" | "completedAt" | "createdAt" | "retryCount" | "lastAttemptAt" | "followCheckStatus" | "followCheckSentAt" | "followCheckVerifiedAt" | "followCheckRetryCount" | "metaFollowCheckReplyId" | "followVerificationOutcome" | "followCheckError" | "conversationState" | "commenterIgsid" | "tapEventMid" | "requestedProductIndex" | "commentReceivedAt" | "dmSentAt" | "dmDeliveredAt" | "dmReadAt", ExtArgs["result"]["automationExecution"]>
 export type AutomationExecutionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
   webhookEvent?: boolean | Prisma.WebhookEventDefaultArgs<ExtArgs>
@@ -1834,6 +2073,11 @@ export type $AutomationExecutionPayload<ExtArgs extends runtime.Types.Extensions
     conversationState: $Enums.ConversationState | null
     commenterIgsid: string | null
     tapEventMid: string | null
+    requestedProductIndex: number | null
+    commentReceivedAt: Date | null
+    dmSentAt: Date | null
+    dmDeliveredAt: Date | null
+    dmReadAt: Date | null
   }, ExtArgs["result"]["automationExecution"]>
   composites: {}
 }
@@ -2287,6 +2531,11 @@ export interface AutomationExecutionFieldRefs {
   readonly conversationState: Prisma.FieldRef<"AutomationExecution", 'ConversationState'>
   readonly commenterIgsid: Prisma.FieldRef<"AutomationExecution", 'String'>
   readonly tapEventMid: Prisma.FieldRef<"AutomationExecution", 'String'>
+  readonly requestedProductIndex: Prisma.FieldRef<"AutomationExecution", 'Int'>
+  readonly commentReceivedAt: Prisma.FieldRef<"AutomationExecution", 'DateTime'>
+  readonly dmSentAt: Prisma.FieldRef<"AutomationExecution", 'DateTime'>
+  readonly dmDeliveredAt: Prisma.FieldRef<"AutomationExecution", 'DateTime'>
+  readonly dmReadAt: Prisma.FieldRef<"AutomationExecution", 'DateTime'>
 }
     
 

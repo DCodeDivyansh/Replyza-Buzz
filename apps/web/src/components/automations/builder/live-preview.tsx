@@ -22,6 +22,7 @@ import {
 import { interpolateVariables } from "@replyza/shared";
 import {
   AutomationProductItem,
+  CarouselChoiceMode,
   DeliveryMode,
   ProductDeliveryMode,
 } from "@/types/automation";
@@ -45,6 +46,7 @@ export interface LivePreviewProps {
   followUpText?: string | null;
   products?: AutomationProductItem[];
   productDeliveryMode?: ProductDeliveryMode;
+  carouselChoiceMode?: CarouselChoiceMode;
   productIntroText?: string | null;
   productClosingText?: string | null;
   mediaThumbnailUrl?: string;
@@ -72,6 +74,7 @@ export function LivePreview({
   followUpEnabled = false,
   followUpText,
   products = [],
+  carouselChoiceMode = "SEND_ALL",
   productIntroText,
   productClosingText,
   mediaThumbnailUrl,
@@ -419,8 +422,28 @@ export function LivePreview({
                           </div>
                         </div>
 
-                        {/* Swipeable Multi-Product Card */}
-                        {products.length > 0 ? (
+                        {/* Swipeable Multi-Product Card or Numbered Choice Menu */}
+                        {products.length > 1 &&
+                        (carouselChoiceMode === "ASK_IN_DM" ||
+                          carouselChoiceMode === "COMMENT_NUMBER_OR_ASK") ? (
+                          <div className="pl-8 space-y-1.5">
+                            <div className="rounded-xl border border-[#E6DFD8] bg-white p-2.5 text-[11px] space-y-1.5">
+                              <p className="font-semibold text-[#161413]">
+                                Tap a product below to get its link:
+                              </p>
+                              <div className="flex flex-wrap gap-1.5">
+                                {products.slice(0, 5).map((p, idx) => (
+                                  <span
+                                    key={p.id || idx}
+                                    className="inline-flex items-center rounded-full border border-[#E6DFD8] bg-[#FAF8F5] px-2.5 py-1 text-[10px] font-semibold text-[#161413]"
+                                  >
+                                    {idx + 1}. {p.name.slice(0, 18)}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        ) : products.length > 0 ? (
                           <div className="pl-8 space-y-2">
                             <motion.div
                               key={activeProduct?.id || clampedIndex}

@@ -803,7 +803,14 @@ async function processIndependentActionJob(
       automation: {
         include: {
           instagramAccount: true,
-          products: { orderBy: { sortOrder: "asc" } },
+          products: {
+            orderBy: { sortOrder: "asc" },
+            include: {
+              affiliateProduct: {
+                select: { stockStatus: true, outOfStockBehavior: true },
+              },
+            },
+          },
         },
       },
       webhookEvent: true,
@@ -954,16 +961,24 @@ async function processIndependentActionJob(
         },
       });
     } else {
+      const mappedProducts = automation.products.map((p) => ({
+        ...p,
+        stockStatus: p.affiliateProduct?.stockStatus,
+        outOfStockBehavior: p.affiliateProduct?.outOfStockBehavior,
+      }));
       messageId = await deliverProducts({
         executionId,
+        automationId: automation.id,
         instagramUserId: account.instagramUserId,
         accessToken,
         isPrivateReply: true,
         commentId: webhookEvent.commentId,
         baseText: automation.dmMessageText,
         dmLink: automation.dmLink,
-        products: automation.products,
+        products: mappedProducts,
         productDeliveryMode: automation.productDeliveryMode,
+        carouselChoiceMode: automation.carouselChoiceMode,
+        requestedProductIndex: execution.requestedProductIndex,
         productIntroText: automation.productIntroText,
         productClosingText: automation.productClosingText,
         followUpEnabled: automation.followUpEnabled,
@@ -975,13 +990,17 @@ async function processIndependentActionJob(
           link: automation.dmLink,
         },
       });
+      const awaitingSelection =
+        execution.requestedProductIndex == null &&
+        automation.products.length > 1 &&
+        (automation.productDeliveryMode === "SELECTION_PROMPT" ||
+          automation.carouselChoiceMode === "ASK_IN_DM" ||
+          automation.carouselChoiceMode === "COMMENT_NUMBER_OR_ASK");
       await prisma.automationExecution.update({
         where: { id: executionId },
         data: {
-          conversationState:
-            automation.productDeliveryMode === "SELECTION_PROMPT" && automation.products.length > 1
-              ? "AWAITING_TAP"
-              : "COMPLETED",
+          dmSentAt: new Date(),
+          conversationState: awaitingSelection ? "AWAITING_TAP" : "COMPLETED",
         },
       });
     }

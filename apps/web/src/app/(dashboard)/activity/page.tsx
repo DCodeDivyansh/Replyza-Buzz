@@ -6,9 +6,11 @@ import { apiRequest, ApiClientError } from "@/lib/api-client";
 import type {
   ExecutionListResponse,
   ExecutionRecord,
+  FlaggedCommentRecord,
   ActionStatusType,
   ExecutionStatusType,
 } from "@/types/automation";
+import { toast } from "sonner";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
@@ -192,6 +194,39 @@ export default function ActivityPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedExec, setSelectedExec] = useState<ExecutionRecord | null>(null);
+  const [activeTab, setActiveTab] = useState<"executions" | "needs_review">("executions");
+  const [flaggedComments, setFlaggedComments] = useState<FlaggedCommentRecord[]>([]);
+  const [actingFlaggedId, setActingFlaggedId] = useState<string | null>(null);
+
+  const handleApproveFlagged = async (id: string) => {
+    setActingFlaggedId(id);
+    try {
+      await apiRequest(`/automations/flagged-comments/${id}/approve`, {
+        method: "POST",
+      });
+      setFlaggedComments((prev) => prev.filter((f) => f.id !== id));
+      toast.success("Comment approved and DM queued");
+    } catch (err) {
+      toast.error(err instanceof ApiClientError ? err.message : "Failed to approve comment");
+    } finally {
+      setActingFlaggedId(null);
+    }
+  };
+
+  const handleDismissFlagged = async (id: string) => {
+    setActingFlaggedId(id);
+    try {
+      await apiRequest(`/automations/flagged-comments/${id}/dismiss`, {
+        method: "POST",
+      });
+      setFlaggedComments((prev) => prev.filter((f) => f.id !== id));
+      toast.success("Flagged comment dismissed");
+    } catch (err) {
+      toast.error(err instanceof ApiClientError ? err.message : "Failed to dismiss comment");
+    } finally {
+      setActingFlaggedId(null);
+    }
+  };
 
   const fetchExecutionsData = useCallback(async () => {
     const params = new URLSearchParams({
@@ -260,6 +295,22 @@ export default function ActivityPage() {
     };
   }, [fetchExecutionsData]);
 
+  useEffect(() => {
+    let cancelled = false;
+    apiRequest<FlaggedCommentRecord[]>("/automations/flagged-comments?status=PENDING")
+      .then((res) => {
+        if (!cancelled && res.data) {
+          setFlaggedComments(res.data);
+        }
+      })
+      .catch(() => {
+        // Non-blocking
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   return (
     <div className="max-w-5xl space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -304,6 +355,94 @@ export default function ActivityPage() {
       </div>
 
       {error && <ErrorAlert message={error} onDismiss={() => setError(null)} />}
+
+      <div className="flex items-center gap-2 border-b border-zinc-200 pb-2">
+        <button
+          type="button"
+          onClick={() => setActiveTab("executions")}
+          className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+            activeTab === "executions"
+              ? "bg-zinc-900 text-white"
+              : "text-zinc-600 hover:bg-zinc-100"
+          }`}
+        >
+          Executions ({total})
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("needs_review")}
+          className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+            activeTab === "needs_review"
+              ? "bg-zinc-900 text-white"
+              : "text-zinc-600 hover:bg-zinc-100"
+          }`}
+        >
+          Needs Review
+          {flaggedComments.length > 0 && (
+            <span className="rounded-full bg-amber-500 px-1.5 py-0.5 text-[10px] font-bold text-white">
+              {flaggedComments.length}
+            </span>
+          )}
+        </button>
+      </div>
+
+      {activeTab === "needs_review" ? (
+        <div className="space-y-3">
+          {flaggedComments.length === 0 ? (
+            <EmptyState
+              icon={<CheckCircle2 className="h-5 w-5" />}
+              title="No comments awaiting review"
+              description="Ambiguous or excluded comments caught by Smart Intent Detection will appear here for one-click approval."
+            />
+          ) : (
+            flaggedComments.map((fc) => (
+              <Card key={fc.id}>
+                <CardContent className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex items-center gap-2 text-xs">
+                      <span className="font-semibold text-zinc-900">
+                        @{fc.commenterHandle || fc.commenterInstagramId}
+                      </span>
+                      <span className="rounded-full bg-amber-50 border border-amber-200 px-2 py-0.5 text-[10px] font-semibold text-amber-800">
+                        {fc.reason}
+                      </span>
+                      {fc.automation && (
+                        <span className="text-[11px] text-zinc-500">
+                          on {fc.automation.name}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-zinc-800 bg-zinc-50 rounded-lg border border-zinc-200 px-3 py-2">
+                      &ldquo;{fc.commentText}&rdquo;
+                    </p>
+                    <p className="text-[10px] text-zinc-400">
+                      Flagged {formatDateTime(fc.createdAt)}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      disabled={actingFlaggedId === fc.id}
+                      onClick={() => void handleDismissFlagged(fc.id)}
+                    >
+                      Dismiss
+                    </Button>
+                    <Button
+                      size="sm"
+                      isLoading={actingFlaggedId === fc.id}
+                      onClick={() => void handleApproveFlagged(fc.id)}
+                    >
+                      Approve &amp; Send DM
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))
+          )}
+        </div>
+      ) : (
+        <>
 
       <div className="rounded-xl border border-indigo-200/80 bg-indigo-50/70 px-4 py-3 text-xs text-indigo-950 flex items-start gap-2.5">
         <HelpCircle className="h-4 w-4 text-indigo-600 shrink-0 mt-0.5" />
@@ -481,6 +620,8 @@ export default function ActivityPage() {
             </div>
           )}
         </div>
+      )}
+        </>
       )}
 
       {/* Execution Timeline Modal */}

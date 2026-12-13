@@ -14,6 +14,9 @@ import {
   runAutomationPreflight,
   runAutomationPreflightById,
   sendTestDm,
+  listFlaggedComments,
+  approveFlaggedComment,
+  dismissFlaggedComment,
 } from "../services/automation.service";
 
 import {
@@ -484,6 +487,66 @@ export const testDmController: RequestHandler = async (req, res, next) => {
         success: false,
         message: error.message,
       });
+      return;
+    }
+    next(error);
+  }
+};
+
+export const listFlaggedCommentsController: RequestHandler = async (
+  req,
+  res,
+  next
+) => {
+  try {
+    const rawStatus = typeof req.query.status === "string" ? req.query.status : undefined;
+    const status =
+      rawStatus === "PENDING" || rawStatus === "APPROVED_AND_SENT" || rawStatus === "DISMISSED"
+        ? rawStatus
+        : undefined;
+    const items = await listFlaggedComments(req.user!.id, status);
+    res.status(200).json({ success: true, data: items });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const approveFlaggedCommentController: RequestHandler = async (
+  req,
+  res,
+  next
+) => {
+  try {
+    if (!isValidUuid(req.params.id)) {
+      res.status(400).json({ success: false, message: "Invalid flagged comment ID" });
+      return;
+    }
+    const updated = await approveFlaggedComment(req.user!.id, req.params.id as string);
+    res.status(200).json({ success: true, data: updated });
+  } catch (error) {
+    if (error instanceof AutomationError) {
+      res.status(error.statusCode).json({ success: false, message: error.message });
+      return;
+    }
+    next(error);
+  }
+};
+
+export const dismissFlaggedCommentController: RequestHandler = async (
+  req,
+  res,
+  next
+) => {
+  try {
+    if (!isValidUuid(req.params.id)) {
+      res.status(400).json({ success: false, message: "Invalid flagged comment ID" });
+      return;
+    }
+    const updated = await dismissFlaggedComment(req.user!.id, req.params.id as string);
+    res.status(200).json({ success: true, data: updated });
+  } catch (error) {
+    if (error instanceof AutomationError) {
+      res.status(error.statusCode).json({ success: false, message: error.message });
       return;
     }
     next(error);

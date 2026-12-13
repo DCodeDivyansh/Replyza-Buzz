@@ -104,7 +104,7 @@ export function ProductCard({
         )}
 
         {/* Pricing + Coupon */}
-        {(displayPrice || product.couponCode) && (
+        {(displayPrice || product.couponCode || product.previousPrice) && (
           <div className="mt-2.5 flex flex-wrap items-center gap-2">
             {displayPrice && (
               <span className="text-sm font-bold text-[#17131D]">
@@ -114,6 +114,11 @@ export function ProductCard({
             {strikePrice && (
               <span className="text-xs text-[#827D87] line-through">
                 {strikePrice}
+              </span>
+            )}
+            {product.previousPrice && product.previousPrice !== product.price && (
+              <span className="text-[11px] font-medium text-amber-700 bg-amber-50 border border-amber-200 rounded px-1.5 py-0.5">
+                Was {product.previousPrice}
               </span>
             )}
             {product.couponCode && (
@@ -155,8 +160,33 @@ export function ProductCard({
                 Link Broken
               </span>
             )}
+            {product.stockStatus === "IN_STOCK" && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+                In Stock
+              </span>
+            )}
+            {product.stockStatus === "OUT_OF_STOCK" && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 border border-rose-200 px-2 py-0.5 text-[10px] font-semibold text-rose-700">
+                Out of Stock
+              </span>
+            )}
           </div>
         )}
+        {(!product.linkStatus || product.linkStatus === "UNCHECKED") &&
+          product.stockStatus &&
+          product.stockStatus !== "UNKNOWN" && (
+            <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+              <span
+                className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
+                  product.stockStatus === "IN_STOCK"
+                    ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+                    : "bg-rose-50 border-rose-200 text-rose-700"
+                }`}
+              >
+                {product.stockStatus === "IN_STOCK" ? "In Stock" : "Out of Stock"}
+              </span>
+            </div>
+          )}
 
         {/* Link preview + One-click Copy */}
         <div className="mt-3 flex items-center justify-between gap-2">

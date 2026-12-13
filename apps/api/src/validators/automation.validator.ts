@@ -116,6 +116,18 @@ export const createAutomationSchema = z
       .max(20)
       .default([]),
 
+    intentDetectionEnabled: z.boolean().default(true),
+
+    customIntentPhrases: z
+      .array(z.string().trim().min(1).max(50))
+      .max(30)
+      .default([]),
+
+    excludedPhrases: z
+      .array(z.string().trim().min(1).max(50))
+      .max(30)
+      .default([]),
+
     publicReplyEnabled: z.boolean().default(true),
 
     publicReplyText: z.string().trim().max(500).default("Check your DMs {{username}}! Sent it your way 🔥"),
@@ -132,6 +144,10 @@ export const createAutomationSchema = z
     productDeliveryMode: z
       .enum(["SINGLE_MESSAGE", "SEPARATE_MESSAGES", "GENERIC_CARDS", "SELECTION_PROMPT"])
       .default("SINGLE_MESSAGE"),
+
+    carouselChoiceMode: z
+      .enum(["SEND_ALL", "ASK_IN_DM", "COMMENT_NUMBER_OR_ASK"])
+      .default("SEND_ALL"),
 
     productIntroText: z.string().trim().max(1000).nullable().optional(),
 
@@ -253,6 +269,18 @@ export const updateAutomationSchema = z
       .max(20)
       .optional(),
 
+    intentDetectionEnabled: z.boolean().optional(),
+
+    customIntentPhrases: z
+      .array(z.string().trim().min(1).max(50))
+      .max(30)
+      .optional(),
+
+    excludedPhrases: z
+      .array(z.string().trim().min(1).max(50))
+      .max(30)
+      .optional(),
+
     publicReplyEnabled: z.boolean().optional(),
 
     publicReplyText: z.string().trim().max(500).optional(),
@@ -268,6 +296,10 @@ export const updateAutomationSchema = z
 
     productDeliveryMode: z
       .enum(["SINGLE_MESSAGE", "SEPARATE_MESSAGES", "GENERIC_CARDS", "SELECTION_PROMPT"])
+      .optional(),
+
+    carouselChoiceMode: z
+      .enum(["SEND_ALL", "ASK_IN_DM", "COMMENT_NUMBER_OR_ASK"])
       .optional(),
 
     productIntroText: z.string().trim().max(1000).nullable().optional(),

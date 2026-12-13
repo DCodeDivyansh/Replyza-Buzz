@@ -15,8 +15,11 @@ if (!sessionSecret || sessionSecret.length < 32) {
   throw new Error("Invalid SESSION_SECRET configuration");
 }
 
+const publicApiUrl = (process.env.PUBLIC_API_URL || "http://localhost:4000").replace(/\/+$/, "");
+
 export const workerEnv = {
   metaTokenEncryptionKey: encryptionKey,
   metaGraphApiVersion: graphApiVersion,
   sessionSecret,
+  publicApiUrl,
 };

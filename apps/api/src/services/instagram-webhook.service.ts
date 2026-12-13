@@ -98,6 +98,45 @@ export async function persistInstagramCommentEvents(
           continue;
         }
 
+        // Handle Meta delivery / read receipts for funnel analytics
+        if (isRecord(rawMsg.delivery)) {
+          const mids = Array.isArray(rawMsg.delivery.mids)
+            ? rawMsg.delivery.mids.filter((m): m is string => typeof m === "string")
+            : [];
+          if (mids.length > 0) {
+            await prisma.automationExecution
+              .updateMany({
+                where: {
+                  metaPrivateReplyId: { in: mids },
+                  dmDeliveredAt: null,
+                },
+                data: { dmDeliveredAt: new Date() },
+              })
+              .catch(() => {});
+          }
+          ignored++;
+          continue;
+        }
+
+        if (isRecord(rawMsg.read)) {
+          const reader = isRecord(rawMsg.sender) && isNonEmptyString(rawMsg.sender.id) ? rawMsg.sender.id : null;
+          if (reader) {
+            await prisma.automationExecution
+              .updateMany({
+                where: {
+                  automation: { instagramAccountId: instagramAccount.id },
+                  commenterIgsid: reader,
+                  dmSentAt: { not: null },
+                  dmReadAt: null,
+                },
+                data: { dmReadAt: new Date() },
+              })
+              .catch(() => {});
+          }
+          ignored++;
+          continue;
+        }
+
         const sender = isRecord(rawMsg.sender) ? rawMsg.sender : null;
         const senderId =
           sender && isNonEmptyString(sender.id) ? sender.id : null;
@@ -153,7 +192,39 @@ export async function persistInstagramCommentEvents(
         let validExecution = false;
         let selectedProductIndex: number | undefined = undefined;
 
-        if (payloadString && payloadString.startsWith("PRODUCT_SELECT:")) {
+        if (payloadString && payloadString.startsWith("SELECT_PRODUCT:")) {
+          const parts = payloadString.slice("SELECT_PRODUCT:".length).split(":");
+          const targetAutomationId = parts[0];
+          const targetProductId = parts[1];
+          if (targetAutomationId && isValidUuid(targetAutomationId) && targetProductId) {
+            const automationProducts = await prisma.automationProduct.findMany({
+              where: {
+                automationId: targetAutomationId,
+                automation: { instagramAccountId: instagramAccount.id },
+              },
+              orderBy: { sortOrder: "asc" },
+              select: { id: true, affiliateProductId: true },
+            });
+            const matchedIdx = automationProducts.findIndex(
+              (p) => p.id === targetProductId || p.affiliateProductId === targetProductId
+            );
+            if (matchedIdx >= 0) {
+              const execution = await prisma.automationExecution.findFirst({
+                where: {
+                  automationId: targetAutomationId,
+                  commenterIgsid: senderId,
+                },
+                orderBy: { createdAt: "desc" },
+                select: { id: true },
+              });
+              if (execution) {
+                executionId = execution.id;
+                validExecution = true;
+                selectedProductIndex = matchedIdx;
+              }
+            }
+          }
+        } else if (payloadString && payloadString.startsWith("PRODUCT_SELECT:")) {
           const parts = payloadString.slice("PRODUCT_SELECT:".length).split(":");
           const candidateId = parts[0];
           const idx = Number.parseInt(parts[1] ?? "", 10);

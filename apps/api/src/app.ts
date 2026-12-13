@@ -20,6 +20,8 @@ import templateRoutes from "./routes/template.routes";
 import metaRoutes from "./routes/meta.routes";
 import productRoutes from "./routes/product.routes";
 import cuelinksRoutes from "./routes/cuelinks.routes";
+import analyticsRoutes from "./routes/analytics.routes";
+import { redirectTrackedLinkController } from "./controllers/analytics.controller";
 
 import { notFoundHandler } from "./middleware/not-found.middleware";
 import { errorHandler } from "./middleware/error.middleware";
@@ -85,6 +87,9 @@ app.use(
 // Parse incoming cookies.
 app.use(cookieParser());
 
+// Public tracked link redirect (low-latency, no auth)
+app.get("/r/:shortCode", redirectTrackedLinkController);
+
 // API routes.
 app.use("/api/v1", healthRoutes);
 app.use("/api/v1/auth", authRoutes);
@@ -96,6 +101,7 @@ app.use("/api/v1/templates", templateRoutes);
 app.use("/api/v1/products", productRoutes);
 app.use("/api/v1/meta", metaRoutes);
 app.use("/api/v1/integrations/cuelinks", cuelinksRoutes);
+app.use("/api/v1/analytics", analyticsRoutes);
 
 // Error handling must come after all routes.
 app.use(notFoundHandler);

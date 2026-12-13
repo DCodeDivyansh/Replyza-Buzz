@@ -13,6 +13,9 @@ import {
   preflightDraftController,
   preflightAutomationController,
   testDmController,
+  listFlaggedCommentsController,
+  approveFlaggedCommentController,
+  dismissFlaggedCommentController,
 } from "../controllers/automation.controller";
 
 import { authenticate } from "../middleware/auth.middleware";
@@ -22,9 +25,12 @@ const router = Router();
 // All automation routes require authentication.
 router.use(authenticate);
 
-// Execution history endpoints (must precede /:id)
+// Execution history & flagged comments endpoints (must precede /:id)
 router.get("/executions", listExecutionsController);
 router.get("/executions/:executionId", getExecutionController);
+router.get("/flagged-comments", listFlaggedCommentsController);
+router.post("/flagged-comments/:id/approve", approveFlaggedCommentController);
+router.post("/flagged-comments/:id/dismiss", dismissFlaggedCommentController);
 
 router.post("/preflight", preflightDraftController);
 router.post("/", createAutomationController);

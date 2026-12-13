@@ -64,7 +64,10 @@ export const ModelName = {
   AutomationTemplate: 'AutomationTemplate',
   AffiliateProduct: 'AffiliateProduct',
   OwnerAlert: 'OwnerAlert',
-  AutomationProduct: 'AutomationProduct'
+  AutomationProduct: 'AutomationProduct',
+  FlaggedComment: 'FlaggedComment',
+  TrackedLink: 'TrackedLink',
+  LinkClick: 'LinkClick'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -161,12 +164,16 @@ export const AutomationScalarFieldEnum = {
   keywordMatchMode: 'keywordMatchMode',
   keywordMatchLogic: 'keywordMatchLogic',
   keywords: 'keywords',
+  intentDetectionEnabled: 'intentDetectionEnabled',
+  customIntentPhrases: 'customIntentPhrases',
+  excludedPhrases: 'excludedPhrases',
   publicReplyEnabled: 'publicReplyEnabled',
   publicReplyText: 'publicReplyText',
   publicReplyVariations: 'publicReplyVariations',
   dmMessageText: 'dmMessageText',
   dmLink: 'dmLink',
   productDeliveryMode: 'productDeliveryMode',
+  carouselChoiceMode: 'carouselChoiceMode',
   productIntroText: 'productIntroText',
   productClosingText: 'productClosingText',
   deliveryMode: 'deliveryMode',
@@ -231,7 +238,12 @@ export const AutomationExecutionScalarFieldEnum = {
   followCheckError: 'followCheckError',
   conversationState: 'conversationState',
   commenterIgsid: 'commenterIgsid',
-  tapEventMid: 'tapEventMid'
+  tapEventMid: 'tapEventMid',
+  requestedProductIndex: 'requestedProductIndex',
+  commentReceivedAt: 'commentReceivedAt',
+  dmSentAt: 'dmSentAt',
+  dmDeliveredAt: 'dmDeliveredAt',
+  dmReadAt: 'dmReadAt'
 } as const
 
 export type AutomationExecutionScalarFieldEnum = (typeof AutomationExecutionScalarFieldEnum)[keyof typeof AutomationExecutionScalarFieldEnum]
@@ -334,6 +346,11 @@ export const AffiliateProductScalarFieldEnum = {
   affiliateNetwork: 'affiliateNetwork',
   lastCheckedAt: 'lastCheckedAt',
   lastCheckError: 'lastCheckError',
+  stockStatus: 'stockStatus',
+  previousPrice: 'previousPrice',
+  lastSyncedAt: 'lastSyncedAt',
+  outOfStockBehavior: 'outOfStockBehavior',
+  priceChangeThresholdPct: 'priceChangeThresholdPct',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -379,6 +396,48 @@ export const AutomationProductScalarFieldEnum = {
 } as const
 
 export type AutomationProductScalarFieldEnum = (typeof AutomationProductScalarFieldEnum)[keyof typeof AutomationProductScalarFieldEnum]
+
+
+export const FlaggedCommentScalarFieldEnum = {
+  id: 'id',
+  automationId: 'automationId',
+  instagramAccountId: 'instagramAccountId',
+  commentId: 'commentId',
+  commenterInstagramId: 'commenterInstagramId',
+  commenterHandle: 'commenterHandle',
+  commentText: 'commentText',
+  reason: 'reason',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FlaggedCommentScalarFieldEnum = (typeof FlaggedCommentScalarFieldEnum)[keyof typeof FlaggedCommentScalarFieldEnum]
+
+
+export const TrackedLinkScalarFieldEnum = {
+  id: 'id',
+  shortCode: 'shortCode',
+  productId: 'productId',
+  automationId: 'automationId',
+  destinationUrl: 'destinationUrl',
+  createdAt: 'createdAt'
+} as const
+
+export type TrackedLinkScalarFieldEnum = (typeof TrackedLinkScalarFieldEnum)[keyof typeof TrackedLinkScalarFieldEnum]
+
+
+export const LinkClickScalarFieldEnum = {
+  id: 'id',
+  trackedLinkId: 'trackedLinkId',
+  productId: 'productId',
+  automationId: 'automationId',
+  clickedAt: 'clickedAt',
+  userAgent: 'userAgent',
+  referer: 'referer'
+} as const
+
+export type LinkClickScalarFieldEnum = (typeof LinkClickScalarFieldEnum)[keyof typeof LinkClickScalarFieldEnum]
 
 
 export const SortOrder = {

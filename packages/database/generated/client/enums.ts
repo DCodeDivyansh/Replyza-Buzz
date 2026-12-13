@@ -220,7 +220,45 @@ export type AffiliateNetwork = (typeof AffiliateNetwork)[keyof typeof AffiliateN
 
 export const OwnerAlertType = {
   BINDING_FAILED: 'BINDING_FAILED',
-  LINK_BROKEN: 'LINK_BROKEN'
+  LINK_BROKEN: 'LINK_BROKEN',
+  PRICE_CHANGED: 'PRICE_CHANGED',
+  OUT_OF_STOCK: 'OUT_OF_STOCK'
 } as const
 
 export type OwnerAlertType = (typeof OwnerAlertType)[keyof typeof OwnerAlertType]
+
+
+export const StockStatus = {
+  IN_STOCK: 'IN_STOCK',
+  OUT_OF_STOCK: 'OUT_OF_STOCK',
+  UNKNOWN: 'UNKNOWN'
+} as const
+
+export type StockStatus = (typeof StockStatus)[keyof typeof StockStatus]
+
+
+export const OutOfStockBehavior = {
+  PAUSE: 'PAUSE',
+  SHOW_UNAVAILABLE: 'SHOW_UNAVAILABLE',
+  SWAP_ALTERNATIVE: 'SWAP_ALTERNATIVE'
+} as const
+
+export type OutOfStockBehavior = (typeof OutOfStockBehavior)[keyof typeof OutOfStockBehavior]
+
+
+export const CarouselChoiceMode = {
+  SEND_ALL: 'SEND_ALL',
+  ASK_IN_DM: 'ASK_IN_DM',
+  COMMENT_NUMBER_OR_ASK: 'COMMENT_NUMBER_OR_ASK'
+} as const
+
+export type CarouselChoiceMode = (typeof CarouselChoiceMode)[keyof typeof CarouselChoiceMode]
+
+
+export const FlaggedCommentStatus = {
+  PENDING: 'PENDING',
+  APPROVED_AND_SENT: 'APPROVED_AND_SENT',
+  DISMISSED: 'DISMISSED'
+} as const
+
+export type FlaggedCommentStatus = (typeof FlaggedCommentStatus)[keyof typeof FlaggedCommentStatus]

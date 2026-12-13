@@ -69,6 +69,7 @@ model InstagramAccount {
   automations   Automation[]
   webhookEvents WebhookEvent[]
   messagingEvents MessagingWebhookEvent[]
+  flaggedComments FlaggedComment[]
 
   @@index([userId])
   @@map("instagram_accounts")
@@ -232,6 +233,32 @@ enum AffiliateNetwork {
 enum OwnerAlertType {
   BINDING_FAILED
   LINK_BROKEN
+  PRICE_CHANGED
+  OUT_OF_STOCK
+}
+
+enum StockStatus {
+  IN_STOCK
+  OUT_OF_STOCK
+  UNKNOWN
+}
+
+enum OutOfStockBehavior {
+  PAUSE
+  SHOW_UNAVAILABLE
+  SWAP_ALTERNATIVE
+}
+
+enum CarouselChoiceMode {
+  SEND_ALL
+  ASK_IN_DM
+  COMMENT_NUMBER_OR_ASK
+}
+
+enum FlaggedCommentStatus {
+  PENDING
+  APPROVED_AND_SENT
+  DISMISSED
 }
 
 model Automation {
@@ -258,6 +285,9 @@ model Automation {
   keywordMatchMode   KeywordMatchMode  @default(CONTAINS)
   keywordMatchLogic  KeywordMatchLogic @default(ANY_KEYWORD)
   keywords           String[]          @default([])
+  intentDetectionEnabled Boolean       @default(false)
+  customIntentPhrases String[]         @default([])
+  excludedPhrases    String[]          @default([])
 
   publicReplyEnabled    Boolean        @default(true)
   publicReplyText       String
@@ -266,6 +296,7 @@ model Automation {
   dmLink                String?
 
   productDeliveryMode   ProductDeliveryMode @default(SINGLE_MESSAGE)
+  carouselChoiceMode    CarouselChoiceMode  @default(SEND_ALL)
   productIntroText      String?
   productClosingText    String?
 
@@ -292,6 +323,8 @@ model Automation {
   executions         AutomationExecution[]
   products           AutomationProduct[]
   alerts             OwnerAlert[]
+  flaggedComments    FlaggedComment[]
+  trackedLinks       TrackedLink[]
 
   @@index([instagramAccountId, mediaId])
   @@index([instagramAccountId, status])
@@ -359,6 +392,11 @@ model AutomationExecution {
   conversationState         ConversationState?
   commenterIgsid            String?
   tapEventMid               String?            @unique
+  requestedProductIndex     Int?
+  commentReceivedAt         DateTime?
+  dmSentAt                  DateTime?
+  dmDeliveredAt             DateTime?
+  dmReadAt                  DateTime?
 
   automation         Automation      @relation(fields: [automationId], references: [id], onDelete: Cascade)
   webhookEvent       WebhookEvent    @relation(fields: [webhookEventId], references: [id], onDelete: Cascade)
@@ -481,11 +519,17 @@ model AffiliateProduct {
   affiliateNetwork AffiliateNetwork @default(NONE)
   lastCheckedAt    DateTime?
   lastCheckError   String?
+  stockStatus             StockStatus        @default(UNKNOWN)
+  previousPrice           String?
+  lastSyncedAt            DateTime?
+  outOfStockBehavior      OutOfStockBehavior @default(SHOW_UNAVAILABLE)
+  priceChangeThresholdPct Int                @default(10)
   createdAt        DateTime         @default(now())
   updatedAt        DateTime         @updatedAt
 
   user               User                @relation(fields: [userId], references: [id], onDelete: Cascade)
   automationProducts AutomationProduct[]
+  trackedLinks       TrackedLink[]
 
   @@index([userId, status])
   @@index([userId, linkStatus])
@@ -539,4 +583,60 @@ model AutomationProduct {
 
   @@index([automationId, sortOrder])
   @@map("automation_products")
+}
+
+model FlaggedComment {
+  id                   String               @id @default(uuid()) @db.Uuid
+  automationId         String               @db.Uuid
+  instagramAccountId   String               @db.Uuid
+  commentId            String
+  commenterInstagramId String
+  commenterHandle      String?
+  commentText          String
+  reason               String
+  status               FlaggedCommentStatus @default(PENDING)
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+
+  automation       Automation       @relation(fields: [automationId], references: [id], onDelete: Cascade)
+  instagramAccount InstagramAccount @relation(fields: [instagramAccountId], references: [id], onDelete: Cascade)
+
+  @@unique([instagramAccountId, commentId])
+  @@index([automationId, status, createdAt])
+  @@index([status, createdAt])
+  @@map("flagged_comments")
+}
+
+model TrackedLink {
+  id             String   @id @default(uuid()) @db.Uuid
+  shortCode      String   @unique
+  productId      String?  @db.Uuid
+  automationId   String   @db.Uuid
+  destinationUrl String
+  createdAt      DateTime @default(now())
+
+  product    AffiliateProduct? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  automation Automation        @relation(fields: [automationId], references: [id], onDelete: Cascade)
+  clicks     LinkClick[]
+
+  @@index([automationId])
+  @@index([productId])
+  @@map("tracked_links")
+}
+
+model LinkClick {
+  id            String   @id @default(uuid()) @db.Uuid
+  trackedLinkId String   @db.Uuid
+  productId     String?  @db.Uuid
+  automationId  String   @db.Uuid
+  clickedAt     DateTime @default(now())
+  userAgent     String?
+  referer       String?
+
+  trackedLink TrackedLink @relation(fields: [trackedLinkId], references: [id], onDelete: Cascade)
+
+  @@index([automationId, clickedAt])
+  @@index([productId, clickedAt])
+  @@index([trackedLinkId, clickedAt])
+  @@map("link_clicks")
 }

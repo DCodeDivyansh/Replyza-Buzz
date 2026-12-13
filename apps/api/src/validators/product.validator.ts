@@ -52,6 +52,10 @@ export const createProductSchema = z.object({
   ctaLabel: z.string().trim().min(1).max(30).default("Shop Now"),
   notes: z.string().trim().max(1000).nullable().optional(),
   status: z.enum(["ACTIVE", "ARCHIVED"]).default("ACTIVE"),
+  outOfStockBehavior: z
+    .enum(["PAUSE", "SHOW_UNAVAILABLE", "SWAP_ALTERNATIVE"])
+    .default("SHOW_UNAVAILABLE"),
+  priceChangeThresholdPct: z.number().int().min(1).max(100).default(10),
 });
 
 export const updateProductSchema = createProductSchema.partial().strict();

@@ -18,6 +18,7 @@ import { apiRequest } from "@/lib/api-client";
 import {
   AffiliateProduct,
   AutomationProductItem,
+  CarouselChoiceMode,
   CreateAutomationPayload,
   DeliveryMode,
   InstagramAccountInfo,
@@ -144,6 +145,12 @@ export function BuilderWizard({
   const [keywords, setKeywords] = useState<string[]>(
     initialData?.keywords || ["LINK"]
   );
+  const [intentDetectionEnabled, setIntentDetectionEnabled] = useState<boolean>(
+    initialData?.intentDetectionEnabled ?? true
+  );
+  const [customIntentPhrases, setCustomIntentPhrases] = useState<string[]>(
+    initialData?.customIntentPhrases || []
+  );
 
   const [publicReplyEnabled, setPublicReplyEnabled] = useState<boolean>(
     initialData?.publicReplyEnabled ?? true
@@ -207,6 +214,10 @@ export function BuilderWizard({
   const [productDeliveryMode, setProductDeliveryMode] =
     useState<ProductDeliveryMode>(
       initialData?.productDeliveryMode || "SINGLE_MESSAGE"
+    );
+  const [carouselChoiceMode, setCarouselChoiceMode] =
+    useState<CarouselChoiceMode>(
+      initialData?.carouselChoiceMode || "SEND_ALL"
     );
   const [productIntroText, setProductIntroText] = useState<string>(
     initialData?.productIntroText || ""
@@ -374,12 +385,15 @@ export function BuilderWizard({
       keywordMatchMode,
       keywordMatchLogic,
       keywords: triggerType === "KEYWORD" ? keywords : [],
+      intentDetectionEnabled,
+      customIntentPhrases,
       publicReplyEnabled,
       publicReplyText: publicReplyText.trim() || "Check your DMs!",
       publicReplyVariations,
       dmMessageText: dmMessageText.trim(),
       dmLink: products[0]?.affiliateUrl || null,
       productDeliveryMode,
+      carouselChoiceMode,
       productIntroText: productIntroText.trim() || null,
       productClosingText: productClosingText.trim() || null,
       products: products.map((p, idx) => ({ ...p, sortOrder: idx })),
@@ -433,6 +447,7 @@ export function BuilderWizard({
       followSuccessText={followSuccessText}
       products={products}
       productDeliveryMode={productDeliveryMode}
+      carouselChoiceMode={carouselChoiceMode}
       productIntroText={productIntroText}
       productClosingText={productClosingText}
       mediaThumbnailUrl={
@@ -552,6 +567,10 @@ export function BuilderWizard({
                   onChangeKeywordMatchMode={setKeywordMatchMode}
                   keywordMatchLogic={keywordMatchLogic}
                   onChangeKeywordMatchLogic={setKeywordMatchLogic}
+                  intentDetectionEnabled={intentDetectionEnabled}
+                  onChangeIntentDetectionEnabled={setIntentDetectionEnabled}
+                  customIntentPhrases={customIntentPhrases}
+                  onChangeCustomIntentPhrases={setCustomIntentPhrases}
                   publicReplyEnabled={publicReplyEnabled}
                   onChangePublicReplyEnabled={setPublicReplyEnabled}
                   publicReplyText={publicReplyText}
@@ -605,6 +624,8 @@ export function BuilderWizard({
                     onChangeProducts={setProducts}
                     productDeliveryMode={productDeliveryMode}
                     onChangeProductDeliveryMode={setProductDeliveryMode}
+                    carouselChoiceMode={carouselChoiceMode}
+                    onChangeCarouselChoiceMode={setCarouselChoiceMode}
                     deliveryMode={followRequired ? "BUTTON" : deliveryMode}
                     followRequired={followRequired}
                     productIntroText={productIntroText}

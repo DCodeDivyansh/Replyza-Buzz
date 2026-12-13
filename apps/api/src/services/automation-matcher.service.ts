@@ -9,6 +9,10 @@ import { cancelBindingPollJob } from "../queues/schedule-binding.queue";
 import { decryptToken } from "../utils/token-encryption";
 import { metaGraphService } from "./meta-graph.service";
 import { logger } from "../utils/logger";
+import {
+  classifyCommentIntent,
+  extractRequestedProductIndex,
+} from "./comment-intent.service";
 
 interface MatchAutomationInput {
   instagramAccountId: string;
@@ -270,6 +274,12 @@ export async function matchAndQueueAutomation(
             { mediaId: null, targetMode: "ALL_POSTS" },
           ],
         },
+        include: {
+          products: {
+            select: { id: true },
+            orderBy: { sortOrder: "asc" },
+          },
+        },
         orderBy: [{ createdAt: "asc" }],
       });
 
@@ -281,14 +291,40 @@ export async function matchAndQueueAutomation(
       });
 
       let matchedAutomation = null;
+      let ambiguousCandidate: { automationId: string; reason: string } | null = null;
+
       for (const automation of candidates) {
-        const mode =
-          automation.triggerType === "ANY_COMMENT"
-            ? "ANY"
-            : automation.keywordMatchMode;
+        if (automation.triggerType === "ANY_COMMENT") {
+          matchedAutomation = automation;
+          break;
+        }
+
+        const intentRes = classifyCommentIntent(event.commentText, {
+          keywords: automation.keywords,
+          keywordMatchMode: automation.keywordMatchMode,
+          keywordMatchLogic: automation.keywordMatchLogic,
+          intentDetectionEnabled: automation.intentDetectionEnabled,
+          customIntentPhrases: automation.customIntentPhrases,
+          excludedPhrases: automation.excludedPhrases,
+        });
+
+        if (intentRes.outcome === "MATCH") {
+          matchedAutomation = automation;
+          break;
+        }
+
+        if (intentRes.outcome === "AMBIGUOUS" && !ambiguousCandidate) {
+          ambiguousCandidate = {
+            automationId: automation.id,
+            reason: intentRes.reason,
+          };
+          continue;
+        }
+
+        // Fallback to shared keyword matcher for any custom keyword edge cases
         const res = matchCommentKeywords(
           event.commentText,
-          mode,
+          automation.keywordMatchMode,
           automation.keywords,
           automation.keywordMatchLogic
         );
@@ -296,6 +332,42 @@ export async function matchAndQueueAutomation(
           matchedAutomation = automation;
           break;
         }
+      }
+
+      if (!matchedAutomation && ambiguousCandidate) {
+        const weMeta = await tx.webhookEvent.findUnique({
+          where: { id: event.id },
+          select: { commentId: true, commenterUsername: true },
+        });
+        await tx.flaggedComment.upsert({
+          where: {
+            instagramAccountId_commentId: {
+              instagramAccountId: event.instagramAccountId,
+              commentId: weMeta?.commentId ?? event.id,
+            },
+          },
+          create: {
+            automationId: ambiguousCandidate.automationId,
+            instagramAccountId: event.instagramAccountId,
+            commentId: weMeta?.commentId ?? event.id,
+            commenterInstagramId: event.commenterInstagramId,
+            commenterHandle: weMeta?.commenterUsername ?? null,
+            commentText: event.commentText,
+            reason: ambiguousCandidate.reason,
+            status: "PENDING",
+          },
+          update: {},
+        });
+
+        await tx.webhookEvent.update({
+          where: { id: event.id },
+          data: {
+            status: "PROCESSED",
+            processedAt: new Date(),
+          },
+        });
+
+        return { matched: false as const, flagged: true as const };
       }
 
       if (!matchedAutomation) {
@@ -309,6 +381,16 @@ export async function matchAndQueueAutomation(
 
         return { matched: false as const };
       }
+
+      const requestedProductIndex =
+        matchedAutomation.products.length > 1 &&
+        (matchedAutomation.carouselChoiceMode === "COMMENT_NUMBER_OR_ASK" ||
+          matchedAutomation.carouselChoiceMode === "ASK_IN_DM")
+          ? extractRequestedProductIndex(
+              event.commentText,
+              matchedAutomation.products.length
+            )
+          : null;
 
       // Per-user cooldown check per automation
       if (matchedAutomation.cooldownSeconds > 0) {
@@ -342,6 +424,8 @@ export async function matchAndQueueAutomation(
             automationId: matchedAutomation.id,
             webhookEventId: event.id,
             commenterIgsid: event.commenterInstagramId,
+            requestedProductIndex,
+            commentReceivedAt: new Date(),
             status: "PENDING",
           },
           select: {

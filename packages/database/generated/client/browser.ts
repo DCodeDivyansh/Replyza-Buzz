@@ -87,3 +87,18 @@ export type OwnerAlert = Prisma.OwnerAlertModel
  * 
  */
 export type AutomationProduct = Prisma.AutomationProductModel
+/**
+ * Model FlaggedComment
+ * 
+ */
+export type FlaggedComment = Prisma.FlaggedCommentModel
+/**
+ * Model TrackedLink
+ * 
+ */
+export type TrackedLink = Prisma.TrackedLinkModel
+/**
+ * Model LinkClick
+ * 
+ */
+export type LinkClick = Prisma.LinkClickModel

@@ -27,17 +27,68 @@ export type ProductStatus = "ACTIVE" | "ARCHIVED";
 export type BindingStatus = "PENDING" | "BOUND" | "FAILED";
 export type LinkStatus = "HEALTHY" | "BROKEN" | "DIRECT_NO_COMMISSION" | "UNCHECKED";
 export type AffiliateNetwork = "EARNKARO" | "MEESHO" | "CUELINKS" | "OTHER" | "NONE";
+export type StockStatus = "IN_STOCK" | "OUT_OF_STOCK" | "UNKNOWN";
+export type OutOfStockBehavior = "PAUSE" | "SHOW_UNAVAILABLE" | "SWAP_ALTERNATIVE";
+export type CarouselChoiceMode = "SEND_ALL" | "ASK_IN_DM" | "COMMENT_NUMBER_OR_ASK";
 
 export interface OwnerAlert {
   id: string;
   userId: string;
   automationId: string | null;
-  type: "BINDING_FAILED" | "LINK_BROKEN";
+  type: "BINDING_FAILED" | "LINK_BROKEN" | "PRICE_CHANGED" | "OUT_OF_STOCK";
   title: string;
   message: string;
   isRead: boolean;
   resolvedAt: string | null;
   createdAt: string;
+}
+
+export interface FlaggedCommentRecord {
+  id: string;
+  automationId: string;
+  instagramAccountId: string;
+  commentId: string;
+  commenterInstagramId: string;
+  commenterHandle: string | null;
+  commentText: string;
+  reason: string;
+  status: "PENDING" | "APPROVED_AND_SENT" | "DISMISSED";
+  createdAt: string;
+  automation?: { id: string; name: string; mediaId: string | null };
+  instagramAccount?: { id: string; username: string | null };
+}
+
+export interface AnalyticsOverview {
+  range: "7d" | "30d" | "90d";
+  commentsReceived: number;
+  dmsSent: number;
+  dmsDelivered: number;
+  dmsRead: number;
+  linkClicks: number;
+  ctrPct: number;
+}
+
+export interface AnalyticsRankings {
+  range: "7d" | "30d" | "90d";
+  topPosts: Array<{
+    automationId: string;
+    name: string;
+    mediaId: string | null;
+    mediaPermalink: string | null;
+    comments: number;
+    dmsSent: number;
+    clicks: number;
+    ctrPct: number;
+  }>;
+  topProducts: Array<{
+    productId: string;
+    name: string;
+    price: string | null;
+    affiliateNetwork: AffiliateNetwork;
+    clicks: number;
+  }>;
+  bestHours: Array<{ hourUtc: number; count: number }>;
+  bestDays: Array<{ day: string; count: number }>;
 }
 
 export interface PreflightCheckItem {
@@ -77,6 +128,11 @@ export interface AffiliateProduct {
   affiliateNetwork?: AffiliateNetwork;
   lastCheckedAt?: string | null;
   lastCheckError?: string | null;
+  stockStatus?: StockStatus;
+  previousPrice?: string | null;
+  lastSyncedAt?: string | null;
+  outOfStockBehavior?: OutOfStockBehavior;
+  priceChangeThresholdPct?: number;
   createdAt: string;
   updatedAt: string;
 }
@@ -123,12 +179,16 @@ export interface Automation {
   keywordMatchMode?: KeywordMatchMode;
   keywordMatchLogic?: KeywordMatchLogic;
   keywords: string[];
+  intentDetectionEnabled?: boolean;
+  customIntentPhrases?: string[];
+  excludedPhrases?: string[];
   publicReplyEnabled?: boolean;
   publicReplyText: string;
   publicReplyVariations?: string[];
   dmMessageText: string;
   dmLink: string | null;
   productDeliveryMode?: ProductDeliveryMode;
+  carouselChoiceMode?: CarouselChoiceMode;
   productIntroText?: string | null;
   productClosingText?: string | null;
   products?: AutomationProductItem[];
@@ -172,12 +232,16 @@ export interface CreateAutomationPayload {
   keywordMatchMode?: KeywordMatchMode;
   keywordMatchLogic?: KeywordMatchLogic;
   keywords: string[];
+  intentDetectionEnabled?: boolean;
+  customIntentPhrases?: string[];
+  excludedPhrases?: string[];
   publicReplyEnabled?: boolean;
   publicReplyText: string;
   publicReplyVariations?: string[];
   dmMessageText: string;
   dmLink?: string | null;
   productDeliveryMode?: ProductDeliveryMode;
+  carouselChoiceMode?: CarouselChoiceMode;
   productIntroText?: string | null;
   productClosingText?: string | null;
   products?: AutomationProductItem[];
@@ -214,12 +278,16 @@ export interface UpdateAutomationPayload {
   keywordMatchMode?: KeywordMatchMode;
   keywordMatchLogic?: KeywordMatchLogic;
   keywords?: string[];
+  intentDetectionEnabled?: boolean;
+  customIntentPhrases?: string[];
+  excludedPhrases?: string[];
   publicReplyEnabled?: boolean;
   publicReplyText?: string;
   publicReplyVariations?: string[];
   dmMessageText?: string;
   dmLink?: string | null;
   productDeliveryMode?: ProductDeliveryMode;
+  carouselChoiceMode?: CarouselChoiceMode;
   productIntroText?: string | null;
   productClosingText?: string | null;
   products?: AutomationProductItem[];

@@ -7,6 +7,7 @@ import { checkTokenExpirations } from "./processors/token-expiry.processor";
 import { processFollowCheckJob } from "./processors/follow-check.processor";
 import { processScheduleBindingJob } from "./processors/schedule-binding.processor";
 import { runLinkHealthScan } from "./processors/link-health.processor";
+import { runProductSyncScan } from "./processors/product-sync.processor";
 import {
   dispatchPendingOutboxEvents,
   recoverOrphanedRecords,
@@ -160,6 +161,44 @@ async function initLinkHealthSchedule() {
 
 initLinkHealthSchedule();
 
+// Price & stock sync queue & repeatable job (every 12 hours)
+const productSyncQueue = new Queue("product-sync-checker", {
+  connection: redisConnection,
+});
+
+const productSyncWorker = new Worker(
+  "product-sync-checker",
+  async () => {
+    console.log("[ProductSync] Scanning active automation product prices and stock...");
+    const stats = await runProductSyncScan();
+    console.log("[ProductSync] Scan complete:", stats);
+  },
+  {
+    connection: redisConnection,
+    concurrency: 1,
+  }
+);
+
+async function initProductSyncSchedule() {
+  try {
+    await productSyncQueue.add(
+      "periodic-product-sync",
+      {},
+      {
+        repeat: {
+          every: 12 * 60 * 60 * 1000,
+        },
+        removeOnComplete: true,
+        removeOnFail: 10,
+      }
+    );
+  } catch (err) {
+    console.warn("[Worker] Could not register product sync repeatable job:", err);
+  }
+}
+
+initProductSyncSchedule();
+
 worker.on("ready", () => {
   console.log("[Worker] Ready and waiting for jobs");
 });
@@ -267,6 +306,8 @@ async function shutdown(signal: string) {
   await tokenExpiryQueue.close();
   await linkHealthWorker.close();
   await linkHealthQueue.close();
+  await productSyncWorker.close();
+  await productSyncQueue.close();
   await redisConnection.quit();
   await prisma.$disconnect();
 

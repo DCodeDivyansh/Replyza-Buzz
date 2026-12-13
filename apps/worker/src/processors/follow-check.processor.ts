@@ -63,7 +63,14 @@ export async function processFollowCheckJob(
       automation: {
         include: {
           instagramAccount: true,
-          products: { orderBy: { sortOrder: "asc" } },
+          products: {
+            orderBy: { sortOrder: "asc" },
+            include: {
+              affiliateProduct: {
+                select: { stockStatus: true, outOfStockBehavior: true },
+              },
+            },
+          },
         },
       },
       webhookEvent: true,
@@ -227,7 +234,14 @@ export async function processFollowCheckJob(
         accessToken,
         baseText: automation.dmMessageText,
         dmLink: automation.dmLink,
-        products: automation.products,
+        products: automation.products.map((p) => ({
+          ...p,
+          stockStatus: p.affiliateProduct?.stockStatus,
+          outOfStockBehavior: p.affiliateProduct?.outOfStockBehavior,
+        })),
+        automationId: automation.id,
+        carouselChoiceMode: automation.carouselChoiceMode,
+        requestedProductIndex: execution.requestedProductIndex,
         productDeliveryMode: automation.productDeliveryMode,
         productIntroText: automation.productIntroText,
         productClosingText: automation.productClosingText,
@@ -318,7 +332,14 @@ export async function processFollowCheckJob(
           automation.followSuccessText ||
           "Thanks for following! Here is your link:",
         dmLink: automation.dmLink,
-        products: automation.products,
+        products: automation.products.map((p) => ({
+          ...p,
+          stockStatus: p.affiliateProduct?.stockStatus,
+          outOfStockBehavior: p.affiliateProduct?.outOfStockBehavior,
+        })),
+        automationId: automation.id,
+        carouselChoiceMode: automation.carouselChoiceMode,
+        requestedProductIndex: execution.requestedProductIndex,
         productDeliveryMode: automation.productDeliveryMode,
         productIntroText: automation.productIntroText,
         productClosingText: automation.productClosingText,
@@ -460,6 +481,9 @@ async function deliverLinkDm(params: {
   baseText: string;
   dmLink?: string | null;
   products: DeliverableProduct[];
+  automationId?: string;
+  carouselChoiceMode?: "SEND_ALL" | "ASK_IN_DM" | "COMMENT_NUMBER_OR_ASK";
+  requestedProductIndex?: number | null;
   productDeliveryMode: ProductDeliveryModeType;
   productIntroText?: string | null;
   productClosingText?: string | null;
@@ -484,6 +508,7 @@ async function deliverLinkDm(params: {
   try {
     const messageId = await deliverProducts({
       executionId: params.executionId,
+      automationId: params.automationId,
       instagramUserId: params.instagramUserId,
       accessToken: params.accessToken,
       isPrivateReply: false,
@@ -492,6 +517,8 @@ async function deliverLinkDm(params: {
       dmLink: params.dmLink,
       products: params.products,
       productDeliveryMode: params.productDeliveryMode,
+      carouselChoiceMode: params.carouselChoiceMode,
+      requestedProductIndex: params.requestedProductIndex,
       productIntroText: params.productIntroText,
       productClosingText: params.productClosingText,
       followUpEnabled: params.followUpEnabled,
@@ -514,6 +541,7 @@ async function deliverLinkDm(params: {
         followVerificationOutcome: params.verificationOutcome,
         conversationState: "COMPLETED",
         followCheckVerifiedAt: new Date(),
+        dmSentAt: new Date(),
         metaFollowCheckReplyId: messageId,
         followCheckError: null,
         completedAt: new Date(),

@@ -410,7 +410,10 @@ export const ModelName = {
   AutomationTemplate: 'AutomationTemplate',
   AffiliateProduct: 'AffiliateProduct',
   OwnerAlert: 'OwnerAlert',
-  AutomationProduct: 'AutomationProduct'
+  AutomationProduct: 'AutomationProduct',
+  FlaggedComment: 'FlaggedComment',
+  TrackedLink: 'TrackedLink',
+  LinkClick: 'LinkClick'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -426,7 +429,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "affiliateIntegration" | "instagramAccount" | "refreshToken" | "automation" | "webhookEvent" | "automationExecution" | "deliveryAction" | "outboxEvent" | "messagingWebhookEvent" | "automationTemplate" | "affiliateProduct" | "ownerAlert" | "automationProduct"
+    modelProps: "user" | "affiliateIntegration" | "instagramAccount" | "refreshToken" | "automation" | "webhookEvent" | "automationExecution" | "deliveryAction" | "outboxEvent" | "messagingWebhookEvent" | "automationTemplate" | "affiliateProduct" | "ownerAlert" | "automationProduct" | "flaggedComment" | "trackedLink" | "linkClick"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1466,6 +1469,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    FlaggedComment: {
+      payload: Prisma.$FlaggedCommentPayload<ExtArgs>
+      fields: Prisma.FlaggedCommentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FlaggedCommentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlaggedCommentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FlaggedCommentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlaggedCommentPayload>
+        }
+        findFirst: {
+          args: Prisma.FlaggedCommentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlaggedCommentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FlaggedCommentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlaggedCommentPayload>
+        }
+        findMany: {
+          args: Prisma.FlaggedCommentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlaggedCommentPayload>[]
+        }
+        create: {
+          args: Prisma.FlaggedCommentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlaggedCommentPayload>
+        }
+        createMany: {
+          args: Prisma.FlaggedCommentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FlaggedCommentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlaggedCommentPayload>[]
+        }
+        delete: {
+          args: Prisma.FlaggedCommentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlaggedCommentPayload>
+        }
+        update: {
+          args: Prisma.FlaggedCommentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlaggedCommentPayload>
+        }
+        deleteMany: {
+          args: Prisma.FlaggedCommentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FlaggedCommentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FlaggedCommentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlaggedCommentPayload>[]
+        }
+        upsert: {
+          args: Prisma.FlaggedCommentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FlaggedCommentPayload>
+        }
+        aggregate: {
+          args: Prisma.FlaggedCommentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFlaggedComment>
+        }
+        groupBy: {
+          args: Prisma.FlaggedCommentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FlaggedCommentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FlaggedCommentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FlaggedCommentCountAggregateOutputType> | number
+        }
+      }
+    }
+    TrackedLink: {
+      payload: Prisma.$TrackedLinkPayload<ExtArgs>
+      fields: Prisma.TrackedLinkFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TrackedLinkFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackedLinkPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TrackedLinkFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackedLinkPayload>
+        }
+        findFirst: {
+          args: Prisma.TrackedLinkFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackedLinkPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TrackedLinkFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackedLinkPayload>
+        }
+        findMany: {
+          args: Prisma.TrackedLinkFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackedLinkPayload>[]
+        }
+        create: {
+          args: Prisma.TrackedLinkCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackedLinkPayload>
+        }
+        createMany: {
+          args: Prisma.TrackedLinkCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TrackedLinkCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackedLinkPayload>[]
+        }
+        delete: {
+          args: Prisma.TrackedLinkDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackedLinkPayload>
+        }
+        update: {
+          args: Prisma.TrackedLinkUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackedLinkPayload>
+        }
+        deleteMany: {
+          args: Prisma.TrackedLinkDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TrackedLinkUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TrackedLinkUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackedLinkPayload>[]
+        }
+        upsert: {
+          args: Prisma.TrackedLinkUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrackedLinkPayload>
+        }
+        aggregate: {
+          args: Prisma.TrackedLinkAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTrackedLink>
+        }
+        groupBy: {
+          args: Prisma.TrackedLinkGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TrackedLinkGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TrackedLinkCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TrackedLinkCountAggregateOutputType> | number
+        }
+      }
+    }
+    LinkClick: {
+      payload: Prisma.$LinkClickPayload<ExtArgs>
+      fields: Prisma.LinkClickFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LinkClickFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkClickPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LinkClickFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkClickPayload>
+        }
+        findFirst: {
+          args: Prisma.LinkClickFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkClickPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LinkClickFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkClickPayload>
+        }
+        findMany: {
+          args: Prisma.LinkClickFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkClickPayload>[]
+        }
+        create: {
+          args: Prisma.LinkClickCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkClickPayload>
+        }
+        createMany: {
+          args: Prisma.LinkClickCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LinkClickCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkClickPayload>[]
+        }
+        delete: {
+          args: Prisma.LinkClickDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkClickPayload>
+        }
+        update: {
+          args: Prisma.LinkClickUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkClickPayload>
+        }
+        deleteMany: {
+          args: Prisma.LinkClickDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LinkClickUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LinkClickUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkClickPayload>[]
+        }
+        upsert: {
+          args: Prisma.LinkClickUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LinkClickPayload>
+        }
+        aggregate: {
+          args: Prisma.LinkClickAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLinkClick>
+        }
+        groupBy: {
+          args: Prisma.LinkClickGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LinkClickGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LinkClickCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LinkClickCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1583,12 +1808,16 @@ export const AutomationScalarFieldEnum = {
   keywordMatchMode: 'keywordMatchMode',
   keywordMatchLogic: 'keywordMatchLogic',
   keywords: 'keywords',
+  intentDetectionEnabled: 'intentDetectionEnabled',
+  customIntentPhrases: 'customIntentPhrases',
+  excludedPhrases: 'excludedPhrases',
   publicReplyEnabled: 'publicReplyEnabled',
   publicReplyText: 'publicReplyText',
   publicReplyVariations: 'publicReplyVariations',
   dmMessageText: 'dmMessageText',
   dmLink: 'dmLink',
   productDeliveryMode: 'productDeliveryMode',
+  carouselChoiceMode: 'carouselChoiceMode',
   productIntroText: 'productIntroText',
   productClosingText: 'productClosingText',
   deliveryMode: 'deliveryMode',
@@ -1653,7 +1882,12 @@ export const AutomationExecutionScalarFieldEnum = {
   followCheckError: 'followCheckError',
   conversationState: 'conversationState',
   commenterIgsid: 'commenterIgsid',
-  tapEventMid: 'tapEventMid'
+  tapEventMid: 'tapEventMid',
+  requestedProductIndex: 'requestedProductIndex',
+  commentReceivedAt: 'commentReceivedAt',
+  dmSentAt: 'dmSentAt',
+  dmDeliveredAt: 'dmDeliveredAt',
+  dmReadAt: 'dmReadAt'
 } as const
 
 export type AutomationExecutionScalarFieldEnum = (typeof AutomationExecutionScalarFieldEnum)[keyof typeof AutomationExecutionScalarFieldEnum]
@@ -1756,6 +1990,11 @@ export const AffiliateProductScalarFieldEnum = {
   affiliateNetwork: 'affiliateNetwork',
   lastCheckedAt: 'lastCheckedAt',
   lastCheckError: 'lastCheckError',
+  stockStatus: 'stockStatus',
+  previousPrice: 'previousPrice',
+  lastSyncedAt: 'lastSyncedAt',
+  outOfStockBehavior: 'outOfStockBehavior',
+  priceChangeThresholdPct: 'priceChangeThresholdPct',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1801,6 +2040,48 @@ export const AutomationProductScalarFieldEnum = {
 } as const
 
 export type AutomationProductScalarFieldEnum = (typeof AutomationProductScalarFieldEnum)[keyof typeof AutomationProductScalarFieldEnum]
+
+
+export const FlaggedCommentScalarFieldEnum = {
+  id: 'id',
+  automationId: 'automationId',
+  instagramAccountId: 'instagramAccountId',
+  commentId: 'commentId',
+  commenterInstagramId: 'commenterInstagramId',
+  commenterHandle: 'commenterHandle',
+  commentText: 'commentText',
+  reason: 'reason',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FlaggedCommentScalarFieldEnum = (typeof FlaggedCommentScalarFieldEnum)[keyof typeof FlaggedCommentScalarFieldEnum]
+
+
+export const TrackedLinkScalarFieldEnum = {
+  id: 'id',
+  shortCode: 'shortCode',
+  productId: 'productId',
+  automationId: 'automationId',
+  destinationUrl: 'destinationUrl',
+  createdAt: 'createdAt'
+} as const
+
+export type TrackedLinkScalarFieldEnum = (typeof TrackedLinkScalarFieldEnum)[keyof typeof TrackedLinkScalarFieldEnum]
+
+
+export const LinkClickScalarFieldEnum = {
+  id: 'id',
+  trackedLinkId: 'trackedLinkId',
+  productId: 'productId',
+  automationId: 'automationId',
+  clickedAt: 'clickedAt',
+  userAgent: 'userAgent',
+  referer: 'referer'
+} as const
+
+export type LinkClickScalarFieldEnum = (typeof LinkClickScalarFieldEnum)[keyof typeof LinkClickScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2019,6 +2300,20 @@ export type ListEnumProductDeliveryModeFieldRefInput<$PrismaModel> = FieldRefInp
 
 
 /**
+ * Reference to a field of type 'CarouselChoiceMode'
+ */
+export type EnumCarouselChoiceModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CarouselChoiceMode'>
+    
+
+
+/**
+ * Reference to a field of type 'CarouselChoiceMode[]'
+ */
+export type ListEnumCarouselChoiceModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CarouselChoiceMode[]'>
+    
+
+
+/**
  * Reference to a field of type 'DeliveryMode'
  */
 export type EnumDeliveryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DeliveryMode'>
@@ -2215,6 +2510,34 @@ export type ListEnumAffiliateNetworkFieldRefInput<$PrismaModel> = FieldRefInputT
 
 
 /**
+ * Reference to a field of type 'StockStatus'
+ */
+export type EnumStockStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'StockStatus[]'
+ */
+export type ListEnumStockStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'OutOfStockBehavior'
+ */
+export type EnumOutOfStockBehaviorFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OutOfStockBehavior'>
+    
+
+
+/**
+ * Reference to a field of type 'OutOfStockBehavior[]'
+ */
+export type ListEnumOutOfStockBehaviorFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OutOfStockBehavior[]'>
+    
+
+
+/**
  * Reference to a field of type 'OwnerAlertType'
  */
 export type EnumOwnerAlertTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OwnerAlertType'>
@@ -2225,6 +2548,20 @@ export type EnumOwnerAlertTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$P
  * Reference to a field of type 'OwnerAlertType[]'
  */
 export type ListEnumOwnerAlertTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OwnerAlertType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'FlaggedCommentStatus'
+ */
+export type EnumFlaggedCommentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FlaggedCommentStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'FlaggedCommentStatus[]'
+ */
+export type ListEnumFlaggedCommentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FlaggedCommentStatus[]'>
     
 
 
@@ -2406,6 +2743,9 @@ export type GlobalOmitConfig = {
   affiliateProduct?: Prisma.AffiliateProductOmit
   ownerAlert?: Prisma.OwnerAlertOmit
   automationProduct?: Prisma.AutomationProductOmit
+  flaggedComment?: Prisma.FlaggedCommentOmit
+  trackedLink?: Prisma.TrackedLinkOmit
+  linkClick?: Prisma.LinkClickOmit
 }
 
 /* Types for Logging */

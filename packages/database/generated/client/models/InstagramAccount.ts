@@ -242,6 +242,7 @@ export type InstagramAccountWhereInput = {
   automations?: Prisma.AutomationListRelationFilter
   webhookEvents?: Prisma.WebhookEventListRelationFilter
   messagingEvents?: Prisma.MessagingWebhookEventListRelationFilter
+  flaggedComments?: Prisma.FlaggedCommentListRelationFilter
 }
 
 export type InstagramAccountOrderByWithRelationInput = {
@@ -261,6 +262,7 @@ export type InstagramAccountOrderByWithRelationInput = {
   automations?: Prisma.AutomationOrderByRelationAggregateInput
   webhookEvents?: Prisma.WebhookEventOrderByRelationAggregateInput
   messagingEvents?: Prisma.MessagingWebhookEventOrderByRelationAggregateInput
+  flaggedComments?: Prisma.FlaggedCommentOrderByRelationAggregateInput
 }
 
 export type InstagramAccountWhereUniqueInput = Prisma.AtLeast<{
@@ -283,6 +285,7 @@ export type InstagramAccountWhereUniqueInput = Prisma.AtLeast<{
   automations?: Prisma.AutomationListRelationFilter
   webhookEvents?: Prisma.WebhookEventListRelationFilter
   messagingEvents?: Prisma.MessagingWebhookEventListRelationFilter
+  flaggedComments?: Prisma.FlaggedCommentListRelationFilter
 }, "id" | "instagramUserId">
 
 export type InstagramAccountOrderByWithAggregationInput = {
@@ -337,6 +340,7 @@ export type InstagramAccountCreateInput = {
   automations?: Prisma.AutomationCreateNestedManyWithoutInstagramAccountInput
   webhookEvents?: Prisma.WebhookEventCreateNestedManyWithoutInstagramAccountInput
   messagingEvents?: Prisma.MessagingWebhookEventCreateNestedManyWithoutInstagramAccountInput
+  flaggedComments?: Prisma.FlaggedCommentCreateNestedManyWithoutInstagramAccountInput
 }
 
 export type InstagramAccountUncheckedCreateInput = {
@@ -355,6 +359,7 @@ export type InstagramAccountUncheckedCreateInput = {
   automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutInstagramAccountInput
   webhookEvents?: Prisma.WebhookEventUncheckedCreateNestedManyWithoutInstagramAccountInput
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedCreateNestedManyWithoutInstagramAccountInput
+  flaggedComments?: Prisma.FlaggedCommentUncheckedCreateNestedManyWithoutInstagramAccountInput
 }
 
 export type InstagramAccountUpdateInput = {
@@ -373,6 +378,7 @@ export type InstagramAccountUpdateInput = {
   automations?: Prisma.AutomationUpdateManyWithoutInstagramAccountNestedInput
   webhookEvents?: Prisma.WebhookEventUpdateManyWithoutInstagramAccountNestedInput
   messagingEvents?: Prisma.MessagingWebhookEventUpdateManyWithoutInstagramAccountNestedInput
+  flaggedComments?: Prisma.FlaggedCommentUpdateManyWithoutInstagramAccountNestedInput
 }
 
 export type InstagramAccountUncheckedUpdateInput = {
@@ -391,6 +397,7 @@ export type InstagramAccountUncheckedUpdateInput = {
   automations?: Prisma.AutomationUncheckedUpdateManyWithoutInstagramAccountNestedInput
   webhookEvents?: Prisma.WebhookEventUncheckedUpdateManyWithoutInstagramAccountNestedInput
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedUpdateManyWithoutInstagramAccountNestedInput
+  flaggedComments?: Prisma.FlaggedCommentUncheckedUpdateManyWithoutInstagramAccountNestedInput
 }
 
 export type InstagramAccountCreateManyInput = {
@@ -589,6 +596,20 @@ export type InstagramAccountUpdateOneRequiredWithoutMessagingEventsNestedInput =
   update?: Prisma.XOR<Prisma.XOR<Prisma.InstagramAccountUpdateToOneWithWhereWithoutMessagingEventsInput, Prisma.InstagramAccountUpdateWithoutMessagingEventsInput>, Prisma.InstagramAccountUncheckedUpdateWithoutMessagingEventsInput>
 }
 
+export type InstagramAccountCreateNestedOneWithoutFlaggedCommentsInput = {
+  create?: Prisma.XOR<Prisma.InstagramAccountCreateWithoutFlaggedCommentsInput, Prisma.InstagramAccountUncheckedCreateWithoutFlaggedCommentsInput>
+  connectOrCreate?: Prisma.InstagramAccountCreateOrConnectWithoutFlaggedCommentsInput
+  connect?: Prisma.InstagramAccountWhereUniqueInput
+}
+
+export type InstagramAccountUpdateOneRequiredWithoutFlaggedCommentsNestedInput = {
+  create?: Prisma.XOR<Prisma.InstagramAccountCreateWithoutFlaggedCommentsInput, Prisma.InstagramAccountUncheckedCreateWithoutFlaggedCommentsInput>
+  connectOrCreate?: Prisma.InstagramAccountCreateOrConnectWithoutFlaggedCommentsInput
+  upsert?: Prisma.InstagramAccountUpsertWithoutFlaggedCommentsInput
+  connect?: Prisma.InstagramAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.InstagramAccountUpdateToOneWithWhereWithoutFlaggedCommentsInput, Prisma.InstagramAccountUpdateWithoutFlaggedCommentsInput>, Prisma.InstagramAccountUncheckedUpdateWithoutFlaggedCommentsInput>
+}
+
 export type InstagramAccountCreateWithoutUserInput = {
   id?: string
   instagramUserId: string
@@ -604,6 +625,7 @@ export type InstagramAccountCreateWithoutUserInput = {
   automations?: Prisma.AutomationCreateNestedManyWithoutInstagramAccountInput
   webhookEvents?: Prisma.WebhookEventCreateNestedManyWithoutInstagramAccountInput
   messagingEvents?: Prisma.MessagingWebhookEventCreateNestedManyWithoutInstagramAccountInput
+  flaggedComments?: Prisma.FlaggedCommentCreateNestedManyWithoutInstagramAccountInput
 }
 
 export type InstagramAccountUncheckedCreateWithoutUserInput = {
@@ -621,6 +643,7 @@ export type InstagramAccountUncheckedCreateWithoutUserInput = {
   automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutInstagramAccountInput
   webhookEvents?: Prisma.WebhookEventUncheckedCreateNestedManyWithoutInstagramAccountInput
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedCreateNestedManyWithoutInstagramAccountInput
+  flaggedComments?: Prisma.FlaggedCommentUncheckedCreateNestedManyWithoutInstagramAccountInput
 }
 
 export type InstagramAccountCreateOrConnectWithoutUserInput = {
@@ -682,6 +705,7 @@ export type InstagramAccountCreateWithoutAutomationsInput = {
   user: Prisma.UserCreateNestedOneWithoutInstagramAccountsInput
   webhookEvents?: Prisma.WebhookEventCreateNestedManyWithoutInstagramAccountInput
   messagingEvents?: Prisma.MessagingWebhookEventCreateNestedManyWithoutInstagramAccountInput
+  flaggedComments?: Prisma.FlaggedCommentCreateNestedManyWithoutInstagramAccountInput
 }
 
 export type InstagramAccountUncheckedCreateWithoutAutomationsInput = {
@@ -699,6 +723,7 @@ export type InstagramAccountUncheckedCreateWithoutAutomationsInput = {
   updatedAt?: Date | string
   webhookEvents?: Prisma.WebhookEventUncheckedCreateNestedManyWithoutInstagramAccountInput
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedCreateNestedManyWithoutInstagramAccountInput
+  flaggedComments?: Prisma.FlaggedCommentUncheckedCreateNestedManyWithoutInstagramAccountInput
 }
 
 export type InstagramAccountCreateOrConnectWithoutAutomationsInput = {
@@ -732,6 +757,7 @@ export type InstagramAccountUpdateWithoutAutomationsInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutInstagramAccountsNestedInput
   webhookEvents?: Prisma.WebhookEventUpdateManyWithoutInstagramAccountNestedInput
   messagingEvents?: Prisma.MessagingWebhookEventUpdateManyWithoutInstagramAccountNestedInput
+  flaggedComments?: Prisma.FlaggedCommentUpdateManyWithoutInstagramAccountNestedInput
 }
 
 export type InstagramAccountUncheckedUpdateWithoutAutomationsInput = {
@@ -749,6 +775,7 @@ export type InstagramAccountUncheckedUpdateWithoutAutomationsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   webhookEvents?: Prisma.WebhookEventUncheckedUpdateManyWithoutInstagramAccountNestedInput
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedUpdateManyWithoutInstagramAccountNestedInput
+  flaggedComments?: Prisma.FlaggedCommentUncheckedUpdateManyWithoutInstagramAccountNestedInput
 }
 
 export type InstagramAccountCreateWithoutWebhookEventsInput = {
@@ -766,6 +793,7 @@ export type InstagramAccountCreateWithoutWebhookEventsInput = {
   user: Prisma.UserCreateNestedOneWithoutInstagramAccountsInput
   automations?: Prisma.AutomationCreateNestedManyWithoutInstagramAccountInput
   messagingEvents?: Prisma.MessagingWebhookEventCreateNestedManyWithoutInstagramAccountInput
+  flaggedComments?: Prisma.FlaggedCommentCreateNestedManyWithoutInstagramAccountInput
 }
 
 export type InstagramAccountUncheckedCreateWithoutWebhookEventsInput = {
@@ -783,6 +811,7 @@ export type InstagramAccountUncheckedCreateWithoutWebhookEventsInput = {
   updatedAt?: Date | string
   automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutInstagramAccountInput
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedCreateNestedManyWithoutInstagramAccountInput
+  flaggedComments?: Prisma.FlaggedCommentUncheckedCreateNestedManyWithoutInstagramAccountInput
 }
 
 export type InstagramAccountCreateOrConnectWithoutWebhookEventsInput = {
@@ -816,6 +845,7 @@ export type InstagramAccountUpdateWithoutWebhookEventsInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutInstagramAccountsNestedInput
   automations?: Prisma.AutomationUpdateManyWithoutInstagramAccountNestedInput
   messagingEvents?: Prisma.MessagingWebhookEventUpdateManyWithoutInstagramAccountNestedInput
+  flaggedComments?: Prisma.FlaggedCommentUpdateManyWithoutInstagramAccountNestedInput
 }
 
 export type InstagramAccountUncheckedUpdateWithoutWebhookEventsInput = {
@@ -833,6 +863,7 @@ export type InstagramAccountUncheckedUpdateWithoutWebhookEventsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   automations?: Prisma.AutomationUncheckedUpdateManyWithoutInstagramAccountNestedInput
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedUpdateManyWithoutInstagramAccountNestedInput
+  flaggedComments?: Prisma.FlaggedCommentUncheckedUpdateManyWithoutInstagramAccountNestedInput
 }
 
 export type InstagramAccountCreateWithoutMessagingEventsInput = {
@@ -850,6 +881,7 @@ export type InstagramAccountCreateWithoutMessagingEventsInput = {
   user: Prisma.UserCreateNestedOneWithoutInstagramAccountsInput
   automations?: Prisma.AutomationCreateNestedManyWithoutInstagramAccountInput
   webhookEvents?: Prisma.WebhookEventCreateNestedManyWithoutInstagramAccountInput
+  flaggedComments?: Prisma.FlaggedCommentCreateNestedManyWithoutInstagramAccountInput
 }
 
 export type InstagramAccountUncheckedCreateWithoutMessagingEventsInput = {
@@ -867,6 +899,7 @@ export type InstagramAccountUncheckedCreateWithoutMessagingEventsInput = {
   updatedAt?: Date | string
   automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutInstagramAccountInput
   webhookEvents?: Prisma.WebhookEventUncheckedCreateNestedManyWithoutInstagramAccountInput
+  flaggedComments?: Prisma.FlaggedCommentUncheckedCreateNestedManyWithoutInstagramAccountInput
 }
 
 export type InstagramAccountCreateOrConnectWithoutMessagingEventsInput = {
@@ -900,6 +933,7 @@ export type InstagramAccountUpdateWithoutMessagingEventsInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutInstagramAccountsNestedInput
   automations?: Prisma.AutomationUpdateManyWithoutInstagramAccountNestedInput
   webhookEvents?: Prisma.WebhookEventUpdateManyWithoutInstagramAccountNestedInput
+  flaggedComments?: Prisma.FlaggedCommentUpdateManyWithoutInstagramAccountNestedInput
 }
 
 export type InstagramAccountUncheckedUpdateWithoutMessagingEventsInput = {
@@ -917,6 +951,95 @@ export type InstagramAccountUncheckedUpdateWithoutMessagingEventsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   automations?: Prisma.AutomationUncheckedUpdateManyWithoutInstagramAccountNestedInput
   webhookEvents?: Prisma.WebhookEventUncheckedUpdateManyWithoutInstagramAccountNestedInput
+  flaggedComments?: Prisma.FlaggedCommentUncheckedUpdateManyWithoutInstagramAccountNestedInput
+}
+
+export type InstagramAccountCreateWithoutFlaggedCommentsInput = {
+  id?: string
+  instagramUserId: string
+  username?: string | null
+  encryptedAccessToken: string
+  tokenExpiresAt?: Date | string | null
+  status?: $Enums.InstagramAccountStatus
+  webhookSubscribed?: boolean
+  webhookSubscribedAt?: Date | string | null
+  webhookSubscriptionError?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutInstagramAccountsInput
+  automations?: Prisma.AutomationCreateNestedManyWithoutInstagramAccountInput
+  webhookEvents?: Prisma.WebhookEventCreateNestedManyWithoutInstagramAccountInput
+  messagingEvents?: Prisma.MessagingWebhookEventCreateNestedManyWithoutInstagramAccountInput
+}
+
+export type InstagramAccountUncheckedCreateWithoutFlaggedCommentsInput = {
+  id?: string
+  userId: string
+  instagramUserId: string
+  username?: string | null
+  encryptedAccessToken: string
+  tokenExpiresAt?: Date | string | null
+  status?: $Enums.InstagramAccountStatus
+  webhookSubscribed?: boolean
+  webhookSubscribedAt?: Date | string | null
+  webhookSubscriptionError?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  automations?: Prisma.AutomationUncheckedCreateNestedManyWithoutInstagramAccountInput
+  webhookEvents?: Prisma.WebhookEventUncheckedCreateNestedManyWithoutInstagramAccountInput
+  messagingEvents?: Prisma.MessagingWebhookEventUncheckedCreateNestedManyWithoutInstagramAccountInput
+}
+
+export type InstagramAccountCreateOrConnectWithoutFlaggedCommentsInput = {
+  where: Prisma.InstagramAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.InstagramAccountCreateWithoutFlaggedCommentsInput, Prisma.InstagramAccountUncheckedCreateWithoutFlaggedCommentsInput>
+}
+
+export type InstagramAccountUpsertWithoutFlaggedCommentsInput = {
+  update: Prisma.XOR<Prisma.InstagramAccountUpdateWithoutFlaggedCommentsInput, Prisma.InstagramAccountUncheckedUpdateWithoutFlaggedCommentsInput>
+  create: Prisma.XOR<Prisma.InstagramAccountCreateWithoutFlaggedCommentsInput, Prisma.InstagramAccountUncheckedCreateWithoutFlaggedCommentsInput>
+  where?: Prisma.InstagramAccountWhereInput
+}
+
+export type InstagramAccountUpdateToOneWithWhereWithoutFlaggedCommentsInput = {
+  where?: Prisma.InstagramAccountWhereInput
+  data: Prisma.XOR<Prisma.InstagramAccountUpdateWithoutFlaggedCommentsInput, Prisma.InstagramAccountUncheckedUpdateWithoutFlaggedCommentsInput>
+}
+
+export type InstagramAccountUpdateWithoutFlaggedCommentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  instagramUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  encryptedAccessToken?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumInstagramAccountStatusFieldUpdateOperationsInput | $Enums.InstagramAccountStatus
+  webhookSubscribed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  webhookSubscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  webhookSubscriptionError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutInstagramAccountsNestedInput
+  automations?: Prisma.AutomationUpdateManyWithoutInstagramAccountNestedInput
+  webhookEvents?: Prisma.WebhookEventUpdateManyWithoutInstagramAccountNestedInput
+  messagingEvents?: Prisma.MessagingWebhookEventUpdateManyWithoutInstagramAccountNestedInput
+}
+
+export type InstagramAccountUncheckedUpdateWithoutFlaggedCommentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  instagramUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  encryptedAccessToken?: Prisma.StringFieldUpdateOperationsInput | string
+  tokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumInstagramAccountStatusFieldUpdateOperationsInput | $Enums.InstagramAccountStatus
+  webhookSubscribed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  webhookSubscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  webhookSubscriptionError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  automations?: Prisma.AutomationUncheckedUpdateManyWithoutInstagramAccountNestedInput
+  webhookEvents?: Prisma.WebhookEventUncheckedUpdateManyWithoutInstagramAccountNestedInput
+  messagingEvents?: Prisma.MessagingWebhookEventUncheckedUpdateManyWithoutInstagramAccountNestedInput
 }
 
 export type InstagramAccountCreateManyUserInput = {
@@ -948,6 +1071,7 @@ export type InstagramAccountUpdateWithoutUserInput = {
   automations?: Prisma.AutomationUpdateManyWithoutInstagramAccountNestedInput
   webhookEvents?: Prisma.WebhookEventUpdateManyWithoutInstagramAccountNestedInput
   messagingEvents?: Prisma.MessagingWebhookEventUpdateManyWithoutInstagramAccountNestedInput
+  flaggedComments?: Prisma.FlaggedCommentUpdateManyWithoutInstagramAccountNestedInput
 }
 
 export type InstagramAccountUncheckedUpdateWithoutUserInput = {
@@ -965,6 +1089,7 @@ export type InstagramAccountUncheckedUpdateWithoutUserInput = {
   automations?: Prisma.AutomationUncheckedUpdateManyWithoutInstagramAccountNestedInput
   webhookEvents?: Prisma.WebhookEventUncheckedUpdateManyWithoutInstagramAccountNestedInput
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedUpdateManyWithoutInstagramAccountNestedInput
+  flaggedComments?: Prisma.FlaggedCommentUncheckedUpdateManyWithoutInstagramAccountNestedInput
 }
 
 export type InstagramAccountUncheckedUpdateManyWithoutUserInput = {
@@ -990,12 +1115,14 @@ export type InstagramAccountCountOutputType = {
   automations: number
   webhookEvents: number
   messagingEvents: number
+  flaggedComments: number
 }
 
 export type InstagramAccountCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   automations?: boolean | InstagramAccountCountOutputTypeCountAutomationsArgs
   webhookEvents?: boolean | InstagramAccountCountOutputTypeCountWebhookEventsArgs
   messagingEvents?: boolean | InstagramAccountCountOutputTypeCountMessagingEventsArgs
+  flaggedComments?: boolean | InstagramAccountCountOutputTypeCountFlaggedCommentsArgs
 }
 
 /**
@@ -1029,6 +1156,13 @@ export type InstagramAccountCountOutputTypeCountMessagingEventsArgs<ExtArgs exte
   where?: Prisma.MessagingWebhookEventWhereInput
 }
 
+/**
+ * InstagramAccountCountOutputType without action
+ */
+export type InstagramAccountCountOutputTypeCountFlaggedCommentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FlaggedCommentWhereInput
+}
+
 
 export type InstagramAccountSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1047,6 +1181,7 @@ export type InstagramAccountSelect<ExtArgs extends runtime.Types.Extensions.Inte
   automations?: boolean | Prisma.InstagramAccount$automationsArgs<ExtArgs>
   webhookEvents?: boolean | Prisma.InstagramAccount$webhookEventsArgs<ExtArgs>
   messagingEvents?: boolean | Prisma.InstagramAccount$messagingEventsArgs<ExtArgs>
+  flaggedComments?: boolean | Prisma.InstagramAccount$flaggedCommentsArgs<ExtArgs>
   _count?: boolean | Prisma.InstagramAccountCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["instagramAccount"]>
 
@@ -1103,6 +1238,7 @@ export type InstagramAccountInclude<ExtArgs extends runtime.Types.Extensions.Int
   automations?: boolean | Prisma.InstagramAccount$automationsArgs<ExtArgs>
   webhookEvents?: boolean | Prisma.InstagramAccount$webhookEventsArgs<ExtArgs>
   messagingEvents?: boolean | Prisma.InstagramAccount$messagingEventsArgs<ExtArgs>
+  flaggedComments?: boolean | Prisma.InstagramAccount$flaggedCommentsArgs<ExtArgs>
   _count?: boolean | Prisma.InstagramAccountCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type InstagramAccountIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1119,6 +1255,7 @@ export type $InstagramAccountPayload<ExtArgs extends runtime.Types.Extensions.In
     automations: Prisma.$AutomationPayload<ExtArgs>[]
     webhookEvents: Prisma.$WebhookEventPayload<ExtArgs>[]
     messagingEvents: Prisma.$MessagingWebhookEventPayload<ExtArgs>[]
+    flaggedComments: Prisma.$FlaggedCommentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1531,6 +1668,7 @@ export interface Prisma__InstagramAccountClient<T, Null = never, ExtArgs extends
   automations<T extends Prisma.InstagramAccount$automationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InstagramAccount$automationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AutomationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   webhookEvents<T extends Prisma.InstagramAccount$webhookEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InstagramAccount$webhookEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WebhookEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   messagingEvents<T extends Prisma.InstagramAccount$messagingEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InstagramAccount$messagingEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MessagingWebhookEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  flaggedComments<T extends Prisma.InstagramAccount$flaggedCommentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InstagramAccount$flaggedCommentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FlaggedCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2042,6 +2180,30 @@ export type InstagramAccount$messagingEventsArgs<ExtArgs extends runtime.Types.E
   take?: number
   skip?: number
   distinct?: Prisma.MessagingWebhookEventScalarFieldEnum | Prisma.MessagingWebhookEventScalarFieldEnum[]
+}
+
+/**
+ * InstagramAccount.flaggedComments
+ */
+export type InstagramAccount$flaggedCommentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FlaggedComment
+   */
+  select?: Prisma.FlaggedCommentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FlaggedComment
+   */
+  omit?: Prisma.FlaggedCommentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FlaggedCommentInclude<ExtArgs> | null
+  where?: Prisma.FlaggedCommentWhereInput
+  orderBy?: Prisma.FlaggedCommentOrderByWithRelationInput | Prisma.FlaggedCommentOrderByWithRelationInput[]
+  cursor?: Prisma.FlaggedCommentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FlaggedCommentScalarFieldEnum | Prisma.FlaggedCommentScalarFieldEnum[]
 }
 
 /**

@@ -22,6 +22,7 @@ import { CSS } from "@dnd-kit/utilities";
 import {
   AffiliateProduct,
   AutomationProductItem,
+  CarouselChoiceMode,
   DeliveryMode,
   ProductDeliveryMode,
 } from "@/types/automation";
@@ -54,6 +55,8 @@ interface ProductSelectorStepProps {
   onChangeProducts: (next: AutomationProductItem[]) => void;
   productDeliveryMode: ProductDeliveryMode;
   onChangeProductDeliveryMode: (mode: ProductDeliveryMode) => void;
+  carouselChoiceMode?: CarouselChoiceMode;
+  onChangeCarouselChoiceMode?: (mode: CarouselChoiceMode) => void;
   deliveryMode: DeliveryMode;
   followRequired: boolean;
   productIntroText: string;
@@ -200,6 +203,8 @@ export function ProductSelectorStep({
   onChangeProducts,
   productDeliveryMode,
   onChangeProductDeliveryMode,
+  carouselChoiceMode = "SEND_ALL",
+  onChangeCarouselChoiceMode,
   deliveryMode,
   followRequired,
   productIntroText,
@@ -630,6 +635,47 @@ export function ProductSelectorStep({
             <span>
               Meta&apos;s Comment Private Reply API only allows 1 text message per comment. Enable the <strong>Interactive Button</strong> in Step 5 to unlock {productDeliveryMode === "GENERIC_CARDS" ? "Visual Product Cards" : "Separate Messages"}, or Direct mode will automatically deliver a clean formatted text list.
             </span>
+          </div>
+        )}
+
+        {products.length > 1 && onChangeCarouselChoiceMode && (
+          <div className="rounded-xl border border-[#E6DFD8] bg-[#FAF8F5] p-3.5 space-y-2">
+            <label className="text-xs font-semibold text-[#161413]">
+              Carousel Product Choice Mode ({products.length} products)
+            </label>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              {[
+                {
+                  id: "SEND_ALL" as const,
+                  title: "Send All Links",
+                  desc: "Deliver every attached product at once.",
+                },
+                {
+                  id: "ASK_IN_DM" as const,
+                  title: "Ask in DM Menu",
+                  desc: "Send a numbered quick-reply list (1, 2, 3...) to pick one.",
+                },
+                {
+                  id: "COMMENT_NUMBER_OR_ASK" as const,
+                  title: "Comment # or Ask",
+                  desc: 'Match "LINK 2" / "#3" from comment, or ask in DM.',
+                },
+              ].map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => onChangeCarouselChoiceMode(opt.id)}
+                  className={`text-left rounded-lg border p-2.5 transition-all cursor-pointer ${
+                    carouselChoiceMode === opt.id
+                      ? "border-[#161413] bg-white ring-1 ring-[#161413]/15"
+                      : "border-[#E6DFD8] bg-white/70 hover:bg-white"
+                  }`}
+                >
+                  <p className="text-[11px] font-semibold text-[#161413]">{opt.title}</p>
+                  <p className="text-[10px] text-[#6E655F] mt-0.5">{opt.desc}</p>
+                </button>
+              ))}
+            </div>
           </div>
         )}
       </div>
