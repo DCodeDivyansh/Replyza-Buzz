@@ -4,6 +4,7 @@ import { registerUser, AuthError, loginUser,logoutUser, refreshUserSession } fro
 import { registerSchema, loginSchema } from "../validators/auth.validator";
 import { prisma } from "@replyza/database";
 import { refreshCookieOptions } from "../config/cookie.config";
+import { isSuperAdminEmail } from "../middleware/super-admin.middleware";
 
 export async function register(
     req: Request,
@@ -71,7 +72,10 @@ export async function login(
         }
 
         // 2. Authenticate user and generate access token.
-        const result = await loginUser(validation.data);
+        const result = await loginUser(validation.data, {
+            ipAddress: req.ip ?? null,
+            userAgent: req.get("user-agent") ?? null
+        });
 
         // 3. Return token and safe user details.
         const { refreshToken, ...responseData } = result;
@@ -127,7 +131,12 @@ export async function getCurrentUser(
 
         res.status(200).json({
             success: true,
-            data: { user }
+            data: {
+                user: {
+                    ...user,
+                    isSuperAdmin: isSuperAdminEmail(user.email)
+                }
+            }
         });
     } catch (error) {
         next(error);

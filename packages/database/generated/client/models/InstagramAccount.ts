@@ -572,10 +572,6 @@ export type InstagramAccountUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.InstagramAccountScalarWhereInput | Prisma.InstagramAccountScalarWhereInput[]
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type EnumInstagramAccountStatusFieldUpdateOperationsInput = {
   set?: $Enums.InstagramAccountStatus
 }

@@ -16,6 +16,7 @@ import {
 } from "../utils/refresh-token";
 
 import { authConfig } from "../config/auth.config";
+import { isSuperAdminEmail } from "../middleware/super-admin.middleware";
 
 // Custom authentication error.
 export class AuthError extends Error {
@@ -58,7 +59,10 @@ export async function registerUser(input: RegisterInput) {
         });
 
         // 3. Return safe user information.
-        return user;
+        return {
+            ...user,
+            isSuperAdmin: isSuperAdminEmail(user.email)
+        };
 
     } catch (error: unknown) {
 
@@ -83,7 +87,13 @@ export async function registerUser(input: RegisterInput) {
 // LOGIN USER
 // ==========================================
 
-export async function loginUser(input: LoginInput) {
+export async function loginUser(
+    input: LoginInput,
+    meta?: { ipAddress?: string | null; userAgent?: string | null }
+) {
+    const ipAddress = meta?.ipAddress ?? null;
+    const userAgent = meta?.userAgent ?? null;
+
     // 1. Find user by email.
     const user = await prisma.user.findUnique({
         where: {
@@ -93,6 +103,17 @@ export async function loginUser(input: LoginInput) {
 
     // 2. Reject unknown email.
     if (!user) {
+        void prisma.loginEvent
+            .create({
+                data: {
+                    email: input.email,
+                    ipAddress,
+                    userAgent,
+                    success: false,
+                    failureReason: "Unknown email"
+                }
+            })
+            .catch(() => {});
         throw new AuthError(
             "Invalid email or password",
             401
@@ -106,6 +127,18 @@ export async function loginUser(input: LoginInput) {
     );
 
     if (!passwordMatches) {
+        void prisma.loginEvent
+            .create({
+                data: {
+                    userId: user.id,
+                    email: user.email,
+                    ipAddress,
+                    userAgent,
+                    success: false,
+                    failureReason: "Invalid password"
+                }
+            })
+            .catch(() => {});
         throw new AuthError(
             "Invalid email or password",
             401
@@ -129,15 +162,33 @@ export async function loginUser(input: LoginInput) {
         Date.now() + authConfig.refreshTokenLifetimeMs
     );
 
-    // 8. Store the hashed refresh token in PostgreSQL.
-    await prisma.refreshToken.create({
-        data: {
-            userId: user.id,
-            tokenHash,
-            familyId,
-            expiresAt
-        }
-    });
+    // 8. Store the hashed refresh token, update user login stats, and record LoginEvent.
+    await Promise.all([
+        prisma.refreshToken.create({
+            data: {
+                userId: user.id,
+                tokenHash,
+                familyId,
+                expiresAt
+            }
+        }),
+        prisma.user.update({
+            where: { id: user.id },
+            data: {
+                lastLoginAt: new Date(),
+                loginCount: { increment: 1 }
+            }
+        }),
+        prisma.loginEvent.create({
+            data: {
+                userId: user.id,
+                email: user.email,
+                ipAddress,
+                userAgent,
+                success: true
+            }
+        })
+    ]);
 
     // 9. Return access token, raw refresh token,
     // and safe user information.
@@ -148,7 +199,8 @@ export async function loginUser(input: LoginInput) {
         user: {
             id: user.id,
             email: user.email,
-            createdAt: user.createdAt
+            createdAt: user.createdAt,
+            isSuperAdmin: isSuperAdminEmail(user.email)
         }
     };
 }

@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Anton, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/contexts/auth-context";
+import { SiteVisitTracker } from "@/components/analytics/site-visit-tracker";
 
 const anton = Anton({
   variable: "--font-anton",
@@ -49,7 +51,12 @@ export default function RootLayout({
       className={`${anton.variable} ${plusJakartaDisplay.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full flex flex-col bg-[#F7F1EC] font-sans text-[#161413] selection:bg-[#E1306C]/15 selection:text-[#161413]">
-        <AuthProvider>{children}</AuthProvider>
+        <AuthProvider>
+          <Suspense fallback={null}>
+            <SiteVisitTracker />
+          </Suspense>
+          {children}
+        </AuthProvider>
       </body>
     </html>
   );

@@ -370,3 +370,13 @@ export const WebhookDeliveryStatus = {
 } as const
 
 export type WebhookDeliveryStatus = (typeof WebhookDeliveryStatus)[keyof typeof WebhookDeliveryStatus]
+
+
+export const DeviceType = {
+  MOBILE: 'MOBILE',
+  DESKTOP: 'DESKTOP',
+  TABLET: 'TABLET',
+  OTHER: 'OTHER'
+} as const
+
+export type DeviceType = (typeof DeviceType)[keyof typeof DeviceType]

@@ -78,7 +78,9 @@ export const ModelName = {
   AuditLog: 'AuditLog',
   ApiKey: 'ApiKey',
   OutboundWebhook: 'OutboundWebhook',
-  WebhookDelivery: 'WebhookDelivery'
+  WebhookDelivery: 'WebhookDelivery',
+  SiteVisit: 'SiteVisit',
+  LoginEvent: 'LoginEvent'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -106,6 +108,8 @@ export const UserScalarFieldEnum = {
   shopBio: 'shopBio',
   shopEnabled: 'shopEnabled',
   shopHideOutOfStock: 'shopHideOutOfStock',
+  lastLoginAt: 'lastLoginAt',
+  loginCount: 'loginCount',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -666,6 +670,34 @@ export const WebhookDeliveryScalarFieldEnum = {
 } as const
 
 export type WebhookDeliveryScalarFieldEnum = (typeof WebhookDeliveryScalarFieldEnum)[keyof typeof WebhookDeliveryScalarFieldEnum]
+
+
+export const SiteVisitScalarFieldEnum = {
+  id: 'id',
+  visitorId: 'visitorId',
+  path: 'path',
+  referrer: 'referrer',
+  userAgent: 'userAgent',
+  deviceType: 'deviceType',
+  userId: 'userId',
+  createdAt: 'createdAt'
+} as const
+
+export type SiteVisitScalarFieldEnum = (typeof SiteVisitScalarFieldEnum)[keyof typeof SiteVisitScalarFieldEnum]
+
+
+export const LoginEventScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  email: 'email',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  success: 'success',
+  failureReason: 'failureReason',
+  createdAt: 'createdAt'
+} as const
+
+export type LoginEventScalarFieldEnum = (typeof LoginEventScalarFieldEnum)[keyof typeof LoginEventScalarFieldEnum]
 
 
 export const SortOrder = {

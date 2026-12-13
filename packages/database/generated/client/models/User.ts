@@ -20,8 +20,18 @@ export type UserModel = runtime.Types.Result.DefaultSelection<Prisma.$UserPayloa
 
 export type AggregateUser = {
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
+}
+
+export type UserAvgAggregateOutputType = {
+  loginCount: number | null
+}
+
+export type UserSumAggregateOutputType = {
+  loginCount: number | null
 }
 
 export type UserMinAggregateOutputType = {
@@ -33,6 +43,8 @@ export type UserMinAggregateOutputType = {
   shopBio: string | null
   shopEnabled: boolean | null
   shopHideOutOfStock: boolean | null
+  lastLoginAt: Date | null
+  loginCount: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -46,6 +58,8 @@ export type UserMaxAggregateOutputType = {
   shopBio: string | null
   shopEnabled: boolean | null
   shopHideOutOfStock: boolean | null
+  lastLoginAt: Date | null
+  loginCount: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -59,11 +73,21 @@ export type UserCountAggregateOutputType = {
   shopBio: number
   shopEnabled: number
   shopHideOutOfStock: number
+  lastLoginAt: number
+  loginCount: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
+
+export type UserAvgAggregateInputType = {
+  loginCount?: true
+}
+
+export type UserSumAggregateInputType = {
+  loginCount?: true
+}
 
 export type UserMinAggregateInputType = {
   id?: true
@@ -74,6 +98,8 @@ export type UserMinAggregateInputType = {
   shopBio?: true
   shopEnabled?: true
   shopHideOutOfStock?: true
+  lastLoginAt?: true
+  loginCount?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -87,6 +113,8 @@ export type UserMaxAggregateInputType = {
   shopBio?: true
   shopEnabled?: true
   shopHideOutOfStock?: true
+  lastLoginAt?: true
+  loginCount?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -100,6 +128,8 @@ export type UserCountAggregateInputType = {
   shopBio?: true
   shopEnabled?: true
   shopHideOutOfStock?: true
+  lastLoginAt?: true
+  loginCount?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -143,6 +173,18 @@ export type UserAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: UserAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: UserSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: UserMinAggregateInputType
@@ -173,6 +215,8 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   _count?: UserCountAggregateInputType | true
+  _avg?: UserAvgAggregateInputType
+  _sum?: UserSumAggregateInputType
   _min?: UserMinAggregateInputType
   _max?: UserMaxAggregateInputType
 }
@@ -186,9 +230,13 @@ export type UserGroupByOutputType = {
   shopBio: string | null
   shopEnabled: boolean
   shopHideOutOfStock: boolean
+  lastLoginAt: Date | null
+  loginCount: number
   createdAt: Date
   updatedAt: Date
   _count: UserCountAggregateOutputType | null
+  _avg: UserAvgAggregateOutputType | null
+  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
 }
@@ -220,6 +268,8 @@ export type UserWhereInput = {
   shopBio?: Prisma.StringNullableFilter<"User"> | string | null
   shopEnabled?: Prisma.BoolFilter<"User"> | boolean
   shopHideOutOfStock?: Prisma.BoolFilter<"User"> | boolean
+  lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  loginCount?: Prisma.IntFilter<"User"> | number
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   instagramAccounts?: Prisma.InstagramAccountListRelationFilter
@@ -236,6 +286,8 @@ export type UserWhereInput = {
   apiKeys?: Prisma.ApiKeyListRelationFilter
   outboundWebhooks?: Prisma.OutboundWebhookListRelationFilter
   facebookPages?: Prisma.FacebookPageListRelationFilter
+  siteVisits?: Prisma.SiteVisitListRelationFilter
+  loginEvents?: Prisma.LoginEventListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -247,6 +299,8 @@ export type UserOrderByWithRelationInput = {
   shopBio?: Prisma.SortOrderInput | Prisma.SortOrder
   shopEnabled?: Prisma.SortOrder
   shopHideOutOfStock?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  loginCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   instagramAccounts?: Prisma.InstagramAccountOrderByRelationAggregateInput
@@ -263,6 +317,8 @@ export type UserOrderByWithRelationInput = {
   apiKeys?: Prisma.ApiKeyOrderByRelationAggregateInput
   outboundWebhooks?: Prisma.OutboundWebhookOrderByRelationAggregateInput
   facebookPages?: Prisma.FacebookPageOrderByRelationAggregateInput
+  siteVisits?: Prisma.SiteVisitOrderByRelationAggregateInput
+  loginEvents?: Prisma.LoginEventOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -277,6 +333,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   shopBio?: Prisma.StringNullableFilter<"User"> | string | null
   shopEnabled?: Prisma.BoolFilter<"User"> | boolean
   shopHideOutOfStock?: Prisma.BoolFilter<"User"> | boolean
+  lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  loginCount?: Prisma.IntFilter<"User"> | number
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   instagramAccounts?: Prisma.InstagramAccountListRelationFilter
@@ -293,6 +351,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   apiKeys?: Prisma.ApiKeyListRelationFilter
   outboundWebhooks?: Prisma.OutboundWebhookListRelationFilter
   facebookPages?: Prisma.FacebookPageListRelationFilter
+  siteVisits?: Prisma.SiteVisitListRelationFilter
+  loginEvents?: Prisma.LoginEventListRelationFilter
 }, "id" | "email" | "shopSlug">
 
 export type UserOrderByWithAggregationInput = {
@@ -304,11 +364,15 @@ export type UserOrderByWithAggregationInput = {
   shopBio?: Prisma.SortOrderInput | Prisma.SortOrder
   shopEnabled?: Prisma.SortOrder
   shopHideOutOfStock?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  loginCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
+  _avg?: Prisma.UserAvgOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
+  _sum?: Prisma.UserSumOrderByAggregateInput
 }
 
 export type UserScalarWhereWithAggregatesInput = {
@@ -323,6 +387,8 @@ export type UserScalarWhereWithAggregatesInput = {
   shopBio?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   shopEnabled?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   shopHideOutOfStock?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  lastLoginAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  loginCount?: Prisma.IntWithAggregatesFilter<"User"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
@@ -336,6 +402,8 @@ export type UserCreateInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountCreateNestedManyWithoutUserInput
@@ -352,6 +420,8 @@ export type UserCreateInput = {
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -363,6 +433,8 @@ export type UserUncheckedCreateInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedCreateNestedManyWithoutUserInput
@@ -379,6 +451,8 @@ export type UserUncheckedCreateInput = {
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitUncheckedCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -390,6 +464,8 @@ export type UserUpdateInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUpdateManyWithoutUserNestedInput
@@ -406,6 +482,8 @@ export type UserUpdateInput = {
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -417,6 +495,8 @@ export type UserUncheckedUpdateInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -433,6 +513,8 @@ export type UserUncheckedUpdateInput = {
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUncheckedUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -444,6 +526,8 @@ export type UserCreateManyInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -457,6 +541,8 @@ export type UserUpdateManyMutationInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -470,6 +556,8 @@ export type UserUncheckedUpdateManyInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -483,8 +571,14 @@ export type UserCountOrderByAggregateInput = {
   shopBio?: Prisma.SortOrder
   shopEnabled?: Prisma.SortOrder
   shopHideOutOfStock?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrder
+  loginCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type UserAvgOrderByAggregateInput = {
+  loginCount?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -496,6 +590,8 @@ export type UserMaxOrderByAggregateInput = {
   shopBio?: Prisma.SortOrder
   shopEnabled?: Prisma.SortOrder
   shopHideOutOfStock?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrder
+  loginCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -509,8 +605,14 @@ export type UserMinOrderByAggregateInput = {
   shopBio?: Prisma.SortOrder
   shopEnabled?: Prisma.SortOrder
   shopHideOutOfStock?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrder
+  loginCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type UserSumOrderByAggregateInput = {
+  loginCount?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
@@ -533,6 +635,18 @@ export type NullableStringFieldUpdateOperationsInput = {
 
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -737,6 +851,38 @@ export type UserUpdateOneRequiredWithoutOutboundWebhooksNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOutboundWebhooksInput, Prisma.UserUpdateWithoutOutboundWebhooksInput>, Prisma.UserUncheckedUpdateWithoutOutboundWebhooksInput>
 }
 
+export type UserCreateNestedOneWithoutSiteVisitsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSiteVisitsInput, Prisma.UserUncheckedCreateWithoutSiteVisitsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSiteVisitsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutSiteVisitsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSiteVisitsInput, Prisma.UserUncheckedCreateWithoutSiteVisitsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSiteVisitsInput
+  upsert?: Prisma.UserUpsertWithoutSiteVisitsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSiteVisitsInput, Prisma.UserUpdateWithoutSiteVisitsInput>, Prisma.UserUncheckedUpdateWithoutSiteVisitsInput>
+}
+
+export type UserCreateNestedOneWithoutLoginEventsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLoginEventsInput, Prisma.UserUncheckedCreateWithoutLoginEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLoginEventsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutLoginEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLoginEventsInput, Prisma.UserUncheckedCreateWithoutLoginEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLoginEventsInput
+  upsert?: Prisma.UserUpsertWithoutLoginEventsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLoginEventsInput, Prisma.UserUpdateWithoutLoginEventsInput>, Prisma.UserUncheckedUpdateWithoutLoginEventsInput>
+}
+
 export type UserCreateWithoutAffiliateIntegrationsInput = {
   id?: string
   email: string
@@ -746,6 +892,8 @@ export type UserCreateWithoutAffiliateIntegrationsInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountCreateNestedManyWithoutUserInput
@@ -761,6 +909,8 @@ export type UserCreateWithoutAffiliateIntegrationsInput = {
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAffiliateIntegrationsInput = {
@@ -772,6 +922,8 @@ export type UserUncheckedCreateWithoutAffiliateIntegrationsInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedCreateNestedManyWithoutUserInput
@@ -787,6 +939,8 @@ export type UserUncheckedCreateWithoutAffiliateIntegrationsInput = {
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitUncheckedCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAffiliateIntegrationsInput = {
@@ -814,6 +968,8 @@ export type UserUpdateWithoutAffiliateIntegrationsInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUpdateManyWithoutUserNestedInput
@@ -829,6 +985,8 @@ export type UserUpdateWithoutAffiliateIntegrationsInput = {
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAffiliateIntegrationsInput = {
@@ -840,6 +998,8 @@ export type UserUncheckedUpdateWithoutAffiliateIntegrationsInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -855,6 +1015,8 @@ export type UserUncheckedUpdateWithoutAffiliateIntegrationsInput = {
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUncheckedUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutInstagramAccountsInput = {
@@ -866,6 +1028,8 @@ export type UserCreateWithoutInstagramAccountsInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
@@ -881,6 +1045,8 @@ export type UserCreateWithoutInstagramAccountsInput = {
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutInstagramAccountsInput = {
@@ -892,6 +1058,8 @@ export type UserUncheckedCreateWithoutInstagramAccountsInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
@@ -907,6 +1075,8 @@ export type UserUncheckedCreateWithoutInstagramAccountsInput = {
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitUncheckedCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutInstagramAccountsInput = {
@@ -934,6 +1104,8 @@ export type UserUpdateWithoutInstagramAccountsInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
@@ -949,6 +1121,8 @@ export type UserUpdateWithoutInstagramAccountsInput = {
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInstagramAccountsInput = {
@@ -960,6 +1134,8 @@ export type UserUncheckedUpdateWithoutInstagramAccountsInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -975,6 +1151,8 @@ export type UserUncheckedUpdateWithoutInstagramAccountsInput = {
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUncheckedUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRefreshTokensInput = {
@@ -986,6 +1164,8 @@ export type UserCreateWithoutRefreshTokensInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountCreateNestedManyWithoutUserInput
@@ -1001,6 +1181,8 @@ export type UserCreateWithoutRefreshTokensInput = {
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRefreshTokensInput = {
@@ -1012,6 +1194,8 @@ export type UserUncheckedCreateWithoutRefreshTokensInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedCreateNestedManyWithoutUserInput
@@ -1027,6 +1211,8 @@ export type UserUncheckedCreateWithoutRefreshTokensInput = {
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitUncheckedCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRefreshTokensInput = {
@@ -1054,6 +1240,8 @@ export type UserUpdateWithoutRefreshTokensInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUpdateManyWithoutUserNestedInput
@@ -1069,6 +1257,8 @@ export type UserUpdateWithoutRefreshTokensInput = {
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRefreshTokensInput = {
@@ -1080,6 +1270,8 @@ export type UserUncheckedUpdateWithoutRefreshTokensInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -1095,6 +1287,8 @@ export type UserUncheckedUpdateWithoutRefreshTokensInput = {
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUncheckedUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutFacebookPagesInput = {
@@ -1106,6 +1300,8 @@ export type UserCreateWithoutFacebookPagesInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountCreateNestedManyWithoutUserInput
@@ -1121,6 +1317,8 @@ export type UserCreateWithoutFacebookPagesInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
+  siteVisits?: Prisma.SiteVisitCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutFacebookPagesInput = {
@@ -1132,6 +1330,8 @@ export type UserUncheckedCreateWithoutFacebookPagesInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedCreateNestedManyWithoutUserInput
@@ -1147,6 +1347,8 @@ export type UserUncheckedCreateWithoutFacebookPagesInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  siteVisits?: Prisma.SiteVisitUncheckedCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutFacebookPagesInput = {
@@ -1174,6 +1376,8 @@ export type UserUpdateWithoutFacebookPagesInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUpdateManyWithoutUserNestedInput
@@ -1189,6 +1393,8 @@ export type UserUpdateWithoutFacebookPagesInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
+  siteVisits?: Prisma.SiteVisitUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFacebookPagesInput = {
@@ -1200,6 +1406,8 @@ export type UserUncheckedUpdateWithoutFacebookPagesInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -1215,6 +1423,8 @@ export type UserUncheckedUpdateWithoutFacebookPagesInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  siteVisits?: Prisma.SiteVisitUncheckedUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAutomationTemplatesInput = {
@@ -1226,6 +1436,8 @@ export type UserCreateWithoutAutomationTemplatesInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountCreateNestedManyWithoutUserInput
@@ -1241,6 +1453,8 @@ export type UserCreateWithoutAutomationTemplatesInput = {
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAutomationTemplatesInput = {
@@ -1252,6 +1466,8 @@ export type UserUncheckedCreateWithoutAutomationTemplatesInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedCreateNestedManyWithoutUserInput
@@ -1267,6 +1483,8 @@ export type UserUncheckedCreateWithoutAutomationTemplatesInput = {
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitUncheckedCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAutomationTemplatesInput = {
@@ -1294,6 +1512,8 @@ export type UserUpdateWithoutAutomationTemplatesInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUpdateManyWithoutUserNestedInput
@@ -1309,6 +1529,8 @@ export type UserUpdateWithoutAutomationTemplatesInput = {
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAutomationTemplatesInput = {
@@ -1320,6 +1542,8 @@ export type UserUncheckedUpdateWithoutAutomationTemplatesInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -1335,6 +1559,8 @@ export type UserUncheckedUpdateWithoutAutomationTemplatesInput = {
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUncheckedUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAffiliateProductsInput = {
@@ -1346,6 +1572,8 @@ export type UserCreateWithoutAffiliateProductsInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountCreateNestedManyWithoutUserInput
@@ -1361,6 +1589,8 @@ export type UserCreateWithoutAffiliateProductsInput = {
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAffiliateProductsInput = {
@@ -1372,6 +1602,8 @@ export type UserUncheckedCreateWithoutAffiliateProductsInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedCreateNestedManyWithoutUserInput
@@ -1387,6 +1619,8 @@ export type UserUncheckedCreateWithoutAffiliateProductsInput = {
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitUncheckedCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAffiliateProductsInput = {
@@ -1414,6 +1648,8 @@ export type UserUpdateWithoutAffiliateProductsInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUpdateManyWithoutUserNestedInput
@@ -1429,6 +1665,8 @@ export type UserUpdateWithoutAffiliateProductsInput = {
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAffiliateProductsInput = {
@@ -1440,6 +1678,8 @@ export type UserUncheckedUpdateWithoutAffiliateProductsInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -1455,6 +1695,8 @@ export type UserUncheckedUpdateWithoutAffiliateProductsInput = {
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUncheckedUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutOwnerAlertsInput = {
@@ -1466,6 +1708,8 @@ export type UserCreateWithoutOwnerAlertsInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountCreateNestedManyWithoutUserInput
@@ -1481,6 +1725,8 @@ export type UserCreateWithoutOwnerAlertsInput = {
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutOwnerAlertsInput = {
@@ -1492,6 +1738,8 @@ export type UserUncheckedCreateWithoutOwnerAlertsInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedCreateNestedManyWithoutUserInput
@@ -1507,6 +1755,8 @@ export type UserUncheckedCreateWithoutOwnerAlertsInput = {
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitUncheckedCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutOwnerAlertsInput = {
@@ -1534,6 +1784,8 @@ export type UserUpdateWithoutOwnerAlertsInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUpdateManyWithoutUserNestedInput
@@ -1549,6 +1801,8 @@ export type UserUpdateWithoutOwnerAlertsInput = {
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOwnerAlertsInput = {
@@ -1560,6 +1814,8 @@ export type UserUncheckedUpdateWithoutOwnerAlertsInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -1575,6 +1831,8 @@ export type UserUncheckedUpdateWithoutOwnerAlertsInput = {
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUncheckedUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCommissionEntriesInput = {
@@ -1586,6 +1844,8 @@ export type UserCreateWithoutCommissionEntriesInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountCreateNestedManyWithoutUserInput
@@ -1601,6 +1861,8 @@ export type UserCreateWithoutCommissionEntriesInput = {
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCommissionEntriesInput = {
@@ -1612,6 +1874,8 @@ export type UserUncheckedCreateWithoutCommissionEntriesInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedCreateNestedManyWithoutUserInput
@@ -1627,6 +1891,8 @@ export type UserUncheckedCreateWithoutCommissionEntriesInput = {
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitUncheckedCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCommissionEntriesInput = {
@@ -1654,6 +1920,8 @@ export type UserUpdateWithoutCommissionEntriesInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUpdateManyWithoutUserNestedInput
@@ -1669,6 +1937,8 @@ export type UserUpdateWithoutCommissionEntriesInput = {
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommissionEntriesInput = {
@@ -1680,6 +1950,8 @@ export type UserUncheckedUpdateWithoutCommissionEntriesInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -1695,6 +1967,8 @@ export type UserUncheckedUpdateWithoutCommissionEntriesInput = {
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUncheckedUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutOwnedTeamMembersInput = {
@@ -1706,6 +1980,8 @@ export type UserCreateWithoutOwnedTeamMembersInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountCreateNestedManyWithoutUserInput
@@ -1721,6 +1997,8 @@ export type UserCreateWithoutOwnedTeamMembersInput = {
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutOwnedTeamMembersInput = {
@@ -1732,6 +2010,8 @@ export type UserUncheckedCreateWithoutOwnedTeamMembersInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedCreateNestedManyWithoutUserInput
@@ -1747,6 +2027,8 @@ export type UserUncheckedCreateWithoutOwnedTeamMembersInput = {
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitUncheckedCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutOwnedTeamMembersInput = {
@@ -1763,6 +2045,8 @@ export type UserCreateWithoutTeamMembershipsInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountCreateNestedManyWithoutUserInput
@@ -1778,6 +2062,8 @@ export type UserCreateWithoutTeamMembershipsInput = {
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTeamMembershipsInput = {
@@ -1789,6 +2075,8 @@ export type UserUncheckedCreateWithoutTeamMembershipsInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedCreateNestedManyWithoutUserInput
@@ -1804,6 +2092,8 @@ export type UserUncheckedCreateWithoutTeamMembershipsInput = {
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitUncheckedCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTeamMembershipsInput = {
@@ -1831,6 +2121,8 @@ export type UserUpdateWithoutOwnedTeamMembersInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUpdateManyWithoutUserNestedInput
@@ -1846,6 +2138,8 @@ export type UserUpdateWithoutOwnedTeamMembersInput = {
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOwnedTeamMembersInput = {
@@ -1857,6 +2151,8 @@ export type UserUncheckedUpdateWithoutOwnedTeamMembersInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -1872,6 +2168,8 @@ export type UserUncheckedUpdateWithoutOwnedTeamMembersInput = {
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUncheckedUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutTeamMembershipsInput = {
@@ -1894,6 +2192,8 @@ export type UserUpdateWithoutTeamMembershipsInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUpdateManyWithoutUserNestedInput
@@ -1909,6 +2209,8 @@ export type UserUpdateWithoutTeamMembershipsInput = {
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeamMembershipsInput = {
@@ -1920,6 +2222,8 @@ export type UserUncheckedUpdateWithoutTeamMembershipsInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -1935,6 +2239,8 @@ export type UserUncheckedUpdateWithoutTeamMembershipsInput = {
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUncheckedUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTeamInvitesInput = {
@@ -1946,6 +2252,8 @@ export type UserCreateWithoutTeamInvitesInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountCreateNestedManyWithoutUserInput
@@ -1961,6 +2269,8 @@ export type UserCreateWithoutTeamInvitesInput = {
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTeamInvitesInput = {
@@ -1972,6 +2282,8 @@ export type UserUncheckedCreateWithoutTeamInvitesInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedCreateNestedManyWithoutUserInput
@@ -1987,6 +2299,8 @@ export type UserUncheckedCreateWithoutTeamInvitesInput = {
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitUncheckedCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTeamInvitesInput = {
@@ -2014,6 +2328,8 @@ export type UserUpdateWithoutTeamInvitesInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUpdateManyWithoutUserNestedInput
@@ -2029,6 +2345,8 @@ export type UserUpdateWithoutTeamInvitesInput = {
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeamInvitesInput = {
@@ -2040,6 +2358,8 @@ export type UserUncheckedUpdateWithoutTeamInvitesInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -2055,6 +2375,8 @@ export type UserUncheckedUpdateWithoutTeamInvitesInput = {
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUncheckedUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -2066,6 +2388,8 @@ export type UserCreateWithoutAuditLogsInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountCreateNestedManyWithoutUserInput
@@ -2081,6 +2405,8 @@ export type UserCreateWithoutAuditLogsInput = {
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -2092,6 +2418,8 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedCreateNestedManyWithoutUserInput
@@ -2107,6 +2435,8 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitUncheckedCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -2134,6 +2464,8 @@ export type UserUpdateWithoutAuditLogsInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUpdateManyWithoutUserNestedInput
@@ -2149,6 +2481,8 @@ export type UserUpdateWithoutAuditLogsInput = {
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -2160,6 +2494,8 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -2175,6 +2511,8 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUncheckedUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutApiKeysInput = {
@@ -2186,6 +2524,8 @@ export type UserCreateWithoutApiKeysInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountCreateNestedManyWithoutUserInput
@@ -2201,6 +2541,8 @@ export type UserCreateWithoutApiKeysInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutApiKeysInput = {
@@ -2212,6 +2554,8 @@ export type UserUncheckedCreateWithoutApiKeysInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedCreateNestedManyWithoutUserInput
@@ -2227,6 +2571,8 @@ export type UserUncheckedCreateWithoutApiKeysInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitUncheckedCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutApiKeysInput = {
@@ -2254,6 +2600,8 @@ export type UserUpdateWithoutApiKeysInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUpdateManyWithoutUserNestedInput
@@ -2269,6 +2617,8 @@ export type UserUpdateWithoutApiKeysInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApiKeysInput = {
@@ -2280,6 +2630,8 @@ export type UserUncheckedUpdateWithoutApiKeysInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -2295,6 +2647,8 @@ export type UserUncheckedUpdateWithoutApiKeysInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUncheckedUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutOutboundWebhooksInput = {
@@ -2306,6 +2660,8 @@ export type UserCreateWithoutOutboundWebhooksInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountCreateNestedManyWithoutUserInput
@@ -2321,6 +2677,8 @@ export type UserCreateWithoutOutboundWebhooksInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutOutboundWebhooksInput = {
@@ -2332,6 +2690,8 @@ export type UserUncheckedCreateWithoutOutboundWebhooksInput = {
   shopBio?: string | null
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedCreateNestedManyWithoutUserInput
@@ -2347,6 +2707,8 @@ export type UserUncheckedCreateWithoutOutboundWebhooksInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitUncheckedCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutOutboundWebhooksInput = {
@@ -2374,6 +2736,8 @@ export type UserUpdateWithoutOutboundWebhooksInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUpdateManyWithoutUserNestedInput
@@ -2389,6 +2753,8 @@ export type UserUpdateWithoutOutboundWebhooksInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOutboundWebhooksInput = {
@@ -2400,6 +2766,8 @@ export type UserUncheckedUpdateWithoutOutboundWebhooksInput = {
   shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
@@ -2415,6 +2783,280 @@ export type UserUncheckedUpdateWithoutOutboundWebhooksInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUncheckedUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutSiteVisitsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  shopSlug?: string | null
+  shopTitle?: string | null
+  shopBio?: string | null
+  shopEnabled?: boolean
+  shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccounts?: Prisma.InstagramAccountCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  automationTemplates?: Prisma.AutomationTemplateCreateNestedManyWithoutUserInput
+  affiliateProducts?: Prisma.AffiliateProductCreateNestedManyWithoutUserInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationCreateNestedManyWithoutUserInput
+  ownerAlerts?: Prisma.OwnerAlertCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutSiteVisitsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  shopSlug?: string | null
+  shopTitle?: string | null
+  shopBio?: string | null
+  shopEnabled?: boolean
+  shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccounts?: Prisma.InstagramAccountUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  automationTemplates?: Prisma.AutomationTemplateUncheckedCreateNestedManyWithoutUserInput
+  affiliateProducts?: Prisma.AffiliateProductUncheckedCreateNestedManyWithoutUserInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedCreateNestedManyWithoutUserInput
+  ownerAlerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteUncheckedCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
+  loginEvents?: Prisma.LoginEventUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutSiteVisitsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSiteVisitsInput, Prisma.UserUncheckedCreateWithoutSiteVisitsInput>
+}
+
+export type UserUpsertWithoutSiteVisitsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSiteVisitsInput, Prisma.UserUncheckedUpdateWithoutSiteVisitsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSiteVisitsInput, Prisma.UserUncheckedCreateWithoutSiteVisitsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSiteVisitsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSiteVisitsInput, Prisma.UserUncheckedUpdateWithoutSiteVisitsInput>
+}
+
+export type UserUpdateWithoutSiteVisitsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  shopSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccounts?: Prisma.InstagramAccountUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  automationTemplates?: Prisma.AutomationTemplateUpdateManyWithoutUserNestedInput
+  affiliateProducts?: Prisma.AffiliateProductUpdateManyWithoutUserNestedInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUpdateManyWithoutUserNestedInput
+  ownerAlerts?: Prisma.OwnerAlertUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSiteVisitsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  shopSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  automationTemplates?: Prisma.AutomationTemplateUncheckedUpdateManyWithoutUserNestedInput
+  affiliateProducts?: Prisma.AffiliateProductUncheckedUpdateManyWithoutUserNestedInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedUpdateManyWithoutUserNestedInput
+  ownerAlerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUncheckedUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
+  loginEvents?: Prisma.LoginEventUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutLoginEventsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  shopSlug?: string | null
+  shopTitle?: string | null
+  shopBio?: string | null
+  shopEnabled?: boolean
+  shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccounts?: Prisma.InstagramAccountCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  automationTemplates?: Prisma.AutomationTemplateCreateNestedManyWithoutUserInput
+  affiliateProducts?: Prisma.AffiliateProductCreateNestedManyWithoutUserInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationCreateNestedManyWithoutUserInput
+  ownerAlerts?: Prisma.OwnerAlertCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutLoginEventsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  shopSlug?: string | null
+  shopTitle?: string | null
+  shopBio?: string | null
+  shopEnabled?: boolean
+  shopHideOutOfStock?: boolean
+  lastLoginAt?: Date | string | null
+  loginCount?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccounts?: Prisma.InstagramAccountUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  automationTemplates?: Prisma.AutomationTemplateUncheckedCreateNestedManyWithoutUserInput
+  affiliateProducts?: Prisma.AffiliateProductUncheckedCreateNestedManyWithoutUserInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedCreateNestedManyWithoutUserInput
+  ownerAlerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteUncheckedCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
+  siteVisits?: Prisma.SiteVisitUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutLoginEventsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutLoginEventsInput, Prisma.UserUncheckedCreateWithoutLoginEventsInput>
+}
+
+export type UserUpsertWithoutLoginEventsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutLoginEventsInput, Prisma.UserUncheckedUpdateWithoutLoginEventsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutLoginEventsInput, Prisma.UserUncheckedCreateWithoutLoginEventsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutLoginEventsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutLoginEventsInput, Prisma.UserUncheckedUpdateWithoutLoginEventsInput>
+}
+
+export type UserUpdateWithoutLoginEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  shopSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccounts?: Prisma.InstagramAccountUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  automationTemplates?: Prisma.AutomationTemplateUpdateManyWithoutUserNestedInput
+  affiliateProducts?: Prisma.AffiliateProductUpdateManyWithoutUserNestedInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUpdateManyWithoutUserNestedInput
+  ownerAlerts?: Prisma.OwnerAlertUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutLoginEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  shopSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  loginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  automationTemplates?: Prisma.AutomationTemplateUncheckedUpdateManyWithoutUserNestedInput
+  affiliateProducts?: Prisma.AffiliateProductUncheckedUpdateManyWithoutUserNestedInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedUpdateManyWithoutUserNestedInput
+  ownerAlerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUncheckedUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
+  siteVisits?: Prisma.SiteVisitUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -2437,6 +3079,8 @@ export type UserCountOutputType = {
   apiKeys: number
   outboundWebhooks: number
   facebookPages: number
+  siteVisits: number
+  loginEvents: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2454,6 +3098,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   apiKeys?: boolean | UserCountOutputTypeCountApiKeysArgs
   outboundWebhooks?: boolean | UserCountOutputTypeCountOutboundWebhooksArgs
   facebookPages?: boolean | UserCountOutputTypeCountFacebookPagesArgs
+  siteVisits?: boolean | UserCountOutputTypeCountSiteVisitsArgs
+  loginEvents?: boolean | UserCountOutputTypeCountLoginEventsArgs
 }
 
 /**
@@ -2564,6 +3210,20 @@ export type UserCountOutputTypeCountFacebookPagesArgs<ExtArgs extends runtime.Ty
   where?: Prisma.FacebookPageWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSiteVisitsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SiteVisitWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountLoginEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LoginEventWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2574,6 +3234,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   shopBio?: boolean
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: boolean
+  loginCount?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   instagramAccounts?: boolean | Prisma.User$instagramAccountsArgs<ExtArgs>
@@ -2590,6 +3252,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   apiKeys?: boolean | Prisma.User$apiKeysArgs<ExtArgs>
   outboundWebhooks?: boolean | Prisma.User$outboundWebhooksArgs<ExtArgs>
   facebookPages?: boolean | Prisma.User$facebookPagesArgs<ExtArgs>
+  siteVisits?: boolean | Prisma.User$siteVisitsArgs<ExtArgs>
+  loginEvents?: boolean | Prisma.User$loginEventsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -2602,6 +3266,8 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   shopBio?: boolean
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: boolean
+  loginCount?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -2615,6 +3281,8 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   shopBio?: boolean
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: boolean
+  loginCount?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -2628,11 +3296,13 @@ export type UserSelectScalar = {
   shopBio?: boolean
   shopEnabled?: boolean
   shopHideOutOfStock?: boolean
+  lastLoginAt?: boolean
+  loginCount?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "passwordHash" | "shopSlug" | "shopTitle" | "shopBio" | "shopEnabled" | "shopHideOutOfStock" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "passwordHash" | "shopSlug" | "shopTitle" | "shopBio" | "shopEnabled" | "shopHideOutOfStock" | "lastLoginAt" | "loginCount" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   instagramAccounts?: boolean | Prisma.User$instagramAccountsArgs<ExtArgs>
   refreshTokens?: boolean | Prisma.User$refreshTokensArgs<ExtArgs>
@@ -2648,6 +3318,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   apiKeys?: boolean | Prisma.User$apiKeysArgs<ExtArgs>
   outboundWebhooks?: boolean | Prisma.User$outboundWebhooksArgs<ExtArgs>
   facebookPages?: boolean | Prisma.User$facebookPagesArgs<ExtArgs>
+  siteVisits?: boolean | Prisma.User$siteVisitsArgs<ExtArgs>
+  loginEvents?: boolean | Prisma.User$loginEventsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2670,6 +3342,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     apiKeys: Prisma.$ApiKeyPayload<ExtArgs>[]
     outboundWebhooks: Prisma.$OutboundWebhookPayload<ExtArgs>[]
     facebookPages: Prisma.$FacebookPagePayload<ExtArgs>[]
+    siteVisits: Prisma.$SiteVisitPayload<ExtArgs>[]
+    loginEvents: Prisma.$LoginEventPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2680,6 +3354,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     shopBio: string | null
     shopEnabled: boolean
     shopHideOutOfStock: boolean
+    lastLoginAt: Date | null
+    loginCount: number
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["user"]>
@@ -3090,6 +3766,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   apiKeys<T extends Prisma.User$apiKeysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$apiKeysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApiKeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   outboundWebhooks<T extends Prisma.User$outboundWebhooksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$outboundWebhooksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OutboundWebhookPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   facebookPages<T extends Prisma.User$facebookPagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$facebookPagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FacebookPagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  siteVisits<T extends Prisma.User$siteVisitsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$siteVisitsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SiteVisitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  loginEvents<T extends Prisma.User$loginEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$loginEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LoginEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3127,6 +3805,8 @@ export interface UserFieldRefs {
   readonly shopBio: Prisma.FieldRef<"User", 'String'>
   readonly shopEnabled: Prisma.FieldRef<"User", 'Boolean'>
   readonly shopHideOutOfStock: Prisma.FieldRef<"User", 'Boolean'>
+  readonly lastLoginAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly loginCount: Prisma.FieldRef<"User", 'Int'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
 }
@@ -3855,6 +4535,54 @@ export type User$facebookPagesArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.FacebookPageScalarFieldEnum | Prisma.FacebookPageScalarFieldEnum[]
+}
+
+/**
+ * User.siteVisits
+ */
+export type User$siteVisitsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SiteVisit
+   */
+  select?: Prisma.SiteVisitSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SiteVisit
+   */
+  omit?: Prisma.SiteVisitOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SiteVisitInclude<ExtArgs> | null
+  where?: Prisma.SiteVisitWhereInput
+  orderBy?: Prisma.SiteVisitOrderByWithRelationInput | Prisma.SiteVisitOrderByWithRelationInput[]
+  cursor?: Prisma.SiteVisitWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SiteVisitScalarFieldEnum | Prisma.SiteVisitScalarFieldEnum[]
+}
+
+/**
+ * User.loginEvents
+ */
+export type User$loginEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LoginEvent
+   */
+  select?: Prisma.LoginEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LoginEvent
+   */
+  omit?: Prisma.LoginEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LoginEventInclude<ExtArgs> | null
+  where?: Prisma.LoginEventWhereInput
+  orderBy?: Prisma.LoginEventOrderByWithRelationInput | Prisma.LoginEventOrderByWithRelationInput[]
+  cursor?: Prisma.LoginEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LoginEventScalarFieldEnum | Prisma.LoginEventScalarFieldEnum[]
 }
 
 /**

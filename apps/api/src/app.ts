@@ -29,6 +29,8 @@ import integrationsRoutes from "./routes/integrations.routes";
 import externalRoutes from "./routes/external.routes";
 import facebookAccountRoutes from "./routes/facebook-account.routes";
 import facebookWebhookRoutes from "./routes/facebook-webhook.routes";
+import telemetryRoutes from "./routes/telemetry.routes";
+import adminRoutes from "./routes/admin.routes";
 import { redirectTrackedLinkController } from "./controllers/analytics.controller";
 
 import { notFoundHandler } from "./middleware/not-found.middleware";
@@ -119,6 +121,8 @@ app.use("/api/v1/team", teamRoutes);
 app.use("/api/v1/audit-logs", auditRoutes);
 app.use("/api/v1/integrations", integrationsRoutes);
 app.use("/api/v1/external", externalRoutes);
+app.use("/api/v1/telemetry", telemetryRoutes);
+app.use("/api/v1/admin", adminRoutes);
 
 // Error handling must come after all routes.
 app.use(notFoundHandler);

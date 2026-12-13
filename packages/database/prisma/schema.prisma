@@ -17,6 +17,8 @@ model User {
   shopBio           String?
   shopEnabled       Boolean  @default(false)
   shopHideOutOfStock Boolean @default(false)
+  lastLoginAt       DateTime?
+  loginCount        Int      @default(0)
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
 
@@ -34,6 +36,8 @@ model User {
   apiKeys           ApiKey[]
   outboundWebhooks  OutboundWebhook[]
   facebookPages     FacebookPage[]
+  siteVisits        SiteVisit[]
+  loginEvents       LoginEvent[]
 
   @@map("users")
 }
@@ -1011,4 +1015,46 @@ model WebhookDelivery {
   @@index([webhookId, createdAt])
   @@index([status, createdAt])
   @@map("webhook_deliveries")
+}
+
+enum DeviceType {
+  MOBILE
+  DESKTOP
+  TABLET
+  OTHER
+}
+
+model SiteVisit {
+  id         String     @id @default(uuid()) @db.Uuid
+  visitorId  String
+  path       String
+  referrer   String?
+  userAgent  String?
+  deviceType DeviceType @default(OTHER)
+  userId     String?    @db.Uuid
+  createdAt  DateTime   @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([path, createdAt])
+  @@index([visitorId, createdAt])
+  @@map("site_visits")
+}
+
+model LoginEvent {
+  id            String   @id @default(uuid()) @db.Uuid
+  userId        String?  @db.Uuid
+  email         String
+  ipAddress     String?
+  userAgent     String?
+  success       Boolean
+  failureReason String?
+  createdAt     DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([userId, createdAt])
+  @@map("login_events")
 }

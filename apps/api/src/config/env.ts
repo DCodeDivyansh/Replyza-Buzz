@@ -29,6 +29,7 @@ const envSchema = z
       .string()
       .min(16)
       .default("replyza_default_proxy_secret_for_local_dev_123456789"),
+    SUPER_ADMIN_EMAILS: z.string().optional().default(""),
   })
   .superRefine((data, ctx) => {
     // Disallow trailing slash on FRONTEND_URL to prevent URL construction bugs
