@@ -79,7 +79,9 @@ export async function findMatchingAutomation(input: MatchAutomationInput) {
 
 export interface PrefetchedWebhookEvent {
   id: string;
-  instagramAccountId: string;
+  platform?: "INSTAGRAM" | "FACEBOOK";
+  instagramAccountId: string | null;
+  facebookPageId?: string | null;
   mediaId: string;
   commenterInstagramId: string;
   commentText: string;
@@ -238,7 +240,9 @@ export async function matchAndQueueAutomation(
       where: { id: webhookEventId },
       select: {
         id: true,
+        platform: true,
         instagramAccountId: true,
+        facebookPageId: true,
         mediaId: true,
         commenterInstagramId: true,
         commentText: true,
@@ -249,10 +253,16 @@ export async function matchAndQueueAutomation(
     throw new Error(`Webhook event not found: ${webhookEventId}`);
   }
 
-  await tryLazyBindForMedia(
-    resolvedEvent.instagramAccountId,
-    resolvedEvent.mediaId
-  );
+  const eventPlatform: "INSTAGRAM" | "FACEBOOK" =
+    resolvedEvent.platform === "FACEBOOK" ? "FACEBOOK" : "INSTAGRAM";
+  const eventFacebookPageId: string | null = resolvedEvent.facebookPageId ?? null;
+
+  if (eventPlatform === "INSTAGRAM" && resolvedEvent.instagramAccountId) {
+    await tryLazyBindForMedia(
+      resolvedEvent.instagramAccountId,
+      resolvedEvent.mediaId
+    );
+  }
 
   let isFreshExecution = false;
   const txResult = await prisma.$transaction(async (tx) => {
@@ -285,7 +295,10 @@ export async function matchAndQueueAutomation(
         | "DIRECT_DM";
       const candidates = await tx.automation.findMany({
         where: {
-          instagramAccountId: event.instagramAccountId,
+          platform: eventPlatform,
+          ...(eventPlatform === "FACEBOOK"
+            ? { facebookPageId: eventFacebookPageId }
+            : { instagramAccountId: event.instagramAccountId }),
           status: "ACTIVE",
           triggerSurfaces: { has: surface },
           OR: [
@@ -372,25 +385,50 @@ export async function matchAndQueueAutomation(
           where: { id: event.id },
           select: { commentId: true, commenterUsername: true },
         });
-        await tx.flaggedComment.upsert({
-          where: {
-            instagramAccountId_commentId: {
-              instagramAccountId: event.instagramAccountId,
-              commentId: weMeta?.commentId ?? event.id,
+        const resolvedCommentId = weMeta?.commentId ?? event.id;
+        if (eventPlatform === "FACEBOOK" && eventFacebookPageId) {
+          await tx.flaggedComment.upsert({
+            where: {
+              facebookPageId_commentId: {
+                facebookPageId: eventFacebookPageId,
+                commentId: resolvedCommentId,
+              },
             },
-          },
-          create: {
-            automationId: ambiguousCandidate.automationId,
-            instagramAccountId: event.instagramAccountId,
-            commentId: weMeta?.commentId ?? event.id,
-            commenterInstagramId: event.commenterInstagramId,
-            commenterHandle: weMeta?.commenterUsername ?? null,
-            commentText: event.commentText,
-            reason: ambiguousCandidate.reason,
-            status: "PENDING",
-          },
-          update: {},
-        });
+            create: {
+              platform: "FACEBOOK",
+              automationId: ambiguousCandidate.automationId,
+              facebookPageId: eventFacebookPageId,
+              commentId: resolvedCommentId,
+              commenterInstagramId: event.commenterInstagramId,
+              commenterHandle: weMeta?.commenterUsername ?? null,
+              commentText: event.commentText,
+              reason: ambiguousCandidate.reason,
+              status: "PENDING",
+            },
+            update: {},
+          });
+        } else if (event.instagramAccountId) {
+          await tx.flaggedComment.upsert({
+            where: {
+              instagramAccountId_commentId: {
+                instagramAccountId: event.instagramAccountId,
+                commentId: resolvedCommentId,
+              },
+            },
+            create: {
+              platform: "INSTAGRAM",
+              automationId: ambiguousCandidate.automationId,
+              instagramAccountId: event.instagramAccountId,
+              commentId: resolvedCommentId,
+              commenterInstagramId: event.commenterInstagramId,
+              commenterHandle: weMeta?.commenterUsername ?? null,
+              commentText: event.commentText,
+              reason: ambiguousCandidate.reason,
+              status: "PENDING",
+            },
+            update: {},
+          });
+        }
 
         await tx.webhookEvent.update({
           where: { id: event.id },
@@ -456,6 +494,8 @@ export async function matchAndQueueAutomation(
       try {
         execution = await tx.automationExecution.create({
           data: {
+            platform: eventPlatform,
+            facebookPageId: eventFacebookPageId,
             automationId: matchedAutomation.id,
             webhookEventId: event.id,
             commenterIgsid: event.commenterInstagramId,

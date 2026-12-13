@@ -84,6 +84,9 @@ export async function processFollowCheckJob(
 
   const { automation } = execution;
   const { instagramAccount } = automation;
+  if (!instagramAccount) {
+    return;
+  }
 
   // Idempotency: if link delivery already succeeded or execution is terminal, do not send duplicate DMs.
   // An execution in AWAITING_TAP/TAPPED/FOLLOW_CHECKING/AWAITING_FOLLOW is still waiting for user action

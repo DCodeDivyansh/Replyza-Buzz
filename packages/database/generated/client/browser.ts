@@ -38,6 +38,11 @@ export type InstagramAccount = Prisma.InstagramAccountModel
  */
 export type RefreshToken = Prisma.RefreshTokenModel
 /**
+ * Model FacebookPage
+ * 
+ */
+export type FacebookPage = Prisma.FacebookPageModel
+/**
  * Model Automation
  * 
  */

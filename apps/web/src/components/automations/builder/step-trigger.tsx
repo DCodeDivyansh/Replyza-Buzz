@@ -1,19 +1,29 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
+  FacebookMediaItem,
+  FacebookPageInfo,
   InstagramAccountInfo,
   InstagramMedia,
   KeywordMatchLogic,
   KeywordMatchMode,
   MediaTypeFilter,
+  SocialPlatform,
   TargetMode,
   TriggerSurface,
 } from "@/types/automation";
+import { apiRequest } from "@/lib/api-client";
 import { MediaGrid } from "@/components/media/media-grid";
 import { CalendarClock, Plus, Sparkles, Trash2, X } from "lucide-react";
 
 interface StepTriggerProps {
+  platform?: SocialPlatform;
+  onChangePlatform?: (v: SocialPlatform) => void;
+  facebookPages?: FacebookPageInfo[];
+  facebookPageId?: string;
+  onChangeFacebookPageId?: (v: string) => void;
+  onSelectFacebookMedia?: (m: FacebookMediaItem) => void;
   name: string;
   onChangeName: (v: string) => void;
   accountId: string;
@@ -57,6 +67,12 @@ interface StepTriggerProps {
 }
 
 export function StepTrigger({
+  platform = "INSTAGRAM",
+  onChangePlatform,
+  facebookPages = [],
+  facebookPageId = "",
+  onChangeFacebookPageId,
+  onSelectFacebookMedia,
   name,
   onChangeName,
   accountId,
@@ -100,6 +116,30 @@ export function StepTrigger({
 }: StepTriggerProps) {
   const [keywordInput, setKeywordInput] = useState("");
   const [intentPhraseInput, setIntentPhraseInput] = useState("");
+  const [fbMedia, setFbMedia] = useState<FacebookMediaItem[]>([]);
+  const [loadingFbMedia, setLoadingFbMedia] = useState(false);
+
+  useEffect(() => {
+    if (platform !== "FACEBOOK" || !facebookPageId || targetMode !== "SPECIFIC_POST" || isEditMode) {
+      return;
+    }
+    let cancelled = false;
+    apiRequest<FacebookMediaItem[]>(`/facebook/pages/${facebookPageId}/media`)
+      .then((res) => {
+        if (!cancelled && res.data) {
+          setFbMedia(res.data);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setFbMedia([]);
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingFbMedia(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [platform, facebookPageId, targetMode, isEditMode]);
 
   const addIntentPhrase = (raw: string) => {
     const clean = raw.replace(/,/g, "").trim();
@@ -128,8 +168,38 @@ export function StepTrigger({
 
   return (
     <div className="rounded-2xl border border-[#E6DFD8] bg-[#FFFFFF] p-5 sm:p-6 space-y-6">
-      {/* Editorial Underlined Title Input + Account */}
+      {/* Editorial Underlined Title Input + Channel */}
       <div className="space-y-3">
+        {onChangePlatform && (
+          <div className="flex items-center gap-2">
+            <span className="font-mono-num text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6E655F]">
+              Platform
+            </span>
+            <div className="inline-flex rounded-xl border border-[#E6DFD8] bg-[#F7F1EC] p-0.5">
+              {(["INSTAGRAM", "FACEBOOK"] as const).map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  disabled={isEditMode}
+                  onClick={() => {
+                    if (p === "FACEBOOK" && facebookPageId) {
+                      setLoadingFbMedia(true);
+                    }
+                    onChangePlatform(p);
+                  }}
+                  className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60 ${
+                    platform === p
+                      ? "bg-[#161413] text-[#F7F1EC]"
+                      : "text-[#6E655F] hover:text-[#161413]"
+                  }`}
+                >
+                  {p === "INSTAGRAM" ? "Instagram" : "Facebook"}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex-1">
             <label
@@ -148,24 +218,53 @@ export function StepTrigger({
             />
           </div>
 
-          {discoveredAccounts.length > 0 && (
+          {platform === "FACEBOOK" ? (
             <div className="sm:w-52">
               <label className="font-mono-num text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6E655F] block mb-1">
-                Instagram Account
+                Facebook Page
               </label>
-              <select
-                value={accountId}
-                onChange={(e) => onChangeAccountId(e.target.value)}
-                disabled={isEditMode}
-                className="w-full rounded-xl border border-[#E6DFD8] bg-[#F7F1EC] px-3 py-2 text-xs font-semibold text-[#161413] focus:border-[#E1306C] focus:outline-none disabled:opacity-60"
-              >
-                {discoveredAccounts.map((acc) => (
-                  <option key={acc.id} value={acc.id}>
-                    @{acc.username || acc.instagramUserId}
-                  </option>
-                ))}
-              </select>
+              {facebookPages.length > 0 ? (
+                <select
+                  value={facebookPageId}
+                  onChange={(e) => {
+                    setLoadingFbMedia(true);
+                    onChangeFacebookPageId?.(e.target.value);
+                  }}
+                  disabled={isEditMode}
+                  className="w-full rounded-xl border border-[#E6DFD8] bg-[#F7F1EC] px-3 py-2 text-xs font-semibold text-[#161413] focus:border-[#E1306C] focus:outline-none disabled:opacity-60"
+                >
+                  {facebookPages.map((page) => (
+                    <option key={page.id} value={page.id}>
+                      {page.pageName}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <p className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
+                  No Facebook Pages connected. Connect one in Channels.
+                </p>
+              )}
             </div>
+          ) : (
+            discoveredAccounts.length > 0 && (
+              <div className="sm:w-52">
+                <label className="font-mono-num text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6E655F] block mb-1">
+                  Instagram Account
+                </label>
+                <select
+                  value={accountId}
+                  onChange={(e) => onChangeAccountId(e.target.value)}
+                  disabled={isEditMode}
+                  className="w-full rounded-xl border border-[#E6DFD8] bg-[#F7F1EC] px-3 py-2 text-xs font-semibold text-[#161413] focus:border-[#E1306C] focus:outline-none disabled:opacity-60"
+                >
+                  {discoveredAccounts.map((acc) => (
+                    <option key={acc.id} value={acc.id}>
+                      @{acc.username || acc.instagramUserId}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )
           )}
         </div>
       </div>
@@ -208,12 +307,62 @@ export function StepTrigger({
           </div>
         </div>
 
-        {targetMode === "SPECIFIC_POST" && accountId && !isEditMode && (
+        {targetMode === "SPECIFIC_POST" && platform === "INSTAGRAM" && accountId && !isEditMode && (
           <MediaGrid
             initialAccountId={accountId}
             selectedMediaId={mediaId}
             onSelectForAutomation={onSelectMedia}
           />
+        )}
+
+        {targetMode === "SPECIFIC_POST" && platform === "FACEBOOK" && facebookPageId && !isEditMode && (
+          <div className="space-y-2">
+            {loadingFbMedia ? (
+              <div className="h-24 rounded-xl bg-[#F7F1EC] animate-pulse" />
+            ) : fbMedia.length === 0 ? (
+              <p className="text-xs text-[#6E655F]">
+                No Facebook Posts or Reels found on this Page.
+              </p>
+            ) : (
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                {fbMedia.map((item) => {
+                  const isSelected = mediaId === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => onSelectFacebookMedia?.(item)}
+                      className={`text-left rounded-xl border p-2 transition-all cursor-pointer ${
+                        isSelected
+                          ? "border-[#161413] bg-[#F7F1EC] ring-1 ring-[#161413]"
+                          : "border-[#E6DFD8] bg-white hover:border-[#161413]/40"
+                      }`}
+                    >
+                      <div className="aspect-square rounded-lg bg-zinc-100 overflow-hidden mb-1.5 relative">
+                        {item.thumbnailUrl ? (
+                          <img
+                            src={item.thumbnailUrl}
+                            alt={item.caption || "Facebook post"}
+                            className="h-full w-full object-cover"
+                          />
+                        ) : (
+                          <div className="h-full w-full flex items-center justify-center text-[10px] text-zinc-400">
+                            {item.mediaType}
+                          </div>
+                        )}
+                        <span className="absolute top-1 left-1 px-1.5 py-0.5 text-[9px] font-bold bg-blue-600 text-white rounded">
+                          {item.mediaType}
+                        </span>
+                      </div>
+                      <p className="text-[11px] font-medium text-[#161413] line-clamp-2">
+                        {item.caption || "Untitled Facebook post"}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
         )}
 
         {(targetMode === "SCHEDULED_TIME" || targetMode === "NEXT_POST") && (

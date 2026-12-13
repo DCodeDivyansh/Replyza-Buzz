@@ -77,7 +77,21 @@ function checkVariables(
 
 export const createAutomationSchema = z
   .object({
-    instagramAccountId: z.string().regex(uuidRegex, "Invalid account ID UUID"),
+    platform: z.enum(["INSTAGRAM", "FACEBOOK"]).default("INSTAGRAM"),
+
+    instagramAccountId: z
+      .string()
+      .regex(uuidRegex, "Invalid account ID UUID")
+      .nullable()
+      .optional(),
+
+    facebookPageId: z
+      .string()
+      .regex(uuidRegex, "Invalid Facebook page ID UUID")
+      .nullable()
+      .optional(),
+
+    facebookMediaType: z.enum(["POST", "REEL"]).nullable().optional(),
 
     name: z.string().trim().min(1).max(100),
 
@@ -230,6 +244,22 @@ export const createAutomationSchema = z
     templateId: z.string().regex(uuidRegex, "Invalid template ID UUID").nullable().optional()
   })
   .superRefine((data, ctx) => {
+    if (data.platform === "INSTAGRAM" && !data.instagramAccountId) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["instagramAccountId"],
+        message: "instagramAccountId is required for Instagram automations",
+      });
+    }
+
+    if (data.platform === "FACEBOOK" && !data.facebookPageId) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["facebookPageId"],
+        message: "facebookPageId is required for Facebook automations",
+      });
+    }
+
     if (
       data.triggerType === "KEYWORD" &&
       data.keywordMatchMode !== "ANY" &&
@@ -477,7 +507,10 @@ export const testDmSchema = z.object({
 
 export const preflightDraftSchema = z.object({
   automationId: z.string().regex(uuidRegex, "Invalid automation ID UUID").optional(),
+  platform: z.enum(["INSTAGRAM", "FACEBOOK"]).optional(),
   instagramAccountId: z.string().regex(uuidRegex, "Invalid Instagram account ID UUID").optional(),
+  facebookPageId: z.string().regex(uuidRegex, "Invalid Facebook page ID UUID").optional(),
+  followRequired: z.boolean().optional(),
   targetMode: z.enum(["SPECIFIC_POST", "ALL_POSTS", "NEXT_POST", "SCHEDULED_TIME"]).optional(),
   mediaId: z.string().trim().nullable().optional(),
   triggerType: z.enum(["KEYWORD", "ANY_COMMENT"]).optional(),

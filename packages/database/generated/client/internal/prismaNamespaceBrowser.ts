@@ -55,6 +55,7 @@ export const ModelName = {
   AffiliateIntegration: 'AffiliateIntegration',
   InstagramAccount: 'InstagramAccount',
   RefreshToken: 'RefreshToken',
+  FacebookPage: 'FacebookPage',
   Automation: 'Automation',
   WebhookEvent: 'WebhookEvent',
   AutomationExecution: 'AutomationExecution',
@@ -157,9 +158,29 @@ export const RefreshTokenScalarFieldEnum = {
 export type RefreshTokenScalarFieldEnum = (typeof RefreshTokenScalarFieldEnum)[keyof typeof RefreshTokenScalarFieldEnum]
 
 
+export const FacebookPageScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  pageId: 'pageId',
+  pageName: 'pageName',
+  pictureUrl: 'pictureUrl',
+  encryptedPageAccessToken: 'encryptedPageAccessToken',
+  tokenExpiresAt: 'tokenExpiresAt',
+  webhookSubscribed: 'webhookSubscribed',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FacebookPageScalarFieldEnum = (typeof FacebookPageScalarFieldEnum)[keyof typeof FacebookPageScalarFieldEnum]
+
+
 export const AutomationScalarFieldEnum = {
   id: 'id',
+  platform: 'platform',
   instagramAccountId: 'instagramAccountId',
+  facebookPageId: 'facebookPageId',
+  facebookMediaType: 'facebookMediaType',
   name: 'name',
   targetMode: 'targetMode',
   mediaId: 'mediaId',
@@ -225,7 +246,9 @@ export type AutomationScalarFieldEnum = (typeof AutomationScalarFieldEnum)[keyof
 
 export const WebhookEventScalarFieldEnum = {
   id: 'id',
+  platform: 'platform',
   instagramAccountId: 'instagramAccountId',
+  facebookPageId: 'facebookPageId',
   commentId: 'commentId',
   mediaId: 'mediaId',
   commenterInstagramId: 'commenterInstagramId',
@@ -274,6 +297,8 @@ export const AutomationExecutionScalarFieldEnum = {
   dmReadAt: 'dmReadAt',
   unclickedFollowupSentAt: 'unclickedFollowupSentAt',
   triggerSurface: 'triggerSurface',
+  platform: 'platform',
+  facebookPageId: 'facebookPageId',
   abVariant: 'abVariant',
   detectedLanguage: 'detectedLanguage'
 } as const
@@ -317,7 +342,9 @@ export type OutboxEventScalarFieldEnum = (typeof OutboxEventScalarFieldEnum)[key
 
 export const MessagingWebhookEventScalarFieldEnum = {
   id: 'id',
+  platform: 'platform',
   instagramAccountId: 'instagramAccountId',
+  facebookPageId: 'facebookPageId',
   providerEventId: 'providerEventId',
   senderId: 'senderId',
   recipientId: 'recipientId',
@@ -437,8 +464,10 @@ export type AutomationProductScalarFieldEnum = (typeof AutomationProductScalarFi
 
 export const FlaggedCommentScalarFieldEnum = {
   id: 'id',
+  platform: 'platform',
   automationId: 'automationId',
   instagramAccountId: 'instagramAccountId',
+  facebookPageId: 'facebookPageId',
   commentId: 'commentId',
   commenterInstagramId: 'commenterInstagramId',
   commenterHandle: 'commenterHandle',
@@ -499,9 +528,11 @@ export type PendingFollowUnlockScalarFieldEnum = (typeof PendingFollowUnlockScal
 
 export const FaqHandoffScalarFieldEnum = {
   id: 'id',
+  platform: 'platform',
   automationId: 'automationId',
   productId: 'productId',
   instagramAccountId: 'instagramAccountId',
+  facebookPageId: 'facebookPageId',
   senderIgId: 'senderIgId',
   senderHandle: 'senderHandle',
   channel: 'channel',
@@ -533,9 +564,11 @@ export type CommissionEntryScalarFieldEnum = (typeof CommissionEntryScalarFieldE
 
 export const ProductWatchSubscriptionScalarFieldEnum = {
   id: 'id',
+  platform: 'platform',
   productId: 'productId',
   automationId: 'automationId',
   instagramAccountId: 'instagramAccountId',
+  facebookPageId: 'facebookPageId',
   recipientIgId: 'recipientIgId',
   watchType: 'watchType',
   subscribedPrice: 'subscribedPrice',

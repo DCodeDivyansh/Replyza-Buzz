@@ -520,6 +520,11 @@ export type InstagramAccountMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type InstagramAccountNullableScalarRelationFilter = {
+  is?: Prisma.InstagramAccountWhereInput | null
+  isNot?: Prisma.InstagramAccountWhereInput | null
+}
+
 export type InstagramAccountScalarRelationFilter = {
   is?: Prisma.InstagramAccountWhereInput
   isNot?: Prisma.InstagramAccountWhereInput
@@ -581,10 +586,12 @@ export type InstagramAccountCreateNestedOneWithoutAutomationsInput = {
   connect?: Prisma.InstagramAccountWhereUniqueInput
 }
 
-export type InstagramAccountUpdateOneRequiredWithoutAutomationsNestedInput = {
+export type InstagramAccountUpdateOneWithoutAutomationsNestedInput = {
   create?: Prisma.XOR<Prisma.InstagramAccountCreateWithoutAutomationsInput, Prisma.InstagramAccountUncheckedCreateWithoutAutomationsInput>
   connectOrCreate?: Prisma.InstagramAccountCreateOrConnectWithoutAutomationsInput
   upsert?: Prisma.InstagramAccountUpsertWithoutAutomationsInput
+  disconnect?: Prisma.InstagramAccountWhereInput | boolean
+  delete?: Prisma.InstagramAccountWhereInput | boolean
   connect?: Prisma.InstagramAccountWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.InstagramAccountUpdateToOneWithWhereWithoutAutomationsInput, Prisma.InstagramAccountUpdateWithoutAutomationsInput>, Prisma.InstagramAccountUncheckedUpdateWithoutAutomationsInput>
 }
@@ -595,10 +602,12 @@ export type InstagramAccountCreateNestedOneWithoutWebhookEventsInput = {
   connect?: Prisma.InstagramAccountWhereUniqueInput
 }
 
-export type InstagramAccountUpdateOneRequiredWithoutWebhookEventsNestedInput = {
+export type InstagramAccountUpdateOneWithoutWebhookEventsNestedInput = {
   create?: Prisma.XOR<Prisma.InstagramAccountCreateWithoutWebhookEventsInput, Prisma.InstagramAccountUncheckedCreateWithoutWebhookEventsInput>
   connectOrCreate?: Prisma.InstagramAccountCreateOrConnectWithoutWebhookEventsInput
   upsert?: Prisma.InstagramAccountUpsertWithoutWebhookEventsInput
+  disconnect?: Prisma.InstagramAccountWhereInput | boolean
+  delete?: Prisma.InstagramAccountWhereInput | boolean
   connect?: Prisma.InstagramAccountWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.InstagramAccountUpdateToOneWithWhereWithoutWebhookEventsInput, Prisma.InstagramAccountUpdateWithoutWebhookEventsInput>, Prisma.InstagramAccountUncheckedUpdateWithoutWebhookEventsInput>
 }
@@ -609,10 +618,12 @@ export type InstagramAccountCreateNestedOneWithoutMessagingEventsInput = {
   connect?: Prisma.InstagramAccountWhereUniqueInput
 }
 
-export type InstagramAccountUpdateOneRequiredWithoutMessagingEventsNestedInput = {
+export type InstagramAccountUpdateOneWithoutMessagingEventsNestedInput = {
   create?: Prisma.XOR<Prisma.InstagramAccountCreateWithoutMessagingEventsInput, Prisma.InstagramAccountUncheckedCreateWithoutMessagingEventsInput>
   connectOrCreate?: Prisma.InstagramAccountCreateOrConnectWithoutMessagingEventsInput
   upsert?: Prisma.InstagramAccountUpsertWithoutMessagingEventsInput
+  disconnect?: Prisma.InstagramAccountWhereInput | boolean
+  delete?: Prisma.InstagramAccountWhereInput | boolean
   connect?: Prisma.InstagramAccountWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.InstagramAccountUpdateToOneWithWhereWithoutMessagingEventsInput, Prisma.InstagramAccountUpdateWithoutMessagingEventsInput>, Prisma.InstagramAccountUncheckedUpdateWithoutMessagingEventsInput>
 }
@@ -623,10 +634,12 @@ export type InstagramAccountCreateNestedOneWithoutFlaggedCommentsInput = {
   connect?: Prisma.InstagramAccountWhereUniqueInput
 }
 
-export type InstagramAccountUpdateOneRequiredWithoutFlaggedCommentsNestedInput = {
+export type InstagramAccountUpdateOneWithoutFlaggedCommentsNestedInput = {
   create?: Prisma.XOR<Prisma.InstagramAccountCreateWithoutFlaggedCommentsInput, Prisma.InstagramAccountUncheckedCreateWithoutFlaggedCommentsInput>
   connectOrCreate?: Prisma.InstagramAccountCreateOrConnectWithoutFlaggedCommentsInput
   upsert?: Prisma.InstagramAccountUpsertWithoutFlaggedCommentsInput
+  disconnect?: Prisma.InstagramAccountWhereInput | boolean
+  delete?: Prisma.InstagramAccountWhereInput | boolean
   connect?: Prisma.InstagramAccountWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.InstagramAccountUpdateToOneWithWhereWithoutFlaggedCommentsInput, Prisma.InstagramAccountUpdateWithoutFlaggedCommentsInput>, Prisma.InstagramAccountUncheckedUpdateWithoutFlaggedCommentsInput>
 }
@@ -651,10 +664,12 @@ export type InstagramAccountCreateNestedOneWithoutFaqHandoffsInput = {
   connect?: Prisma.InstagramAccountWhereUniqueInput
 }
 
-export type InstagramAccountUpdateOneRequiredWithoutFaqHandoffsNestedInput = {
+export type InstagramAccountUpdateOneWithoutFaqHandoffsNestedInput = {
   create?: Prisma.XOR<Prisma.InstagramAccountCreateWithoutFaqHandoffsInput, Prisma.InstagramAccountUncheckedCreateWithoutFaqHandoffsInput>
   connectOrCreate?: Prisma.InstagramAccountCreateOrConnectWithoutFaqHandoffsInput
   upsert?: Prisma.InstagramAccountUpsertWithoutFaqHandoffsInput
+  disconnect?: Prisma.InstagramAccountWhereInput | boolean
+  delete?: Prisma.InstagramAccountWhereInput | boolean
   connect?: Prisma.InstagramAccountWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.InstagramAccountUpdateToOneWithWhereWithoutFaqHandoffsInput, Prisma.InstagramAccountUpdateWithoutFaqHandoffsInput>, Prisma.InstagramAccountUncheckedUpdateWithoutFaqHandoffsInput>
 }
@@ -665,10 +680,12 @@ export type InstagramAccountCreateNestedOneWithoutWatchSubscriptionsInput = {
   connect?: Prisma.InstagramAccountWhereUniqueInput
 }
 
-export type InstagramAccountUpdateOneRequiredWithoutWatchSubscriptionsNestedInput = {
+export type InstagramAccountUpdateOneWithoutWatchSubscriptionsNestedInput = {
   create?: Prisma.XOR<Prisma.InstagramAccountCreateWithoutWatchSubscriptionsInput, Prisma.InstagramAccountUncheckedCreateWithoutWatchSubscriptionsInput>
   connectOrCreate?: Prisma.InstagramAccountCreateOrConnectWithoutWatchSubscriptionsInput
   upsert?: Prisma.InstagramAccountUpsertWithoutWatchSubscriptionsInput
+  disconnect?: Prisma.InstagramAccountWhereInput | boolean
+  delete?: Prisma.InstagramAccountWhereInput | boolean
   connect?: Prisma.InstagramAccountWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.InstagramAccountUpdateToOneWithWhereWithoutWatchSubscriptionsInput, Prisma.InstagramAccountUpdateWithoutWatchSubscriptionsInput>, Prisma.InstagramAccountUncheckedUpdateWithoutWatchSubscriptionsInput>
 }

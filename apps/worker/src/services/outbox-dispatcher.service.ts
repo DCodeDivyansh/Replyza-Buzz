@@ -352,7 +352,7 @@ export async function recoverOrphanedRecords(
 
   for (const action of staleActions) {
     const exec = action.execution;
-    if (action.actionType === "PUBLIC_REPLY") {
+    if (action.actionType === "PUBLIC_REPLY" && exec.automation.instagramAccount) {
       try {
         const token = decryptToken(
           exec.automation.instagramAccount.encryptedAccessToken,

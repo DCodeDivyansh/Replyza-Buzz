@@ -235,6 +235,7 @@ export type UserWhereInput = {
   auditLogs?: Prisma.AuditLogListRelationFilter
   apiKeys?: Prisma.ApiKeyListRelationFilter
   outboundWebhooks?: Prisma.OutboundWebhookListRelationFilter
+  facebookPages?: Prisma.FacebookPageListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -261,6 +262,7 @@ export type UserOrderByWithRelationInput = {
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
   apiKeys?: Prisma.ApiKeyOrderByRelationAggregateInput
   outboundWebhooks?: Prisma.OutboundWebhookOrderByRelationAggregateInput
+  facebookPages?: Prisma.FacebookPageOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -290,6 +292,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   auditLogs?: Prisma.AuditLogListRelationFilter
   apiKeys?: Prisma.ApiKeyListRelationFilter
   outboundWebhooks?: Prisma.OutboundWebhookListRelationFilter
+  facebookPages?: Prisma.FacebookPageListRelationFilter
 }, "id" | "email" | "shopSlug">
 
 export type UserOrderByWithAggregationInput = {
@@ -348,6 +351,7 @@ export type UserCreateInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -374,6 +378,7 @@ export type UserUncheckedCreateInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -400,6 +405,7 @@ export type UserUpdateInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -426,6 +432,7 @@ export type UserUncheckedUpdateInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -572,6 +579,20 @@ export type UserUpdateOneRequiredWithoutRefreshTokensNestedInput = {
   upsert?: Prisma.UserUpsertWithoutRefreshTokensInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRefreshTokensInput, Prisma.UserUpdateWithoutRefreshTokensInput>, Prisma.UserUncheckedUpdateWithoutRefreshTokensInput>
+}
+
+export type UserCreateNestedOneWithoutFacebookPagesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFacebookPagesInput, Prisma.UserUncheckedCreateWithoutFacebookPagesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFacebookPagesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutFacebookPagesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFacebookPagesInput, Prisma.UserUncheckedCreateWithoutFacebookPagesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFacebookPagesInput
+  upsert?: Prisma.UserUpsertWithoutFacebookPagesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFacebookPagesInput, Prisma.UserUpdateWithoutFacebookPagesInput>, Prisma.UserUncheckedUpdateWithoutFacebookPagesInput>
 }
 
 export type UserCreateNestedOneWithoutAutomationTemplatesInput = {
@@ -739,6 +760,7 @@ export type UserCreateWithoutAffiliateIntegrationsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAffiliateIntegrationsInput = {
@@ -764,6 +786,7 @@ export type UserUncheckedCreateWithoutAffiliateIntegrationsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAffiliateIntegrationsInput = {
@@ -805,6 +828,7 @@ export type UserUpdateWithoutAffiliateIntegrationsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAffiliateIntegrationsInput = {
@@ -830,6 +854,7 @@ export type UserUncheckedUpdateWithoutAffiliateIntegrationsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutInstagramAccountsInput = {
@@ -855,6 +880,7 @@ export type UserCreateWithoutInstagramAccountsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutInstagramAccountsInput = {
@@ -880,6 +906,7 @@ export type UserUncheckedCreateWithoutInstagramAccountsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutInstagramAccountsInput = {
@@ -921,6 +948,7 @@ export type UserUpdateWithoutInstagramAccountsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInstagramAccountsInput = {
@@ -946,6 +974,7 @@ export type UserUncheckedUpdateWithoutInstagramAccountsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRefreshTokensInput = {
@@ -971,6 +1000,7 @@ export type UserCreateWithoutRefreshTokensInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRefreshTokensInput = {
@@ -996,6 +1026,7 @@ export type UserUncheckedCreateWithoutRefreshTokensInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRefreshTokensInput = {
@@ -1037,6 +1068,7 @@ export type UserUpdateWithoutRefreshTokensInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRefreshTokensInput = {
@@ -1051,6 +1083,127 @@ export type UserUncheckedUpdateWithoutRefreshTokensInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
+  automationTemplates?: Prisma.AutomationTemplateUncheckedUpdateManyWithoutUserNestedInput
+  affiliateProducts?: Prisma.AffiliateProductUncheckedUpdateManyWithoutUserNestedInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedUpdateManyWithoutUserNestedInput
+  ownerAlerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUncheckedUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutFacebookPagesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  shopSlug?: string | null
+  shopTitle?: string | null
+  shopBio?: string | null
+  shopEnabled?: boolean
+  shopHideOutOfStock?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccounts?: Prisma.InstagramAccountCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  automationTemplates?: Prisma.AutomationTemplateCreateNestedManyWithoutUserInput
+  affiliateProducts?: Prisma.AffiliateProductCreateNestedManyWithoutUserInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationCreateNestedManyWithoutUserInput
+  ownerAlerts?: Prisma.OwnerAlertCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
+}
+
+export type UserUncheckedCreateWithoutFacebookPagesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  shopSlug?: string | null
+  shopTitle?: string | null
+  shopBio?: string | null
+  shopEnabled?: boolean
+  shopHideOutOfStock?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccounts?: Prisma.InstagramAccountUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  automationTemplates?: Prisma.AutomationTemplateUncheckedCreateNestedManyWithoutUserInput
+  affiliateProducts?: Prisma.AffiliateProductUncheckedCreateNestedManyWithoutUserInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedCreateNestedManyWithoutUserInput
+  ownerAlerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteUncheckedCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+}
+
+export type UserCreateOrConnectWithoutFacebookPagesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutFacebookPagesInput, Prisma.UserUncheckedCreateWithoutFacebookPagesInput>
+}
+
+export type UserUpsertWithoutFacebookPagesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutFacebookPagesInput, Prisma.UserUncheckedUpdateWithoutFacebookPagesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutFacebookPagesInput, Prisma.UserUncheckedCreateWithoutFacebookPagesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutFacebookPagesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutFacebookPagesInput, Prisma.UserUncheckedUpdateWithoutFacebookPagesInput>
+}
+
+export type UserUpdateWithoutFacebookPagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  shopSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccounts?: Prisma.InstagramAccountUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  automationTemplates?: Prisma.AutomationTemplateUpdateManyWithoutUserNestedInput
+  affiliateProducts?: Prisma.AffiliateProductUpdateManyWithoutUserNestedInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUpdateManyWithoutUserNestedInput
+  ownerAlerts?: Prisma.OwnerAlertUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutFacebookPagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  shopSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   automationTemplates?: Prisma.AutomationTemplateUncheckedUpdateManyWithoutUserNestedInput
   affiliateProducts?: Prisma.AffiliateProductUncheckedUpdateManyWithoutUserNestedInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedUpdateManyWithoutUserNestedInput
@@ -1087,6 +1240,7 @@ export type UserCreateWithoutAutomationTemplatesInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAutomationTemplatesInput = {
@@ -1112,6 +1266,7 @@ export type UserUncheckedCreateWithoutAutomationTemplatesInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAutomationTemplatesInput = {
@@ -1153,6 +1308,7 @@ export type UserUpdateWithoutAutomationTemplatesInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAutomationTemplatesInput = {
@@ -1178,6 +1334,7 @@ export type UserUncheckedUpdateWithoutAutomationTemplatesInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAffiliateProductsInput = {
@@ -1203,6 +1360,7 @@ export type UserCreateWithoutAffiliateProductsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAffiliateProductsInput = {
@@ -1228,6 +1386,7 @@ export type UserUncheckedCreateWithoutAffiliateProductsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAffiliateProductsInput = {
@@ -1269,6 +1428,7 @@ export type UserUpdateWithoutAffiliateProductsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAffiliateProductsInput = {
@@ -1294,6 +1454,7 @@ export type UserUncheckedUpdateWithoutAffiliateProductsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutOwnerAlertsInput = {
@@ -1319,6 +1480,7 @@ export type UserCreateWithoutOwnerAlertsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutOwnerAlertsInput = {
@@ -1344,6 +1506,7 @@ export type UserUncheckedCreateWithoutOwnerAlertsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutOwnerAlertsInput = {
@@ -1385,6 +1548,7 @@ export type UserUpdateWithoutOwnerAlertsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOwnerAlertsInput = {
@@ -1410,6 +1574,7 @@ export type UserUncheckedUpdateWithoutOwnerAlertsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCommissionEntriesInput = {
@@ -1435,6 +1600,7 @@ export type UserCreateWithoutCommissionEntriesInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCommissionEntriesInput = {
@@ -1460,6 +1626,7 @@ export type UserUncheckedCreateWithoutCommissionEntriesInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCommissionEntriesInput = {
@@ -1501,6 +1668,7 @@ export type UserUpdateWithoutCommissionEntriesInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommissionEntriesInput = {
@@ -1526,6 +1694,7 @@ export type UserUncheckedUpdateWithoutCommissionEntriesInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutOwnedTeamMembersInput = {
@@ -1551,6 +1720,7 @@ export type UserCreateWithoutOwnedTeamMembersInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutOwnedTeamMembersInput = {
@@ -1576,6 +1746,7 @@ export type UserUncheckedCreateWithoutOwnedTeamMembersInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutOwnedTeamMembersInput = {
@@ -1606,6 +1777,7 @@ export type UserCreateWithoutTeamMembershipsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTeamMembershipsInput = {
@@ -1631,6 +1803,7 @@ export type UserUncheckedCreateWithoutTeamMembershipsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTeamMembershipsInput = {
@@ -1672,6 +1845,7 @@ export type UserUpdateWithoutOwnedTeamMembersInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOwnedTeamMembersInput = {
@@ -1697,6 +1871,7 @@ export type UserUncheckedUpdateWithoutOwnedTeamMembersInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutTeamMembershipsInput = {
@@ -1733,6 +1908,7 @@ export type UserUpdateWithoutTeamMembershipsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeamMembershipsInput = {
@@ -1758,6 +1934,7 @@ export type UserUncheckedUpdateWithoutTeamMembershipsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTeamInvitesInput = {
@@ -1783,6 +1960,7 @@ export type UserCreateWithoutTeamInvitesInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTeamInvitesInput = {
@@ -1808,6 +1986,7 @@ export type UserUncheckedCreateWithoutTeamInvitesInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTeamInvitesInput = {
@@ -1849,6 +2028,7 @@ export type UserUpdateWithoutTeamInvitesInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeamInvitesInput = {
@@ -1874,6 +2054,7 @@ export type UserUncheckedUpdateWithoutTeamInvitesInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -1899,6 +2080,7 @@ export type UserCreateWithoutAuditLogsInput = {
   teamInvites?: Prisma.TeamInviteCreateNestedManyWithoutOwnerInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -1924,6 +2106,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   teamInvites?: Prisma.TeamInviteUncheckedCreateNestedManyWithoutOwnerInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -1965,6 +2148,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   teamInvites?: Prisma.TeamInviteUpdateManyWithoutOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -1990,6 +2174,7 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   teamInvites?: Prisma.TeamInviteUncheckedUpdateManyWithoutOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutApiKeysInput = {
@@ -2015,6 +2200,7 @@ export type UserCreateWithoutApiKeysInput = {
   teamInvites?: Prisma.TeamInviteCreateNestedManyWithoutOwnerInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutApiKeysInput = {
@@ -2040,6 +2226,7 @@ export type UserUncheckedCreateWithoutApiKeysInput = {
   teamInvites?: Prisma.TeamInviteUncheckedCreateNestedManyWithoutOwnerInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutApiKeysInput = {
@@ -2081,6 +2268,7 @@ export type UserUpdateWithoutApiKeysInput = {
   teamInvites?: Prisma.TeamInviteUpdateManyWithoutOwnerNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApiKeysInput = {
@@ -2106,6 +2294,7 @@ export type UserUncheckedUpdateWithoutApiKeysInput = {
   teamInvites?: Prisma.TeamInviteUncheckedUpdateManyWithoutOwnerNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutOutboundWebhooksInput = {
@@ -2131,6 +2320,7 @@ export type UserCreateWithoutOutboundWebhooksInput = {
   teamInvites?: Prisma.TeamInviteCreateNestedManyWithoutOwnerInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutOutboundWebhooksInput = {
@@ -2156,6 +2346,7 @@ export type UserUncheckedCreateWithoutOutboundWebhooksInput = {
   teamInvites?: Prisma.TeamInviteUncheckedCreateNestedManyWithoutOwnerInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  facebookPages?: Prisma.FacebookPageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutOutboundWebhooksInput = {
@@ -2197,6 +2388,7 @@ export type UserUpdateWithoutOutboundWebhooksInput = {
   teamInvites?: Prisma.TeamInviteUpdateManyWithoutOwnerNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOutboundWebhooksInput = {
@@ -2222,6 +2414,7 @@ export type UserUncheckedUpdateWithoutOutboundWebhooksInput = {
   teamInvites?: Prisma.TeamInviteUncheckedUpdateManyWithoutOwnerNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  facebookPages?: Prisma.FacebookPageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -2243,6 +2436,7 @@ export type UserCountOutputType = {
   auditLogs: number
   apiKeys: number
   outboundWebhooks: number
+  facebookPages: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2259,6 +2453,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
   apiKeys?: boolean | UserCountOutputTypeCountApiKeysArgs
   outboundWebhooks?: boolean | UserCountOutputTypeCountOutboundWebhooksArgs
+  facebookPages?: boolean | UserCountOutputTypeCountFacebookPagesArgs
 }
 
 /**
@@ -2362,6 +2557,13 @@ export type UserCountOutputTypeCountOutboundWebhooksArgs<ExtArgs extends runtime
   where?: Prisma.OutboundWebhookWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountFacebookPagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FacebookPageWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2387,6 +2589,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   apiKeys?: boolean | Prisma.User$apiKeysArgs<ExtArgs>
   outboundWebhooks?: boolean | Prisma.User$outboundWebhooksArgs<ExtArgs>
+  facebookPages?: boolean | Prisma.User$facebookPagesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -2444,6 +2647,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   apiKeys?: boolean | Prisma.User$apiKeysArgs<ExtArgs>
   outboundWebhooks?: boolean | Prisma.User$outboundWebhooksArgs<ExtArgs>
+  facebookPages?: boolean | Prisma.User$facebookPagesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2465,6 +2669,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
     apiKeys: Prisma.$ApiKeyPayload<ExtArgs>[]
     outboundWebhooks: Prisma.$OutboundWebhookPayload<ExtArgs>[]
+    facebookPages: Prisma.$FacebookPagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2884,6 +3089,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   apiKeys<T extends Prisma.User$apiKeysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$apiKeysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApiKeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   outboundWebhooks<T extends Prisma.User$outboundWebhooksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$outboundWebhooksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OutboundWebhookPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  facebookPages<T extends Prisma.User$facebookPagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$facebookPagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FacebookPagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3625,6 +3831,30 @@ export type User$outboundWebhooksArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.OutboundWebhookScalarFieldEnum | Prisma.OutboundWebhookScalarFieldEnum[]
+}
+
+/**
+ * User.facebookPages
+ */
+export type User$facebookPagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FacebookPage
+   */
+  select?: Prisma.FacebookPageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FacebookPage
+   */
+  omit?: Prisma.FacebookPageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FacebookPageInclude<ExtArgs> | null
+  where?: Prisma.FacebookPageWhereInput
+  orderBy?: Prisma.FacebookPageOrderByWithRelationInput | Prisma.FacebookPageOrderByWithRelationInput[]
+  cursor?: Prisma.FacebookPageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FacebookPageScalarFieldEnum | Prisma.FacebookPageScalarFieldEnum[]
 }
 
 /**

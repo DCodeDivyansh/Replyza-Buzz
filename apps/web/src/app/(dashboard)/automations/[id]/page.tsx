@@ -9,6 +9,7 @@ import {
   Automation,
   ExecutionListResponse,
   ExecutionRecord,
+  FacebookPageInfo,
 } from "@/types/automation";
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -50,6 +51,10 @@ export default function AutomationDetailsPage({
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
+  const [showCloneFbModal, setShowCloneFbModal] = useState(false);
+  const [fbPages, setFbPages] = useState<FacebookPageInfo[]>([]);
+  const [selectedFbPageId, setSelectedFbPageId] = useState("");
+  const [isCloningFb, setIsCloningFb] = useState(false);
   const [abResults, setAbResults] = useState<AbResultsResponse | null>(null);
 
   useEffect(() => {
@@ -169,6 +174,41 @@ export default function AutomationDetailsPage({
     }
   };
 
+  const handleOpenCloneFb = async () => {
+    setShowCloneFbModal(true);
+    try {
+      const res = await apiRequest<FacebookPageInfo[]>("/facebook/pages");
+      if (res.data) {
+        setFbPages(res.data);
+        setSelectedFbPageId((prev) => prev || res.data?.[0]?.id || "");
+      }
+    } catch {
+      setFbPages([]);
+    }
+  };
+
+  const handleCloneToFacebook = async () => {
+    if (!selectedFbPageId) return;
+    setIsCloningFb(true);
+    try {
+      const res = await apiRequest<Automation>(
+        `/automations/${id}/duplicate-to-facebook`,
+        {
+          method: "POST",
+          body: JSON.stringify({ facebookPageId: selectedFbPageId }),
+        }
+      );
+      setShowCloneFbModal(false);
+      if (res.data?.id) {
+        router.push(`/automations/${res.data.id}`);
+      }
+    } catch (err) {
+      alert(err instanceof ApiClientError ? err.message : "Failed to clone to Facebook.");
+    } finally {
+      setIsCloningFb(false);
+    }
+  };
+
   const handleSaveAsTemplate = async () => {
     setIsUpdatingStatus(true);
     try {
@@ -271,6 +311,18 @@ export default function AutomationDetailsPage({
             <BookmarkPlus className="h-3.5 w-3.5" />
             <span>Save as Template</span>
           </Button>
+
+          {automation.platform !== "FACEBOOK" && (
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => void handleOpenCloneFb()}
+              className="gap-1.5"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              <span>Clone to Facebook</span>
+            </Button>
+          )}
 
           <Button
             variant="ghost"
@@ -688,6 +740,53 @@ export default function AutomationDetailsPage({
               onClick={handleDelete}
             >
               Confirm Delete
+            </Button>
+          </div>
+        </div>
+      </Modal>
+
+      {/* Clone to Facebook Modal */}
+      <Modal
+        isOpen={showCloneFbModal}
+        onClose={() => setShowCloneFbModal(false)}
+        title="Clone Automation to Facebook"
+      >
+        <div className="space-y-4">
+          <p className="text-xs text-zinc-600">
+            Select a connected Facebook Page to create a draft Facebook automation with the same triggers, products, and DM copy.
+          </p>
+          {fbPages.length === 0 ? (
+            <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-3">
+              No Facebook Pages connected yet. Connect a Page under Channels first.
+            </p>
+          ) : (
+            <select
+              value={selectedFbPageId}
+              onChange={(e) => setSelectedFbPageId(e.target.value)}
+              className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs font-medium text-zinc-900"
+            >
+              {fbPages.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.pageName}
+                </option>
+              ))}
+            </select>
+          )}
+          <div className="flex justify-end gap-2 pt-2">
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => setShowCloneFbModal(false)}
+            >
+              Cancel
+            </Button>
+            <Button
+              size="sm"
+              isLoading={isCloningFb}
+              disabled={!selectedFbPageId}
+              onClick={() => void handleCloneToFacebook()}
+            >
+              Clone Draft
             </Button>
           </div>
         </div>

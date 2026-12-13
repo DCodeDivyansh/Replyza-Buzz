@@ -401,6 +401,7 @@ export const ModelName = {
   AffiliateIntegration: 'AffiliateIntegration',
   InstagramAccount: 'InstagramAccount',
   RefreshToken: 'RefreshToken',
+  FacebookPage: 'FacebookPage',
   Automation: 'Automation',
   WebhookEvent: 'WebhookEvent',
   AutomationExecution: 'AutomationExecution',
@@ -439,7 +440,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "affiliateIntegration" | "instagramAccount" | "refreshToken" | "automation" | "webhookEvent" | "automationExecution" | "deliveryAction" | "outboxEvent" | "messagingWebhookEvent" | "automationTemplate" | "affiliateProduct" | "ownerAlert" | "automationProduct" | "flaggedComment" | "trackedLink" | "linkClick" | "pendingFollowUnlock" | "faqHandoff" | "commissionEntry" | "productWatchSubscription" | "teamMember" | "teamInvite" | "auditLog" | "apiKey" | "outboundWebhook" | "webhookDelivery"
+    modelProps: "user" | "affiliateIntegration" | "instagramAccount" | "refreshToken" | "facebookPage" | "automation" | "webhookEvent" | "automationExecution" | "deliveryAction" | "outboxEvent" | "messagingWebhookEvent" | "automationTemplate" | "affiliateProduct" | "ownerAlert" | "automationProduct" | "flaggedComment" | "trackedLink" | "linkClick" | "pendingFollowUnlock" | "faqHandoff" | "commissionEntry" | "productWatchSubscription" | "teamMember" | "teamInvite" | "auditLog" | "apiKey" | "outboundWebhook" | "webhookDelivery"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -736,6 +737,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.RefreshTokenCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.RefreshTokenCountAggregateOutputType> | number
+        }
+      }
+    }
+    FacebookPage: {
+      payload: Prisma.$FacebookPagePayload<ExtArgs>
+      fields: Prisma.FacebookPageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FacebookPageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacebookPagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FacebookPageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacebookPagePayload>
+        }
+        findFirst: {
+          args: Prisma.FacebookPageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacebookPagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FacebookPageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacebookPagePayload>
+        }
+        findMany: {
+          args: Prisma.FacebookPageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacebookPagePayload>[]
+        }
+        create: {
+          args: Prisma.FacebookPageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacebookPagePayload>
+        }
+        createMany: {
+          args: Prisma.FacebookPageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FacebookPageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacebookPagePayload>[]
+        }
+        delete: {
+          args: Prisma.FacebookPageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacebookPagePayload>
+        }
+        update: {
+          args: Prisma.FacebookPageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacebookPagePayload>
+        }
+        deleteMany: {
+          args: Prisma.FacebookPageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FacebookPageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FacebookPageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacebookPagePayload>[]
+        }
+        upsert: {
+          args: Prisma.FacebookPageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacebookPagePayload>
+        }
+        aggregate: {
+          args: Prisma.FacebookPageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFacebookPage>
+        }
+        groupBy: {
+          args: Prisma.FacebookPageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FacebookPageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FacebookPageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FacebookPageCountAggregateOutputType> | number
         }
       }
     }
@@ -2541,9 +2616,29 @@ export const RefreshTokenScalarFieldEnum = {
 export type RefreshTokenScalarFieldEnum = (typeof RefreshTokenScalarFieldEnum)[keyof typeof RefreshTokenScalarFieldEnum]
 
 
+export const FacebookPageScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  pageId: 'pageId',
+  pageName: 'pageName',
+  pictureUrl: 'pictureUrl',
+  encryptedPageAccessToken: 'encryptedPageAccessToken',
+  tokenExpiresAt: 'tokenExpiresAt',
+  webhookSubscribed: 'webhookSubscribed',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FacebookPageScalarFieldEnum = (typeof FacebookPageScalarFieldEnum)[keyof typeof FacebookPageScalarFieldEnum]
+
+
 export const AutomationScalarFieldEnum = {
   id: 'id',
+  platform: 'platform',
   instagramAccountId: 'instagramAccountId',
+  facebookPageId: 'facebookPageId',
+  facebookMediaType: 'facebookMediaType',
   name: 'name',
   targetMode: 'targetMode',
   mediaId: 'mediaId',
@@ -2609,7 +2704,9 @@ export type AutomationScalarFieldEnum = (typeof AutomationScalarFieldEnum)[keyof
 
 export const WebhookEventScalarFieldEnum = {
   id: 'id',
+  platform: 'platform',
   instagramAccountId: 'instagramAccountId',
+  facebookPageId: 'facebookPageId',
   commentId: 'commentId',
   mediaId: 'mediaId',
   commenterInstagramId: 'commenterInstagramId',
@@ -2658,6 +2755,8 @@ export const AutomationExecutionScalarFieldEnum = {
   dmReadAt: 'dmReadAt',
   unclickedFollowupSentAt: 'unclickedFollowupSentAt',
   triggerSurface: 'triggerSurface',
+  platform: 'platform',
+  facebookPageId: 'facebookPageId',
   abVariant: 'abVariant',
   detectedLanguage: 'detectedLanguage'
 } as const
@@ -2701,7 +2800,9 @@ export type OutboxEventScalarFieldEnum = (typeof OutboxEventScalarFieldEnum)[key
 
 export const MessagingWebhookEventScalarFieldEnum = {
   id: 'id',
+  platform: 'platform',
   instagramAccountId: 'instagramAccountId',
+  facebookPageId: 'facebookPageId',
   providerEventId: 'providerEventId',
   senderId: 'senderId',
   recipientId: 'recipientId',
@@ -2821,8 +2922,10 @@ export type AutomationProductScalarFieldEnum = (typeof AutomationProductScalarFi
 
 export const FlaggedCommentScalarFieldEnum = {
   id: 'id',
+  platform: 'platform',
   automationId: 'automationId',
   instagramAccountId: 'instagramAccountId',
+  facebookPageId: 'facebookPageId',
   commentId: 'commentId',
   commenterInstagramId: 'commenterInstagramId',
   commenterHandle: 'commenterHandle',
@@ -2883,9 +2986,11 @@ export type PendingFollowUnlockScalarFieldEnum = (typeof PendingFollowUnlockScal
 
 export const FaqHandoffScalarFieldEnum = {
   id: 'id',
+  platform: 'platform',
   automationId: 'automationId',
   productId: 'productId',
   instagramAccountId: 'instagramAccountId',
+  facebookPageId: 'facebookPageId',
   senderIgId: 'senderIgId',
   senderHandle: 'senderHandle',
   channel: 'channel',
@@ -2917,9 +3022,11 @@ export type CommissionEntryScalarFieldEnum = (typeof CommissionEntryScalarFieldE
 
 export const ProductWatchSubscriptionScalarFieldEnum = {
   id: 'id',
+  platform: 'platform',
   productId: 'productId',
   automationId: 'automationId',
   instagramAccountId: 'instagramAccountId',
+  facebookPageId: 'facebookPageId',
   recipientIgId: 'recipientIgId',
   watchType: 'watchType',
   subscribedPrice: 'subscribedPrice',
@@ -3133,6 +3240,20 @@ export type EnumInstagramAccountStatusFieldRefInput<$PrismaModel> = FieldRefInpu
  * Reference to a field of type 'InstagramAccountStatus[]'
  */
 export type ListEnumInstagramAccountStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InstagramAccountStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'SocialPlatform'
+ */
+export type EnumSocialPlatformFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SocialPlatform'>
+    
+
+
+/**
+ * Reference to a field of type 'SocialPlatform[]'
+ */
+export type ListEnumSocialPlatformFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SocialPlatform[]'>
     
 
 
@@ -3822,6 +3943,7 @@ export type GlobalOmitConfig = {
   affiliateIntegration?: Prisma.AffiliateIntegrationOmit
   instagramAccount?: Prisma.InstagramAccountOmit
   refreshToken?: Prisma.RefreshTokenOmit
+  facebookPage?: Prisma.FacebookPageOmit
   automation?: Prisma.AutomationOmit
   webhookEvent?: Prisma.WebhookEventOmit
   automationExecution?: Prisma.AutomationExecutionOmit

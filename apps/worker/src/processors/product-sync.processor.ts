@@ -274,6 +274,7 @@ export async function runProductSyncScan(): Promise<{
         });
 
         for (const sub of subscribers) {
+          if (!sub.instagramAccount) continue;
           try {
             const token = decryptToken(
               sub.instagramAccount.encryptedAccessToken,

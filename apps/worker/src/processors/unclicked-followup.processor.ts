@@ -54,10 +54,13 @@ export async function processUnclickedFollowupJob(
   const similar = await getSimilarProducts(primaryProductId, 3);
   if (similar.length === 0) return "SKIPPED";
 
+  const igAccount = execution.automation.instagramAccount;
+  if (!igAccount) return "SKIPPED";
+
   let accessToken: string;
   try {
     accessToken = decryptToken(
-      execution.automation.instagramAccount.encryptedAccessToken,
+      igAccount.encryptedAccessToken,
       workerEnv.metaTokenEncryptionKey
     );
   } catch {
@@ -82,7 +85,7 @@ export async function processUnclickedFollowupJob(
   await deliverProducts({
     executionId: execution.id,
     automationId: execution.automation.id,
-    instagramUserId: execution.automation.instagramAccount.instagramUserId,
+    instagramUserId: igAccount.instagramUserId,
     accessToken,
     isPrivateReply: false,
     recipientIgsid: execution.commenterIgsid,

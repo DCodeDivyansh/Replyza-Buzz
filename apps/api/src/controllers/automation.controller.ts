@@ -21,6 +21,7 @@ import {
   resolveFaqHandoff,
   getAbResults,
   applyAbWinner,
+  duplicateAutomationToFacebook,
 } from "../services/automation.service";
 import { saveAutomationAsTemplate } from "../services/template.service";
 
@@ -681,6 +682,51 @@ export const applyAbWinnerController: RequestHandler = async (req, res, next) =>
     }
     const updated = await applyAbWinner(req.user!.id, req.params.id as string, winner);
     res.status(200).json({ success: true, data: updated });
+  } catch (error) {
+    if (error instanceof AutomationError) {
+      res.status(error.statusCode).json({ success: false, message: error.message });
+      return;
+    }
+    next(error);
+  }
+};
+
+export const duplicateToFacebookController: RequestHandler = async (
+  req,
+  res,
+  next
+) => {
+  try {
+    if (!isValidUuid(req.params.id)) {
+      res.status(400).json({ success: false, message: "Invalid automation ID format" });
+      return;
+    }
+
+    const facebookPageId = req.body?.facebookPageId;
+    if (!isValidUuid(facebookPageId)) {
+      res.status(400).json({ success: false, message: "Valid facebookPageId is required" });
+      return;
+    }
+
+    const created = await duplicateAutomationToFacebook(
+      req.user!.id,
+      req.params.id as string,
+      {
+        facebookPageId,
+        mediaId: typeof req.body?.mediaId === "string" ? req.body.mediaId : null,
+        mediaPermalink:
+          typeof req.body?.mediaPermalink === "string"
+            ? req.body.mediaPermalink
+            : null,
+        facebookMediaType:
+          req.body?.facebookMediaType === "POST" || req.body?.facebookMediaType === "REEL"
+            ? req.body.facebookMediaType
+            : null,
+        name: typeof req.body?.name === "string" ? req.body.name : undefined,
+      }
+    );
+
+    res.status(201).json({ success: true, data: created });
   } catch (error) {
     if (error instanceof AutomationError) {
       res.status(error.statusCode).json({ success: false, message: error.message });

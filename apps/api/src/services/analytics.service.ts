@@ -34,6 +34,9 @@ export async function recordTrackedClick(
           instagramAccount: {
             select: { userId: true },
           },
+          facebookPage: {
+            select: { userId: true },
+          },
         },
       },
     },
@@ -53,15 +56,19 @@ export async function recordTrackedClick(
         referer: referer ? referer.slice(0, 500) : null,
       },
     })
-    .then(() =>
-      dispatchOutboundWebhookEvent(link.automation.instagramAccount.userId, "link.clicked", {
+    .then(() => {
+      const ownerId =
+        link.automation.instagramAccount?.userId ??
+        link.automation.facebookPage?.userId;
+      if (!ownerId) return;
+      return dispatchOutboundWebhookEvent(ownerId, "link.clicked", {
         shortCode,
         productId: link.productId,
         automationId: link.automationId,
         abVariant: link.abVariant,
         destinationUrl: link.destinationUrl,
-      })
-    )
+      });
+    })
     .catch(() => {});
 
   return link.destinationUrl;
@@ -70,14 +77,21 @@ export async function recordTrackedClick(
 export async function getAnalyticsOverview(userId: string, rangeRaw?: string) {
   const { range, since } = parseAnalyticsRange(rangeRaw);
 
-  const accountIds = (
-    await prisma.instagramAccount.findMany({
+  const [igAccounts, fbPages] = await Promise.all([
+    prisma.instagramAccount.findMany({
       where: { userId },
       select: { id: true },
-    })
-  ).map((a) => a.id);
+    }),
+    prisma.facebookPage.findMany({
+      where: { userId },
+      select: { id: true },
+    }),
+  ]);
 
-  if (accountIds.length === 0) {
+  const accountIds = igAccounts.map((a) => a.id);
+  const facebookPageIds = fbPages.map((p) => p.id);
+
+  if (accountIds.length === 0 && facebookPageIds.length === 0) {
     return {
       range,
       commentsReceived: 0,
@@ -88,8 +102,15 @@ export async function getAnalyticsOverview(userId: string, rangeRaw?: string) {
       ctrPct: 0,
       pendingFollowUnlocks: 0,
       autoUnlockedFollows: 0,
+      surfaceBreakdown: [],
+      platformBreakdown: [],
     };
   }
+
+  const channelOr = [
+    ...(accountIds.length > 0 ? [{ instagramAccountId: { in: accountIds } }] : []),
+    ...(facebookPageIds.length > 0 ? [{ facebookPageId: { in: facebookPageIds } }] : []),
+  ];
 
   const [
     commentsReceived,
@@ -100,17 +121,18 @@ export async function getAnalyticsOverview(userId: string, rangeRaw?: string) {
     pendingFollowUnlocks,
     autoUnlockedFollows,
     surfaceGroups,
+    platformGroups,
   ] =
     await Promise.all([
       prisma.webhookEvent.count({
         where: {
-          instagramAccountId: { in: accountIds },
+          OR: channelOr,
           receivedAt: { gte: since },
         },
       }),
       prisma.automationExecution.count({
         where: {
-          automation: { instagramAccountId: { in: accountIds } },
+          automation: { OR: channelOr },
           createdAt: { gte: since },
           OR: [
             { dmSentAt: { not: null } },
@@ -120,14 +142,14 @@ export async function getAnalyticsOverview(userId: string, rangeRaw?: string) {
       }),
       prisma.automationExecution.count({
         where: {
-          automation: { instagramAccountId: { in: accountIds } },
+          automation: { OR: channelOr },
           createdAt: { gte: since },
           dmDeliveredAt: { not: null },
         },
       }),
       prisma.automationExecution.count({
         where: {
-          automation: { instagramAccountId: { in: accountIds } },
+          automation: { OR: channelOr },
           createdAt: { gte: since },
           dmReadAt: { not: null },
         },
@@ -135,28 +157,40 @@ export async function getAnalyticsOverview(userId: string, rangeRaw?: string) {
       prisma.linkClick.count({
         where: {
           trackedLink: {
-            automation: { instagramAccountId: { in: accountIds } },
+            automation: { OR: channelOr },
           },
           clickedAt: { gte: since },
         },
       }),
-      prisma.pendingFollowUnlock.count({
-        where: {
-          instagramAccountId: { in: accountIds },
-          status: "PENDING",
-        },
-      }),
-      prisma.pendingFollowUnlock.count({
-        where: {
-          instagramAccountId: { in: accountIds },
-          status: "UNLOCKED",
-          unlockedAt: { gte: since },
-        },
-      }),
+      accountIds.length > 0
+        ? prisma.pendingFollowUnlock.count({
+            where: {
+              instagramAccountId: { in: accountIds },
+              status: "PENDING",
+            },
+          })
+        : Promise.resolve(0),
+      accountIds.length > 0
+        ? prisma.pendingFollowUnlock.count({
+            where: {
+              instagramAccountId: { in: accountIds },
+              status: "UNLOCKED",
+              unlockedAt: { gte: since },
+            },
+          })
+        : Promise.resolve(0),
       prisma.automationExecution.groupBy({
         by: ["triggerSurface"],
         where: {
-          automation: { instagramAccountId: { in: accountIds } },
+          automation: { OR: channelOr },
+          createdAt: { gte: since },
+        },
+        _count: { _all: true },
+      }),
+      prisma.automationExecution.groupBy({
+        by: ["platform"],
+        where: {
+          automation: { OR: channelOr },
           createdAt: { gte: since },
         },
         _count: { _all: true },
@@ -180,6 +214,10 @@ export async function getAnalyticsOverview(userId: string, rangeRaw?: string) {
       surface: g.triggerSurface,
       count: g._count._all,
     })),
+    platformBreakdown: platformGroups.map((g) => ({
+      platform: g.platform,
+      count: g._count._all,
+    })),
   };
 }
 
@@ -187,7 +225,9 @@ export async function getAnalyticsRankings(userId: string, rangeRaw?: string) {
   const { range, since } = parseAnalyticsRange(rangeRaw);
 
   const automations = await prisma.automation.findMany({
-    where: { instagramAccount: { userId } },
+    where: {
+      OR: [{ instagramAccount: { userId } }, { facebookPage: { userId } }],
+    },
     select: {
       id: true,
       name: true,

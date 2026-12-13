@@ -36,9 +36,11 @@ export type ProductWatchSubscriptionSumAggregateOutputType = {
 
 export type ProductWatchSubscriptionMinAggregateOutputType = {
   id: string | null
+  platform: $Enums.SocialPlatform | null
   productId: string | null
   automationId: string | null
   instagramAccountId: string | null
+  facebookPageId: string | null
   recipientIgId: string | null
   watchType: $Enums.WatchType | null
   subscribedPrice: number | null
@@ -49,9 +51,11 @@ export type ProductWatchSubscriptionMinAggregateOutputType = {
 
 export type ProductWatchSubscriptionMaxAggregateOutputType = {
   id: string | null
+  platform: $Enums.SocialPlatform | null
   productId: string | null
   automationId: string | null
   instagramAccountId: string | null
+  facebookPageId: string | null
   recipientIgId: string | null
   watchType: $Enums.WatchType | null
   subscribedPrice: number | null
@@ -62,9 +66,11 @@ export type ProductWatchSubscriptionMaxAggregateOutputType = {
 
 export type ProductWatchSubscriptionCountAggregateOutputType = {
   id: number
+  platform: number
   productId: number
   automationId: number
   instagramAccountId: number
+  facebookPageId: number
   recipientIgId: number
   watchType: number
   subscribedPrice: number
@@ -85,9 +91,11 @@ export type ProductWatchSubscriptionSumAggregateInputType = {
 
 export type ProductWatchSubscriptionMinAggregateInputType = {
   id?: true
+  platform?: true
   productId?: true
   automationId?: true
   instagramAccountId?: true
+  facebookPageId?: true
   recipientIgId?: true
   watchType?: true
   subscribedPrice?: true
@@ -98,9 +106,11 @@ export type ProductWatchSubscriptionMinAggregateInputType = {
 
 export type ProductWatchSubscriptionMaxAggregateInputType = {
   id?: true
+  platform?: true
   productId?: true
   automationId?: true
   instagramAccountId?: true
+  facebookPageId?: true
   recipientIgId?: true
   watchType?: true
   subscribedPrice?: true
@@ -111,9 +121,11 @@ export type ProductWatchSubscriptionMaxAggregateInputType = {
 
 export type ProductWatchSubscriptionCountAggregateInputType = {
   id?: true
+  platform?: true
   productId?: true
   automationId?: true
   instagramAccountId?: true
+  facebookPageId?: true
   recipientIgId?: true
   watchType?: true
   subscribedPrice?: true
@@ -211,9 +223,11 @@ export type ProductWatchSubscriptionGroupByArgs<ExtArgs extends runtime.Types.Ex
 
 export type ProductWatchSubscriptionGroupByOutputType = {
   id: string
+  platform: $Enums.SocialPlatform
   productId: string
   automationId: string | null
-  instagramAccountId: string
+  instagramAccountId: string | null
+  facebookPageId: string | null
   recipientIgId: string
   watchType: $Enums.WatchType
   subscribedPrice: number | null
@@ -247,9 +261,11 @@ export type ProductWatchSubscriptionWhereInput = {
   OR?: Prisma.ProductWatchSubscriptionWhereInput[]
   NOT?: Prisma.ProductWatchSubscriptionWhereInput | Prisma.ProductWatchSubscriptionWhereInput[]
   id?: Prisma.UuidFilter<"ProductWatchSubscription"> | string
+  platform?: Prisma.EnumSocialPlatformFilter<"ProductWatchSubscription"> | $Enums.SocialPlatform
   productId?: Prisma.UuidFilter<"ProductWatchSubscription"> | string
   automationId?: Prisma.UuidNullableFilter<"ProductWatchSubscription"> | string | null
-  instagramAccountId?: Prisma.UuidFilter<"ProductWatchSubscription"> | string
+  instagramAccountId?: Prisma.UuidNullableFilter<"ProductWatchSubscription"> | string | null
+  facebookPageId?: Prisma.UuidNullableFilter<"ProductWatchSubscription"> | string | null
   recipientIgId?: Prisma.StringFilter<"ProductWatchSubscription"> | string
   watchType?: Prisma.EnumWatchTypeFilter<"ProductWatchSubscription"> | $Enums.WatchType
   subscribedPrice?: Prisma.FloatNullableFilter<"ProductWatchSubscription"> | number | null
@@ -258,14 +274,17 @@ export type ProductWatchSubscriptionWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"ProductWatchSubscription"> | Date | string
   product?: Prisma.XOR<Prisma.AffiliateProductScalarRelationFilter, Prisma.AffiliateProductWhereInput>
   automation?: Prisma.XOR<Prisma.AutomationNullableScalarRelationFilter, Prisma.AutomationWhereInput> | null
-  instagramAccount?: Prisma.XOR<Prisma.InstagramAccountScalarRelationFilter, Prisma.InstagramAccountWhereInput>
+  instagramAccount?: Prisma.XOR<Prisma.InstagramAccountNullableScalarRelationFilter, Prisma.InstagramAccountWhereInput> | null
+  facebookPage?: Prisma.XOR<Prisma.FacebookPageNullableScalarRelationFilter, Prisma.FacebookPageWhereInput> | null
 }
 
 export type ProductWatchSubscriptionOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   automationId?: Prisma.SortOrderInput | Prisma.SortOrder
-  instagramAccountId?: Prisma.SortOrder
+  instagramAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrderInput | Prisma.SortOrder
   recipientIgId?: Prisma.SortOrder
   watchType?: Prisma.SortOrder
   subscribedPrice?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -275,6 +294,7 @@ export type ProductWatchSubscriptionOrderByWithRelationInput = {
   product?: Prisma.AffiliateProductOrderByWithRelationInput
   automation?: Prisma.AutomationOrderByWithRelationInput
   instagramAccount?: Prisma.InstagramAccountOrderByWithRelationInput
+  facebookPage?: Prisma.FacebookPageOrderByWithRelationInput
 }
 
 export type ProductWatchSubscriptionWhereUniqueInput = Prisma.AtLeast<{
@@ -283,9 +303,11 @@ export type ProductWatchSubscriptionWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.ProductWatchSubscriptionWhereInput | Prisma.ProductWatchSubscriptionWhereInput[]
   OR?: Prisma.ProductWatchSubscriptionWhereInput[]
   NOT?: Prisma.ProductWatchSubscriptionWhereInput | Prisma.ProductWatchSubscriptionWhereInput[]
+  platform?: Prisma.EnumSocialPlatformFilter<"ProductWatchSubscription"> | $Enums.SocialPlatform
   productId?: Prisma.UuidFilter<"ProductWatchSubscription"> | string
   automationId?: Prisma.UuidNullableFilter<"ProductWatchSubscription"> | string | null
-  instagramAccountId?: Prisma.UuidFilter<"ProductWatchSubscription"> | string
+  instagramAccountId?: Prisma.UuidNullableFilter<"ProductWatchSubscription"> | string | null
+  facebookPageId?: Prisma.UuidNullableFilter<"ProductWatchSubscription"> | string | null
   recipientIgId?: Prisma.StringFilter<"ProductWatchSubscription"> | string
   watchType?: Prisma.EnumWatchTypeFilter<"ProductWatchSubscription"> | $Enums.WatchType
   subscribedPrice?: Prisma.FloatNullableFilter<"ProductWatchSubscription"> | number | null
@@ -294,14 +316,17 @@ export type ProductWatchSubscriptionWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"ProductWatchSubscription"> | Date | string
   product?: Prisma.XOR<Prisma.AffiliateProductScalarRelationFilter, Prisma.AffiliateProductWhereInput>
   automation?: Prisma.XOR<Prisma.AutomationNullableScalarRelationFilter, Prisma.AutomationWhereInput> | null
-  instagramAccount?: Prisma.XOR<Prisma.InstagramAccountScalarRelationFilter, Prisma.InstagramAccountWhereInput>
+  instagramAccount?: Prisma.XOR<Prisma.InstagramAccountNullableScalarRelationFilter, Prisma.InstagramAccountWhereInput> | null
+  facebookPage?: Prisma.XOR<Prisma.FacebookPageNullableScalarRelationFilter, Prisma.FacebookPageWhereInput> | null
 }, "id" | "productId_recipientIgId_watchType">
 
 export type ProductWatchSubscriptionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   automationId?: Prisma.SortOrderInput | Prisma.SortOrder
-  instagramAccountId?: Prisma.SortOrder
+  instagramAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrderInput | Prisma.SortOrder
   recipientIgId?: Prisma.SortOrder
   watchType?: Prisma.SortOrder
   subscribedPrice?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -320,9 +345,11 @@ export type ProductWatchSubscriptionScalarWhereWithAggregatesInput = {
   OR?: Prisma.ProductWatchSubscriptionScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ProductWatchSubscriptionScalarWhereWithAggregatesInput | Prisma.ProductWatchSubscriptionScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"ProductWatchSubscription"> | string
+  platform?: Prisma.EnumSocialPlatformWithAggregatesFilter<"ProductWatchSubscription"> | $Enums.SocialPlatform
   productId?: Prisma.UuidWithAggregatesFilter<"ProductWatchSubscription"> | string
   automationId?: Prisma.UuidNullableWithAggregatesFilter<"ProductWatchSubscription"> | string | null
-  instagramAccountId?: Prisma.UuidWithAggregatesFilter<"ProductWatchSubscription"> | string
+  instagramAccountId?: Prisma.UuidNullableWithAggregatesFilter<"ProductWatchSubscription"> | string | null
+  facebookPageId?: Prisma.UuidNullableWithAggregatesFilter<"ProductWatchSubscription"> | string | null
   recipientIgId?: Prisma.StringWithAggregatesFilter<"ProductWatchSubscription"> | string
   watchType?: Prisma.EnumWatchTypeWithAggregatesFilter<"ProductWatchSubscription"> | $Enums.WatchType
   subscribedPrice?: Prisma.FloatNullableWithAggregatesFilter<"ProductWatchSubscription"> | number | null
@@ -333,6 +360,7 @@ export type ProductWatchSubscriptionScalarWhereWithAggregatesInput = {
 
 export type ProductWatchSubscriptionCreateInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   recipientIgId: string
   watchType: $Enums.WatchType
   subscribedPrice?: number | null
@@ -341,14 +369,17 @@ export type ProductWatchSubscriptionCreateInput = {
   createdAt?: Date | string
   product: Prisma.AffiliateProductCreateNestedOneWithoutWatchSubscriptionsInput
   automation?: Prisma.AutomationCreateNestedOneWithoutWatchSubscriptionsInput
-  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutWatchSubscriptionsInput
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutWatchSubscriptionsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutWatchSubscriptionsInput
 }
 
 export type ProductWatchSubscriptionUncheckedCreateInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   productId: string
   automationId?: string | null
-  instagramAccountId: string
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
   recipientIgId: string
   watchType: $Enums.WatchType
   subscribedPrice?: number | null
@@ -359,6 +390,7 @@ export type ProductWatchSubscriptionUncheckedCreateInput = {
 
 export type ProductWatchSubscriptionUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   recipientIgId?: Prisma.StringFieldUpdateOperationsInput | string
   watchType?: Prisma.EnumWatchTypeFieldUpdateOperationsInput | $Enums.WatchType
   subscribedPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
@@ -367,14 +399,17 @@ export type ProductWatchSubscriptionUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   product?: Prisma.AffiliateProductUpdateOneRequiredWithoutWatchSubscriptionsNestedInput
   automation?: Prisma.AutomationUpdateOneWithoutWatchSubscriptionsNestedInput
-  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutWatchSubscriptionsNestedInput
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutWatchSubscriptionsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutWatchSubscriptionsNestedInput
 }
 
 export type ProductWatchSubscriptionUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   productId?: Prisma.StringFieldUpdateOperationsInput | string
   automationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recipientIgId?: Prisma.StringFieldUpdateOperationsInput | string
   watchType?: Prisma.EnumWatchTypeFieldUpdateOperationsInput | $Enums.WatchType
   subscribedPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
@@ -385,9 +420,11 @@ export type ProductWatchSubscriptionUncheckedUpdateInput = {
 
 export type ProductWatchSubscriptionCreateManyInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   productId: string
   automationId?: string | null
-  instagramAccountId: string
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
   recipientIgId: string
   watchType: $Enums.WatchType
   subscribedPrice?: number | null
@@ -398,6 +435,7 @@ export type ProductWatchSubscriptionCreateManyInput = {
 
 export type ProductWatchSubscriptionUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   recipientIgId?: Prisma.StringFieldUpdateOperationsInput | string
   watchType?: Prisma.EnumWatchTypeFieldUpdateOperationsInput | $Enums.WatchType
   subscribedPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
@@ -408,9 +446,11 @@ export type ProductWatchSubscriptionUpdateManyMutationInput = {
 
 export type ProductWatchSubscriptionUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   productId?: Prisma.StringFieldUpdateOperationsInput | string
   automationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recipientIgId?: Prisma.StringFieldUpdateOperationsInput | string
   watchType?: Prisma.EnumWatchTypeFieldUpdateOperationsInput | $Enums.WatchType
   subscribedPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
@@ -437,9 +477,11 @@ export type ProductWatchSubscriptionProductIdRecipientIgIdWatchTypeCompoundUniqu
 
 export type ProductWatchSubscriptionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   automationId?: Prisma.SortOrder
   instagramAccountId?: Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrder
   recipientIgId?: Prisma.SortOrder
   watchType?: Prisma.SortOrder
   subscribedPrice?: Prisma.SortOrder
@@ -454,9 +496,11 @@ export type ProductWatchSubscriptionAvgOrderByAggregateInput = {
 
 export type ProductWatchSubscriptionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   automationId?: Prisma.SortOrder
   instagramAccountId?: Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrder
   recipientIgId?: Prisma.SortOrder
   watchType?: Prisma.SortOrder
   subscribedPrice?: Prisma.SortOrder
@@ -467,9 +511,11 @@ export type ProductWatchSubscriptionMaxOrderByAggregateInput = {
 
 export type ProductWatchSubscriptionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   automationId?: Prisma.SortOrder
   instagramAccountId?: Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrder
   recipientIgId?: Prisma.SortOrder
   watchType?: Prisma.SortOrder
   subscribedPrice?: Prisma.SortOrder
@@ -521,6 +567,48 @@ export type ProductWatchSubscriptionUncheckedUpdateManyWithoutInstagramAccountNe
   connect?: Prisma.ProductWatchSubscriptionWhereUniqueInput | Prisma.ProductWatchSubscriptionWhereUniqueInput[]
   update?: Prisma.ProductWatchSubscriptionUpdateWithWhereUniqueWithoutInstagramAccountInput | Prisma.ProductWatchSubscriptionUpdateWithWhereUniqueWithoutInstagramAccountInput[]
   updateMany?: Prisma.ProductWatchSubscriptionUpdateManyWithWhereWithoutInstagramAccountInput | Prisma.ProductWatchSubscriptionUpdateManyWithWhereWithoutInstagramAccountInput[]
+  deleteMany?: Prisma.ProductWatchSubscriptionScalarWhereInput | Prisma.ProductWatchSubscriptionScalarWhereInput[]
+}
+
+export type ProductWatchSubscriptionCreateNestedManyWithoutFacebookPageInput = {
+  create?: Prisma.XOR<Prisma.ProductWatchSubscriptionCreateWithoutFacebookPageInput, Prisma.ProductWatchSubscriptionUncheckedCreateWithoutFacebookPageInput> | Prisma.ProductWatchSubscriptionCreateWithoutFacebookPageInput[] | Prisma.ProductWatchSubscriptionUncheckedCreateWithoutFacebookPageInput[]
+  connectOrCreate?: Prisma.ProductWatchSubscriptionCreateOrConnectWithoutFacebookPageInput | Prisma.ProductWatchSubscriptionCreateOrConnectWithoutFacebookPageInput[]
+  createMany?: Prisma.ProductWatchSubscriptionCreateManyFacebookPageInputEnvelope
+  connect?: Prisma.ProductWatchSubscriptionWhereUniqueInput | Prisma.ProductWatchSubscriptionWhereUniqueInput[]
+}
+
+export type ProductWatchSubscriptionUncheckedCreateNestedManyWithoutFacebookPageInput = {
+  create?: Prisma.XOR<Prisma.ProductWatchSubscriptionCreateWithoutFacebookPageInput, Prisma.ProductWatchSubscriptionUncheckedCreateWithoutFacebookPageInput> | Prisma.ProductWatchSubscriptionCreateWithoutFacebookPageInput[] | Prisma.ProductWatchSubscriptionUncheckedCreateWithoutFacebookPageInput[]
+  connectOrCreate?: Prisma.ProductWatchSubscriptionCreateOrConnectWithoutFacebookPageInput | Prisma.ProductWatchSubscriptionCreateOrConnectWithoutFacebookPageInput[]
+  createMany?: Prisma.ProductWatchSubscriptionCreateManyFacebookPageInputEnvelope
+  connect?: Prisma.ProductWatchSubscriptionWhereUniqueInput | Prisma.ProductWatchSubscriptionWhereUniqueInput[]
+}
+
+export type ProductWatchSubscriptionUpdateManyWithoutFacebookPageNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductWatchSubscriptionCreateWithoutFacebookPageInput, Prisma.ProductWatchSubscriptionUncheckedCreateWithoutFacebookPageInput> | Prisma.ProductWatchSubscriptionCreateWithoutFacebookPageInput[] | Prisma.ProductWatchSubscriptionUncheckedCreateWithoutFacebookPageInput[]
+  connectOrCreate?: Prisma.ProductWatchSubscriptionCreateOrConnectWithoutFacebookPageInput | Prisma.ProductWatchSubscriptionCreateOrConnectWithoutFacebookPageInput[]
+  upsert?: Prisma.ProductWatchSubscriptionUpsertWithWhereUniqueWithoutFacebookPageInput | Prisma.ProductWatchSubscriptionUpsertWithWhereUniqueWithoutFacebookPageInput[]
+  createMany?: Prisma.ProductWatchSubscriptionCreateManyFacebookPageInputEnvelope
+  set?: Prisma.ProductWatchSubscriptionWhereUniqueInput | Prisma.ProductWatchSubscriptionWhereUniqueInput[]
+  disconnect?: Prisma.ProductWatchSubscriptionWhereUniqueInput | Prisma.ProductWatchSubscriptionWhereUniqueInput[]
+  delete?: Prisma.ProductWatchSubscriptionWhereUniqueInput | Prisma.ProductWatchSubscriptionWhereUniqueInput[]
+  connect?: Prisma.ProductWatchSubscriptionWhereUniqueInput | Prisma.ProductWatchSubscriptionWhereUniqueInput[]
+  update?: Prisma.ProductWatchSubscriptionUpdateWithWhereUniqueWithoutFacebookPageInput | Prisma.ProductWatchSubscriptionUpdateWithWhereUniqueWithoutFacebookPageInput[]
+  updateMany?: Prisma.ProductWatchSubscriptionUpdateManyWithWhereWithoutFacebookPageInput | Prisma.ProductWatchSubscriptionUpdateManyWithWhereWithoutFacebookPageInput[]
+  deleteMany?: Prisma.ProductWatchSubscriptionScalarWhereInput | Prisma.ProductWatchSubscriptionScalarWhereInput[]
+}
+
+export type ProductWatchSubscriptionUncheckedUpdateManyWithoutFacebookPageNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductWatchSubscriptionCreateWithoutFacebookPageInput, Prisma.ProductWatchSubscriptionUncheckedCreateWithoutFacebookPageInput> | Prisma.ProductWatchSubscriptionCreateWithoutFacebookPageInput[] | Prisma.ProductWatchSubscriptionUncheckedCreateWithoutFacebookPageInput[]
+  connectOrCreate?: Prisma.ProductWatchSubscriptionCreateOrConnectWithoutFacebookPageInput | Prisma.ProductWatchSubscriptionCreateOrConnectWithoutFacebookPageInput[]
+  upsert?: Prisma.ProductWatchSubscriptionUpsertWithWhereUniqueWithoutFacebookPageInput | Prisma.ProductWatchSubscriptionUpsertWithWhereUniqueWithoutFacebookPageInput[]
+  createMany?: Prisma.ProductWatchSubscriptionCreateManyFacebookPageInputEnvelope
+  set?: Prisma.ProductWatchSubscriptionWhereUniqueInput | Prisma.ProductWatchSubscriptionWhereUniqueInput[]
+  disconnect?: Prisma.ProductWatchSubscriptionWhereUniqueInput | Prisma.ProductWatchSubscriptionWhereUniqueInput[]
+  delete?: Prisma.ProductWatchSubscriptionWhereUniqueInput | Prisma.ProductWatchSubscriptionWhereUniqueInput[]
+  connect?: Prisma.ProductWatchSubscriptionWhereUniqueInput | Prisma.ProductWatchSubscriptionWhereUniqueInput[]
+  update?: Prisma.ProductWatchSubscriptionUpdateWithWhereUniqueWithoutFacebookPageInput | Prisma.ProductWatchSubscriptionUpdateWithWhereUniqueWithoutFacebookPageInput[]
+  updateMany?: Prisma.ProductWatchSubscriptionUpdateManyWithWhereWithoutFacebookPageInput | Prisma.ProductWatchSubscriptionUpdateManyWithWhereWithoutFacebookPageInput[]
   deleteMany?: Prisma.ProductWatchSubscriptionScalarWhereInput | Prisma.ProductWatchSubscriptionScalarWhereInput[]
 }
 
@@ -626,6 +714,7 @@ export type EnumWatchSubscriptionStatusFieldUpdateOperationsInput = {
 
 export type ProductWatchSubscriptionCreateWithoutInstagramAccountInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   recipientIgId: string
   watchType: $Enums.WatchType
   subscribedPrice?: number | null
@@ -634,12 +723,15 @@ export type ProductWatchSubscriptionCreateWithoutInstagramAccountInput = {
   createdAt?: Date | string
   product: Prisma.AffiliateProductCreateNestedOneWithoutWatchSubscriptionsInput
   automation?: Prisma.AutomationCreateNestedOneWithoutWatchSubscriptionsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutWatchSubscriptionsInput
 }
 
 export type ProductWatchSubscriptionUncheckedCreateWithoutInstagramAccountInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   productId: string
   automationId?: string | null
+  facebookPageId?: string | null
   recipientIgId: string
   watchType: $Enums.WatchType
   subscribedPrice?: number | null
@@ -679,9 +771,11 @@ export type ProductWatchSubscriptionScalarWhereInput = {
   OR?: Prisma.ProductWatchSubscriptionScalarWhereInput[]
   NOT?: Prisma.ProductWatchSubscriptionScalarWhereInput | Prisma.ProductWatchSubscriptionScalarWhereInput[]
   id?: Prisma.UuidFilter<"ProductWatchSubscription"> | string
+  platform?: Prisma.EnumSocialPlatformFilter<"ProductWatchSubscription"> | $Enums.SocialPlatform
   productId?: Prisma.UuidFilter<"ProductWatchSubscription"> | string
   automationId?: Prisma.UuidNullableFilter<"ProductWatchSubscription"> | string | null
-  instagramAccountId?: Prisma.UuidFilter<"ProductWatchSubscription"> | string
+  instagramAccountId?: Prisma.UuidNullableFilter<"ProductWatchSubscription"> | string | null
+  facebookPageId?: Prisma.UuidNullableFilter<"ProductWatchSubscription"> | string | null
   recipientIgId?: Prisma.StringFilter<"ProductWatchSubscription"> | string
   watchType?: Prisma.EnumWatchTypeFilter<"ProductWatchSubscription"> | $Enums.WatchType
   subscribedPrice?: Prisma.FloatNullableFilter<"ProductWatchSubscription"> | number | null
@@ -690,8 +784,9 @@ export type ProductWatchSubscriptionScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"ProductWatchSubscription"> | Date | string
 }
 
-export type ProductWatchSubscriptionCreateWithoutAutomationInput = {
+export type ProductWatchSubscriptionCreateWithoutFacebookPageInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   recipientIgId: string
   watchType: $Enums.WatchType
   subscribedPrice?: number | null
@@ -699,13 +794,70 @@ export type ProductWatchSubscriptionCreateWithoutAutomationInput = {
   notifiedAt?: Date | string | null
   createdAt?: Date | string
   product: Prisma.AffiliateProductCreateNestedOneWithoutWatchSubscriptionsInput
-  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutWatchSubscriptionsInput
+  automation?: Prisma.AutomationCreateNestedOneWithoutWatchSubscriptionsInput
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutWatchSubscriptionsInput
+}
+
+export type ProductWatchSubscriptionUncheckedCreateWithoutFacebookPageInput = {
+  id?: string
+  platform?: $Enums.SocialPlatform
+  productId: string
+  automationId?: string | null
+  instagramAccountId?: string | null
+  recipientIgId: string
+  watchType: $Enums.WatchType
+  subscribedPrice?: number | null
+  status?: $Enums.WatchSubscriptionStatus
+  notifiedAt?: Date | string | null
+  createdAt?: Date | string
+}
+
+export type ProductWatchSubscriptionCreateOrConnectWithoutFacebookPageInput = {
+  where: Prisma.ProductWatchSubscriptionWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductWatchSubscriptionCreateWithoutFacebookPageInput, Prisma.ProductWatchSubscriptionUncheckedCreateWithoutFacebookPageInput>
+}
+
+export type ProductWatchSubscriptionCreateManyFacebookPageInputEnvelope = {
+  data: Prisma.ProductWatchSubscriptionCreateManyFacebookPageInput | Prisma.ProductWatchSubscriptionCreateManyFacebookPageInput[]
+  skipDuplicates?: boolean
+}
+
+export type ProductWatchSubscriptionUpsertWithWhereUniqueWithoutFacebookPageInput = {
+  where: Prisma.ProductWatchSubscriptionWhereUniqueInput
+  update: Prisma.XOR<Prisma.ProductWatchSubscriptionUpdateWithoutFacebookPageInput, Prisma.ProductWatchSubscriptionUncheckedUpdateWithoutFacebookPageInput>
+  create: Prisma.XOR<Prisma.ProductWatchSubscriptionCreateWithoutFacebookPageInput, Prisma.ProductWatchSubscriptionUncheckedCreateWithoutFacebookPageInput>
+}
+
+export type ProductWatchSubscriptionUpdateWithWhereUniqueWithoutFacebookPageInput = {
+  where: Prisma.ProductWatchSubscriptionWhereUniqueInput
+  data: Prisma.XOR<Prisma.ProductWatchSubscriptionUpdateWithoutFacebookPageInput, Prisma.ProductWatchSubscriptionUncheckedUpdateWithoutFacebookPageInput>
+}
+
+export type ProductWatchSubscriptionUpdateManyWithWhereWithoutFacebookPageInput = {
+  where: Prisma.ProductWatchSubscriptionScalarWhereInput
+  data: Prisma.XOR<Prisma.ProductWatchSubscriptionUpdateManyMutationInput, Prisma.ProductWatchSubscriptionUncheckedUpdateManyWithoutFacebookPageInput>
+}
+
+export type ProductWatchSubscriptionCreateWithoutAutomationInput = {
+  id?: string
+  platform?: $Enums.SocialPlatform
+  recipientIgId: string
+  watchType: $Enums.WatchType
+  subscribedPrice?: number | null
+  status?: $Enums.WatchSubscriptionStatus
+  notifiedAt?: Date | string | null
+  createdAt?: Date | string
+  product: Prisma.AffiliateProductCreateNestedOneWithoutWatchSubscriptionsInput
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutWatchSubscriptionsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutWatchSubscriptionsInput
 }
 
 export type ProductWatchSubscriptionUncheckedCreateWithoutAutomationInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   productId: string
-  instagramAccountId: string
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
   recipientIgId: string
   watchType: $Enums.WatchType
   subscribedPrice?: number | null
@@ -742,6 +894,7 @@ export type ProductWatchSubscriptionUpdateManyWithWhereWithoutAutomationInput = 
 
 export type ProductWatchSubscriptionCreateWithoutProductInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   recipientIgId: string
   watchType: $Enums.WatchType
   subscribedPrice?: number | null
@@ -749,13 +902,16 @@ export type ProductWatchSubscriptionCreateWithoutProductInput = {
   notifiedAt?: Date | string | null
   createdAt?: Date | string
   automation?: Prisma.AutomationCreateNestedOneWithoutWatchSubscriptionsInput
-  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutWatchSubscriptionsInput
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutWatchSubscriptionsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutWatchSubscriptionsInput
 }
 
 export type ProductWatchSubscriptionUncheckedCreateWithoutProductInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   automationId?: string | null
-  instagramAccountId: string
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
   recipientIgId: string
   watchType: $Enums.WatchType
   subscribedPrice?: number | null
@@ -792,8 +948,10 @@ export type ProductWatchSubscriptionUpdateManyWithWhereWithoutProductInput = {
 
 export type ProductWatchSubscriptionCreateManyInstagramAccountInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   productId: string
   automationId?: string | null
+  facebookPageId?: string | null
   recipientIgId: string
   watchType: $Enums.WatchType
   subscribedPrice?: number | null
@@ -804,6 +962,7 @@ export type ProductWatchSubscriptionCreateManyInstagramAccountInput = {
 
 export type ProductWatchSubscriptionUpdateWithoutInstagramAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   recipientIgId?: Prisma.StringFieldUpdateOperationsInput | string
   watchType?: Prisma.EnumWatchTypeFieldUpdateOperationsInput | $Enums.WatchType
   subscribedPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
@@ -812,12 +971,15 @@ export type ProductWatchSubscriptionUpdateWithoutInstagramAccountInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   product?: Prisma.AffiliateProductUpdateOneRequiredWithoutWatchSubscriptionsNestedInput
   automation?: Prisma.AutomationUpdateOneWithoutWatchSubscriptionsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutWatchSubscriptionsNestedInput
 }
 
 export type ProductWatchSubscriptionUncheckedUpdateWithoutInstagramAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   productId?: Prisma.StringFieldUpdateOperationsInput | string
   automationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recipientIgId?: Prisma.StringFieldUpdateOperationsInput | string
   watchType?: Prisma.EnumWatchTypeFieldUpdateOperationsInput | $Enums.WatchType
   subscribedPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
@@ -828,8 +990,66 @@ export type ProductWatchSubscriptionUncheckedUpdateWithoutInstagramAccountInput 
 
 export type ProductWatchSubscriptionUncheckedUpdateManyWithoutInstagramAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   productId?: Prisma.StringFieldUpdateOperationsInput | string
   automationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recipientIgId?: Prisma.StringFieldUpdateOperationsInput | string
+  watchType?: Prisma.EnumWatchTypeFieldUpdateOperationsInput | $Enums.WatchType
+  subscribedPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumWatchSubscriptionStatusFieldUpdateOperationsInput | $Enums.WatchSubscriptionStatus
+  notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ProductWatchSubscriptionCreateManyFacebookPageInput = {
+  id?: string
+  platform?: $Enums.SocialPlatform
+  productId: string
+  automationId?: string | null
+  instagramAccountId?: string | null
+  recipientIgId: string
+  watchType: $Enums.WatchType
+  subscribedPrice?: number | null
+  status?: $Enums.WatchSubscriptionStatus
+  notifiedAt?: Date | string | null
+  createdAt?: Date | string
+}
+
+export type ProductWatchSubscriptionUpdateWithoutFacebookPageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  recipientIgId?: Prisma.StringFieldUpdateOperationsInput | string
+  watchType?: Prisma.EnumWatchTypeFieldUpdateOperationsInput | $Enums.WatchType
+  subscribedPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumWatchSubscriptionStatusFieldUpdateOperationsInput | $Enums.WatchSubscriptionStatus
+  notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  product?: Prisma.AffiliateProductUpdateOneRequiredWithoutWatchSubscriptionsNestedInput
+  automation?: Prisma.AutomationUpdateOneWithoutWatchSubscriptionsNestedInput
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutWatchSubscriptionsNestedInput
+}
+
+export type ProductWatchSubscriptionUncheckedUpdateWithoutFacebookPageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  productId?: Prisma.StringFieldUpdateOperationsInput | string
+  automationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recipientIgId?: Prisma.StringFieldUpdateOperationsInput | string
+  watchType?: Prisma.EnumWatchTypeFieldUpdateOperationsInput | $Enums.WatchType
+  subscribedPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumWatchSubscriptionStatusFieldUpdateOperationsInput | $Enums.WatchSubscriptionStatus
+  notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ProductWatchSubscriptionUncheckedUpdateManyWithoutFacebookPageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  productId?: Prisma.StringFieldUpdateOperationsInput | string
+  automationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recipientIgId?: Prisma.StringFieldUpdateOperationsInput | string
   watchType?: Prisma.EnumWatchTypeFieldUpdateOperationsInput | $Enums.WatchType
   subscribedPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
@@ -840,8 +1060,10 @@ export type ProductWatchSubscriptionUncheckedUpdateManyWithoutInstagramAccountIn
 
 export type ProductWatchSubscriptionCreateManyAutomationInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   productId: string
-  instagramAccountId: string
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
   recipientIgId: string
   watchType: $Enums.WatchType
   subscribedPrice?: number | null
@@ -852,6 +1074,7 @@ export type ProductWatchSubscriptionCreateManyAutomationInput = {
 
 export type ProductWatchSubscriptionUpdateWithoutAutomationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   recipientIgId?: Prisma.StringFieldUpdateOperationsInput | string
   watchType?: Prisma.EnumWatchTypeFieldUpdateOperationsInput | $Enums.WatchType
   subscribedPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
@@ -859,13 +1082,16 @@ export type ProductWatchSubscriptionUpdateWithoutAutomationInput = {
   notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   product?: Prisma.AffiliateProductUpdateOneRequiredWithoutWatchSubscriptionsNestedInput
-  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutWatchSubscriptionsNestedInput
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutWatchSubscriptionsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutWatchSubscriptionsNestedInput
 }
 
 export type ProductWatchSubscriptionUncheckedUpdateWithoutAutomationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   productId?: Prisma.StringFieldUpdateOperationsInput | string
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recipientIgId?: Prisma.StringFieldUpdateOperationsInput | string
   watchType?: Prisma.EnumWatchTypeFieldUpdateOperationsInput | $Enums.WatchType
   subscribedPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
@@ -876,8 +1102,10 @@ export type ProductWatchSubscriptionUncheckedUpdateWithoutAutomationInput = {
 
 export type ProductWatchSubscriptionUncheckedUpdateManyWithoutAutomationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   productId?: Prisma.StringFieldUpdateOperationsInput | string
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recipientIgId?: Prisma.StringFieldUpdateOperationsInput | string
   watchType?: Prisma.EnumWatchTypeFieldUpdateOperationsInput | $Enums.WatchType
   subscribedPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
@@ -888,8 +1116,10 @@ export type ProductWatchSubscriptionUncheckedUpdateManyWithoutAutomationInput = 
 
 export type ProductWatchSubscriptionCreateManyProductInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   automationId?: string | null
-  instagramAccountId: string
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
   recipientIgId: string
   watchType: $Enums.WatchType
   subscribedPrice?: number | null
@@ -900,6 +1130,7 @@ export type ProductWatchSubscriptionCreateManyProductInput = {
 
 export type ProductWatchSubscriptionUpdateWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   recipientIgId?: Prisma.StringFieldUpdateOperationsInput | string
   watchType?: Prisma.EnumWatchTypeFieldUpdateOperationsInput | $Enums.WatchType
   subscribedPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
@@ -907,13 +1138,16 @@ export type ProductWatchSubscriptionUpdateWithoutProductInput = {
   notifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   automation?: Prisma.AutomationUpdateOneWithoutWatchSubscriptionsNestedInput
-  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutWatchSubscriptionsNestedInput
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutWatchSubscriptionsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutWatchSubscriptionsNestedInput
 }
 
 export type ProductWatchSubscriptionUncheckedUpdateWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   automationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recipientIgId?: Prisma.StringFieldUpdateOperationsInput | string
   watchType?: Prisma.EnumWatchTypeFieldUpdateOperationsInput | $Enums.WatchType
   subscribedPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
@@ -924,8 +1158,10 @@ export type ProductWatchSubscriptionUncheckedUpdateWithoutProductInput = {
 
 export type ProductWatchSubscriptionUncheckedUpdateManyWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   automationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recipientIgId?: Prisma.StringFieldUpdateOperationsInput | string
   watchType?: Prisma.EnumWatchTypeFieldUpdateOperationsInput | $Enums.WatchType
   subscribedPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
@@ -938,9 +1174,11 @@ export type ProductWatchSubscriptionUncheckedUpdateManyWithoutProductInput = {
 
 export type ProductWatchSubscriptionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  platform?: boolean
   productId?: boolean
   automationId?: boolean
   instagramAccountId?: boolean
+  facebookPageId?: boolean
   recipientIgId?: boolean
   watchType?: boolean
   subscribedPrice?: boolean
@@ -949,14 +1187,17 @@ export type ProductWatchSubscriptionSelect<ExtArgs extends runtime.Types.Extensi
   createdAt?: boolean
   product?: boolean | Prisma.AffiliateProductDefaultArgs<ExtArgs>
   automation?: boolean | Prisma.ProductWatchSubscription$automationArgs<ExtArgs>
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.ProductWatchSubscription$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.ProductWatchSubscription$facebookPageArgs<ExtArgs>
 }, ExtArgs["result"]["productWatchSubscription"]>
 
 export type ProductWatchSubscriptionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  platform?: boolean
   productId?: boolean
   automationId?: boolean
   instagramAccountId?: boolean
+  facebookPageId?: boolean
   recipientIgId?: boolean
   watchType?: boolean
   subscribedPrice?: boolean
@@ -965,14 +1206,17 @@ export type ProductWatchSubscriptionSelectCreateManyAndReturn<ExtArgs extends ru
   createdAt?: boolean
   product?: boolean | Prisma.AffiliateProductDefaultArgs<ExtArgs>
   automation?: boolean | Prisma.ProductWatchSubscription$automationArgs<ExtArgs>
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.ProductWatchSubscription$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.ProductWatchSubscription$facebookPageArgs<ExtArgs>
 }, ExtArgs["result"]["productWatchSubscription"]>
 
 export type ProductWatchSubscriptionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  platform?: boolean
   productId?: boolean
   automationId?: boolean
   instagramAccountId?: boolean
+  facebookPageId?: boolean
   recipientIgId?: boolean
   watchType?: boolean
   subscribedPrice?: boolean
@@ -981,14 +1225,17 @@ export type ProductWatchSubscriptionSelectUpdateManyAndReturn<ExtArgs extends ru
   createdAt?: boolean
   product?: boolean | Prisma.AffiliateProductDefaultArgs<ExtArgs>
   automation?: boolean | Prisma.ProductWatchSubscription$automationArgs<ExtArgs>
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.ProductWatchSubscription$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.ProductWatchSubscription$facebookPageArgs<ExtArgs>
 }, ExtArgs["result"]["productWatchSubscription"]>
 
 export type ProductWatchSubscriptionSelectScalar = {
   id?: boolean
+  platform?: boolean
   productId?: boolean
   automationId?: boolean
   instagramAccountId?: boolean
+  facebookPageId?: boolean
   recipientIgId?: boolean
   watchType?: boolean
   subscribedPrice?: boolean
@@ -997,21 +1244,24 @@ export type ProductWatchSubscriptionSelectScalar = {
   createdAt?: boolean
 }
 
-export type ProductWatchSubscriptionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "productId" | "automationId" | "instagramAccountId" | "recipientIgId" | "watchType" | "subscribedPrice" | "status" | "notifiedAt" | "createdAt", ExtArgs["result"]["productWatchSubscription"]>
+export type ProductWatchSubscriptionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "platform" | "productId" | "automationId" | "instagramAccountId" | "facebookPageId" | "recipientIgId" | "watchType" | "subscribedPrice" | "status" | "notifiedAt" | "createdAt", ExtArgs["result"]["productWatchSubscription"]>
 export type ProductWatchSubscriptionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   product?: boolean | Prisma.AffiliateProductDefaultArgs<ExtArgs>
   automation?: boolean | Prisma.ProductWatchSubscription$automationArgs<ExtArgs>
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.ProductWatchSubscription$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.ProductWatchSubscription$facebookPageArgs<ExtArgs>
 }
 export type ProductWatchSubscriptionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   product?: boolean | Prisma.AffiliateProductDefaultArgs<ExtArgs>
   automation?: boolean | Prisma.ProductWatchSubscription$automationArgs<ExtArgs>
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.ProductWatchSubscription$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.ProductWatchSubscription$facebookPageArgs<ExtArgs>
 }
 export type ProductWatchSubscriptionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   product?: boolean | Prisma.AffiliateProductDefaultArgs<ExtArgs>
   automation?: boolean | Prisma.ProductWatchSubscription$automationArgs<ExtArgs>
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.ProductWatchSubscription$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.ProductWatchSubscription$facebookPageArgs<ExtArgs>
 }
 
 export type $ProductWatchSubscriptionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1019,13 +1269,16 @@ export type $ProductWatchSubscriptionPayload<ExtArgs extends runtime.Types.Exten
   objects: {
     product: Prisma.$AffiliateProductPayload<ExtArgs>
     automation: Prisma.$AutomationPayload<ExtArgs> | null
-    instagramAccount: Prisma.$InstagramAccountPayload<ExtArgs>
+    instagramAccount: Prisma.$InstagramAccountPayload<ExtArgs> | null
+    facebookPage: Prisma.$FacebookPagePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    platform: $Enums.SocialPlatform
     productId: string
     automationId: string | null
-    instagramAccountId: string
+    instagramAccountId: string | null
+    facebookPageId: string | null
     recipientIgId: string
     watchType: $Enums.WatchType
     subscribedPrice: number | null
@@ -1428,7 +1681,8 @@ export interface Prisma__ProductWatchSubscriptionClient<T, Null = never, ExtArgs
   readonly [Symbol.toStringTag]: "PrismaPromise"
   product<T extends Prisma.AffiliateProductDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AffiliateProductDefaultArgs<ExtArgs>>): Prisma.Prisma__AffiliateProductClient<runtime.Types.Result.GetResult<Prisma.$AffiliateProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   automation<T extends Prisma.ProductWatchSubscription$automationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductWatchSubscription$automationArgs<ExtArgs>>): Prisma.Prisma__AutomationClient<runtime.Types.Result.GetResult<Prisma.$AutomationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  instagramAccount<T extends Prisma.InstagramAccountDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InstagramAccountDefaultArgs<ExtArgs>>): Prisma.Prisma__InstagramAccountClient<runtime.Types.Result.GetResult<Prisma.$InstagramAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  instagramAccount<T extends Prisma.ProductWatchSubscription$instagramAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductWatchSubscription$instagramAccountArgs<ExtArgs>>): Prisma.Prisma__InstagramAccountClient<runtime.Types.Result.GetResult<Prisma.$InstagramAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  facebookPage<T extends Prisma.ProductWatchSubscription$facebookPageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductWatchSubscription$facebookPageArgs<ExtArgs>>): Prisma.Prisma__FacebookPageClient<runtime.Types.Result.GetResult<Prisma.$FacebookPagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1459,9 +1713,11 @@ export interface Prisma__ProductWatchSubscriptionClient<T, Null = never, ExtArgs
  */
 export interface ProductWatchSubscriptionFieldRefs {
   readonly id: Prisma.FieldRef<"ProductWatchSubscription", 'String'>
+  readonly platform: Prisma.FieldRef<"ProductWatchSubscription", 'SocialPlatform'>
   readonly productId: Prisma.FieldRef<"ProductWatchSubscription", 'String'>
   readonly automationId: Prisma.FieldRef<"ProductWatchSubscription", 'String'>
   readonly instagramAccountId: Prisma.FieldRef<"ProductWatchSubscription", 'String'>
+  readonly facebookPageId: Prisma.FieldRef<"ProductWatchSubscription", 'String'>
   readonly recipientIgId: Prisma.FieldRef<"ProductWatchSubscription", 'String'>
   readonly watchType: Prisma.FieldRef<"ProductWatchSubscription", 'WatchType'>
   readonly subscribedPrice: Prisma.FieldRef<"ProductWatchSubscription", 'Float'>
@@ -1885,6 +2141,44 @@ export type ProductWatchSubscription$automationArgs<ExtArgs extends runtime.Type
    */
   include?: Prisma.AutomationInclude<ExtArgs> | null
   where?: Prisma.AutomationWhereInput
+}
+
+/**
+ * ProductWatchSubscription.instagramAccount
+ */
+export type ProductWatchSubscription$instagramAccountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InstagramAccount
+   */
+  select?: Prisma.InstagramAccountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InstagramAccount
+   */
+  omit?: Prisma.InstagramAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InstagramAccountInclude<ExtArgs> | null
+  where?: Prisma.InstagramAccountWhereInput
+}
+
+/**
+ * ProductWatchSubscription.facebookPage
+ */
+export type ProductWatchSubscription$facebookPageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FacebookPage
+   */
+  select?: Prisma.FacebookPageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FacebookPage
+   */
+  omit?: Prisma.FacebookPageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FacebookPageInclude<ExtArgs> | null
+  where?: Prisma.FacebookPageWhereInput
 }
 
 /**

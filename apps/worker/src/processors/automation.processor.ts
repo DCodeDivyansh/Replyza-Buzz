@@ -50,6 +50,10 @@ import {
   MetaApiError,
   MetaApiUnknownOutcomeError,
 } from "../services/instagram-graph.service";
+import {
+  replyToFacebookComment,
+  sendFacebookPrivateReply,
+} from "../services/facebook-graph.service";
 
 type ActionResult =
   | "SUCCESS"
@@ -481,6 +485,7 @@ export async function processAutomationJob(
   const account = automation.instagramAccount;
 
   if (
+    !account ||
     automation.instagramAccountId !== webhookEvent.instagramAccountId ||
     automation.mediaId !== webhookEvent.mediaId ||
     account.id !== webhookEvent.instagramAccountId
@@ -828,6 +833,7 @@ async function processIndependentActionJob(
       automation: {
         include: {
           instagramAccount: true,
+          facebookPage: true,
           products: {
             orderBy: { sortOrder: "asc" },
             include: {
@@ -857,14 +863,34 @@ async function processIndependentActionJob(
   }
 
   const { automation, webhookEvent } = execution;
+  const isFacebook =
+    execution.platform === "FACEBOOK" || automation.platform === "FACEBOOK";
   const account = automation.instagramAccount;
+  const fbPage = automation.facebookPage;
 
-  if (automation.status !== "ACTIVE" || account.status === "NEEDS_RECONNECT") {
+  if (isFacebook) {
+    if (automation.status !== "ACTIVE" || !fbPage || !fbPage.isActive) {
+      await markDeliveryActionFailed(
+        executionId,
+        actionType,
+        !fbPage || !fbPage.isActive ? "INACTIVE_PAGE" : "INACTIVE",
+        !fbPage || !fbPage.isActive
+          ? "Facebook Page is inactive or disconnected"
+          : `Automation is ${automation.status}`
+      );
+      await syncExecutionFromDeliveryActions(executionId, webhookEventId);
+      return;
+    }
+  } else if (
+    automation.status !== "ACTIVE" ||
+    !account ||
+    account.status === "NEEDS_RECONNECT"
+  ) {
     await markDeliveryActionFailed(
       executionId,
       actionType,
-      account.status === "NEEDS_RECONNECT" ? "190" : "INACTIVE",
-      account.status === "NEEDS_RECONNECT"
+      account?.status === "NEEDS_RECONNECT" ? "190" : "INACTIVE",
+      account?.status === "NEEDS_RECONNECT"
         ? "Instagram account needs reconnect (Error 190)"
         : `Automation is ${automation.status}`
     );
@@ -882,20 +908,25 @@ async function processIndependentActionJob(
 
   let accessToken: string;
   try {
-    accessToken = decryptToken(
-      account.encryptedAccessToken,
-      workerEnv.metaTokenEncryptionKey
-    );
+    const encrypted = isFacebook
+      ? fbPage!.encryptedPageAccessToken
+      : account!.encryptedAccessToken;
+    accessToken = decryptToken(encrypted, workerEnv.metaTokenEncryptionKey);
   } catch {
     await markDeliveryActionFailed(
       executionId,
       actionType,
       "DECRYPT_ERROR",
-      "Could not decrypt Instagram access token"
+      `Could not decrypt ${isFacebook ? "Facebook Page" : "Instagram"} access token`
     );
     await syncExecutionFromDeliveryActions(executionId, webhookEventId);
-    throw new UnrecoverableError("Could not decrypt Instagram access token");
+    throw new UnrecoverableError(
+      `Could not decrypt ${isFacebook ? "Facebook Page" : "Instagram"} access token`
+    );
   }
+
+  const channelAccountId = isFacebook ? fbPage!.id : account!.id;
+  const channelExternalId = isFacebook ? fbPage!.pageId : account!.instagramUserId;
 
   const variableContext = {
     firstName: webhookEvent.commenterUsername,
@@ -928,11 +959,9 @@ async function processIndependentActionJob(
     }
 
     try {
-      const replyId = await publishCommentReply(
-        webhookEvent.commentId,
-        replyText,
-        accessToken
-      );
+      const replyId = isFacebook
+        ? await replyToFacebookComment(accessToken, webhookEvent.commentId, replyText)
+        : await publishCommentReply(webhookEvent.commentId, replyText, accessToken);
       if (nextIndex >= 0) {
         await prisma.automation
           .update({
@@ -947,8 +976,8 @@ async function processIndependentActionJob(
       await handleIndependentActionError(
         executionId,
         webhookEventId,
-        account.id,
-        account.instagramUserId,
+        channelAccountId,
+        channelExternalId,
         webhookEvent.commentId,
         replyText,
         accessToken,
@@ -997,8 +1026,16 @@ async function processIndependentActionJob(
       .catch(() => {});
   }
 
-  const isTwoStepButton =
-    automation.followRequired || automation.deliveryMode === "BUTTON";
+  const isTwoStepButton = isFacebook
+    ? automation.deliveryMode === "BUTTON"
+    : automation.followRequired || automation.deliveryMode === "BUTTON";
+
+  // Facebook Graph API does not support hard follow verification; include a soft follow prompt instead
+  const facebookSoftFollowMessage =
+    isFacebook && automation.followRequired
+      ? `${effectiveFollowText || "Follow our Facebook Page for more updates & deals!"}\n\n${effectiveDmMessage}`
+      : effectiveDmMessage;
+
   try {
     let messageId: string;
     if (isTwoStepButton) {
@@ -1018,13 +1055,18 @@ async function processIndependentActionJob(
           payload: signFollowCheckPayload(executionId, workerEnv.sessionSecret),
         },
       ];
-      messageId = await sendPrivateReplyWithQuickReply(
-        account.instagramUserId,
-        webhookEvent.commentId,
-        hookText,
-        quickReplies,
-        accessToken
-      );
+      messageId = isFacebook
+        ? await sendFacebookPrivateReply(accessToken, channelExternalId, webhookEvent.commentId, {
+            text: hookText,
+            quick_replies: quickReplies,
+          })
+        : await sendPrivateReplyWithQuickReply(
+            channelExternalId,
+            webhookEvent.commentId,
+            hookText,
+            quickReplies,
+            accessToken
+          );
       await prisma.automationExecution.update({
         where: { id: executionId },
         data: {
@@ -1044,13 +1086,14 @@ async function processIndependentActionJob(
             : p.ctaLabel,
       }));
       messageId = await deliverProducts({
+        platform: isFacebook ? "FACEBOOK" : "INSTAGRAM",
         executionId,
         automationId: automation.id,
-        instagramUserId: account.instagramUserId,
+        instagramUserId: channelExternalId,
         accessToken,
         isPrivateReply: true,
         commentId: webhookEvent.commentId,
-        baseText: effectiveDmMessage,
+        baseText: facebookSoftFollowMessage,
         dmLink: automation.dmLink,
         products: mappedProducts,
         productDeliveryMode: automation.productDeliveryMode,
@@ -1095,8 +1138,8 @@ async function processIndependentActionJob(
     await handleIndependentActionError(
       executionId,
       webhookEventId,
-      account.id,
-      account.instagramUserId,
+      channelAccountId,
+      channelExternalId,
       webhookEvent.commentId,
       "",
       accessToken,

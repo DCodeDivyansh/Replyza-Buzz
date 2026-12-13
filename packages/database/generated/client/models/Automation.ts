@@ -40,7 +40,10 @@ export type AutomationSumAggregateOutputType = {
 
 export type AutomationMinAggregateOutputType = {
   id: string | null
+  platform: $Enums.SocialPlatform | null
   instagramAccountId: string | null
+  facebookPageId: string | null
+  facebookMediaType: string | null
   name: string | null
   targetMode: $Enums.TargetMode | null
   mediaId: string | null
@@ -96,7 +99,10 @@ export type AutomationMinAggregateOutputType = {
 
 export type AutomationMaxAggregateOutputType = {
   id: string | null
+  platform: $Enums.SocialPlatform | null
   instagramAccountId: string | null
+  facebookPageId: string | null
+  facebookMediaType: string | null
   name: string | null
   targetMode: $Enums.TargetMode | null
   mediaId: string | null
@@ -152,7 +158,10 @@ export type AutomationMaxAggregateOutputType = {
 
 export type AutomationCountAggregateOutputType = {
   id: number
+  platform: number
   instagramAccountId: number
+  facebookPageId: number
+  facebookMediaType: number
   name: number
   targetMode: number
   mediaId: number
@@ -229,7 +238,10 @@ export type AutomationSumAggregateInputType = {
 
 export type AutomationMinAggregateInputType = {
   id?: true
+  platform?: true
   instagramAccountId?: true
+  facebookPageId?: true
+  facebookMediaType?: true
   name?: true
   targetMode?: true
   mediaId?: true
@@ -285,7 +297,10 @@ export type AutomationMinAggregateInputType = {
 
 export type AutomationMaxAggregateInputType = {
   id?: true
+  platform?: true
   instagramAccountId?: true
+  facebookPageId?: true
+  facebookMediaType?: true
   name?: true
   targetMode?: true
   mediaId?: true
@@ -341,7 +356,10 @@ export type AutomationMaxAggregateInputType = {
 
 export type AutomationCountAggregateInputType = {
   id?: true
+  platform?: true
   instagramAccountId?: true
+  facebookPageId?: true
+  facebookMediaType?: true
   name?: true
   targetMode?: true
   mediaId?: true
@@ -491,7 +509,10 @@ export type AutomationGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 
 export type AutomationGroupByOutputType = {
   id: string
-  instagramAccountId: string
+  platform: $Enums.SocialPlatform
+  instagramAccountId: string | null
+  facebookPageId: string | null
+  facebookMediaType: string | null
   name: string
   targetMode: $Enums.TargetMode
   mediaId: string | null
@@ -577,7 +598,10 @@ export type AutomationWhereInput = {
   OR?: Prisma.AutomationWhereInput[]
   NOT?: Prisma.AutomationWhereInput | Prisma.AutomationWhereInput[]
   id?: Prisma.UuidFilter<"Automation"> | string
-  instagramAccountId?: Prisma.UuidFilter<"Automation"> | string
+  platform?: Prisma.EnumSocialPlatformFilter<"Automation"> | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.UuidNullableFilter<"Automation"> | string | null
+  facebookPageId?: Prisma.UuidNullableFilter<"Automation"> | string | null
+  facebookMediaType?: Prisma.StringNullableFilter<"Automation"> | string | null
   name?: Prisma.StringFilter<"Automation"> | string
   targetMode?: Prisma.EnumTargetModeFilter<"Automation"> | $Enums.TargetMode
   mediaId?: Prisma.StringNullableFilter<"Automation"> | string | null
@@ -636,7 +660,8 @@ export type AutomationWhereInput = {
   status?: Prisma.EnumAutomationStatusFilter<"Automation"> | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFilter<"Automation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Automation"> | Date | string
-  instagramAccount?: Prisma.XOR<Prisma.InstagramAccountScalarRelationFilter, Prisma.InstagramAccountWhereInput>
+  instagramAccount?: Prisma.XOR<Prisma.InstagramAccountNullableScalarRelationFilter, Prisma.InstagramAccountWhereInput> | null
+  facebookPage?: Prisma.XOR<Prisma.FacebookPageNullableScalarRelationFilter, Prisma.FacebookPageWhereInput> | null
   template?: Prisma.XOR<Prisma.AutomationTemplateNullableScalarRelationFilter, Prisma.AutomationTemplateWhereInput> | null
   executions?: Prisma.AutomationExecutionListRelationFilter
   products?: Prisma.AutomationProductListRelationFilter
@@ -651,7 +676,10 @@ export type AutomationWhereInput = {
 
 export type AutomationOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  instagramAccountId?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
+  instagramAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrderInput | Prisma.SortOrder
+  facebookMediaType?: Prisma.SortOrderInput | Prisma.SortOrder
   name?: Prisma.SortOrder
   targetMode?: Prisma.SortOrder
   mediaId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -711,6 +739,7 @@ export type AutomationOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   instagramAccount?: Prisma.InstagramAccountOrderByWithRelationInput
+  facebookPage?: Prisma.FacebookPageOrderByWithRelationInput
   template?: Prisma.AutomationTemplateOrderByWithRelationInput
   executions?: Prisma.AutomationExecutionOrderByRelationAggregateInput
   products?: Prisma.AutomationProductOrderByRelationAggregateInput
@@ -728,7 +757,10 @@ export type AutomationWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.AutomationWhereInput | Prisma.AutomationWhereInput[]
   OR?: Prisma.AutomationWhereInput[]
   NOT?: Prisma.AutomationWhereInput | Prisma.AutomationWhereInput[]
-  instagramAccountId?: Prisma.UuidFilter<"Automation"> | string
+  platform?: Prisma.EnumSocialPlatformFilter<"Automation"> | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.UuidNullableFilter<"Automation"> | string | null
+  facebookPageId?: Prisma.UuidNullableFilter<"Automation"> | string | null
+  facebookMediaType?: Prisma.StringNullableFilter<"Automation"> | string | null
   name?: Prisma.StringFilter<"Automation"> | string
   targetMode?: Prisma.EnumTargetModeFilter<"Automation"> | $Enums.TargetMode
   mediaId?: Prisma.StringNullableFilter<"Automation"> | string | null
@@ -787,7 +819,8 @@ export type AutomationWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumAutomationStatusFilter<"Automation"> | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFilter<"Automation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Automation"> | Date | string
-  instagramAccount?: Prisma.XOR<Prisma.InstagramAccountScalarRelationFilter, Prisma.InstagramAccountWhereInput>
+  instagramAccount?: Prisma.XOR<Prisma.InstagramAccountNullableScalarRelationFilter, Prisma.InstagramAccountWhereInput> | null
+  facebookPage?: Prisma.XOR<Prisma.FacebookPageNullableScalarRelationFilter, Prisma.FacebookPageWhereInput> | null
   template?: Prisma.XOR<Prisma.AutomationTemplateNullableScalarRelationFilter, Prisma.AutomationTemplateWhereInput> | null
   executions?: Prisma.AutomationExecutionListRelationFilter
   products?: Prisma.AutomationProductListRelationFilter
@@ -802,7 +835,10 @@ export type AutomationWhereUniqueInput = Prisma.AtLeast<{
 
 export type AutomationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  instagramAccountId?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
+  instagramAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrderInput | Prisma.SortOrder
+  facebookMediaType?: Prisma.SortOrderInput | Prisma.SortOrder
   name?: Prisma.SortOrder
   targetMode?: Prisma.SortOrder
   mediaId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -873,7 +909,10 @@ export type AutomationScalarWhereWithAggregatesInput = {
   OR?: Prisma.AutomationScalarWhereWithAggregatesInput[]
   NOT?: Prisma.AutomationScalarWhereWithAggregatesInput | Prisma.AutomationScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"Automation"> | string
-  instagramAccountId?: Prisma.UuidWithAggregatesFilter<"Automation"> | string
+  platform?: Prisma.EnumSocialPlatformWithAggregatesFilter<"Automation"> | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.UuidNullableWithAggregatesFilter<"Automation"> | string | null
+  facebookPageId?: Prisma.UuidNullableWithAggregatesFilter<"Automation"> | string | null
+  facebookMediaType?: Prisma.StringNullableWithAggregatesFilter<"Automation"> | string | null
   name?: Prisma.StringWithAggregatesFilter<"Automation"> | string
   targetMode?: Prisma.EnumTargetModeWithAggregatesFilter<"Automation"> | $Enums.TargetMode
   mediaId?: Prisma.StringNullableWithAggregatesFilter<"Automation"> | string | null
@@ -936,6 +975,8 @@ export type AutomationScalarWhereWithAggregatesInput = {
 
 export type AutomationCreateInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -993,7 +1034,8 @@ export type AutomationCreateInput = {
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutAutomationsInput
   template?: Prisma.AutomationTemplateCreateNestedOneWithoutAutomationsInput
   executions?: Prisma.AutomationExecutionCreateNestedManyWithoutAutomationInput
   products?: Prisma.AutomationProductCreateNestedManyWithoutAutomationInput
@@ -1008,7 +1050,10 @@ export type AutomationCreateInput = {
 
 export type AutomationUncheckedCreateInput = {
   id?: string
-  instagramAccountId: string
+  platform?: $Enums.SocialPlatform
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -1080,6 +1125,8 @@ export type AutomationUncheckedCreateInput = {
 
 export type AutomationUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1137,7 +1184,8 @@ export type AutomationUpdateInput = {
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutAutomationsNestedInput
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutAutomationsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutAutomationsNestedInput
   template?: Prisma.AutomationTemplateUpdateOneWithoutAutomationsNestedInput
   executions?: Prisma.AutomationExecutionUpdateManyWithoutAutomationNestedInput
   products?: Prisma.AutomationProductUpdateManyWithoutAutomationNestedInput
@@ -1152,7 +1200,10 @@ export type AutomationUpdateInput = {
 
 export type AutomationUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1224,7 +1275,10 @@ export type AutomationUncheckedUpdateInput = {
 
 export type AutomationCreateManyInput = {
   id?: string
-  instagramAccountId: string
+  platform?: $Enums.SocialPlatform
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -1287,6 +1341,8 @@ export type AutomationCreateManyInput = {
 
 export type AutomationUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1348,7 +1404,10 @@ export type AutomationUpdateManyMutationInput = {
 
 export type AutomationUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1437,7 +1496,10 @@ export type StringNullableListFilter<$PrismaModel = never> = {
 
 export type AutomationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
   instagramAccountId?: Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrder
+  facebookMediaType?: Prisma.SortOrder
   name?: Prisma.SortOrder
   targetMode?: Prisma.SortOrder
   mediaId?: Prisma.SortOrder
@@ -1506,7 +1568,10 @@ export type AutomationAvgOrderByAggregateInput = {
 
 export type AutomationMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
   instagramAccountId?: Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrder
+  facebookMediaType?: Prisma.SortOrder
   name?: Prisma.SortOrder
   targetMode?: Prisma.SortOrder
   mediaId?: Prisma.SortOrder
@@ -1562,7 +1627,10 @@ export type AutomationMaxOrderByAggregateInput = {
 
 export type AutomationMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
   instagramAccountId?: Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrder
+  facebookMediaType?: Prisma.SortOrder
   name?: Prisma.SortOrder
   targetMode?: Prisma.SortOrder
   mediaId?: Prisma.SortOrder
@@ -1674,6 +1742,48 @@ export type AutomationUncheckedUpdateManyWithoutInstagramAccountNestedInput = {
   deleteMany?: Prisma.AutomationScalarWhereInput | Prisma.AutomationScalarWhereInput[]
 }
 
+export type AutomationCreateNestedManyWithoutFacebookPageInput = {
+  create?: Prisma.XOR<Prisma.AutomationCreateWithoutFacebookPageInput, Prisma.AutomationUncheckedCreateWithoutFacebookPageInput> | Prisma.AutomationCreateWithoutFacebookPageInput[] | Prisma.AutomationUncheckedCreateWithoutFacebookPageInput[]
+  connectOrCreate?: Prisma.AutomationCreateOrConnectWithoutFacebookPageInput | Prisma.AutomationCreateOrConnectWithoutFacebookPageInput[]
+  createMany?: Prisma.AutomationCreateManyFacebookPageInputEnvelope
+  connect?: Prisma.AutomationWhereUniqueInput | Prisma.AutomationWhereUniqueInput[]
+}
+
+export type AutomationUncheckedCreateNestedManyWithoutFacebookPageInput = {
+  create?: Prisma.XOR<Prisma.AutomationCreateWithoutFacebookPageInput, Prisma.AutomationUncheckedCreateWithoutFacebookPageInput> | Prisma.AutomationCreateWithoutFacebookPageInput[] | Prisma.AutomationUncheckedCreateWithoutFacebookPageInput[]
+  connectOrCreate?: Prisma.AutomationCreateOrConnectWithoutFacebookPageInput | Prisma.AutomationCreateOrConnectWithoutFacebookPageInput[]
+  createMany?: Prisma.AutomationCreateManyFacebookPageInputEnvelope
+  connect?: Prisma.AutomationWhereUniqueInput | Prisma.AutomationWhereUniqueInput[]
+}
+
+export type AutomationUpdateManyWithoutFacebookPageNestedInput = {
+  create?: Prisma.XOR<Prisma.AutomationCreateWithoutFacebookPageInput, Prisma.AutomationUncheckedCreateWithoutFacebookPageInput> | Prisma.AutomationCreateWithoutFacebookPageInput[] | Prisma.AutomationUncheckedCreateWithoutFacebookPageInput[]
+  connectOrCreate?: Prisma.AutomationCreateOrConnectWithoutFacebookPageInput | Prisma.AutomationCreateOrConnectWithoutFacebookPageInput[]
+  upsert?: Prisma.AutomationUpsertWithWhereUniqueWithoutFacebookPageInput | Prisma.AutomationUpsertWithWhereUniqueWithoutFacebookPageInput[]
+  createMany?: Prisma.AutomationCreateManyFacebookPageInputEnvelope
+  set?: Prisma.AutomationWhereUniqueInput | Prisma.AutomationWhereUniqueInput[]
+  disconnect?: Prisma.AutomationWhereUniqueInput | Prisma.AutomationWhereUniqueInput[]
+  delete?: Prisma.AutomationWhereUniqueInput | Prisma.AutomationWhereUniqueInput[]
+  connect?: Prisma.AutomationWhereUniqueInput | Prisma.AutomationWhereUniqueInput[]
+  update?: Prisma.AutomationUpdateWithWhereUniqueWithoutFacebookPageInput | Prisma.AutomationUpdateWithWhereUniqueWithoutFacebookPageInput[]
+  updateMany?: Prisma.AutomationUpdateManyWithWhereWithoutFacebookPageInput | Prisma.AutomationUpdateManyWithWhereWithoutFacebookPageInput[]
+  deleteMany?: Prisma.AutomationScalarWhereInput | Prisma.AutomationScalarWhereInput[]
+}
+
+export type AutomationUncheckedUpdateManyWithoutFacebookPageNestedInput = {
+  create?: Prisma.XOR<Prisma.AutomationCreateWithoutFacebookPageInput, Prisma.AutomationUncheckedCreateWithoutFacebookPageInput> | Prisma.AutomationCreateWithoutFacebookPageInput[] | Prisma.AutomationUncheckedCreateWithoutFacebookPageInput[]
+  connectOrCreate?: Prisma.AutomationCreateOrConnectWithoutFacebookPageInput | Prisma.AutomationCreateOrConnectWithoutFacebookPageInput[]
+  upsert?: Prisma.AutomationUpsertWithWhereUniqueWithoutFacebookPageInput | Prisma.AutomationUpsertWithWhereUniqueWithoutFacebookPageInput[]
+  createMany?: Prisma.AutomationCreateManyFacebookPageInputEnvelope
+  set?: Prisma.AutomationWhereUniqueInput | Prisma.AutomationWhereUniqueInput[]
+  disconnect?: Prisma.AutomationWhereUniqueInput | Prisma.AutomationWhereUniqueInput[]
+  delete?: Prisma.AutomationWhereUniqueInput | Prisma.AutomationWhereUniqueInput[]
+  connect?: Prisma.AutomationWhereUniqueInput | Prisma.AutomationWhereUniqueInput[]
+  update?: Prisma.AutomationUpdateWithWhereUniqueWithoutFacebookPageInput | Prisma.AutomationUpdateWithWhereUniqueWithoutFacebookPageInput[]
+  updateMany?: Prisma.AutomationUpdateManyWithWhereWithoutFacebookPageInput | Prisma.AutomationUpdateManyWithWhereWithoutFacebookPageInput[]
+  deleteMany?: Prisma.AutomationScalarWhereInput | Prisma.AutomationScalarWhereInput[]
+}
+
 export type AutomationCreatetriggerSurfacesInput = {
   set: $Enums.TriggerSurface[]
 }
@@ -1692,6 +1802,10 @@ export type AutomationCreateexcludedPhrasesInput = {
 
 export type AutomationCreatepublicReplyVariationsInput = {
   set: string[]
+}
+
+export type EnumSocialPlatformFieldUpdateOperationsInput = {
+  set?: $Enums.SocialPlatform
 }
 
 export type EnumTargetModeFieldUpdateOperationsInput = {
@@ -1947,6 +2061,8 @@ export type AutomationUpdateOneWithoutWatchSubscriptionsNestedInput = {
 
 export type AutomationCreateWithoutInstagramAccountInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -2004,6 +2120,7 @@ export type AutomationCreateWithoutInstagramAccountInput = {
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutAutomationsInput
   template?: Prisma.AutomationTemplateCreateNestedOneWithoutAutomationsInput
   executions?: Prisma.AutomationExecutionCreateNestedManyWithoutAutomationInput
   products?: Prisma.AutomationProductCreateNestedManyWithoutAutomationInput
@@ -2018,6 +2135,9 @@ export type AutomationCreateWithoutInstagramAccountInput = {
 
 export type AutomationUncheckedCreateWithoutInstagramAccountInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
+  facebookPageId?: string | null
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -2118,7 +2238,10 @@ export type AutomationScalarWhereInput = {
   OR?: Prisma.AutomationScalarWhereInput[]
   NOT?: Prisma.AutomationScalarWhereInput | Prisma.AutomationScalarWhereInput[]
   id?: Prisma.UuidFilter<"Automation"> | string
-  instagramAccountId?: Prisma.UuidFilter<"Automation"> | string
+  platform?: Prisma.EnumSocialPlatformFilter<"Automation"> | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.UuidNullableFilter<"Automation"> | string | null
+  facebookPageId?: Prisma.UuidNullableFilter<"Automation"> | string | null
+  facebookMediaType?: Prisma.StringNullableFilter<"Automation"> | string | null
   name?: Prisma.StringFilter<"Automation"> | string
   targetMode?: Prisma.EnumTargetModeFilter<"Automation"> | $Enums.TargetMode
   mediaId?: Prisma.StringNullableFilter<"Automation"> | string | null
@@ -2179,8 +2302,10 @@ export type AutomationScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Automation"> | Date | string
 }
 
-export type AutomationCreateWithoutExecutionsInput = {
+export type AutomationCreateWithoutFacebookPageInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -2238,7 +2363,182 @@ export type AutomationCreateWithoutExecutionsInput = {
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  template?: Prisma.AutomationTemplateCreateNestedOneWithoutAutomationsInput
+  executions?: Prisma.AutomationExecutionCreateNestedManyWithoutAutomationInput
+  products?: Prisma.AutomationProductCreateNestedManyWithoutAutomationInput
+  alerts?: Prisma.OwnerAlertCreateNestedManyWithoutAutomationInput
+  flaggedComments?: Prisma.FlaggedCommentCreateNestedManyWithoutAutomationInput
+  trackedLinks?: Prisma.TrackedLinkCreateNestedManyWithoutAutomationInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockCreateNestedManyWithoutAutomationInput
+  faqHandoffs?: Prisma.FaqHandoffCreateNestedManyWithoutAutomationInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutAutomationInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionCreateNestedManyWithoutAutomationInput
+}
+
+export type AutomationUncheckedCreateWithoutFacebookPageInput = {
+  id?: string
+  platform?: $Enums.SocialPlatform
+  instagramAccountId?: string | null
+  facebookMediaType?: string | null
+  name: string
+  targetMode?: $Enums.TargetMode
+  mediaId?: string | null
+  mediaPermalink?: string | null
+  mediaType?: string | null
+  scheduledActivateAt?: Date | string | null
+  bindingWindowEndAt?: Date | string | null
+  mediaTypeFilter?: $Enums.MediaTypeFilter
+  captionKeywordFilter?: string | null
+  boundMediaId?: string | null
+  boundMediaUrl?: string | null
+  boundThumbnailUrl?: string | null
+  boundAt?: Date | string | null
+  bindingStatus?: $Enums.BindingStatus | null
+  bindingError?: string | null
+  triggerType: $Enums.AutomationTrigger
+  triggerSurfaces?: Prisma.AutomationCreatetriggerSurfacesInput | $Enums.TriggerSurface[]
+  keywordMatchMode?: $Enums.KeywordMatchMode
+  keywordMatchLogic?: $Enums.KeywordMatchLogic
+  keywords?: Prisma.AutomationCreatekeywordsInput | string[]
+  intentDetectionEnabled?: boolean
+  customIntentPhrases?: Prisma.AutomationCreatecustomIntentPhrasesInput | string[]
+  excludedPhrases?: Prisma.AutomationCreateexcludedPhrasesInput | string[]
+  publicReplyEnabled?: boolean
+  publicReplyText: string
+  publicReplyVariations?: Prisma.AutomationCreatepublicReplyVariationsInput | string[]
+  lastPublicReplyIndex?: number
+  spamFilterEnabled?: boolean
+  hideSpamComments?: boolean
+  dmMessageText: string
+  dmLink?: string | null
+  productDeliveryMode?: $Enums.ProductDeliveryMode
+  carouselChoiceMode?: $Enums.CarouselChoiceMode
+  productIntroText?: string | null
+  productClosingText?: string | null
+  deliveryMode?: $Enums.DeliveryMode
+  buttonLabel?: string | null
+  cooldownSeconds?: number
+  dmMeFallbackEnabled?: boolean
+  followRequired?: boolean
+  followInstructionText?: string | null
+  followSuccessText?: string | null
+  followFallbackText?: string | null
+  followUpEnabled?: boolean
+  followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
+  abTestEnabled?: boolean
+  variantBConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  abWinner?: $Enums.AbVariant | null
+  multilingualEnabled?: boolean
+  localizedTemplates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  templateId?: string | null
+  status?: $Enums.AutomationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  executions?: Prisma.AutomationExecutionUncheckedCreateNestedManyWithoutAutomationInput
+  products?: Prisma.AutomationProductUncheckedCreateNestedManyWithoutAutomationInput
+  alerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutAutomationInput
+  flaggedComments?: Prisma.FlaggedCommentUncheckedCreateNestedManyWithoutAutomationInput
+  trackedLinks?: Prisma.TrackedLinkUncheckedCreateNestedManyWithoutAutomationInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUncheckedCreateNestedManyWithoutAutomationInput
+  faqHandoffs?: Prisma.FaqHandoffUncheckedCreateNestedManyWithoutAutomationInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutAutomationInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionUncheckedCreateNestedManyWithoutAutomationInput
+}
+
+export type AutomationCreateOrConnectWithoutFacebookPageInput = {
+  where: Prisma.AutomationWhereUniqueInput
+  create: Prisma.XOR<Prisma.AutomationCreateWithoutFacebookPageInput, Prisma.AutomationUncheckedCreateWithoutFacebookPageInput>
+}
+
+export type AutomationCreateManyFacebookPageInputEnvelope = {
+  data: Prisma.AutomationCreateManyFacebookPageInput | Prisma.AutomationCreateManyFacebookPageInput[]
+  skipDuplicates?: boolean
+}
+
+export type AutomationUpsertWithWhereUniqueWithoutFacebookPageInput = {
+  where: Prisma.AutomationWhereUniqueInput
+  update: Prisma.XOR<Prisma.AutomationUpdateWithoutFacebookPageInput, Prisma.AutomationUncheckedUpdateWithoutFacebookPageInput>
+  create: Prisma.XOR<Prisma.AutomationCreateWithoutFacebookPageInput, Prisma.AutomationUncheckedCreateWithoutFacebookPageInput>
+}
+
+export type AutomationUpdateWithWhereUniqueWithoutFacebookPageInput = {
+  where: Prisma.AutomationWhereUniqueInput
+  data: Prisma.XOR<Prisma.AutomationUpdateWithoutFacebookPageInput, Prisma.AutomationUncheckedUpdateWithoutFacebookPageInput>
+}
+
+export type AutomationUpdateManyWithWhereWithoutFacebookPageInput = {
+  where: Prisma.AutomationScalarWhereInput
+  data: Prisma.XOR<Prisma.AutomationUpdateManyMutationInput, Prisma.AutomationUncheckedUpdateManyWithoutFacebookPageInput>
+}
+
+export type AutomationCreateWithoutExecutionsInput = {
+  id?: string
+  platform?: $Enums.SocialPlatform
+  facebookMediaType?: string | null
+  name: string
+  targetMode?: $Enums.TargetMode
+  mediaId?: string | null
+  mediaPermalink?: string | null
+  mediaType?: string | null
+  scheduledActivateAt?: Date | string | null
+  bindingWindowEndAt?: Date | string | null
+  mediaTypeFilter?: $Enums.MediaTypeFilter
+  captionKeywordFilter?: string | null
+  boundMediaId?: string | null
+  boundMediaUrl?: string | null
+  boundThumbnailUrl?: string | null
+  boundAt?: Date | string | null
+  bindingStatus?: $Enums.BindingStatus | null
+  bindingError?: string | null
+  triggerType: $Enums.AutomationTrigger
+  triggerSurfaces?: Prisma.AutomationCreatetriggerSurfacesInput | $Enums.TriggerSurface[]
+  keywordMatchMode?: $Enums.KeywordMatchMode
+  keywordMatchLogic?: $Enums.KeywordMatchLogic
+  keywords?: Prisma.AutomationCreatekeywordsInput | string[]
+  intentDetectionEnabled?: boolean
+  customIntentPhrases?: Prisma.AutomationCreatecustomIntentPhrasesInput | string[]
+  excludedPhrases?: Prisma.AutomationCreateexcludedPhrasesInput | string[]
+  publicReplyEnabled?: boolean
+  publicReplyText: string
+  publicReplyVariations?: Prisma.AutomationCreatepublicReplyVariationsInput | string[]
+  lastPublicReplyIndex?: number
+  spamFilterEnabled?: boolean
+  hideSpamComments?: boolean
+  dmMessageText: string
+  dmLink?: string | null
+  productDeliveryMode?: $Enums.ProductDeliveryMode
+  carouselChoiceMode?: $Enums.CarouselChoiceMode
+  productIntroText?: string | null
+  productClosingText?: string | null
+  deliveryMode?: $Enums.DeliveryMode
+  buttonLabel?: string | null
+  cooldownSeconds?: number
+  dmMeFallbackEnabled?: boolean
+  followRequired?: boolean
+  followInstructionText?: string | null
+  followSuccessText?: string | null
+  followFallbackText?: string | null
+  followUpEnabled?: boolean
+  followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
+  abTestEnabled?: boolean
+  variantBConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  abWinner?: $Enums.AbVariant | null
+  multilingualEnabled?: boolean
+  localizedTemplates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: $Enums.AutomationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutAutomationsInput
   template?: Prisma.AutomationTemplateCreateNestedOneWithoutAutomationsInput
   products?: Prisma.AutomationProductCreateNestedManyWithoutAutomationInput
   alerts?: Prisma.OwnerAlertCreateNestedManyWithoutAutomationInput
@@ -2252,7 +2552,10 @@ export type AutomationCreateWithoutExecutionsInput = {
 
 export type AutomationUncheckedCreateWithoutExecutionsInput = {
   id?: string
-  instagramAccountId: string
+  platform?: $Enums.SocialPlatform
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -2339,6 +2642,8 @@ export type AutomationUpdateToOneWithWhereWithoutExecutionsInput = {
 
 export type AutomationUpdateWithoutExecutionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2396,7 +2701,8 @@ export type AutomationUpdateWithoutExecutionsInput = {
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutAutomationsNestedInput
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutAutomationsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutAutomationsNestedInput
   template?: Prisma.AutomationTemplateUpdateOneWithoutAutomationsNestedInput
   products?: Prisma.AutomationProductUpdateManyWithoutAutomationNestedInput
   alerts?: Prisma.OwnerAlertUpdateManyWithoutAutomationNestedInput
@@ -2410,7 +2716,10 @@ export type AutomationUpdateWithoutExecutionsInput = {
 
 export type AutomationUncheckedUpdateWithoutExecutionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2481,6 +2790,8 @@ export type AutomationUncheckedUpdateWithoutExecutionsInput = {
 
 export type AutomationCreateWithoutTemplateInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -2538,7 +2849,8 @@ export type AutomationCreateWithoutTemplateInput = {
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutAutomationsInput
   executions?: Prisma.AutomationExecutionCreateNestedManyWithoutAutomationInput
   products?: Prisma.AutomationProductCreateNestedManyWithoutAutomationInput
   alerts?: Prisma.OwnerAlertCreateNestedManyWithoutAutomationInput
@@ -2552,7 +2864,10 @@ export type AutomationCreateWithoutTemplateInput = {
 
 export type AutomationUncheckedCreateWithoutTemplateInput = {
   id?: string
-  instagramAccountId: string
+  platform?: $Enums.SocialPlatform
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -2649,6 +2964,8 @@ export type AutomationUpdateManyWithWhereWithoutTemplateInput = {
 
 export type AutomationCreateWithoutAlertsInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -2706,7 +3023,8 @@ export type AutomationCreateWithoutAlertsInput = {
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutAutomationsInput
   template?: Prisma.AutomationTemplateCreateNestedOneWithoutAutomationsInput
   executions?: Prisma.AutomationExecutionCreateNestedManyWithoutAutomationInput
   products?: Prisma.AutomationProductCreateNestedManyWithoutAutomationInput
@@ -2720,7 +3038,10 @@ export type AutomationCreateWithoutAlertsInput = {
 
 export type AutomationUncheckedCreateWithoutAlertsInput = {
   id?: string
-  instagramAccountId: string
+  platform?: $Enums.SocialPlatform
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -2807,6 +3128,8 @@ export type AutomationUpdateToOneWithWhereWithoutAlertsInput = {
 
 export type AutomationUpdateWithoutAlertsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2864,7 +3187,8 @@ export type AutomationUpdateWithoutAlertsInput = {
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutAutomationsNestedInput
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutAutomationsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutAutomationsNestedInput
   template?: Prisma.AutomationTemplateUpdateOneWithoutAutomationsNestedInput
   executions?: Prisma.AutomationExecutionUpdateManyWithoutAutomationNestedInput
   products?: Prisma.AutomationProductUpdateManyWithoutAutomationNestedInput
@@ -2878,7 +3202,10 @@ export type AutomationUpdateWithoutAlertsInput = {
 
 export type AutomationUncheckedUpdateWithoutAlertsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2949,6 +3276,8 @@ export type AutomationUncheckedUpdateWithoutAlertsInput = {
 
 export type AutomationCreateWithoutProductsInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -3006,7 +3335,8 @@ export type AutomationCreateWithoutProductsInput = {
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutAutomationsInput
   template?: Prisma.AutomationTemplateCreateNestedOneWithoutAutomationsInput
   executions?: Prisma.AutomationExecutionCreateNestedManyWithoutAutomationInput
   alerts?: Prisma.OwnerAlertCreateNestedManyWithoutAutomationInput
@@ -3020,7 +3350,10 @@ export type AutomationCreateWithoutProductsInput = {
 
 export type AutomationUncheckedCreateWithoutProductsInput = {
   id?: string
-  instagramAccountId: string
+  platform?: $Enums.SocialPlatform
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -3107,6 +3440,8 @@ export type AutomationUpdateToOneWithWhereWithoutProductsInput = {
 
 export type AutomationUpdateWithoutProductsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3164,7 +3499,8 @@ export type AutomationUpdateWithoutProductsInput = {
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutAutomationsNestedInput
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutAutomationsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutAutomationsNestedInput
   template?: Prisma.AutomationTemplateUpdateOneWithoutAutomationsNestedInput
   executions?: Prisma.AutomationExecutionUpdateManyWithoutAutomationNestedInput
   alerts?: Prisma.OwnerAlertUpdateManyWithoutAutomationNestedInput
@@ -3178,7 +3514,10 @@ export type AutomationUpdateWithoutProductsInput = {
 
 export type AutomationUncheckedUpdateWithoutProductsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3249,6 +3588,8 @@ export type AutomationUncheckedUpdateWithoutProductsInput = {
 
 export type AutomationCreateWithoutFlaggedCommentsInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -3306,7 +3647,8 @@ export type AutomationCreateWithoutFlaggedCommentsInput = {
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutAutomationsInput
   template?: Prisma.AutomationTemplateCreateNestedOneWithoutAutomationsInput
   executions?: Prisma.AutomationExecutionCreateNestedManyWithoutAutomationInput
   products?: Prisma.AutomationProductCreateNestedManyWithoutAutomationInput
@@ -3320,7 +3662,10 @@ export type AutomationCreateWithoutFlaggedCommentsInput = {
 
 export type AutomationUncheckedCreateWithoutFlaggedCommentsInput = {
   id?: string
-  instagramAccountId: string
+  platform?: $Enums.SocialPlatform
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -3407,6 +3752,8 @@ export type AutomationUpdateToOneWithWhereWithoutFlaggedCommentsInput = {
 
 export type AutomationUpdateWithoutFlaggedCommentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3464,7 +3811,8 @@ export type AutomationUpdateWithoutFlaggedCommentsInput = {
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutAutomationsNestedInput
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutAutomationsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutAutomationsNestedInput
   template?: Prisma.AutomationTemplateUpdateOneWithoutAutomationsNestedInput
   executions?: Prisma.AutomationExecutionUpdateManyWithoutAutomationNestedInput
   products?: Prisma.AutomationProductUpdateManyWithoutAutomationNestedInput
@@ -3478,7 +3826,10 @@ export type AutomationUpdateWithoutFlaggedCommentsInput = {
 
 export type AutomationUncheckedUpdateWithoutFlaggedCommentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3549,6 +3900,8 @@ export type AutomationUncheckedUpdateWithoutFlaggedCommentsInput = {
 
 export type AutomationCreateWithoutTrackedLinksInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -3606,7 +3959,8 @@ export type AutomationCreateWithoutTrackedLinksInput = {
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutAutomationsInput
   template?: Prisma.AutomationTemplateCreateNestedOneWithoutAutomationsInput
   executions?: Prisma.AutomationExecutionCreateNestedManyWithoutAutomationInput
   products?: Prisma.AutomationProductCreateNestedManyWithoutAutomationInput
@@ -3620,7 +3974,10 @@ export type AutomationCreateWithoutTrackedLinksInput = {
 
 export type AutomationUncheckedCreateWithoutTrackedLinksInput = {
   id?: string
-  instagramAccountId: string
+  platform?: $Enums.SocialPlatform
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -3707,6 +4064,8 @@ export type AutomationUpdateToOneWithWhereWithoutTrackedLinksInput = {
 
 export type AutomationUpdateWithoutTrackedLinksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3764,7 +4123,8 @@ export type AutomationUpdateWithoutTrackedLinksInput = {
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutAutomationsNestedInput
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutAutomationsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutAutomationsNestedInput
   template?: Prisma.AutomationTemplateUpdateOneWithoutAutomationsNestedInput
   executions?: Prisma.AutomationExecutionUpdateManyWithoutAutomationNestedInput
   products?: Prisma.AutomationProductUpdateManyWithoutAutomationNestedInput
@@ -3778,7 +4138,10 @@ export type AutomationUpdateWithoutTrackedLinksInput = {
 
 export type AutomationUncheckedUpdateWithoutTrackedLinksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3849,6 +4212,8 @@ export type AutomationUncheckedUpdateWithoutTrackedLinksInput = {
 
 export type AutomationCreateWithoutPendingFollowUnlocksInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -3906,7 +4271,8 @@ export type AutomationCreateWithoutPendingFollowUnlocksInput = {
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutAutomationsInput
   template?: Prisma.AutomationTemplateCreateNestedOneWithoutAutomationsInput
   executions?: Prisma.AutomationExecutionCreateNestedManyWithoutAutomationInput
   products?: Prisma.AutomationProductCreateNestedManyWithoutAutomationInput
@@ -3920,7 +4286,10 @@ export type AutomationCreateWithoutPendingFollowUnlocksInput = {
 
 export type AutomationUncheckedCreateWithoutPendingFollowUnlocksInput = {
   id?: string
-  instagramAccountId: string
+  platform?: $Enums.SocialPlatform
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -4007,6 +4376,8 @@ export type AutomationUpdateToOneWithWhereWithoutPendingFollowUnlocksInput = {
 
 export type AutomationUpdateWithoutPendingFollowUnlocksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4064,7 +4435,8 @@ export type AutomationUpdateWithoutPendingFollowUnlocksInput = {
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutAutomationsNestedInput
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutAutomationsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutAutomationsNestedInput
   template?: Prisma.AutomationTemplateUpdateOneWithoutAutomationsNestedInput
   executions?: Prisma.AutomationExecutionUpdateManyWithoutAutomationNestedInput
   products?: Prisma.AutomationProductUpdateManyWithoutAutomationNestedInput
@@ -4078,7 +4450,10 @@ export type AutomationUpdateWithoutPendingFollowUnlocksInput = {
 
 export type AutomationUncheckedUpdateWithoutPendingFollowUnlocksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4149,6 +4524,8 @@ export type AutomationUncheckedUpdateWithoutPendingFollowUnlocksInput = {
 
 export type AutomationCreateWithoutFaqHandoffsInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -4206,7 +4583,8 @@ export type AutomationCreateWithoutFaqHandoffsInput = {
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutAutomationsInput
   template?: Prisma.AutomationTemplateCreateNestedOneWithoutAutomationsInput
   executions?: Prisma.AutomationExecutionCreateNestedManyWithoutAutomationInput
   products?: Prisma.AutomationProductCreateNestedManyWithoutAutomationInput
@@ -4220,7 +4598,10 @@ export type AutomationCreateWithoutFaqHandoffsInput = {
 
 export type AutomationUncheckedCreateWithoutFaqHandoffsInput = {
   id?: string
-  instagramAccountId: string
+  platform?: $Enums.SocialPlatform
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -4307,6 +4688,8 @@ export type AutomationUpdateToOneWithWhereWithoutFaqHandoffsInput = {
 
 export type AutomationUpdateWithoutFaqHandoffsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4364,7 +4747,8 @@ export type AutomationUpdateWithoutFaqHandoffsInput = {
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutAutomationsNestedInput
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutAutomationsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutAutomationsNestedInput
   template?: Prisma.AutomationTemplateUpdateOneWithoutAutomationsNestedInput
   executions?: Prisma.AutomationExecutionUpdateManyWithoutAutomationNestedInput
   products?: Prisma.AutomationProductUpdateManyWithoutAutomationNestedInput
@@ -4378,7 +4762,10 @@ export type AutomationUpdateWithoutFaqHandoffsInput = {
 
 export type AutomationUncheckedUpdateWithoutFaqHandoffsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4449,6 +4836,8 @@ export type AutomationUncheckedUpdateWithoutFaqHandoffsInput = {
 
 export type AutomationCreateWithoutCommissionEntriesInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -4506,7 +4895,8 @@ export type AutomationCreateWithoutCommissionEntriesInput = {
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutAutomationsInput
   template?: Prisma.AutomationTemplateCreateNestedOneWithoutAutomationsInput
   executions?: Prisma.AutomationExecutionCreateNestedManyWithoutAutomationInput
   products?: Prisma.AutomationProductCreateNestedManyWithoutAutomationInput
@@ -4520,7 +4910,10 @@ export type AutomationCreateWithoutCommissionEntriesInput = {
 
 export type AutomationUncheckedCreateWithoutCommissionEntriesInput = {
   id?: string
-  instagramAccountId: string
+  platform?: $Enums.SocialPlatform
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -4607,6 +5000,8 @@ export type AutomationUpdateToOneWithWhereWithoutCommissionEntriesInput = {
 
 export type AutomationUpdateWithoutCommissionEntriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4664,7 +5059,8 @@ export type AutomationUpdateWithoutCommissionEntriesInput = {
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutAutomationsNestedInput
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutAutomationsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutAutomationsNestedInput
   template?: Prisma.AutomationTemplateUpdateOneWithoutAutomationsNestedInput
   executions?: Prisma.AutomationExecutionUpdateManyWithoutAutomationNestedInput
   products?: Prisma.AutomationProductUpdateManyWithoutAutomationNestedInput
@@ -4678,7 +5074,10 @@ export type AutomationUpdateWithoutCommissionEntriesInput = {
 
 export type AutomationUncheckedUpdateWithoutCommissionEntriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4749,6 +5148,8 @@ export type AutomationUncheckedUpdateWithoutCommissionEntriesInput = {
 
 export type AutomationCreateWithoutWatchSubscriptionsInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -4806,7 +5207,8 @@ export type AutomationCreateWithoutWatchSubscriptionsInput = {
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutAutomationsInput
   template?: Prisma.AutomationTemplateCreateNestedOneWithoutAutomationsInput
   executions?: Prisma.AutomationExecutionCreateNestedManyWithoutAutomationInput
   products?: Prisma.AutomationProductCreateNestedManyWithoutAutomationInput
@@ -4820,7 +5222,10 @@ export type AutomationCreateWithoutWatchSubscriptionsInput = {
 
 export type AutomationUncheckedCreateWithoutWatchSubscriptionsInput = {
   id?: string
-  instagramAccountId: string
+  platform?: $Enums.SocialPlatform
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -4907,6 +5312,8 @@ export type AutomationUpdateToOneWithWhereWithoutWatchSubscriptionsInput = {
 
 export type AutomationUpdateWithoutWatchSubscriptionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4964,7 +5371,8 @@ export type AutomationUpdateWithoutWatchSubscriptionsInput = {
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutAutomationsNestedInput
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutAutomationsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutAutomationsNestedInput
   template?: Prisma.AutomationTemplateUpdateOneWithoutAutomationsNestedInput
   executions?: Prisma.AutomationExecutionUpdateManyWithoutAutomationNestedInput
   products?: Prisma.AutomationProductUpdateManyWithoutAutomationNestedInput
@@ -4978,7 +5386,10 @@ export type AutomationUpdateWithoutWatchSubscriptionsInput = {
 
 export type AutomationUncheckedUpdateWithoutWatchSubscriptionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5049,6 +5460,9 @@ export type AutomationUncheckedUpdateWithoutWatchSubscriptionsInput = {
 
 export type AutomationCreateManyInstagramAccountInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
+  facebookPageId?: string | null
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -5111,6 +5525,8 @@ export type AutomationCreateManyInstagramAccountInput = {
 
 export type AutomationUpdateWithoutInstagramAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5168,6 +5584,7 @@ export type AutomationUpdateWithoutInstagramAccountInput = {
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutAutomationsNestedInput
   template?: Prisma.AutomationTemplateUpdateOneWithoutAutomationsNestedInput
   executions?: Prisma.AutomationExecutionUpdateManyWithoutAutomationNestedInput
   products?: Prisma.AutomationProductUpdateManyWithoutAutomationNestedInput
@@ -5182,6 +5599,9 @@ export type AutomationUpdateWithoutInstagramAccountInput = {
 
 export type AutomationUncheckedUpdateWithoutInstagramAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5253,6 +5673,287 @@ export type AutomationUncheckedUpdateWithoutInstagramAccountInput = {
 
 export type AutomationUncheckedUpdateManyWithoutInstagramAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
+  mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaPermalink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledActivateAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
+  captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
+  triggerSurfaces?: Prisma.AutomationUpdatetriggerSurfacesInput | $Enums.TriggerSurface[]
+  keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
+  keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
+  keywords?: Prisma.AutomationUpdatekeywordsInput | string[]
+  intentDetectionEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customIntentPhrases?: Prisma.AutomationUpdatecustomIntentPhrasesInput | string[]
+  excludedPhrases?: Prisma.AutomationUpdateexcludedPhrasesInput | string[]
+  publicReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publicReplyText?: Prisma.StringFieldUpdateOperationsInput | string
+  publicReplyVariations?: Prisma.AutomationUpdatepublicReplyVariationsInput | string[]
+  lastPublicReplyIndex?: Prisma.IntFieldUpdateOperationsInput | number
+  spamFilterEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  hideSpamComments?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dmMessageText?: Prisma.StringFieldUpdateOperationsInput | string
+  dmLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productDeliveryMode?: Prisma.EnumProductDeliveryModeFieldUpdateOperationsInput | $Enums.ProductDeliveryMode
+  carouselChoiceMode?: Prisma.EnumCarouselChoiceModeFieldUpdateOperationsInput | $Enums.CarouselChoiceMode
+  productIntroText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productClosingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryMode?: Prisma.EnumDeliveryModeFieldUpdateOperationsInput | $Enums.DeliveryMode
+  buttonLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cooldownSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  dmMeFallbackEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followInstructionText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followSuccessText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  abTestEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  variantBConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  abWinner?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
+  multilingualEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  localizedTemplates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AutomationCreateManyFacebookPageInput = {
+  id?: string
+  platform?: $Enums.SocialPlatform
+  instagramAccountId?: string | null
+  facebookMediaType?: string | null
+  name: string
+  targetMode?: $Enums.TargetMode
+  mediaId?: string | null
+  mediaPermalink?: string | null
+  mediaType?: string | null
+  scheduledActivateAt?: Date | string | null
+  bindingWindowEndAt?: Date | string | null
+  mediaTypeFilter?: $Enums.MediaTypeFilter
+  captionKeywordFilter?: string | null
+  boundMediaId?: string | null
+  boundMediaUrl?: string | null
+  boundThumbnailUrl?: string | null
+  boundAt?: Date | string | null
+  bindingStatus?: $Enums.BindingStatus | null
+  bindingError?: string | null
+  triggerType: $Enums.AutomationTrigger
+  triggerSurfaces?: Prisma.AutomationCreatetriggerSurfacesInput | $Enums.TriggerSurface[]
+  keywordMatchMode?: $Enums.KeywordMatchMode
+  keywordMatchLogic?: $Enums.KeywordMatchLogic
+  keywords?: Prisma.AutomationCreatekeywordsInput | string[]
+  intentDetectionEnabled?: boolean
+  customIntentPhrases?: Prisma.AutomationCreatecustomIntentPhrasesInput | string[]
+  excludedPhrases?: Prisma.AutomationCreateexcludedPhrasesInput | string[]
+  publicReplyEnabled?: boolean
+  publicReplyText: string
+  publicReplyVariations?: Prisma.AutomationCreatepublicReplyVariationsInput | string[]
+  lastPublicReplyIndex?: number
+  spamFilterEnabled?: boolean
+  hideSpamComments?: boolean
+  dmMessageText: string
+  dmLink?: string | null
+  productDeliveryMode?: $Enums.ProductDeliveryMode
+  carouselChoiceMode?: $Enums.CarouselChoiceMode
+  productIntroText?: string | null
+  productClosingText?: string | null
+  deliveryMode?: $Enums.DeliveryMode
+  buttonLabel?: string | null
+  cooldownSeconds?: number
+  dmMeFallbackEnabled?: boolean
+  followRequired?: boolean
+  followInstructionText?: string | null
+  followSuccessText?: string | null
+  followFallbackText?: string | null
+  followUpEnabled?: boolean
+  followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
+  abTestEnabled?: boolean
+  variantBConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  abWinner?: $Enums.AbVariant | null
+  multilingualEnabled?: boolean
+  localizedTemplates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  templateId?: string | null
+  status?: $Enums.AutomationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AutomationUpdateWithoutFacebookPageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
+  mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaPermalink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledActivateAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
+  captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
+  triggerSurfaces?: Prisma.AutomationUpdatetriggerSurfacesInput | $Enums.TriggerSurface[]
+  keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
+  keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
+  keywords?: Prisma.AutomationUpdatekeywordsInput | string[]
+  intentDetectionEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customIntentPhrases?: Prisma.AutomationUpdatecustomIntentPhrasesInput | string[]
+  excludedPhrases?: Prisma.AutomationUpdateexcludedPhrasesInput | string[]
+  publicReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publicReplyText?: Prisma.StringFieldUpdateOperationsInput | string
+  publicReplyVariations?: Prisma.AutomationUpdatepublicReplyVariationsInput | string[]
+  lastPublicReplyIndex?: Prisma.IntFieldUpdateOperationsInput | number
+  spamFilterEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  hideSpamComments?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dmMessageText?: Prisma.StringFieldUpdateOperationsInput | string
+  dmLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productDeliveryMode?: Prisma.EnumProductDeliveryModeFieldUpdateOperationsInput | $Enums.ProductDeliveryMode
+  carouselChoiceMode?: Prisma.EnumCarouselChoiceModeFieldUpdateOperationsInput | $Enums.CarouselChoiceMode
+  productIntroText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productClosingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryMode?: Prisma.EnumDeliveryModeFieldUpdateOperationsInput | $Enums.DeliveryMode
+  buttonLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cooldownSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  dmMeFallbackEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followInstructionText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followSuccessText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  abTestEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  variantBConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  abWinner?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
+  multilingualEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  localizedTemplates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutAutomationsNestedInput
+  template?: Prisma.AutomationTemplateUpdateOneWithoutAutomationsNestedInput
+  executions?: Prisma.AutomationExecutionUpdateManyWithoutAutomationNestedInput
+  products?: Prisma.AutomationProductUpdateManyWithoutAutomationNestedInput
+  alerts?: Prisma.OwnerAlertUpdateManyWithoutAutomationNestedInput
+  flaggedComments?: Prisma.FlaggedCommentUpdateManyWithoutAutomationNestedInput
+  trackedLinks?: Prisma.TrackedLinkUpdateManyWithoutAutomationNestedInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUpdateManyWithoutAutomationNestedInput
+  faqHandoffs?: Prisma.FaqHandoffUpdateManyWithoutAutomationNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutAutomationNestedInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionUpdateManyWithoutAutomationNestedInput
+}
+
+export type AutomationUncheckedUpdateWithoutFacebookPageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
+  mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaPermalink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledActivateAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
+  captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
+  triggerSurfaces?: Prisma.AutomationUpdatetriggerSurfacesInput | $Enums.TriggerSurface[]
+  keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
+  keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
+  keywords?: Prisma.AutomationUpdatekeywordsInput | string[]
+  intentDetectionEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customIntentPhrases?: Prisma.AutomationUpdatecustomIntentPhrasesInput | string[]
+  excludedPhrases?: Prisma.AutomationUpdateexcludedPhrasesInput | string[]
+  publicReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publicReplyText?: Prisma.StringFieldUpdateOperationsInput | string
+  publicReplyVariations?: Prisma.AutomationUpdatepublicReplyVariationsInput | string[]
+  lastPublicReplyIndex?: Prisma.IntFieldUpdateOperationsInput | number
+  spamFilterEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  hideSpamComments?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  dmMessageText?: Prisma.StringFieldUpdateOperationsInput | string
+  dmLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productDeliveryMode?: Prisma.EnumProductDeliveryModeFieldUpdateOperationsInput | $Enums.ProductDeliveryMode
+  carouselChoiceMode?: Prisma.EnumCarouselChoiceModeFieldUpdateOperationsInput | $Enums.CarouselChoiceMode
+  productIntroText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productClosingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryMode?: Prisma.EnumDeliveryModeFieldUpdateOperationsInput | $Enums.DeliveryMode
+  buttonLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cooldownSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  dmMeFallbackEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followInstructionText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followSuccessText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  abTestEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  variantBConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  abWinner?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
+  multilingualEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  localizedTemplates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  executions?: Prisma.AutomationExecutionUncheckedUpdateManyWithoutAutomationNestedInput
+  products?: Prisma.AutomationProductUncheckedUpdateManyWithoutAutomationNestedInput
+  alerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutAutomationNestedInput
+  flaggedComments?: Prisma.FlaggedCommentUncheckedUpdateManyWithoutAutomationNestedInput
+  trackedLinks?: Prisma.TrackedLinkUncheckedUpdateManyWithoutAutomationNestedInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUncheckedUpdateManyWithoutAutomationNestedInput
+  faqHandoffs?: Prisma.FaqHandoffUncheckedUpdateManyWithoutAutomationNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutAutomationNestedInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionUncheckedUpdateManyWithoutAutomationNestedInput
+}
+
+export type AutomationUncheckedUpdateManyWithoutFacebookPageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5315,7 +6016,10 @@ export type AutomationUncheckedUpdateManyWithoutInstagramAccountInput = {
 
 export type AutomationCreateManyTemplateInput = {
   id?: string
-  instagramAccountId: string
+  platform?: $Enums.SocialPlatform
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
+  facebookMediaType?: string | null
   name: string
   targetMode?: $Enums.TargetMode
   mediaId?: string | null
@@ -5377,6 +6081,8 @@ export type AutomationCreateManyTemplateInput = {
 
 export type AutomationUpdateWithoutTemplateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5434,7 +6140,8 @@ export type AutomationUpdateWithoutTemplateInput = {
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutAutomationsNestedInput
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutAutomationsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutAutomationsNestedInput
   executions?: Prisma.AutomationExecutionUpdateManyWithoutAutomationNestedInput
   products?: Prisma.AutomationProductUpdateManyWithoutAutomationNestedInput
   alerts?: Prisma.OwnerAlertUpdateManyWithoutAutomationNestedInput
@@ -5448,7 +6155,10 @@ export type AutomationUpdateWithoutTemplateInput = {
 
 export type AutomationUncheckedUpdateWithoutTemplateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5519,7 +6229,10 @@ export type AutomationUncheckedUpdateWithoutTemplateInput = {
 
 export type AutomationUncheckedUpdateManyWithoutTemplateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookMediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
   mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -5684,7 +6397,10 @@ export type AutomationCountOutputTypeCountWatchSubscriptionsArgs<ExtArgs extends
 
 export type AutomationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  platform?: boolean
   instagramAccountId?: boolean
+  facebookPageId?: boolean
+  facebookMediaType?: boolean
   name?: boolean
   targetMode?: boolean
   mediaId?: boolean
@@ -5743,7 +6459,8 @@ export type AutomationSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.Automation$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.Automation$facebookPageArgs<ExtArgs>
   template?: boolean | Prisma.Automation$templateArgs<ExtArgs>
   executions?: boolean | Prisma.Automation$executionsArgs<ExtArgs>
   products?: boolean | Prisma.Automation$productsArgs<ExtArgs>
@@ -5759,7 +6476,10 @@ export type AutomationSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
 
 export type AutomationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  platform?: boolean
   instagramAccountId?: boolean
+  facebookPageId?: boolean
+  facebookMediaType?: boolean
   name?: boolean
   targetMode?: boolean
   mediaId?: boolean
@@ -5818,13 +6538,17 @@ export type AutomationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.Automation$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.Automation$facebookPageArgs<ExtArgs>
   template?: boolean | Prisma.Automation$templateArgs<ExtArgs>
 }, ExtArgs["result"]["automation"]>
 
 export type AutomationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  platform?: boolean
   instagramAccountId?: boolean
+  facebookPageId?: boolean
+  facebookMediaType?: boolean
   name?: boolean
   targetMode?: boolean
   mediaId?: boolean
@@ -5883,13 +6607,17 @@ export type AutomationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.Automation$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.Automation$facebookPageArgs<ExtArgs>
   template?: boolean | Prisma.Automation$templateArgs<ExtArgs>
 }, ExtArgs["result"]["automation"]>
 
 export type AutomationSelectScalar = {
   id?: boolean
+  platform?: boolean
   instagramAccountId?: boolean
+  facebookPageId?: boolean
+  facebookMediaType?: boolean
   name?: boolean
   targetMode?: boolean
   mediaId?: boolean
@@ -5950,9 +6678,10 @@ export type AutomationSelectScalar = {
   updatedAt?: boolean
 }
 
-export type AutomationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "instagramAccountId" | "name" | "targetMode" | "mediaId" | "mediaPermalink" | "mediaType" | "scheduledActivateAt" | "bindingWindowEndAt" | "mediaTypeFilter" | "captionKeywordFilter" | "boundMediaId" | "boundMediaUrl" | "boundThumbnailUrl" | "boundAt" | "bindingStatus" | "bindingError" | "triggerType" | "triggerSurfaces" | "keywordMatchMode" | "keywordMatchLogic" | "keywords" | "intentDetectionEnabled" | "customIntentPhrases" | "excludedPhrases" | "publicReplyEnabled" | "publicReplyText" | "publicReplyVariations" | "lastPublicReplyIndex" | "spamFilterEnabled" | "hideSpamComments" | "dmMessageText" | "dmLink" | "productDeliveryMode" | "carouselChoiceMode" | "productIntroText" | "productClosingText" | "deliveryMode" | "buttonLabel" | "cooldownSeconds" | "dmMeFallbackEnabled" | "followRequired" | "followInstructionText" | "followSuccessText" | "followFallbackText" | "followUpEnabled" | "followUpText" | "faqAutoReplyEnabled" | "faqHoldingReply" | "similarSuggestionsEnabled" | "unclickedFollowupDelayMinutes" | "abTestEnabled" | "variantBConfig" | "abWinner" | "multilingualEnabled" | "localizedTemplates" | "templateId" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["automation"]>
+export type AutomationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "platform" | "instagramAccountId" | "facebookPageId" | "facebookMediaType" | "name" | "targetMode" | "mediaId" | "mediaPermalink" | "mediaType" | "scheduledActivateAt" | "bindingWindowEndAt" | "mediaTypeFilter" | "captionKeywordFilter" | "boundMediaId" | "boundMediaUrl" | "boundThumbnailUrl" | "boundAt" | "bindingStatus" | "bindingError" | "triggerType" | "triggerSurfaces" | "keywordMatchMode" | "keywordMatchLogic" | "keywords" | "intentDetectionEnabled" | "customIntentPhrases" | "excludedPhrases" | "publicReplyEnabled" | "publicReplyText" | "publicReplyVariations" | "lastPublicReplyIndex" | "spamFilterEnabled" | "hideSpamComments" | "dmMessageText" | "dmLink" | "productDeliveryMode" | "carouselChoiceMode" | "productIntroText" | "productClosingText" | "deliveryMode" | "buttonLabel" | "cooldownSeconds" | "dmMeFallbackEnabled" | "followRequired" | "followInstructionText" | "followSuccessText" | "followFallbackText" | "followUpEnabled" | "followUpText" | "faqAutoReplyEnabled" | "faqHoldingReply" | "similarSuggestionsEnabled" | "unclickedFollowupDelayMinutes" | "abTestEnabled" | "variantBConfig" | "abWinner" | "multilingualEnabled" | "localizedTemplates" | "templateId" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["automation"]>
 export type AutomationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.Automation$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.Automation$facebookPageArgs<ExtArgs>
   template?: boolean | Prisma.Automation$templateArgs<ExtArgs>
   executions?: boolean | Prisma.Automation$executionsArgs<ExtArgs>
   products?: boolean | Prisma.Automation$productsArgs<ExtArgs>
@@ -5966,18 +6695,21 @@ export type AutomationInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   _count?: boolean | Prisma.AutomationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AutomationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.Automation$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.Automation$facebookPageArgs<ExtArgs>
   template?: boolean | Prisma.Automation$templateArgs<ExtArgs>
 }
 export type AutomationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.Automation$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.Automation$facebookPageArgs<ExtArgs>
   template?: boolean | Prisma.Automation$templateArgs<ExtArgs>
 }
 
 export type $AutomationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Automation"
   objects: {
-    instagramAccount: Prisma.$InstagramAccountPayload<ExtArgs>
+    instagramAccount: Prisma.$InstagramAccountPayload<ExtArgs> | null
+    facebookPage: Prisma.$FacebookPagePayload<ExtArgs> | null
     template: Prisma.$AutomationTemplatePayload<ExtArgs> | null
     executions: Prisma.$AutomationExecutionPayload<ExtArgs>[]
     products: Prisma.$AutomationProductPayload<ExtArgs>[]
@@ -5991,7 +6723,10 @@ export type $AutomationPayload<ExtArgs extends runtime.Types.Extensions.Internal
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    instagramAccountId: string
+    platform: $Enums.SocialPlatform
+    instagramAccountId: string | null
+    facebookPageId: string | null
+    facebookMediaType: string | null
     name: string
     targetMode: $Enums.TargetMode
     mediaId: string | null
@@ -6444,7 +7179,8 @@ readonly fields: AutomationFieldRefs;
  */
 export interface Prisma__AutomationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  instagramAccount<T extends Prisma.InstagramAccountDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InstagramAccountDefaultArgs<ExtArgs>>): Prisma.Prisma__InstagramAccountClient<runtime.Types.Result.GetResult<Prisma.$InstagramAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  instagramAccount<T extends Prisma.Automation$instagramAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Automation$instagramAccountArgs<ExtArgs>>): Prisma.Prisma__InstagramAccountClient<runtime.Types.Result.GetResult<Prisma.$InstagramAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  facebookPage<T extends Prisma.Automation$facebookPageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Automation$facebookPageArgs<ExtArgs>>): Prisma.Prisma__FacebookPageClient<runtime.Types.Result.GetResult<Prisma.$FacebookPagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   template<T extends Prisma.Automation$templateArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Automation$templateArgs<ExtArgs>>): Prisma.Prisma__AutomationTemplateClient<runtime.Types.Result.GetResult<Prisma.$AutomationTemplatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   executions<T extends Prisma.Automation$executionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Automation$executionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AutomationExecutionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   products<T extends Prisma.Automation$productsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Automation$productsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AutomationProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -6485,7 +7221,10 @@ export interface Prisma__AutomationClient<T, Null = never, ExtArgs extends runti
  */
 export interface AutomationFieldRefs {
   readonly id: Prisma.FieldRef<"Automation", 'String'>
+  readonly platform: Prisma.FieldRef<"Automation", 'SocialPlatform'>
   readonly instagramAccountId: Prisma.FieldRef<"Automation", 'String'>
+  readonly facebookPageId: Prisma.FieldRef<"Automation", 'String'>
+  readonly facebookMediaType: Prisma.FieldRef<"Automation", 'String'>
   readonly name: Prisma.FieldRef<"Automation", 'String'>
   readonly targetMode: Prisma.FieldRef<"Automation", 'TargetMode'>
   readonly mediaId: Prisma.FieldRef<"Automation", 'String'>
@@ -6942,6 +7681,44 @@ export type AutomationDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many Automations to delete.
    */
   limit?: number
+}
+
+/**
+ * Automation.instagramAccount
+ */
+export type Automation$instagramAccountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InstagramAccount
+   */
+  select?: Prisma.InstagramAccountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InstagramAccount
+   */
+  omit?: Prisma.InstagramAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InstagramAccountInclude<ExtArgs> | null
+  where?: Prisma.InstagramAccountWhereInput
+}
+
+/**
+ * Automation.facebookPage
+ */
+export type Automation$facebookPageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FacebookPage
+   */
+  select?: Prisma.FacebookPageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FacebookPage
+   */
+  omit?: Prisma.FacebookPageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FacebookPageInclude<ExtArgs> | null
+  where?: Prisma.FacebookPageWhereInput
 }
 
 /**

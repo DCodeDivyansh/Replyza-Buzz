@@ -669,6 +669,23 @@ export default function DashboardPage() {
           </div>
         )}
 
+        {analyticsOverview?.platformBreakdown && analyticsOverview.platformBreakdown.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-semibold text-[#6E655F]">
+              By Platform:
+            </span>
+            {analyticsOverview.platformBreakdown.map((p) => (
+              <span
+                key={p.platform}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#E6DFD8] bg-[#FAF8F5] px-2.5 py-0.5 text-[11px] font-medium text-[#161413]"
+              >
+                {p.platform === "FACEBOOK" ? "Facebook" : "Instagram"}:{" "}
+                <strong className="font-mono-num">{p.count}</strong>
+              </span>
+            ))}
+          </div>
+        )}
+
         {analyticsOverview?.surfaceBreakdown && analyticsOverview.surfaceBreakdown.length > 0 && (
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[11px] font-semibold text-[#6E655F]">

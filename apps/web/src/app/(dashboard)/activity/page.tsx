@@ -579,6 +579,15 @@ export default function ActivityPage() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-2 flex-wrap">
+                        <span
+                          className={`px-1.5 py-0.5 text-[9px] font-bold rounded ${
+                            exec.automation.platform === "FACEBOOK"
+                              ? "bg-blue-50 text-blue-700 border border-blue-200"
+                              : "bg-pink-50 text-pink-700 border border-pink-200"
+                          }`}
+                        >
+                          {exec.automation.platform === "FACEBOOK" ? "FB" : "IG"}
+                        </span>
                         <Link
                           href={`/automations/${exec.automation.id}`}
                           className="text-sm font-semibold text-zinc-900 hover:text-indigo-600"
@@ -586,9 +595,11 @@ export default function ActivityPage() {
                           {exec.automation.name}
                         </Link>
                         <span className="text-xs text-zinc-400">
-                          {exec.automation.instagramAccount.username
-                            ? `@${exec.automation.instagramAccount.username}`
-                            : exec.automation.instagramAccount.instagramUserId}
+                          {exec.automation.platform === "FACEBOOK"
+                            ? exec.automation.facebookPage?.pageName || "Facebook Page"
+                            : exec.automation.instagramAccount?.username
+                              ? `@${exec.automation.instagramAccount.username}`
+                              : exec.automation.instagramAccount?.instagramUserId || "Instagram"}
                         </span>
                       </div>
                       <p className="text-xs text-zinc-500">

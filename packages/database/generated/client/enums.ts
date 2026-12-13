@@ -335,6 +335,14 @@ export const AbVariant = {
 export type AbVariant = (typeof AbVariant)[keyof typeof AbVariant]
 
 
+export const SocialPlatform = {
+  INSTAGRAM: 'INSTAGRAM',
+  FACEBOOK: 'FACEBOOK'
+} as const
+
+export type SocialPlatform = (typeof SocialPlatform)[keyof typeof SocialPlatform]
+
+
 export const TeamRole = {
   OWNER: 'OWNER',
   ADMIN: 'ADMIN',

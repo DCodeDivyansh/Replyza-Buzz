@@ -11,6 +11,7 @@ import {
   scheduleBindingQueue,
   type ScheduleBindingJobData,
 } from "../queues/schedule-binding.queue";
+import { getFacebookPageMedia } from "../services/facebook-graph.service";
 
 const BASE_POLL_INTERVAL_MS = 30_000;
 const MAX_POLL_INTERVAL_MS = 60_000;
@@ -80,6 +81,16 @@ export async function processScheduleBindingJob(
           status: true,
         },
       },
+      facebookPage: {
+        select: {
+          id: true,
+          userId: true,
+          pageId: true,
+          pageName: true,
+          encryptedPageAccessToken: true,
+          isActive: true,
+        },
+      },
     },
   });
 
@@ -101,54 +112,101 @@ export async function processScheduleBindingJob(
     automation.bindingWindowEndAt ??
     new Date(activateAt.getTime() + 30 * 60 * 1000);
 
+  const isFacebook = automation.platform === "FACEBOOK";
+  const ownerUserId =
+    (isFacebook ? automation.facebookPage?.userId : automation.instagramAccount?.userId) ??
+    null;
+
+  if (!ownerUserId) {
+    return "SKIPPED";
+  }
+
   // If binding window has elapsed, mark EXPIRED + FAILED and notify owner.
   if (now.getTime() > windowEnd.getTime()) {
     await recordBindingFailureAlert(
-      automation.instagramAccount.userId,
+      ownerUserId,
       automation.id,
       automation.name,
-      "No matching Instagram post was published before the scheduled binding window ended."
+      `No matching ${isFacebook ? "Facebook" : "Instagram"} post was published before the scheduled binding window ended.`
     );
     return "EXPIRED";
   }
 
-  const account = automation.instagramAccount;
-  if (account.status === "NEEDS_RECONNECT") {
-    await recordBindingFailureAlert(
-      account.userId,
-      automation.id,
-      automation.name,
-      "Instagram account needs reconnection before scheduled auto-binding can run."
-    );
-    return "SKIPPED";
-  }
-
+  let candidates: RecentMediaItem[] = [];
   let accessToken: string;
-  try {
-    accessToken = decryptToken(
-      account.encryptedAccessToken,
-      workerEnv.metaTokenEncryptionKey
+
+  if (isFacebook) {
+    const fbPage = automation.facebookPage;
+    if (!fbPage || !fbPage.isActive) {
+      await recordBindingFailureAlert(
+        ownerUserId,
+        automation.id,
+        automation.name,
+        "Facebook Page needs reconnection before scheduled auto-binding can run."
+      );
+      return "SKIPPED";
+    }
+    try {
+      accessToken = decryptToken(
+        fbPage.encryptedPageAccessToken,
+        workerEnv.metaTokenEncryptionKey
+      );
+    } catch {
+      await recordBindingFailureAlert(
+        ownerUserId,
+        automation.id,
+        automation.name,
+        "Unable to decrypt Facebook Page access token during scheduled binding."
+      );
+      return "SKIPPED";
+    }
+    const fbItems = await getFacebookPageMedia(accessToken, fbPage.pageId, 5);
+    candidates = fbItems.map((item) => ({
+      id: item.id,
+      media_product_type: item.mediaType === "REEL" ? "REELS" : "FEED",
+      media_type: item.mediaType === "REEL" ? "VIDEO" : "IMAGE",
+      permalink: item.permalinkUrl ?? undefined,
+      thumbnail_url: item.thumbnailUrl ?? undefined,
+      timestamp: item.createdTime,
+      caption: item.caption ?? undefined,
+    }));
+  } else {
+    const account = automation.instagramAccount;
+    if (!account || account.status === "NEEDS_RECONNECT") {
+      await recordBindingFailureAlert(
+        ownerUserId,
+        automation.id,
+        automation.name,
+        "Instagram account needs reconnection before scheduled auto-binding can run."
+      );
+      return "SKIPPED";
+    }
+
+    try {
+      accessToken = decryptToken(
+        account.encryptedAccessToken,
+        workerEnv.metaTokenEncryptionKey
+      );
+    } catch {
+      await recordBindingFailureAlert(
+        ownerUserId,
+        automation.id,
+        automation.name,
+        "Unable to decrypt Instagram access token during scheduled binding."
+      );
+      return "SKIPPED";
+    }
+
+    const res = await defaultMetaGraphClient.get<{ data?: RecentMediaItem[] }>(
+      `${encodeURIComponent(account.instagramUserId)}/media`,
+      {
+        fields: "id,media_product_type,media_type,thumbnail_url,media_url,permalink,timestamp,caption",
+        limit: 5,
+      },
+      accessToken
     );
-  } catch {
-    await recordBindingFailureAlert(
-      account.userId,
-      automation.id,
-      automation.name,
-      "Unable to decrypt Instagram access token during scheduled binding."
-    );
-    return "SKIPPED";
+    candidates = res.data ?? [];
   }
-
-  const res = await defaultMetaGraphClient.get<{ data?: RecentMediaItem[] }>(
-    `${encodeURIComponent(account.instagramUserId)}/media`,
-    {
-      fields: "id,media_product_type,media_type,thumbnail_url,media_url,permalink,timestamp,caption",
-      limit: 5,
-    },
-    accessToken
-  );
-
-  const candidates = res.data ?? [];
   const matched = candidates.find((item) =>
     matchesScheduledMediaFilters(item, automation, now)
   );
@@ -168,7 +226,12 @@ export async function processScheduleBindingJob(
       data: {
         mediaId: matched.id,
         mediaPermalink: matched.permalink ?? null,
-        mediaType: resolvedMediaType,
+        mediaType: isFacebook ? null : resolvedMediaType,
+        facebookMediaType: isFacebook
+          ? matched.media_product_type === "REELS"
+            ? "REEL"
+            : "POST"
+          : undefined,
         boundMediaId: matched.id,
         boundMediaUrl: matched.permalink ?? null,
         boundThumbnailUrl: matched.thumbnail_url ?? matched.media_url ?? null,
@@ -200,10 +263,10 @@ export async function processScheduleBindingJob(
   const remainingMs = windowEnd.getTime() - now.getTime();
   if (remainingMs <= 1_000) {
     await recordBindingFailureAlert(
-      account.userId,
+      ownerUserId,
       automation.id,
       automation.name,
-      "No matching Instagram post was published before the scheduled binding window ended."
+      `No matching ${isFacebook ? "Facebook" : "Instagram"} post was published before the scheduled binding window ended.`
     );
     return "EXPIRED";
   }
@@ -219,7 +282,7 @@ export async function processScheduleBindingJob(
     "poll-scheduled-binding",
     {
       automationId: automation.id,
-      instagramAccountId: automation.instagramAccountId,
+      instagramAccountId: automation.instagramAccountId ?? automation.facebookPageId ?? "",
       pollCount: nextPollCount,
     },
     {

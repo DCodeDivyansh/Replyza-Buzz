@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { apiRequest, ApiClientError } from "@/lib/api-client";
-import { InstagramAccountInfo } from "@/types/automation";
+import { InstagramAccountInfo, FacebookPageInfo } from "@/types/automation";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ErrorAlert } from "@/components/feedback/error-alert";
@@ -23,6 +23,10 @@ interface OAuthStartResponse {
 export default function InstagramPage() {
   const [knownAccounts, setKnownAccounts] = useState<InstagramAccountInfo[]>([]);
   const [isLoadingAccounts, setIsLoadingAccounts] = useState(true);
+  const [facebookPages, setFacebookPages] = useState<FacebookPageInfo[]>([]);
+  const [isLoadingPages, setIsLoadingPages] = useState(true);
+  const [isStartingFbOAuth, setIsStartingFbOAuth] = useState(false);
+  const [disconnectingPageId, setDisconnectingPageId] = useState<string | null>(null);
   const [isStartingOAuth, setIsStartingOAuth] = useState(false);
   const [disconnectingId, setDisconnectingId] = useState<string | null>(null);
   const [subscribingId, setSubscribingId] = useState<string | null>(null);
@@ -56,10 +60,58 @@ export default function InstagramPage() {
     }
 
     fetchAccounts();
+    apiRequest<FacebookPageInfo[]>("/facebook/pages")
+      .then((res) => {
+        if (!ignore && res.data) {
+          setFacebookPages(res.data);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!ignore) setIsLoadingPages(false);
+      });
     return () => {
       ignore = true;
     };
   }, []);
+
+  const handleStartFacebookOAuth = async () => {
+    setIsStartingFbOAuth(true);
+    setOauthError(null);
+    try {
+      const res = await apiRequest<{ authUrl?: string }>("/facebook/oauth/start");
+      const targetUrl = res.data?.authUrl;
+      if (targetUrl) {
+        window.location.href = targetUrl;
+      } else {
+        setOauthError("Facebook OAuth URL is not configured.");
+      }
+    } catch (err) {
+      if (err instanceof ApiClientError) {
+        setOauthError(err.message);
+      } else {
+        setOauthError("Failed to start Facebook OAuth flow.");
+      }
+    } finally {
+      setIsStartingFbOAuth(false);
+    }
+  };
+
+  const handleDisconnectPage = async (pageId: string) => {
+    setDisconnectingPageId(pageId);
+    try {
+      await apiRequest(`/facebook/pages/${pageId}`, { method: "DELETE" });
+      setFacebookPages((prev) => prev.filter((p) => p.id !== pageId));
+    } catch (err) {
+      if (err instanceof ApiClientError) {
+        setOauthError(err.message);
+      } else {
+        setOauthError("Failed to disconnect Facebook Page.");
+      }
+    } finally {
+      setDisconnectingPageId(null);
+    }
+  };
 
   const handleResubscribe = async (accountId: string) => {
     setSubscribingId(accountId);
@@ -347,6 +399,77 @@ export default function InstagramPage() {
             Replyza encrypts all Meta access tokens with AES-256-GCM before database storage.
           </span>
         </CardFooter>
+      </Card>
+
+      {/* Facebook Pages Section */}
+      <Card>
+        <CardHeader>
+          <div className="flex items-center justify-between gap-4 flex-wrap">
+            <div>
+              <CardTitle className="text-base">Facebook Pages (Posts &amp; Reels)</CardTitle>
+              <CardDescription>
+                Connect your Facebook Pages to run comment-to-Messenger automations on Page Posts and Facebook Reels.
+              </CardDescription>
+            </div>
+            <Button
+              size="sm"
+              isLoading={isStartingFbOAuth}
+              onClick={handleStartFacebookOAuth}
+              className="gap-1.5"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              Connect Facebook Page
+            </Button>
+          </div>
+        </CardHeader>
+        <CardContent>
+          {isLoadingPages ? (
+            <div className="h-12 bg-zinc-100 rounded-lg animate-pulse" />
+          ) : facebookPages.length === 0 ? (
+            <p className="text-xs text-zinc-500">
+              No Facebook Pages connected yet. Click &quot;Connect Facebook Page&quot; to link a Page you manage.
+            </p>
+          ) : (
+            <div className="space-y-2">
+              {facebookPages.map((page) => (
+                <div
+                  key={page.id}
+                  className="flex flex-col sm:flex-row sm:items-center justify-between p-3 bg-white rounded-lg border border-zinc-200 text-xs gap-3"
+                >
+                  <div>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="px-1.5 py-0.5 text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 rounded">
+                        FB
+                      </span>
+                      <span className="font-semibold text-zinc-800">{page.pageName}</span>
+                      {page.webhookSubscribed ? (
+                        <span className="px-2 py-0.5 text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full">
+                          Webhooks Active
+                        </span>
+                      ) : (
+                        <span className="px-2 py-0.5 text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 rounded-full">
+                          Webhook Pending
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-[11px] text-zinc-400 font-mono mt-0.5">
+                      Page ID: {page.pageId}
+                    </p>
+                  </div>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    isLoading={disconnectingPageId === page.id}
+                    onClick={() => handleDisconnectPage(page.id)}
+                    className="text-red-600 hover:bg-red-50 border-red-200 h-7 text-xs self-end sm:self-auto"
+                  >
+                    Disconnect
+                  </Button>
+                </div>
+              ))}
+            </div>
+          )}
+        </CardContent>
       </Card>
     </div>
   );

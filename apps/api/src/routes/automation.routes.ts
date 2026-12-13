@@ -21,6 +21,7 @@ import {
   resolveFaqHandoffController,
   getAbResultsController,
   applyAbWinnerController,
+  duplicateToFacebookController,
 } from "../controllers/automation.controller";
 
 import { authenticate } from "../middleware/auth.middleware";
@@ -51,6 +52,7 @@ router.post("/:id/test-dm", requirePermission("automations:draft"), testDmContro
 router.post("/:id/save-as-template", requirePermission("templates:use"), saveAutomationAsTemplateController);
 router.get("/:id/ab-results", getAbResultsController);
 router.post("/:id/ab-winner", requirePermission("automations:publish"), applyAbWinnerController);
+router.post("/:id/duplicate-to-facebook", requirePermission("automations:draft"), duplicateToFacebookController);
 router.patch("/:id", requirePermission("automations:draft"), updateAutomationController);
 router.patch("/:id/status", requirePermission("automations:publish"), updateAutomationStatusController);
 router.delete("/:id", requirePermission("automations:publish"), deleteAutomationController);

@@ -11,6 +11,10 @@ import {
   type GenericTemplateElement,
   type QuickReplyOption,
 } from "./instagram-graph.service";
+import {
+  sendFacebookMessengerMessage,
+  sendFacebookPrivateReply,
+} from "./facebook-graph.service";
 
 export interface DeliverableProduct {
   id?: string;
@@ -43,6 +47,7 @@ export type ProductDeliveryModeType =
   | "SELECTION_PROMPT";
 
 export interface DeliverProductsParams {
+  platform?: "INSTAGRAM" | "FACEBOOK";
   executionId: string;
   automationId?: string;
   instagramUserId: string;
@@ -290,6 +295,63 @@ export async function deliverProducts(rawParams: DeliverProductsParams): Promise
     selectedProductIndex,
   } = params;
 
+  const isFacebook = params.platform === "FACEBOOK";
+
+  const doSendPrivateReply = (
+    text: string,
+    quickReplies?: QuickReplyOption[]
+  ): Promise<string> => {
+    if (!commentId) throw new Error("commentId is required for private reply");
+    if (isFacebook) {
+      return sendFacebookPrivateReply(accessToken, instagramUserId, commentId, {
+        text,
+        ...(quickReplies && quickReplies.length > 0 ? { quick_replies: quickReplies } : {}),
+      });
+    }
+    if (quickReplies && quickReplies.length > 0) {
+      return sendPrivateReplyWithQuickReply(
+        instagramUserId,
+        commentId,
+        text,
+        quickReplies,
+        accessToken
+      );
+    }
+    return sendPrivateReply(instagramUserId, commentId, text, accessToken);
+  };
+
+  const doSendDirectMessage = (
+    recipientId: string,
+    text: string,
+    quickReplies?: QuickReplyOption[]
+  ): Promise<string> => {
+    if (isFacebook) {
+      return sendFacebookMessengerMessage(accessToken, instagramUserId, recipientId, {
+        text,
+        ...(quickReplies && quickReplies.length > 0 ? { quick_replies: quickReplies } : {}),
+      });
+    }
+    return sendDirectMessage(instagramUserId, recipientId, text, accessToken, quickReplies);
+  };
+
+  const doSendGenericCards = (
+    recipientId: string,
+    elements: GenericTemplateElement[]
+  ): Promise<string> => {
+    if (isFacebook) {
+      return sendFacebookMessengerMessage(accessToken, instagramUserId, recipientId, {
+        attachment: {
+          type: "template",
+          payload: {
+            template_type: "generic",
+            elements,
+          },
+        },
+      });
+    }
+    return sendGenericTemplateMessage(instagramUserId, recipientId, elements, accessToken);
+  };
+
   // 1. Private Reply path (recipient: { comment_id })
   // Meta allows only ONE private reply per comment and only text or text + quick_replies.
   if (isPrivateReply) {
@@ -309,13 +371,7 @@ export async function deliverProducts(rawParams: DeliverProductsParams): Promise
         payload: `PRODUCT_SELECT:${executionId}:${idx}`,
       }));
 
-      return sendPrivateReplyWithQuickReply(
-        instagramUserId,
-        commentId,
-        promptText,
-        quickReplies,
-        accessToken
-      );
+      return doSendPrivateReply(promptText, quickReplies);
     }
 
     // Feature 12: Include "Notify me" quick reply when a product is out-of-stock or notifyMeEnabled
@@ -328,24 +384,18 @@ export async function deliverProducts(rawParams: DeliverProductsParams): Promise
         watchable.unavailable || watchable.stockStatus === "OUT_OF_STOCK"
           ? "RESTOCK"
           : "PRICE_DROP";
-      return sendPrivateReplyWithQuickReply(
-        instagramUserId,
-        commentId,
-        messageText,
-        [
-          {
-            content_type: "text",
-            title: watchType === "RESTOCK" ? "Notify me on restock" : "Notify on price drop",
-            payload: `WATCH_PRODUCT:${watchable.affiliateProductId}:${watchType}`,
-          },
-        ],
-        accessToken
-      );
+      return doSendPrivateReply(messageText, [
+        {
+          content_type: "text",
+          title: watchType === "RESTOCK" ? "Notify me on restock" : "Notify on price drop",
+          payload: `WATCH_PRODUCT:${watchable.affiliateProductId}:${watchType}`,
+        },
+      ]);
     }
-    return sendPrivateReply(instagramUserId, commentId, messageText, accessToken);
+    return doSendPrivateReply(messageText);
   }
 
-  // 2. Standard 24-hour DM path (recipient: { id: IGSID })
+  // 2. Standard 24-hour DM path (recipient: { id: IGSID / PSID })
   if (!recipientIgsid) {
     throw new Error("recipientIgsid is required for standard DM delivery");
   }
@@ -365,11 +415,11 @@ export async function deliverProducts(rawParams: DeliverProductsParams): Promise
           ctx
         );
     const msg = `${intro}\n${formatProductLine(chosen, 0, false)}`.slice(0, 1000);
-    const msgId = await sendDirectMessage(instagramUserId, recipientIgsid, msg, accessToken);
+    const msgId = await doSendDirectMessage(recipientIgsid, msg);
 
     if (params.followUpEnabled && params.followUpText) {
       const followUp = interpolateVariables(params.followUpText, ctx).slice(0, 1000);
-      await sendDirectMessage(instagramUserId, recipientIgsid, followUp, accessToken).catch(() => {});
+      await doSendDirectMessage(recipientIgsid, followUp).catch(() => {});
     }
     return msgId;
   }
@@ -416,31 +466,22 @@ export async function deliverProducts(rawParams: DeliverProductsParams): Promise
           params.productIntroText || params.baseText,
           ctx
         ).slice(0, 1000);
-        await sendDirectMessage(instagramUserId, recipientIgsid, intro, accessToken).catch(() => {});
+        await doSendDirectMessage(recipientIgsid, intro).catch(() => {});
       }
 
       try {
-        primaryMessageId = await sendGenericTemplateMessage(
-          instagramUserId,
-          recipientIgsid,
-          validElements,
-          accessToken
-        );
+        primaryMessageId = await doSendGenericCards(recipientIgsid, validElements);
       } catch {
         // Fallback to formatted text if Meta rejects generic template for this account/payload
-        primaryMessageId = await sendDirectMessage(
-          instagramUserId,
+        primaryMessageId = await doSendDirectMessage(
           recipientIgsid,
-          formatSingleMessageText(params),
-          accessToken
+          formatSingleMessageText(params)
         );
       }
     } else {
-      primaryMessageId = await sendDirectMessage(
-        instagramUserId,
+      primaryMessageId = await doSendDirectMessage(
         recipientIgsid,
-        formatSingleMessageText(params),
-        accessToken
+        formatSingleMessageText(params)
       );
     }
   } else if (productDeliveryMode === "SEPARATE_MESSAGES" && products.length > 1) {
@@ -449,27 +490,17 @@ export async function deliverProducts(rawParams: DeliverProductsParams): Promise
       params.productIntroText || params.baseText,
       firstCtx
     ).slice(0, 1000);
-    primaryMessageId = await sendDirectMessage(
-      instagramUserId,
-      recipientIgsid,
-      introText,
-      accessToken
-    );
+    primaryMessageId = await doSendDirectMessage(recipientIgsid, introText);
 
     for (let i = 0; i < products.length; i++) {
       const p = products[i];
       const msg = formatProductLine(p, i, false).slice(0, 1000);
-      primaryMessageId = await sendDirectMessage(
-        instagramUserId,
-        recipientIgsid,
-        msg,
-        accessToken
-      );
+      primaryMessageId = await doSendDirectMessage(recipientIgsid, msg);
     }
 
     if (params.productClosingText) {
       const closing = interpolateVariables(params.productClosingText, firstCtx).slice(0, 1000);
-      await sendDirectMessage(instagramUserId, recipientIgsid, closing, accessToken).catch(() => {});
+      await doSendDirectMessage(recipientIgsid, closing).catch(() => {});
     }
   } else if (productDeliveryMode === "SELECTION_PROMPT" && products.length > 1) {
     const ctx = buildProductContext(params.baseContext, products[0], params.dmLink);
@@ -482,19 +513,11 @@ export async function deliverProducts(rawParams: DeliverProductsParams): Promise
       title: p.name.slice(0, 20),
       payload: `PRODUCT_SELECT:${executionId}:${idx}`,
     }));
-    return sendDirectMessage(
-      instagramUserId,
-      recipientIgsid,
-      promptText,
-      accessToken,
-      quickReplies
-    );
+    return doSendDirectMessage(recipientIgsid, promptText, quickReplies);
   } else {
-    primaryMessageId = await sendDirectMessage(
-      instagramUserId,
+    primaryMessageId = await doSendDirectMessage(
       recipientIgsid,
-      formatSingleMessageText(params),
-      accessToken
+      formatSingleMessageText(params)
     );
   }
 
@@ -502,7 +525,7 @@ export async function deliverProducts(rawParams: DeliverProductsParams): Promise
   if (params.followUpEnabled && params.followUpText) {
     const ctx = buildProductContext(params.baseContext, products[0], params.dmLink);
     const followUp = interpolateVariables(params.followUpText, ctx).slice(0, 1000);
-    await sendDirectMessage(instagramUserId, recipientIgsid, followUp, accessToken).catch(() => {});
+    await doSendDirectMessage(recipientIgsid, followUp).catch(() => {});
   }
 
   return primaryMessageId;

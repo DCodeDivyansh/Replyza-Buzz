@@ -26,9 +26,11 @@ export type AggregateFaqHandoff = {
 
 export type FaqHandoffMinAggregateOutputType = {
   id: string | null
+  platform: $Enums.SocialPlatform | null
   automationId: string | null
   productId: string | null
   instagramAccountId: string | null
+  facebookPageId: string | null
   senderIgId: string | null
   senderHandle: string | null
   channel: $Enums.FaqChannel | null
@@ -40,9 +42,11 @@ export type FaqHandoffMinAggregateOutputType = {
 
 export type FaqHandoffMaxAggregateOutputType = {
   id: string | null
+  platform: $Enums.SocialPlatform | null
   automationId: string | null
   productId: string | null
   instagramAccountId: string | null
+  facebookPageId: string | null
   senderIgId: string | null
   senderHandle: string | null
   channel: $Enums.FaqChannel | null
@@ -54,9 +58,11 @@ export type FaqHandoffMaxAggregateOutputType = {
 
 export type FaqHandoffCountAggregateOutputType = {
   id: number
+  platform: number
   automationId: number
   productId: number
   instagramAccountId: number
+  facebookPageId: number
   senderIgId: number
   senderHandle: number
   channel: number
@@ -70,9 +76,11 @@ export type FaqHandoffCountAggregateOutputType = {
 
 export type FaqHandoffMinAggregateInputType = {
   id?: true
+  platform?: true
   automationId?: true
   productId?: true
   instagramAccountId?: true
+  facebookPageId?: true
   senderIgId?: true
   senderHandle?: true
   channel?: true
@@ -84,9 +92,11 @@ export type FaqHandoffMinAggregateInputType = {
 
 export type FaqHandoffMaxAggregateInputType = {
   id?: true
+  platform?: true
   automationId?: true
   productId?: true
   instagramAccountId?: true
+  facebookPageId?: true
   senderIgId?: true
   senderHandle?: true
   channel?: true
@@ -98,9 +108,11 @@ export type FaqHandoffMaxAggregateInputType = {
 
 export type FaqHandoffCountAggregateInputType = {
   id?: true
+  platform?: true
   automationId?: true
   productId?: true
   instagramAccountId?: true
+  facebookPageId?: true
   senderIgId?: true
   senderHandle?: true
   channel?: true
@@ -185,9 +197,11 @@ export type FaqHandoffGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 
 export type FaqHandoffGroupByOutputType = {
   id: string
+  platform: $Enums.SocialPlatform
   automationId: string
   productId: string | null
-  instagramAccountId: string
+  instagramAccountId: string | null
+  facebookPageId: string | null
   senderIgId: string
   senderHandle: string | null
   channel: $Enums.FaqChannel
@@ -220,9 +234,11 @@ export type FaqHandoffWhereInput = {
   OR?: Prisma.FaqHandoffWhereInput[]
   NOT?: Prisma.FaqHandoffWhereInput | Prisma.FaqHandoffWhereInput[]
   id?: Prisma.UuidFilter<"FaqHandoff"> | string
+  platform?: Prisma.EnumSocialPlatformFilter<"FaqHandoff"> | $Enums.SocialPlatform
   automationId?: Prisma.UuidFilter<"FaqHandoff"> | string
   productId?: Prisma.UuidNullableFilter<"FaqHandoff"> | string | null
-  instagramAccountId?: Prisma.UuidFilter<"FaqHandoff"> | string
+  instagramAccountId?: Prisma.UuidNullableFilter<"FaqHandoff"> | string | null
+  facebookPageId?: Prisma.UuidNullableFilter<"FaqHandoff"> | string | null
   senderIgId?: Prisma.StringFilter<"FaqHandoff"> | string
   senderHandle?: Prisma.StringNullableFilter<"FaqHandoff"> | string | null
   channel?: Prisma.EnumFaqChannelFilter<"FaqHandoff"> | $Enums.FaqChannel
@@ -232,14 +248,17 @@ export type FaqHandoffWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"FaqHandoff"> | Date | string
   automation?: Prisma.XOR<Prisma.AutomationScalarRelationFilter, Prisma.AutomationWhereInput>
   product?: Prisma.XOR<Prisma.AffiliateProductNullableScalarRelationFilter, Prisma.AffiliateProductWhereInput> | null
-  instagramAccount?: Prisma.XOR<Prisma.InstagramAccountScalarRelationFilter, Prisma.InstagramAccountWhereInput>
+  instagramAccount?: Prisma.XOR<Prisma.InstagramAccountNullableScalarRelationFilter, Prisma.InstagramAccountWhereInput> | null
+  facebookPage?: Prisma.XOR<Prisma.FacebookPageNullableScalarRelationFilter, Prisma.FacebookPageWhereInput> | null
 }
 
 export type FaqHandoffOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
   automationId?: Prisma.SortOrder
   productId?: Prisma.SortOrderInput | Prisma.SortOrder
-  instagramAccountId?: Prisma.SortOrder
+  instagramAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrderInput | Prisma.SortOrder
   senderIgId?: Prisma.SortOrder
   senderHandle?: Prisma.SortOrderInput | Prisma.SortOrder
   channel?: Prisma.SortOrder
@@ -250,6 +269,7 @@ export type FaqHandoffOrderByWithRelationInput = {
   automation?: Prisma.AutomationOrderByWithRelationInput
   product?: Prisma.AffiliateProductOrderByWithRelationInput
   instagramAccount?: Prisma.InstagramAccountOrderByWithRelationInput
+  facebookPage?: Prisma.FacebookPageOrderByWithRelationInput
 }
 
 export type FaqHandoffWhereUniqueInput = Prisma.AtLeast<{
@@ -257,9 +277,11 @@ export type FaqHandoffWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.FaqHandoffWhereInput | Prisma.FaqHandoffWhereInput[]
   OR?: Prisma.FaqHandoffWhereInput[]
   NOT?: Prisma.FaqHandoffWhereInput | Prisma.FaqHandoffWhereInput[]
+  platform?: Prisma.EnumSocialPlatformFilter<"FaqHandoff"> | $Enums.SocialPlatform
   automationId?: Prisma.UuidFilter<"FaqHandoff"> | string
   productId?: Prisma.UuidNullableFilter<"FaqHandoff"> | string | null
-  instagramAccountId?: Prisma.UuidFilter<"FaqHandoff"> | string
+  instagramAccountId?: Prisma.UuidNullableFilter<"FaqHandoff"> | string | null
+  facebookPageId?: Prisma.UuidNullableFilter<"FaqHandoff"> | string | null
   senderIgId?: Prisma.StringFilter<"FaqHandoff"> | string
   senderHandle?: Prisma.StringNullableFilter<"FaqHandoff"> | string | null
   channel?: Prisma.EnumFaqChannelFilter<"FaqHandoff"> | $Enums.FaqChannel
@@ -269,14 +291,17 @@ export type FaqHandoffWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"FaqHandoff"> | Date | string
   automation?: Prisma.XOR<Prisma.AutomationScalarRelationFilter, Prisma.AutomationWhereInput>
   product?: Prisma.XOR<Prisma.AffiliateProductNullableScalarRelationFilter, Prisma.AffiliateProductWhereInput> | null
-  instagramAccount?: Prisma.XOR<Prisma.InstagramAccountScalarRelationFilter, Prisma.InstagramAccountWhereInput>
+  instagramAccount?: Prisma.XOR<Prisma.InstagramAccountNullableScalarRelationFilter, Prisma.InstagramAccountWhereInput> | null
+  facebookPage?: Prisma.XOR<Prisma.FacebookPageNullableScalarRelationFilter, Prisma.FacebookPageWhereInput> | null
 }, "id">
 
 export type FaqHandoffOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
   automationId?: Prisma.SortOrder
   productId?: Prisma.SortOrderInput | Prisma.SortOrder
-  instagramAccountId?: Prisma.SortOrder
+  instagramAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrderInput | Prisma.SortOrder
   senderIgId?: Prisma.SortOrder
   senderHandle?: Prisma.SortOrderInput | Prisma.SortOrder
   channel?: Prisma.SortOrder
@@ -294,9 +319,11 @@ export type FaqHandoffScalarWhereWithAggregatesInput = {
   OR?: Prisma.FaqHandoffScalarWhereWithAggregatesInput[]
   NOT?: Prisma.FaqHandoffScalarWhereWithAggregatesInput | Prisma.FaqHandoffScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"FaqHandoff"> | string
+  platform?: Prisma.EnumSocialPlatformWithAggregatesFilter<"FaqHandoff"> | $Enums.SocialPlatform
   automationId?: Prisma.UuidWithAggregatesFilter<"FaqHandoff"> | string
   productId?: Prisma.UuidNullableWithAggregatesFilter<"FaqHandoff"> | string | null
-  instagramAccountId?: Prisma.UuidWithAggregatesFilter<"FaqHandoff"> | string
+  instagramAccountId?: Prisma.UuidNullableWithAggregatesFilter<"FaqHandoff"> | string | null
+  facebookPageId?: Prisma.UuidNullableWithAggregatesFilter<"FaqHandoff"> | string | null
   senderIgId?: Prisma.StringWithAggregatesFilter<"FaqHandoff"> | string
   senderHandle?: Prisma.StringNullableWithAggregatesFilter<"FaqHandoff"> | string | null
   channel?: Prisma.EnumFaqChannelWithAggregatesFilter<"FaqHandoff"> | $Enums.FaqChannel
@@ -308,6 +335,7 @@ export type FaqHandoffScalarWhereWithAggregatesInput = {
 
 export type FaqHandoffCreateInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   senderIgId: string
   senderHandle?: string | null
   channel: $Enums.FaqChannel
@@ -317,14 +345,17 @@ export type FaqHandoffCreateInput = {
   updatedAt?: Date | string
   automation: Prisma.AutomationCreateNestedOneWithoutFaqHandoffsInput
   product?: Prisma.AffiliateProductCreateNestedOneWithoutFaqHandoffsInput
-  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutFaqHandoffsInput
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutFaqHandoffsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutFaqHandoffsInput
 }
 
 export type FaqHandoffUncheckedCreateInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   automationId: string
   productId?: string | null
-  instagramAccountId: string
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
   senderIgId: string
   senderHandle?: string | null
   channel: $Enums.FaqChannel
@@ -336,6 +367,7 @@ export type FaqHandoffUncheckedCreateInput = {
 
 export type FaqHandoffUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   senderIgId?: Prisma.StringFieldUpdateOperationsInput | string
   senderHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channel?: Prisma.EnumFaqChannelFieldUpdateOperationsInput | $Enums.FaqChannel
@@ -345,14 +377,17 @@ export type FaqHandoffUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   automation?: Prisma.AutomationUpdateOneRequiredWithoutFaqHandoffsNestedInput
   product?: Prisma.AffiliateProductUpdateOneWithoutFaqHandoffsNestedInput
-  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutFaqHandoffsNestedInput
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutFaqHandoffsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutFaqHandoffsNestedInput
 }
 
 export type FaqHandoffUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   automationId?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senderIgId?: Prisma.StringFieldUpdateOperationsInput | string
   senderHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channel?: Prisma.EnumFaqChannelFieldUpdateOperationsInput | $Enums.FaqChannel
@@ -364,9 +399,11 @@ export type FaqHandoffUncheckedUpdateInput = {
 
 export type FaqHandoffCreateManyInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   automationId: string
   productId?: string | null
-  instagramAccountId: string
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
   senderIgId: string
   senderHandle?: string | null
   channel: $Enums.FaqChannel
@@ -378,6 +415,7 @@ export type FaqHandoffCreateManyInput = {
 
 export type FaqHandoffUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   senderIgId?: Prisma.StringFieldUpdateOperationsInput | string
   senderHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channel?: Prisma.EnumFaqChannelFieldUpdateOperationsInput | $Enums.FaqChannel
@@ -389,9 +427,11 @@ export type FaqHandoffUpdateManyMutationInput = {
 
 export type FaqHandoffUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   automationId?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senderIgId?: Prisma.StringFieldUpdateOperationsInput | string
   senderHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channel?: Prisma.EnumFaqChannelFieldUpdateOperationsInput | $Enums.FaqChannel
@@ -413,9 +453,11 @@ export type FaqHandoffOrderByRelationAggregateInput = {
 
 export type FaqHandoffCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
   automationId?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   instagramAccountId?: Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrder
   senderIgId?: Prisma.SortOrder
   senderHandle?: Prisma.SortOrder
   channel?: Prisma.SortOrder
@@ -427,9 +469,11 @@ export type FaqHandoffCountOrderByAggregateInput = {
 
 export type FaqHandoffMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
   automationId?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   instagramAccountId?: Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrder
   senderIgId?: Prisma.SortOrder
   senderHandle?: Prisma.SortOrder
   channel?: Prisma.SortOrder
@@ -441,9 +485,11 @@ export type FaqHandoffMaxOrderByAggregateInput = {
 
 export type FaqHandoffMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
   automationId?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   instagramAccountId?: Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrder
   senderIgId?: Prisma.SortOrder
   senderHandle?: Prisma.SortOrder
   channel?: Prisma.SortOrder
@@ -492,6 +538,48 @@ export type FaqHandoffUncheckedUpdateManyWithoutInstagramAccountNestedInput = {
   connect?: Prisma.FaqHandoffWhereUniqueInput | Prisma.FaqHandoffWhereUniqueInput[]
   update?: Prisma.FaqHandoffUpdateWithWhereUniqueWithoutInstagramAccountInput | Prisma.FaqHandoffUpdateWithWhereUniqueWithoutInstagramAccountInput[]
   updateMany?: Prisma.FaqHandoffUpdateManyWithWhereWithoutInstagramAccountInput | Prisma.FaqHandoffUpdateManyWithWhereWithoutInstagramAccountInput[]
+  deleteMany?: Prisma.FaqHandoffScalarWhereInput | Prisma.FaqHandoffScalarWhereInput[]
+}
+
+export type FaqHandoffCreateNestedManyWithoutFacebookPageInput = {
+  create?: Prisma.XOR<Prisma.FaqHandoffCreateWithoutFacebookPageInput, Prisma.FaqHandoffUncheckedCreateWithoutFacebookPageInput> | Prisma.FaqHandoffCreateWithoutFacebookPageInput[] | Prisma.FaqHandoffUncheckedCreateWithoutFacebookPageInput[]
+  connectOrCreate?: Prisma.FaqHandoffCreateOrConnectWithoutFacebookPageInput | Prisma.FaqHandoffCreateOrConnectWithoutFacebookPageInput[]
+  createMany?: Prisma.FaqHandoffCreateManyFacebookPageInputEnvelope
+  connect?: Prisma.FaqHandoffWhereUniqueInput | Prisma.FaqHandoffWhereUniqueInput[]
+}
+
+export type FaqHandoffUncheckedCreateNestedManyWithoutFacebookPageInput = {
+  create?: Prisma.XOR<Prisma.FaqHandoffCreateWithoutFacebookPageInput, Prisma.FaqHandoffUncheckedCreateWithoutFacebookPageInput> | Prisma.FaqHandoffCreateWithoutFacebookPageInput[] | Prisma.FaqHandoffUncheckedCreateWithoutFacebookPageInput[]
+  connectOrCreate?: Prisma.FaqHandoffCreateOrConnectWithoutFacebookPageInput | Prisma.FaqHandoffCreateOrConnectWithoutFacebookPageInput[]
+  createMany?: Prisma.FaqHandoffCreateManyFacebookPageInputEnvelope
+  connect?: Prisma.FaqHandoffWhereUniqueInput | Prisma.FaqHandoffWhereUniqueInput[]
+}
+
+export type FaqHandoffUpdateManyWithoutFacebookPageNestedInput = {
+  create?: Prisma.XOR<Prisma.FaqHandoffCreateWithoutFacebookPageInput, Prisma.FaqHandoffUncheckedCreateWithoutFacebookPageInput> | Prisma.FaqHandoffCreateWithoutFacebookPageInput[] | Prisma.FaqHandoffUncheckedCreateWithoutFacebookPageInput[]
+  connectOrCreate?: Prisma.FaqHandoffCreateOrConnectWithoutFacebookPageInput | Prisma.FaqHandoffCreateOrConnectWithoutFacebookPageInput[]
+  upsert?: Prisma.FaqHandoffUpsertWithWhereUniqueWithoutFacebookPageInput | Prisma.FaqHandoffUpsertWithWhereUniqueWithoutFacebookPageInput[]
+  createMany?: Prisma.FaqHandoffCreateManyFacebookPageInputEnvelope
+  set?: Prisma.FaqHandoffWhereUniqueInput | Prisma.FaqHandoffWhereUniqueInput[]
+  disconnect?: Prisma.FaqHandoffWhereUniqueInput | Prisma.FaqHandoffWhereUniqueInput[]
+  delete?: Prisma.FaqHandoffWhereUniqueInput | Prisma.FaqHandoffWhereUniqueInput[]
+  connect?: Prisma.FaqHandoffWhereUniqueInput | Prisma.FaqHandoffWhereUniqueInput[]
+  update?: Prisma.FaqHandoffUpdateWithWhereUniqueWithoutFacebookPageInput | Prisma.FaqHandoffUpdateWithWhereUniqueWithoutFacebookPageInput[]
+  updateMany?: Prisma.FaqHandoffUpdateManyWithWhereWithoutFacebookPageInput | Prisma.FaqHandoffUpdateManyWithWhereWithoutFacebookPageInput[]
+  deleteMany?: Prisma.FaqHandoffScalarWhereInput | Prisma.FaqHandoffScalarWhereInput[]
+}
+
+export type FaqHandoffUncheckedUpdateManyWithoutFacebookPageNestedInput = {
+  create?: Prisma.XOR<Prisma.FaqHandoffCreateWithoutFacebookPageInput, Prisma.FaqHandoffUncheckedCreateWithoutFacebookPageInput> | Prisma.FaqHandoffCreateWithoutFacebookPageInput[] | Prisma.FaqHandoffUncheckedCreateWithoutFacebookPageInput[]
+  connectOrCreate?: Prisma.FaqHandoffCreateOrConnectWithoutFacebookPageInput | Prisma.FaqHandoffCreateOrConnectWithoutFacebookPageInput[]
+  upsert?: Prisma.FaqHandoffUpsertWithWhereUniqueWithoutFacebookPageInput | Prisma.FaqHandoffUpsertWithWhereUniqueWithoutFacebookPageInput[]
+  createMany?: Prisma.FaqHandoffCreateManyFacebookPageInputEnvelope
+  set?: Prisma.FaqHandoffWhereUniqueInput | Prisma.FaqHandoffWhereUniqueInput[]
+  disconnect?: Prisma.FaqHandoffWhereUniqueInput | Prisma.FaqHandoffWhereUniqueInput[]
+  delete?: Prisma.FaqHandoffWhereUniqueInput | Prisma.FaqHandoffWhereUniqueInput[]
+  connect?: Prisma.FaqHandoffWhereUniqueInput | Prisma.FaqHandoffWhereUniqueInput[]
+  update?: Prisma.FaqHandoffUpdateWithWhereUniqueWithoutFacebookPageInput | Prisma.FaqHandoffUpdateWithWhereUniqueWithoutFacebookPageInput[]
+  updateMany?: Prisma.FaqHandoffUpdateManyWithWhereWithoutFacebookPageInput | Prisma.FaqHandoffUpdateManyWithWhereWithoutFacebookPageInput[]
   deleteMany?: Prisma.FaqHandoffScalarWhereInput | Prisma.FaqHandoffScalarWhereInput[]
 }
 
@@ -589,6 +677,7 @@ export type EnumFaqHandoffStatusFieldUpdateOperationsInput = {
 
 export type FaqHandoffCreateWithoutInstagramAccountInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   senderIgId: string
   senderHandle?: string | null
   channel: $Enums.FaqChannel
@@ -598,12 +687,15 @@ export type FaqHandoffCreateWithoutInstagramAccountInput = {
   updatedAt?: Date | string
   automation: Prisma.AutomationCreateNestedOneWithoutFaqHandoffsInput
   product?: Prisma.AffiliateProductCreateNestedOneWithoutFaqHandoffsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutFaqHandoffsInput
 }
 
 export type FaqHandoffUncheckedCreateWithoutInstagramAccountInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   automationId: string
   productId?: string | null
+  facebookPageId?: string | null
   senderIgId: string
   senderHandle?: string | null
   channel: $Enums.FaqChannel
@@ -644,9 +736,11 @@ export type FaqHandoffScalarWhereInput = {
   OR?: Prisma.FaqHandoffScalarWhereInput[]
   NOT?: Prisma.FaqHandoffScalarWhereInput | Prisma.FaqHandoffScalarWhereInput[]
   id?: Prisma.UuidFilter<"FaqHandoff"> | string
+  platform?: Prisma.EnumSocialPlatformFilter<"FaqHandoff"> | $Enums.SocialPlatform
   automationId?: Prisma.UuidFilter<"FaqHandoff"> | string
   productId?: Prisma.UuidNullableFilter<"FaqHandoff"> | string | null
-  instagramAccountId?: Prisma.UuidFilter<"FaqHandoff"> | string
+  instagramAccountId?: Prisma.UuidNullableFilter<"FaqHandoff"> | string | null
+  facebookPageId?: Prisma.UuidNullableFilter<"FaqHandoff"> | string | null
   senderIgId?: Prisma.StringFilter<"FaqHandoff"> | string
   senderHandle?: Prisma.StringNullableFilter<"FaqHandoff"> | string | null
   channel?: Prisma.EnumFaqChannelFilter<"FaqHandoff"> | $Enums.FaqChannel
@@ -656,8 +750,65 @@ export type FaqHandoffScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"FaqHandoff"> | Date | string
 }
 
+export type FaqHandoffCreateWithoutFacebookPageInput = {
+  id?: string
+  platform?: $Enums.SocialPlatform
+  senderIgId: string
+  senderHandle?: string | null
+  channel: $Enums.FaqChannel
+  questionText: string
+  status?: $Enums.FaqHandoffStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  automation: Prisma.AutomationCreateNestedOneWithoutFaqHandoffsInput
+  product?: Prisma.AffiliateProductCreateNestedOneWithoutFaqHandoffsInput
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutFaqHandoffsInput
+}
+
+export type FaqHandoffUncheckedCreateWithoutFacebookPageInput = {
+  id?: string
+  platform?: $Enums.SocialPlatform
+  automationId: string
+  productId?: string | null
+  instagramAccountId?: string | null
+  senderIgId: string
+  senderHandle?: string | null
+  channel: $Enums.FaqChannel
+  questionText: string
+  status?: $Enums.FaqHandoffStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type FaqHandoffCreateOrConnectWithoutFacebookPageInput = {
+  where: Prisma.FaqHandoffWhereUniqueInput
+  create: Prisma.XOR<Prisma.FaqHandoffCreateWithoutFacebookPageInput, Prisma.FaqHandoffUncheckedCreateWithoutFacebookPageInput>
+}
+
+export type FaqHandoffCreateManyFacebookPageInputEnvelope = {
+  data: Prisma.FaqHandoffCreateManyFacebookPageInput | Prisma.FaqHandoffCreateManyFacebookPageInput[]
+  skipDuplicates?: boolean
+}
+
+export type FaqHandoffUpsertWithWhereUniqueWithoutFacebookPageInput = {
+  where: Prisma.FaqHandoffWhereUniqueInput
+  update: Prisma.XOR<Prisma.FaqHandoffUpdateWithoutFacebookPageInput, Prisma.FaqHandoffUncheckedUpdateWithoutFacebookPageInput>
+  create: Prisma.XOR<Prisma.FaqHandoffCreateWithoutFacebookPageInput, Prisma.FaqHandoffUncheckedCreateWithoutFacebookPageInput>
+}
+
+export type FaqHandoffUpdateWithWhereUniqueWithoutFacebookPageInput = {
+  where: Prisma.FaqHandoffWhereUniqueInput
+  data: Prisma.XOR<Prisma.FaqHandoffUpdateWithoutFacebookPageInput, Prisma.FaqHandoffUncheckedUpdateWithoutFacebookPageInput>
+}
+
+export type FaqHandoffUpdateManyWithWhereWithoutFacebookPageInput = {
+  where: Prisma.FaqHandoffScalarWhereInput
+  data: Prisma.XOR<Prisma.FaqHandoffUpdateManyMutationInput, Prisma.FaqHandoffUncheckedUpdateManyWithoutFacebookPageInput>
+}
+
 export type FaqHandoffCreateWithoutAutomationInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   senderIgId: string
   senderHandle?: string | null
   channel: $Enums.FaqChannel
@@ -666,13 +817,16 @@ export type FaqHandoffCreateWithoutAutomationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   product?: Prisma.AffiliateProductCreateNestedOneWithoutFaqHandoffsInput
-  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutFaqHandoffsInput
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutFaqHandoffsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutFaqHandoffsInput
 }
 
 export type FaqHandoffUncheckedCreateWithoutAutomationInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   productId?: string | null
-  instagramAccountId: string
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
   senderIgId: string
   senderHandle?: string | null
   channel: $Enums.FaqChannel
@@ -710,6 +864,7 @@ export type FaqHandoffUpdateManyWithWhereWithoutAutomationInput = {
 
 export type FaqHandoffCreateWithoutProductInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   senderIgId: string
   senderHandle?: string | null
   channel: $Enums.FaqChannel
@@ -718,13 +873,16 @@ export type FaqHandoffCreateWithoutProductInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   automation: Prisma.AutomationCreateNestedOneWithoutFaqHandoffsInput
-  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutFaqHandoffsInput
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutFaqHandoffsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutFaqHandoffsInput
 }
 
 export type FaqHandoffUncheckedCreateWithoutProductInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   automationId: string
-  instagramAccountId: string
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
   senderIgId: string
   senderHandle?: string | null
   channel: $Enums.FaqChannel
@@ -762,8 +920,10 @@ export type FaqHandoffUpdateManyWithWhereWithoutProductInput = {
 
 export type FaqHandoffCreateManyInstagramAccountInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   automationId: string
   productId?: string | null
+  facebookPageId?: string | null
   senderIgId: string
   senderHandle?: string | null
   channel: $Enums.FaqChannel
@@ -775,6 +935,7 @@ export type FaqHandoffCreateManyInstagramAccountInput = {
 
 export type FaqHandoffUpdateWithoutInstagramAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   senderIgId?: Prisma.StringFieldUpdateOperationsInput | string
   senderHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channel?: Prisma.EnumFaqChannelFieldUpdateOperationsInput | $Enums.FaqChannel
@@ -784,12 +945,15 @@ export type FaqHandoffUpdateWithoutInstagramAccountInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   automation?: Prisma.AutomationUpdateOneRequiredWithoutFaqHandoffsNestedInput
   product?: Prisma.AffiliateProductUpdateOneWithoutFaqHandoffsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutFaqHandoffsNestedInput
 }
 
 export type FaqHandoffUncheckedUpdateWithoutInstagramAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   automationId?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senderIgId?: Prisma.StringFieldUpdateOperationsInput | string
   senderHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channel?: Prisma.EnumFaqChannelFieldUpdateOperationsInput | $Enums.FaqChannel
@@ -801,8 +965,70 @@ export type FaqHandoffUncheckedUpdateWithoutInstagramAccountInput = {
 
 export type FaqHandoffUncheckedUpdateManyWithoutInstagramAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   automationId?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderIgId?: Prisma.StringFieldUpdateOperationsInput | string
+  senderHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  channel?: Prisma.EnumFaqChannelFieldUpdateOperationsInput | $Enums.FaqChannel
+  questionText?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumFaqHandoffStatusFieldUpdateOperationsInput | $Enums.FaqHandoffStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type FaqHandoffCreateManyFacebookPageInput = {
+  id?: string
+  platform?: $Enums.SocialPlatform
+  automationId: string
+  productId?: string | null
+  instagramAccountId?: string | null
+  senderIgId: string
+  senderHandle?: string | null
+  channel: $Enums.FaqChannel
+  questionText: string
+  status?: $Enums.FaqHandoffStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type FaqHandoffUpdateWithoutFacebookPageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  senderIgId?: Prisma.StringFieldUpdateOperationsInput | string
+  senderHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  channel?: Prisma.EnumFaqChannelFieldUpdateOperationsInput | $Enums.FaqChannel
+  questionText?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumFaqHandoffStatusFieldUpdateOperationsInput | $Enums.FaqHandoffStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  automation?: Prisma.AutomationUpdateOneRequiredWithoutFaqHandoffsNestedInput
+  product?: Prisma.AffiliateProductUpdateOneWithoutFaqHandoffsNestedInput
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutFaqHandoffsNestedInput
+}
+
+export type FaqHandoffUncheckedUpdateWithoutFacebookPageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  automationId?: Prisma.StringFieldUpdateOperationsInput | string
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderIgId?: Prisma.StringFieldUpdateOperationsInput | string
+  senderHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  channel?: Prisma.EnumFaqChannelFieldUpdateOperationsInput | $Enums.FaqChannel
+  questionText?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumFaqHandoffStatusFieldUpdateOperationsInput | $Enums.FaqHandoffStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type FaqHandoffUncheckedUpdateManyWithoutFacebookPageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  automationId?: Prisma.StringFieldUpdateOperationsInput | string
+  productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senderIgId?: Prisma.StringFieldUpdateOperationsInput | string
   senderHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channel?: Prisma.EnumFaqChannelFieldUpdateOperationsInput | $Enums.FaqChannel
@@ -814,8 +1040,10 @@ export type FaqHandoffUncheckedUpdateManyWithoutInstagramAccountInput = {
 
 export type FaqHandoffCreateManyAutomationInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   productId?: string | null
-  instagramAccountId: string
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
   senderIgId: string
   senderHandle?: string | null
   channel: $Enums.FaqChannel
@@ -827,6 +1055,7 @@ export type FaqHandoffCreateManyAutomationInput = {
 
 export type FaqHandoffUpdateWithoutAutomationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   senderIgId?: Prisma.StringFieldUpdateOperationsInput | string
   senderHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channel?: Prisma.EnumFaqChannelFieldUpdateOperationsInput | $Enums.FaqChannel
@@ -835,13 +1064,16 @@ export type FaqHandoffUpdateWithoutAutomationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   product?: Prisma.AffiliateProductUpdateOneWithoutFaqHandoffsNestedInput
-  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutFaqHandoffsNestedInput
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutFaqHandoffsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutFaqHandoffsNestedInput
 }
 
 export type FaqHandoffUncheckedUpdateWithoutAutomationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senderIgId?: Prisma.StringFieldUpdateOperationsInput | string
   senderHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channel?: Prisma.EnumFaqChannelFieldUpdateOperationsInput | $Enums.FaqChannel
@@ -853,8 +1085,10 @@ export type FaqHandoffUncheckedUpdateWithoutAutomationInput = {
 
 export type FaqHandoffUncheckedUpdateManyWithoutAutomationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senderIgId?: Prisma.StringFieldUpdateOperationsInput | string
   senderHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channel?: Prisma.EnumFaqChannelFieldUpdateOperationsInput | $Enums.FaqChannel
@@ -866,8 +1100,10 @@ export type FaqHandoffUncheckedUpdateManyWithoutAutomationInput = {
 
 export type FaqHandoffCreateManyProductInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   automationId: string
-  instagramAccountId: string
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
   senderIgId: string
   senderHandle?: string | null
   channel: $Enums.FaqChannel
@@ -879,6 +1115,7 @@ export type FaqHandoffCreateManyProductInput = {
 
 export type FaqHandoffUpdateWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   senderIgId?: Prisma.StringFieldUpdateOperationsInput | string
   senderHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channel?: Prisma.EnumFaqChannelFieldUpdateOperationsInput | $Enums.FaqChannel
@@ -887,13 +1124,16 @@ export type FaqHandoffUpdateWithoutProductInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   automation?: Prisma.AutomationUpdateOneRequiredWithoutFaqHandoffsNestedInput
-  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutFaqHandoffsNestedInput
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutFaqHandoffsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutFaqHandoffsNestedInput
 }
 
 export type FaqHandoffUncheckedUpdateWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   automationId?: Prisma.StringFieldUpdateOperationsInput | string
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senderIgId?: Prisma.StringFieldUpdateOperationsInput | string
   senderHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channel?: Prisma.EnumFaqChannelFieldUpdateOperationsInput | $Enums.FaqChannel
@@ -905,8 +1145,10 @@ export type FaqHandoffUncheckedUpdateWithoutProductInput = {
 
 export type FaqHandoffUncheckedUpdateManyWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   automationId?: Prisma.StringFieldUpdateOperationsInput | string
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senderIgId?: Prisma.StringFieldUpdateOperationsInput | string
   senderHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   channel?: Prisma.EnumFaqChannelFieldUpdateOperationsInput | $Enums.FaqChannel
@@ -920,9 +1162,11 @@ export type FaqHandoffUncheckedUpdateManyWithoutProductInput = {
 
 export type FaqHandoffSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  platform?: boolean
   automationId?: boolean
   productId?: boolean
   instagramAccountId?: boolean
+  facebookPageId?: boolean
   senderIgId?: boolean
   senderHandle?: boolean
   channel?: boolean
@@ -932,14 +1176,17 @@ export type FaqHandoffSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   updatedAt?: boolean
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
   product?: boolean | Prisma.FaqHandoff$productArgs<ExtArgs>
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.FaqHandoff$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.FaqHandoff$facebookPageArgs<ExtArgs>
 }, ExtArgs["result"]["faqHandoff"]>
 
 export type FaqHandoffSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  platform?: boolean
   automationId?: boolean
   productId?: boolean
   instagramAccountId?: boolean
+  facebookPageId?: boolean
   senderIgId?: boolean
   senderHandle?: boolean
   channel?: boolean
@@ -949,14 +1196,17 @@ export type FaqHandoffSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   updatedAt?: boolean
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
   product?: boolean | Prisma.FaqHandoff$productArgs<ExtArgs>
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.FaqHandoff$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.FaqHandoff$facebookPageArgs<ExtArgs>
 }, ExtArgs["result"]["faqHandoff"]>
 
 export type FaqHandoffSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  platform?: boolean
   automationId?: boolean
   productId?: boolean
   instagramAccountId?: boolean
+  facebookPageId?: boolean
   senderIgId?: boolean
   senderHandle?: boolean
   channel?: boolean
@@ -966,14 +1216,17 @@ export type FaqHandoffSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   updatedAt?: boolean
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
   product?: boolean | Prisma.FaqHandoff$productArgs<ExtArgs>
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.FaqHandoff$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.FaqHandoff$facebookPageArgs<ExtArgs>
 }, ExtArgs["result"]["faqHandoff"]>
 
 export type FaqHandoffSelectScalar = {
   id?: boolean
+  platform?: boolean
   automationId?: boolean
   productId?: boolean
   instagramAccountId?: boolean
+  facebookPageId?: boolean
   senderIgId?: boolean
   senderHandle?: boolean
   channel?: boolean
@@ -983,21 +1236,24 @@ export type FaqHandoffSelectScalar = {
   updatedAt?: boolean
 }
 
-export type FaqHandoffOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "automationId" | "productId" | "instagramAccountId" | "senderIgId" | "senderHandle" | "channel" | "questionText" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["faqHandoff"]>
+export type FaqHandoffOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "platform" | "automationId" | "productId" | "instagramAccountId" | "facebookPageId" | "senderIgId" | "senderHandle" | "channel" | "questionText" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["faqHandoff"]>
 export type FaqHandoffInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
   product?: boolean | Prisma.FaqHandoff$productArgs<ExtArgs>
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.FaqHandoff$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.FaqHandoff$facebookPageArgs<ExtArgs>
 }
 export type FaqHandoffIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
   product?: boolean | Prisma.FaqHandoff$productArgs<ExtArgs>
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.FaqHandoff$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.FaqHandoff$facebookPageArgs<ExtArgs>
 }
 export type FaqHandoffIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
   product?: boolean | Prisma.FaqHandoff$productArgs<ExtArgs>
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.FaqHandoff$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.FaqHandoff$facebookPageArgs<ExtArgs>
 }
 
 export type $FaqHandoffPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1005,13 +1261,16 @@ export type $FaqHandoffPayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     automation: Prisma.$AutomationPayload<ExtArgs>
     product: Prisma.$AffiliateProductPayload<ExtArgs> | null
-    instagramAccount: Prisma.$InstagramAccountPayload<ExtArgs>
+    instagramAccount: Prisma.$InstagramAccountPayload<ExtArgs> | null
+    facebookPage: Prisma.$FacebookPagePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    platform: $Enums.SocialPlatform
     automationId: string
     productId: string | null
-    instagramAccountId: string
+    instagramAccountId: string | null
+    facebookPageId: string | null
     senderIgId: string
     senderHandle: string | null
     channel: $Enums.FaqChannel
@@ -1415,7 +1674,8 @@ export interface Prisma__FaqHandoffClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   automation<T extends Prisma.AutomationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AutomationDefaultArgs<ExtArgs>>): Prisma.Prisma__AutomationClient<runtime.Types.Result.GetResult<Prisma.$AutomationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   product<T extends Prisma.FaqHandoff$productArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FaqHandoff$productArgs<ExtArgs>>): Prisma.Prisma__AffiliateProductClient<runtime.Types.Result.GetResult<Prisma.$AffiliateProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  instagramAccount<T extends Prisma.InstagramAccountDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InstagramAccountDefaultArgs<ExtArgs>>): Prisma.Prisma__InstagramAccountClient<runtime.Types.Result.GetResult<Prisma.$InstagramAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  instagramAccount<T extends Prisma.FaqHandoff$instagramAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FaqHandoff$instagramAccountArgs<ExtArgs>>): Prisma.Prisma__InstagramAccountClient<runtime.Types.Result.GetResult<Prisma.$InstagramAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  facebookPage<T extends Prisma.FaqHandoff$facebookPageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FaqHandoff$facebookPageArgs<ExtArgs>>): Prisma.Prisma__FacebookPageClient<runtime.Types.Result.GetResult<Prisma.$FacebookPagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1446,9 +1706,11 @@ export interface Prisma__FaqHandoffClient<T, Null = never, ExtArgs extends runti
  */
 export interface FaqHandoffFieldRefs {
   readonly id: Prisma.FieldRef<"FaqHandoff", 'String'>
+  readonly platform: Prisma.FieldRef<"FaqHandoff", 'SocialPlatform'>
   readonly automationId: Prisma.FieldRef<"FaqHandoff", 'String'>
   readonly productId: Prisma.FieldRef<"FaqHandoff", 'String'>
   readonly instagramAccountId: Prisma.FieldRef<"FaqHandoff", 'String'>
+  readonly facebookPageId: Prisma.FieldRef<"FaqHandoff", 'String'>
   readonly senderIgId: Prisma.FieldRef<"FaqHandoff", 'String'>
   readonly senderHandle: Prisma.FieldRef<"FaqHandoff", 'String'>
   readonly channel: Prisma.FieldRef<"FaqHandoff", 'FaqChannel'>
@@ -1873,6 +2135,44 @@ export type FaqHandoff$productArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   include?: Prisma.AffiliateProductInclude<ExtArgs> | null
   where?: Prisma.AffiliateProductWhereInput
+}
+
+/**
+ * FaqHandoff.instagramAccount
+ */
+export type FaqHandoff$instagramAccountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InstagramAccount
+   */
+  select?: Prisma.InstagramAccountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InstagramAccount
+   */
+  omit?: Prisma.InstagramAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InstagramAccountInclude<ExtArgs> | null
+  where?: Prisma.InstagramAccountWhereInput
+}
+
+/**
+ * FaqHandoff.facebookPage
+ */
+export type FaqHandoff$facebookPageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FacebookPage
+   */
+  select?: Prisma.FacebookPageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FacebookPage
+   */
+  omit?: Prisma.FacebookPageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FacebookPageInclude<ExtArgs> | null
+  where?: Prisma.FacebookPageWhereInput
 }
 
 /**

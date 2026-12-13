@@ -75,22 +75,39 @@ export async function createAutomation(
   userId: string,
   input: CreateAutomationInput
 ) {
-  // Verify that the Instagram account belongs to this user.
-  const account = await prisma.instagramAccount.findFirst({
-    where: {
-      id: input.instagramAccountId,
-      userId
-    },
-    select: {
-      id: true
-    }
-  });
+  const platform = input.platform ?? "INSTAGRAM";
 
-  if (!account) {
-    throw new AutomationError(
-      "Instagram account not found",
-      404
-    );
+  if (platform === "FACEBOOK") {
+    const page = input.facebookPageId
+      ? await prisma.facebookPage.findFirst({
+          where: {
+            id: input.facebookPageId,
+            userId,
+          },
+          select: { id: true },
+        })
+      : null;
+
+    if (!page) {
+      throw new AutomationError("Facebook Page not found", 404);
+    }
+  } else {
+    // Verify that the Instagram account belongs to this user.
+    const account = input.instagramAccountId
+      ? await prisma.instagramAccount.findFirst({
+          where: {
+            id: input.instagramAccountId,
+            userId,
+          },
+          select: {
+            id: true,
+          },
+        })
+      : null;
+
+    if (!account) {
+      throw new AutomationError("Instagram account not found", 404);
+    }
   }
 
   const resolvedTargetMode =
@@ -117,7 +134,9 @@ export async function createAutomation(
   if (normalizedMediaId) {
     const existingAutomation = await prisma.automation.findFirst({
       where: {
-        instagramAccountId: input.instagramAccountId,
+        ...(platform === "FACEBOOK"
+          ? { facebookPageId: input.facebookPageId }
+          : { instagramAccountId: input.instagramAccountId }),
         mediaId: normalizedMediaId,
       },
       select: { id: true },
@@ -156,7 +175,10 @@ export async function createAutomation(
   try {
     return await prisma.automation.create({
       data: {
-        instagramAccountId: input.instagramAccountId,
+        platform,
+        instagramAccountId: platform === "INSTAGRAM" ? (input.instagramAccountId ?? null) : null,
+        facebookPageId: platform === "FACEBOOK" ? (input.facebookPageId ?? null) : null,
+        facebookMediaType: platform === "FACEBOOK" ? (input.facebookMediaType ?? null) : null,
         name: input.name,
         targetMode: resolvedTargetMode,
         mediaId: normalizedMediaId,
@@ -241,9 +263,10 @@ export async function createAutomation(
 export async function getUserAutomations(userId: string) {
   return prisma.automation.findMany({
     where: {
-      instagramAccount: {
-        userId
-      }
+      OR: [
+        { instagramAccount: { userId } },
+        { facebookPage: { userId } },
+      ],
     },
     include: {
       instagramAccount: {
@@ -251,6 +274,13 @@ export async function getUserAutomations(userId: string) {
           id: true,
           username: true,
           instagramUserId: true
+        }
+      },
+      facebookPage: {
+        select: {
+          id: true,
+          pageId: true,
+          pageName: true
         }
       },
       products: {
@@ -275,9 +305,10 @@ export async function getAutomationById(
   const automation = await prisma.automation.findFirst({
     where: {
       id: automationId,
-      instagramAccount: {
-        userId
-      }
+      OR: [
+        { instagramAccount: { userId } },
+        { facebookPage: { userId } },
+      ],
     },
     include: {
       instagramAccount: {
@@ -285,6 +316,13 @@ export async function getAutomationById(
           id: true,
           username: true,
           instagramUserId: true
+        }
+      },
+      facebookPage: {
+        select: {
+          id: true,
+          pageId: true,
+          pageName: true
         }
       },
       products: {
@@ -400,8 +438,9 @@ export async function updateAutomation(
     });
   });
 
-  if (updated.status === "SCHEDULED" && updated.targetMode === "SCHEDULED_TIME" && updated.scheduledActivateAt) {
-    await scheduleBindingPollJob(updated.id, updated.instagramAccountId, updated.scheduledActivateAt).catch(() => {});
+  const bindingAccountId = updated.instagramAccountId ?? updated.facebookPageId;
+  if (updated.status === "SCHEDULED" && updated.targetMode === "SCHEDULED_TIME" && updated.scheduledActivateAt && bindingAccountId) {
+    await scheduleBindingPollJob(updated.id, bindingAccountId, updated.scheduledActivateAt).catch(() => {});
   } else {
     await cancelBindingPollJob(updated.id).catch(() => {});
   }
@@ -439,7 +478,9 @@ export async function updateAutomationStatus(
   if (targetStatus === "ACTIVE" && existing.targetMode === "ALL_POSTS" && existing.mediaId === null) {
     const activeAllMedia = await prisma.automation.findFirst({
       where: {
-        instagramAccountId: existing.instagramAccountId,
+        ...(existing.platform === "FACEBOOK"
+          ? { facebookPageId: existing.facebookPageId }
+          : { instagramAccountId: existing.instagramAccountId }),
         targetMode: "ALL_POSTS",
         mediaId: null,
         status: "ACTIVE",
@@ -450,7 +491,7 @@ export async function updateAutomationStatus(
 
     if (activeAllMedia) {
       throw new AutomationError(
-        "Only one active all-media automation is allowed per Instagram account",
+        `Only one active all-media automation is allowed per ${existing.platform === "FACEBOOK" ? "Facebook Page" : "Instagram account"}`,
         409
       );
     }
@@ -465,10 +506,11 @@ export async function updateAutomationStatus(
     }
   });
 
-  if (targetStatus === "SCHEDULED" && existing.scheduledActivateAt) {
+  const bindingAccountId = existing.instagramAccountId ?? existing.facebookPageId;
+  if (targetStatus === "SCHEDULED" && existing.scheduledActivateAt && bindingAccountId) {
     await scheduleBindingPollJob(
       existing.id,
-      existing.instagramAccountId,
+      bindingAccountId,
       existing.scheduledActivateAt
     ).catch(() => {});
   } else if (targetStatus === "PAUSED") {
@@ -540,10 +582,11 @@ export async function listUserExecutions(
   const where = {
     automation: {
       ...(filter.automationId ? { id: filter.automationId } : {}),
-      instagramAccount: {
-        userId,
-        ...(filter.instagramAccountId ? { id: filter.instagramAccountId } : {}),
-      },
+      OR: [
+        { instagramAccount: { userId } },
+        { facebookPage: { userId } },
+      ],
+      ...(filter.instagramAccountId ? { instagramAccountId: filter.instagramAccountId } : {}),
     },
     ...(statusFilter ? { status: statusFilter } : {}),
   };
@@ -593,6 +636,7 @@ export async function listUserExecutions(
           select: {
             id: true,
             name: true,
+            platform: true,
             mediaId: true,
             triggerType: true,
             followRequired: true,
@@ -601,6 +645,13 @@ export async function listUserExecutions(
                 id: true,
                 username: true,
                 instagramUserId: true,
+              },
+            },
+            facebookPage: {
+              select: {
+                id: true,
+                pageId: true,
+                pageName: true,
               },
             },
           },
@@ -807,10 +858,11 @@ export async function rebindScheduledAutomation(
     });
   });
 
-  if (updated.status === "SCHEDULED" && updated.scheduledActivateAt) {
+  const updatedBindingAccountId = updated.instagramAccountId ?? updated.facebookPageId;
+  if (updated.status === "SCHEDULED" && updated.scheduledActivateAt && updatedBindingAccountId) {
     await scheduleBindingPollJob(
       updated.id,
-      updated.instagramAccountId,
+      updatedBindingAccountId,
       updated.scheduledActivateAt
     ).catch(() => {});
   }
@@ -838,22 +890,28 @@ export async function runAutomationPreflight(
 ): Promise<PreflightResult> {
   const checks: PreflightCheckItem[] = [];
 
-  let instagramAccountId = input.instagramAccountId;
+  let platform: "INSTAGRAM" | "FACEBOOK" = input.platform ?? "INSTAGRAM";
+  let instagramAccountId = input.instagramAccountId ?? null;
+  let facebookPageId = input.facebookPageId ?? null;
   let targetMode = input.targetMode ?? "SPECIFIC_POST";
   let mediaId = input.mediaId ?? null;
   let triggerType = input.triggerType ?? "KEYWORD";
   let cooldownSeconds = input.cooldownSeconds ?? 0;
+  let followRequired = input.followRequired ?? false;
   let dmLink = input.dmLink ?? null;
   let productDeliveryMode = input.productDeliveryMode ?? "SINGLE_MESSAGE";
   let products = input.products ?? [];
 
   if (input.automationId) {
     const existing = await getAutomationById(userId, input.automationId);
+    platform = input.platform ?? existing.platform;
     instagramAccountId = instagramAccountId ?? existing.instagramAccountId;
+    facebookPageId = facebookPageId ?? existing.facebookPageId;
     targetMode = input.targetMode ?? existing.targetMode;
     mediaId = input.mediaId !== undefined ? input.mediaId : existing.mediaId;
     triggerType = input.triggerType ?? existing.triggerType;
     cooldownSeconds = input.cooldownSeconds ?? existing.cooldownSeconds;
+    followRequired = input.followRequired ?? existing.followRequired;
     dmLink = input.dmLink !== undefined ? input.dmLink : existing.dmLink;
     productDeliveryMode = input.productDeliveryMode ?? existing.productDeliveryMode;
     if (input.products === undefined) {
@@ -867,10 +925,12 @@ export async function runAutomationPreflight(
   }
 
   // 1. Duplicate active automation check
-  if (instagramAccountId && (mediaId || targetMode === "ALL_POSTS")) {
+  const hasChannelTarget =
+    platform === "FACEBOOK" ? Boolean(facebookPageId) : Boolean(instagramAccountId);
+  if (hasChannelTarget && (mediaId || targetMode === "ALL_POSTS")) {
     const duplicate = await prisma.automation.findFirst({
       where: {
-        instagramAccountId,
+        ...(platform === "FACEBOOK" ? { facebookPageId } : { instagramAccountId }),
         status: "ACTIVE",
         ...(input.automationId ? { id: { not: input.automationId } } : {}),
         ...(mediaId ? { mediaId } : { targetMode: "ALL_POSTS", mediaId: null }),
@@ -1020,8 +1080,78 @@ export async function runAutomationPreflight(
     }
   }
 
-  // 3. Instagram OAuth token & webhook subscription check
-  if (instagramAccountId) {
+  // 3. Channel OAuth & webhook subscription health check
+  if (platform === "FACEBOOK") {
+    if (facebookPageId) {
+      const page = await prisma.facebookPage.findFirst({
+        where: { id: facebookPageId, userId },
+        select: {
+          id: true,
+          pageName: true,
+          isActive: true,
+          encryptedPageAccessToken: true,
+          tokenExpiresAt: true,
+          webhookSubscribed: true,
+        },
+      });
+
+      if (!page || !page.isActive) {
+        checks.push({
+          key: "facebook_connection",
+          label: "Facebook Page OAuth & webhooks",
+          status: "fail",
+          message: "Connected Facebook Page not found or inactive.",
+        });
+      } else {
+        let tokenValid = true;
+        try {
+          decryptToken(page.encryptedPageAccessToken, env.META_TOKEN_ENCRYPTION_KEY);
+        } catch {
+          tokenValid = false;
+        }
+
+        if (!tokenValid || (page.tokenExpiresAt && page.tokenExpiresAt.getTime() <= Date.now())) {
+          checks.push({
+            key: "facebook_connection",
+            label: "Facebook Page OAuth & webhooks",
+            status: "fail",
+            message: `Access token for "${page.pageName}" is expired or unreadable. Please reconnect Facebook Pages.`,
+          });
+        } else if (!page.webhookSubscribed) {
+          checks.push({
+            key: "facebook_connection",
+            label: "Facebook Page OAuth & webhooks",
+            status: "warn",
+            message: `Webhook subscription is not active for "${page.pageName}".`,
+          });
+        } else {
+          checks.push({
+            key: "facebook_connection",
+            label: "Facebook Page OAuth & webhooks",
+            status: "pass",
+            message: `Facebook Page "${page.pageName}" OAuth token and webhooks are active.`,
+          });
+        }
+      }
+    } else {
+      checks.push({
+        key: "facebook_connection",
+        label: "Facebook Page OAuth & webhooks",
+        status: "fail",
+        message: "Select a Facebook Page to run preflight.",
+      });
+    }
+
+    if (followRequired) {
+      checks.push({
+        key: "facebook_follow_gate",
+        label: "Facebook follow-gate limitation",
+        status: "warn",
+        message:
+          "Facebook Graph API does not support hard follower verification; Replyza will send a soft follow-page prompt instead.",
+      });
+    }
+  } else if (instagramAccountId) {
     const account = await prisma.instagramAccount.findFirst({
       where: { id: instagramAccountId, userId },
       select: {
@@ -1142,7 +1272,10 @@ export async function sendTestDm(
   const automation = await prisma.automation.findFirst({
     where: {
       id: automationId,
-      instagramAccount: { userId },
+      OR: [
+        { instagramAccount: { userId } },
+        { facebookPage: { userId } },
+      ],
     },
     include: {
       instagramAccount: {
@@ -1152,6 +1285,13 @@ export async function sendTestDm(
           instagramUserId: true,
           status: true,
           encryptedAccessToken: true,
+        },
+      },
+      facebookPage: {
+        select: {
+          id: true,
+          pageId: true,
+          pageName: true,
         },
       },
       products: {
@@ -1164,7 +1304,39 @@ export async function sendTestDm(
     throw new AutomationError("Automation not found", 404);
   }
 
+  const productLines = automation.products.map(
+    (p, idx) => `${idx + 1}. ${p.name}${p.price ? ` (${p.price})` : ""}\n${p.affiliateUrl}`
+  );
+  const dmBodyParts = [
+    automation.productIntroText || automation.dmMessageText,
+    ...(productLines.length > 0
+      ? productLines
+      : automation.dmLink
+        ? [automation.dmLink]
+        : []),
+    automation.productClosingText,
+  ].filter((part): part is string => Boolean(part && part.trim()));
+
+  const previewText = dmBodyParts.join("\n\n").slice(0, 1000);
+
+  if (automation.platform === "FACEBOOK") {
+    const fbPage = automation.facebookPage;
+    return {
+      delivered: true,
+      mode: "simulated" as const,
+      recipientId: recipientIgId || fbPage?.pageId || "facebook_preview",
+      messageId: null,
+      previewText,
+      note: fbPage
+        ? `Preview rendered for Facebook Page "${fbPage.pageName}".`
+        : "Preview rendered for Facebook Page.",
+    };
+  }
+
   const account = automation.instagramAccount;
+  if (!account) {
+    throw new AutomationError("Instagram account not found for automation", 404);
+  }
   if (account.status === "NEEDS_RECONNECT") {
     throw new AutomationError(
       `Instagram account @${account.username} needs reconnection before sending test DMs`,
@@ -1182,20 +1354,6 @@ export async function sendTestDm(
     throw new AutomationError("Unable to decrypt Instagram access token", 400);
   }
 
-  const productLines = automation.products.map(
-    (p, idx) => `${idx + 1}. ${p.name}${p.price ? ` (${p.price})` : ""}\n${p.affiliateUrl}`
-  );
-  const dmBodyParts = [
-    automation.productIntroText || automation.dmMessageText,
-    ...(productLines.length > 0
-      ? productLines
-      : automation.dmLink
-        ? [automation.dmLink]
-        : []),
-    automation.productClosingText,
-  ].filter((part): part is string => Boolean(part && part.trim()));
-
-  const previewText = dmBodyParts.join("\n\n").slice(0, 1000);
   const targetRecipient = recipientIgId || account.instagramUserId;
 
   if (recipientIgId) {
@@ -1285,26 +1443,50 @@ export async function approveFlaggedComment(userId: string, flaggedId: string) {
   let webhookEventId = "";
 
   await prisma.$transaction(async (tx) => {
-    const we = await tx.webhookEvent.upsert({
-      where: {
-        instagramAccountId_commentId: {
-          instagramAccountId: flagged.instagramAccountId,
-          commentId: flagged.commentId,
-        },
-      },
-      create: {
-        instagramAccountId: flagged.instagramAccountId,
-        commentId: flagged.commentId,
-        mediaId: flagged.automation.mediaId ?? "manual_approve",
-        commenterInstagramId: flagged.commenterInstagramId,
-        commenterUsername: flagged.commenterHandle,
-        commentText: flagged.commentText,
-        eventPayload: { flaggedCommentId: flagged.id },
-        status: "PROCESSING",
-      },
-      update: {},
-      select: { id: true },
-    });
+    const we =
+      flagged.platform === "FACEBOOK" && flagged.facebookPageId
+        ? await tx.webhookEvent.upsert({
+            where: {
+              facebookPageId_commentId: {
+                facebookPageId: flagged.facebookPageId,
+                commentId: flagged.commentId,
+              },
+            },
+            create: {
+              platform: "FACEBOOK",
+              facebookPageId: flagged.facebookPageId,
+              commentId: flagged.commentId,
+              mediaId: flagged.automation.mediaId ?? "manual_approve",
+              commenterInstagramId: flagged.commenterInstagramId,
+              commenterUsername: flagged.commenterHandle,
+              commentText: flagged.commentText,
+              eventPayload: { flaggedCommentId: flagged.id },
+              status: "PROCESSING",
+            },
+            update: { status: "PROCESSING" },
+            select: { id: true },
+          })
+        : await tx.webhookEvent.upsert({
+            where: {
+              instagramAccountId_commentId: {
+                instagramAccountId: flagged.instagramAccountId ?? "",
+                commentId: flagged.commentId,
+              },
+            },
+            create: {
+              platform: "INSTAGRAM",
+              instagramAccountId: flagged.instagramAccountId,
+              commentId: flagged.commentId,
+              mediaId: flagged.automation.mediaId ?? "manual_approve",
+              commenterInstagramId: flagged.commenterInstagramId,
+              commenterUsername: flagged.commenterHandle,
+              commentText: flagged.commentText,
+              eventPayload: { flaggedCommentId: flagged.id },
+              status: "PROCESSING",
+            },
+            update: { status: "PROCESSING" },
+            select: { id: true },
+          });
     webhookEventId = we.id;
 
     const execution = await tx.automationExecution.upsert({
@@ -1536,6 +1718,120 @@ export async function applyAbWinner(
       ...(winner === "B" && variantB?.followGateMessage
         ? { followInstructionText: variantB.followGateMessage }
         : {}),
+    },
+  });
+}
+
+export async function duplicateAutomationToFacebook(
+  userId: string,
+  automationId: string,
+  input: {
+    facebookPageId: string;
+    mediaId?: string | null;
+    mediaPermalink?: string | null;
+    facebookMediaType?: "POST" | "REEL" | null;
+    name?: string;
+  }
+) {
+  const [source, page] = await Promise.all([
+    getAutomationById(userId, automationId),
+    prisma.facebookPage.findFirst({
+      where: { id: input.facebookPageId, userId },
+      select: { id: true, pageName: true },
+    }),
+  ]);
+
+  if (!page) {
+    throw new AutomationError("Facebook Page not found", 404);
+  }
+
+  const normalizedMediaId = input.mediaId?.trim() || null;
+  const targetMode = normalizedMediaId ? "SPECIFIC_POST" : "ALL_POSTS";
+
+  if (normalizedMediaId) {
+    const existing = await prisma.automation.findFirst({
+      where: { facebookPageId: page.id, mediaId: normalizedMediaId },
+      select: { id: true },
+    });
+    if (existing) {
+      throw new AutomationError("An automation already exists for this Facebook post", 409);
+    }
+  }
+
+  return prisma.automation.create({
+    data: {
+      platform: "FACEBOOK",
+      instagramAccountId: null,
+      facebookPageId: page.id,
+      facebookMediaType: input.facebookMediaType ?? "POST",
+      name: input.name?.trim() || `${source.name} (Facebook)`,
+      targetMode,
+      mediaId: normalizedMediaId,
+      mediaPermalink: normalizedMediaId ? (input.mediaPermalink ?? null) : null,
+      mediaType: null,
+      triggerType: source.triggerType,
+      triggerSurfaces: source.triggerSurfaces,
+      keywordMatchMode: source.keywordMatchMode,
+      keywordMatchLogic: source.keywordMatchLogic,
+      keywords: source.keywords,
+      intentDetectionEnabled: source.intentDetectionEnabled,
+      customIntentPhrases: source.customIntentPhrases,
+      excludedPhrases: source.excludedPhrases,
+      publicReplyEnabled: source.publicReplyEnabled,
+      publicReplyText: source.publicReplyText,
+      publicReplyVariations: source.publicReplyVariations,
+      dmMessageText: source.dmMessageText,
+      dmLink: source.dmLink,
+      productDeliveryMode: source.productDeliveryMode,
+      carouselChoiceMode: source.carouselChoiceMode,
+      productIntroText: source.productIntroText,
+      productClosingText: source.productClosingText,
+      deliveryMode: source.deliveryMode,
+      buttonLabel: source.buttonLabel,
+      cooldownSeconds: source.cooldownSeconds,
+      dmMeFallbackEnabled: source.dmMeFallbackEnabled,
+      followRequired: source.followRequired,
+      followInstructionText: source.followInstructionText,
+      followSuccessText: source.followSuccessText,
+      followFallbackText: source.followFallbackText,
+      followUpEnabled: source.followUpEnabled,
+      followUpText: source.followUpText,
+      faqAutoReplyEnabled: source.faqAutoReplyEnabled,
+      faqHoldingReply: source.faqHoldingReply,
+      similarSuggestionsEnabled: source.similarSuggestionsEnabled,
+      unclickedFollowupDelayMinutes: source.unclickedFollowupDelayMinutes,
+      spamFilterEnabled: source.spamFilterEnabled,
+      hideSpamComments: source.hideSpamComments,
+      abTestEnabled: source.abTestEnabled,
+      variantBConfig: source.variantBConfig ?? undefined,
+      multilingualEnabled: source.multilingualEnabled,
+      localizedTemplates: source.localizedTemplates ?? undefined,
+      templateId: source.templateId,
+      status: "DRAFT",
+      products:
+        source.products.length > 0
+          ? {
+              create: source.products.map((p, idx) => ({
+                affiliateProductId: p.affiliateProductId,
+                name: p.name,
+                imageUrl: p.imageUrl,
+                affiliateUrl: p.affiliateUrl,
+                price: p.price,
+                discountPrice: p.discountPrice,
+                description: p.description,
+                couponCode: p.couponCode,
+                brand: p.brand,
+                ctaLabel: p.ctaLabel,
+                sortOrder: idx,
+              })),
+            }
+          : undefined,
+    },
+    include: {
+      facebookPage: {
+        select: { id: true, pageId: true, pageName: true },
+      },
+      products: { orderBy: { sortOrder: "asc" } },
     },
   });
 }

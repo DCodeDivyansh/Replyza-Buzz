@@ -33,6 +33,7 @@ model User {
   auditLogs         AuditLog[]
   apiKeys           ApiKey[]
   outboundWebhooks  OutboundWebhook[]
+  facebookPages     FacebookPage[]
 
   @@map("users")
 }
@@ -323,9 +324,45 @@ enum AbVariant {
   B
 }
 
+enum SocialPlatform {
+  INSTAGRAM
+  FACEBOOK
+}
+
+model FacebookPage {
+  id                       String    @id @default(uuid()) @db.Uuid
+  userId                   String    @db.Uuid
+  pageId                   String
+  pageName                 String
+  pictureUrl               String?
+  encryptedPageAccessToken String
+  tokenExpiresAt           DateTime?
+  webhookSubscribed        Boolean   @default(false)
+  isActive                 Boolean   @default(true)
+  createdAt                DateTime  @default(now())
+  updatedAt                DateTime  @updatedAt
+
+  user               User                       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  automations        Automation[]
+  webhookEvents      WebhookEvent[]
+  messagingEvents    MessagingWebhookEvent[]
+  executions         AutomationExecution[]
+  flaggedComments    FlaggedComment[]
+  faqHandoffs        FaqHandoff[]
+  watchSubscriptions ProductWatchSubscription[]
+
+  @@unique([userId, pageId])
+  @@index([pageId])
+  @@index([userId, isActive])
+  @@map("facebook_pages")
+}
+
 model Automation {
   id                 String            @id @default(uuid()) @db.Uuid
-  instagramAccountId String            @db.Uuid
+  platform           SocialPlatform    @default(INSTAGRAM)
+  instagramAccountId String?           @db.Uuid
+  facebookPageId     String?           @db.Uuid
+  facebookMediaType  String?
 
   name               String
   targetMode         TargetMode        @default(SPECIFIC_POST)
@@ -393,7 +430,8 @@ model Automation {
   createdAt          DateTime          @default(now())
   updatedAt          DateTime          @updatedAt
 
-  instagramAccount   InstagramAccount    @relation(fields: [instagramAccountId], references: [id], onDelete: Cascade)
+  instagramAccount   InstagramAccount?   @relation(fields: [instagramAccountId], references: [id], onDelete: Cascade)
+  facebookPage       FacebookPage?       @relation(fields: [facebookPageId], references: [id], onDelete: Cascade)
   template           AutomationTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)
   executions         AutomationExecution[]
   products           AutomationProduct[]
@@ -408,12 +446,16 @@ model Automation {
   @@index([instagramAccountId, mediaId])
   @@index([instagramAccountId, status])
   @@index([instagramAccountId, status, targetMode])
+  @@index([facebookPageId, mediaId])
+  @@index([facebookPageId, status])
   @@map("automations")
 }
 
 model WebhookEvent {
   id                    String             @id @default(uuid()) @db.Uuid
-  instagramAccountId    String             @db.Uuid
+  platform              SocialPlatform     @default(INSTAGRAM)
+  instagramAccountId    String?            @db.Uuid
+  facebookPageId        String?            @db.Uuid
 
   commentId             String
   mediaId               String
@@ -427,10 +469,12 @@ model WebhookEvent {
   receivedAt            DateTime           @default(now())
   processedAt           DateTime?
 
-  instagramAccount      InstagramAccount   @relation(fields: [instagramAccountId], references: [id], onDelete: Cascade)
+  instagramAccount      InstagramAccount?  @relation(fields: [instagramAccountId], references: [id], onDelete: Cascade)
+  facebookPage          FacebookPage?      @relation(fields: [facebookPageId], references: [id], onDelete: Cascade)
   execution             AutomationExecution?
 
   @@unique([instagramAccountId, commentId])
+  @@unique([facebookPageId, commentId])
   @@index([status, receivedAt])
   @@index([mediaId])
   @@map("webhook_events")
@@ -478,11 +522,14 @@ model AutomationExecution {
   dmReadAt                  DateTime?
   unclickedFollowupSentAt   DateTime?
   triggerSurface            TriggerSurface @default(POST_REEL_COMMENT)
+  platform                  SocialPlatform @default(INSTAGRAM)
+  facebookPageId            String?        @db.Uuid
   abVariant                 AbVariant?
   detectedLanguage          String?
 
   automation         Automation      @relation(fields: [automationId], references: [id], onDelete: Cascade)
   webhookEvent       WebhookEvent    @relation(fields: [webhookEventId], references: [id], onDelete: Cascade)
+  facebookPage       FacebookPage?   @relation(fields: [facebookPageId], references: [id], onDelete: SetNull)
   messagingEvents    MessagingWebhookEvent[]
   deliveryActions    DeliveryAction[]
   pendingFollowUnlock PendingFollowUnlock?
@@ -533,7 +580,9 @@ model OutboxEvent {
 
 model MessagingWebhookEvent {
   id                 String             @id @default(uuid()) @db.Uuid
-  instagramAccountId String             @db.Uuid
+  platform           SocialPlatform     @default(INSTAGRAM)
+  instagramAccountId String?            @db.Uuid
+  facebookPageId     String?            @db.Uuid
   providerEventId    String
   senderId           String
   recipientId        String
@@ -544,10 +593,12 @@ model MessagingWebhookEvent {
   receivedAt         DateTime           @default(now())
   processedAt        DateTime?
 
-  instagramAccount   InstagramAccount    @relation(fields: [instagramAccountId], references: [id], onDelete: Cascade)
+  instagramAccount   InstagramAccount?   @relation(fields: [instagramAccountId], references: [id], onDelete: Cascade)
+  facebookPage       FacebookPage?       @relation(fields: [facebookPageId], references: [id], onDelete: Cascade)
   execution          AutomationExecution? @relation(fields: [executionId], references: [id], onDelete: SetNull)
 
   @@unique([instagramAccountId, providerEventId])
+  @@unique([facebookPageId, providerEventId])
   @@index([executionId])
   @@index([status, receivedAt])
   @@map("messaging_webhook_events")
@@ -679,8 +730,10 @@ model AutomationProduct {
 
 model FlaggedComment {
   id                   String               @id @default(uuid()) @db.Uuid
+  platform             SocialPlatform       @default(INSTAGRAM)
   automationId         String               @db.Uuid
-  instagramAccountId   String               @db.Uuid
+  instagramAccountId   String?              @db.Uuid
+  facebookPageId       String?              @db.Uuid
   commentId            String
   commenterInstagramId String
   commenterHandle      String?
@@ -690,10 +743,12 @@ model FlaggedComment {
   createdAt            DateTime             @default(now())
   updatedAt            DateTime             @updatedAt
 
-  automation       Automation       @relation(fields: [automationId], references: [id], onDelete: Cascade)
-  instagramAccount InstagramAccount @relation(fields: [instagramAccountId], references: [id], onDelete: Cascade)
+  automation       Automation        @relation(fields: [automationId], references: [id], onDelete: Cascade)
+  instagramAccount InstagramAccount? @relation(fields: [instagramAccountId], references: [id], onDelete: Cascade)
+  facebookPage     FacebookPage?     @relation(fields: [facebookPageId], references: [id], onDelete: Cascade)
 
   @@unique([instagramAccountId, commentId])
+  @@unique([facebookPageId, commentId])
   @@index([automationId, status, createdAt])
   @@index([status, createdAt])
   @@map("flagged_comments")
@@ -760,9 +815,11 @@ model PendingFollowUnlock {
 
 model FaqHandoff {
   id                 String           @id @default(uuid()) @db.Uuid
+  platform           SocialPlatform   @default(INSTAGRAM)
   automationId       String           @db.Uuid
   productId          String?          @db.Uuid
-  instagramAccountId String           @db.Uuid
+  instagramAccountId String?          @db.Uuid
+  facebookPageId     String?          @db.Uuid
   senderIgId         String
   senderHandle       String?
   channel            FaqChannel
@@ -773,7 +830,8 @@ model FaqHandoff {
 
   automation       Automation        @relation(fields: [automationId], references: [id], onDelete: Cascade)
   product          AffiliateProduct? @relation(fields: [productId], references: [id], onDelete: SetNull)
-  instagramAccount InstagramAccount  @relation(fields: [instagramAccountId], references: [id], onDelete: Cascade)
+  instagramAccount InstagramAccount? @relation(fields: [instagramAccountId], references: [id], onDelete: Cascade)
+  facebookPage     FacebookPage?     @relation(fields: [facebookPageId], references: [id], onDelete: Cascade)
 
   @@index([instagramAccountId, status, createdAt])
   @@index([automationId, status])
@@ -806,9 +864,11 @@ model CommissionEntry {
 
 model ProductWatchSubscription {
   id                 String                  @id @default(uuid()) @db.Uuid
+  platform           SocialPlatform          @default(INSTAGRAM)
   productId          String                  @db.Uuid
   automationId       String?                 @db.Uuid
-  instagramAccountId String                  @db.Uuid
+  instagramAccountId String?                 @db.Uuid
+  facebookPageId     String?                 @db.Uuid
   recipientIgId      String
   watchType          WatchType
   subscribedPrice    Float?
@@ -816,9 +876,10 @@ model ProductWatchSubscription {
   notifiedAt         DateTime?
   createdAt          DateTime                @default(now())
 
-  product          AffiliateProduct @relation(fields: [productId], references: [id], onDelete: Cascade)
-  automation       Automation?      @relation(fields: [automationId], references: [id], onDelete: SetNull)
-  instagramAccount InstagramAccount @relation(fields: [instagramAccountId], references: [id], onDelete: Cascade)
+  product          AffiliateProduct  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  automation       Automation?       @relation(fields: [automationId], references: [id], onDelete: SetNull)
+  instagramAccount InstagramAccount? @relation(fields: [instagramAccountId], references: [id], onDelete: Cascade)
+  facebookPage     FacebookPage?     @relation(fields: [facebookPageId], references: [id], onDelete: Cascade)
 
   @@unique([productId, recipientIgId, watchType])
   @@index([productId, status])

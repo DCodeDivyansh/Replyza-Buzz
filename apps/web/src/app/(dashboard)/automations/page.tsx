@@ -248,14 +248,28 @@ export default function AutomationsPage() {
                     return (
                       <tr key={auto.id} className="hover:bg-[#F7F1EC]/50 transition-colors">
                         <td className="py-3.5 px-5">
-                          <Link
-                            href={`/automations/${auto.id}`}
-                            className="font-semibold text-[#161413] hover:text-[#E1306C] transition-colors"
-                          >
-                            {auto.name}
-                          </Link>
+                          <div className="flex items-center gap-1.5">
+                            <span
+                              className={`px-1.5 py-0.5 text-[9px] font-bold rounded ${
+                                auto.platform === "FACEBOOK"
+                                  ? "bg-blue-50 text-blue-700 border border-blue-200"
+                                  : "bg-pink-50 text-pink-700 border border-pink-200"
+                              }`}
+                            >
+                              {auto.platform === "FACEBOOK" ? "FB" : "IG"}
+                            </span>
+                            <Link
+                              href={`/automations/${auto.id}`}
+                              className="font-semibold text-[#161413] hover:text-[#E1306C] transition-colors"
+                            >
+                              {auto.name}
+                            </Link>
+                          </div>
                           <div className="font-mono-num text-[10px] text-[#6E655F] mt-0.5">
-                            @{auto.instagramAccount?.username || "instagram"} ·{" "}
+                            {auto.platform === "FACEBOOK"
+                              ? auto.facebookPage?.pageName || "Facebook Page"
+                              : `@${auto.instagramAccount?.username || "instagram"}`}{" "}
+                            ·{" "}
                             {auto.mediaId
                               ? "Specific Post"
                               : auto.targetMode === "SCHEDULED_TIME"

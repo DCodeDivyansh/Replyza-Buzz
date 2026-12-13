@@ -1,3 +1,5 @@
+export type SocialPlatform = "INSTAGRAM" | "FACEBOOK";
+export type FacebookMediaType = "POST" | "REEL";
 export type AutomationTrigger = "ANY_COMMENT" | "KEYWORD";
 export type AutomationStatus = "DRAFT" | "SCHEDULED" | "ACTIVE" | "PAUSED" | "EXPIRED";
 export type TargetMode = "SPECIFIC_POST" | "ALL_POSTS" | "NEXT_POST" | "SCHEDULED_TIME";
@@ -13,6 +15,26 @@ export interface InstagramAccountInfo {
   webhookSubscribedAt?: string | null;
   webhookSubscriptionError?: string | null;
   tokenExpiresAt?: string | null;
+}
+
+export interface FacebookPageInfo {
+  id: string;
+  pageId: string;
+  pageName: string;
+  pictureUrl?: string | null;
+  webhookSubscribed?: boolean;
+  isActive?: boolean;
+  tokenExpiresAt?: string | null;
+  createdAt?: string;
+}
+
+export interface FacebookMediaItem {
+  id: string;
+  mediaType: FacebookMediaType;
+  caption: string | null;
+  permalinkUrl: string | null;
+  thumbnailUrl: string | null;
+  createdTime: string;
 }
 
 export type KeywordMatchMode = "CONTAINS" | "EXACT" | "ANY";
@@ -137,6 +159,7 @@ export interface AnalyticsOverview {
   pendingFollowUnlocks?: number;
   autoUnlockedFollows?: number;
   surfaceBreakdown?: Array<{ surface: TriggerSurface; count: number }>;
+  platformBreakdown?: Array<{ platform: SocialPlatform; count: number }>;
 }
 
 export interface AnalyticsRankings {
@@ -234,7 +257,10 @@ export interface AutomationProductItem {
 
 export interface Automation {
   id: string;
-  instagramAccountId: string;
+  platform?: SocialPlatform;
+  instagramAccountId: string | null;
+  facebookPageId?: string | null;
+  facebookMediaType?: FacebookMediaType | null;
   name: string;
   targetMode?: TargetMode;
   mediaId: string | null;
@@ -294,11 +320,19 @@ export interface Automation {
   status: AutomationStatus;
   createdAt: string;
   updatedAt: string;
-  instagramAccount?: InstagramAccountInfo;
+  instagramAccount?: InstagramAccountInfo | null;
+  facebookPage?: {
+    id: string;
+    pageId: string;
+    pageName: string;
+  } | null;
 }
 
 export interface CreateAutomationPayload {
-  instagramAccountId: string;
+  platform?: SocialPlatform;
+  instagramAccountId?: string | null;
+  facebookPageId?: string | null;
+  facebookMediaType?: FacebookMediaType | null;
   name: string;
   targetMode?: TargetMode;
   mediaId?: string | null;
@@ -528,6 +562,7 @@ export interface ExecutionRecord {
   automation: {
     id: string;
     name: string;
+    platform?: SocialPlatform;
     mediaId: string | null;
     triggerType: AutomationTrigger;
     followRequired: boolean;
@@ -535,7 +570,12 @@ export interface ExecutionRecord {
       id: string;
       username: string | null;
       instagramUserId: string;
-    };
+    } | null;
+    facebookPage?: {
+      id: string;
+      pageId: string;
+      pageName: string;
+    } | null;
   };
   webhookEvent: {
     id: string;

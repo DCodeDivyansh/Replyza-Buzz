@@ -26,8 +26,10 @@ export type AggregateFlaggedComment = {
 
 export type FlaggedCommentMinAggregateOutputType = {
   id: string | null
+  platform: $Enums.SocialPlatform | null
   automationId: string | null
   instagramAccountId: string | null
+  facebookPageId: string | null
   commentId: string | null
   commenterInstagramId: string | null
   commenterHandle: string | null
@@ -40,8 +42,10 @@ export type FlaggedCommentMinAggregateOutputType = {
 
 export type FlaggedCommentMaxAggregateOutputType = {
   id: string | null
+  platform: $Enums.SocialPlatform | null
   automationId: string | null
   instagramAccountId: string | null
+  facebookPageId: string | null
   commentId: string | null
   commenterInstagramId: string | null
   commenterHandle: string | null
@@ -54,8 +58,10 @@ export type FlaggedCommentMaxAggregateOutputType = {
 
 export type FlaggedCommentCountAggregateOutputType = {
   id: number
+  platform: number
   automationId: number
   instagramAccountId: number
+  facebookPageId: number
   commentId: number
   commenterInstagramId: number
   commenterHandle: number
@@ -70,8 +76,10 @@ export type FlaggedCommentCountAggregateOutputType = {
 
 export type FlaggedCommentMinAggregateInputType = {
   id?: true
+  platform?: true
   automationId?: true
   instagramAccountId?: true
+  facebookPageId?: true
   commentId?: true
   commenterInstagramId?: true
   commenterHandle?: true
@@ -84,8 +92,10 @@ export type FlaggedCommentMinAggregateInputType = {
 
 export type FlaggedCommentMaxAggregateInputType = {
   id?: true
+  platform?: true
   automationId?: true
   instagramAccountId?: true
+  facebookPageId?: true
   commentId?: true
   commenterInstagramId?: true
   commenterHandle?: true
@@ -98,8 +108,10 @@ export type FlaggedCommentMaxAggregateInputType = {
 
 export type FlaggedCommentCountAggregateInputType = {
   id?: true
+  platform?: true
   automationId?: true
   instagramAccountId?: true
+  facebookPageId?: true
   commentId?: true
   commenterInstagramId?: true
   commenterHandle?: true
@@ -185,8 +197,10 @@ export type FlaggedCommentGroupByArgs<ExtArgs extends runtime.Types.Extensions.I
 
 export type FlaggedCommentGroupByOutputType = {
   id: string
+  platform: $Enums.SocialPlatform
   automationId: string
-  instagramAccountId: string
+  instagramAccountId: string | null
+  facebookPageId: string | null
   commentId: string
   commenterInstagramId: string
   commenterHandle: string | null
@@ -220,8 +234,10 @@ export type FlaggedCommentWhereInput = {
   OR?: Prisma.FlaggedCommentWhereInput[]
   NOT?: Prisma.FlaggedCommentWhereInput | Prisma.FlaggedCommentWhereInput[]
   id?: Prisma.UuidFilter<"FlaggedComment"> | string
+  platform?: Prisma.EnumSocialPlatformFilter<"FlaggedComment"> | $Enums.SocialPlatform
   automationId?: Prisma.UuidFilter<"FlaggedComment"> | string
-  instagramAccountId?: Prisma.UuidFilter<"FlaggedComment"> | string
+  instagramAccountId?: Prisma.UuidNullableFilter<"FlaggedComment"> | string | null
+  facebookPageId?: Prisma.UuidNullableFilter<"FlaggedComment"> | string | null
   commentId?: Prisma.StringFilter<"FlaggedComment"> | string
   commenterInstagramId?: Prisma.StringFilter<"FlaggedComment"> | string
   commenterHandle?: Prisma.StringNullableFilter<"FlaggedComment"> | string | null
@@ -231,13 +247,16 @@ export type FlaggedCommentWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"FlaggedComment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"FlaggedComment"> | Date | string
   automation?: Prisma.XOR<Prisma.AutomationScalarRelationFilter, Prisma.AutomationWhereInput>
-  instagramAccount?: Prisma.XOR<Prisma.InstagramAccountScalarRelationFilter, Prisma.InstagramAccountWhereInput>
+  instagramAccount?: Prisma.XOR<Prisma.InstagramAccountNullableScalarRelationFilter, Prisma.InstagramAccountWhereInput> | null
+  facebookPage?: Prisma.XOR<Prisma.FacebookPageNullableScalarRelationFilter, Prisma.FacebookPageWhereInput> | null
 }
 
 export type FlaggedCommentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
   automationId?: Prisma.SortOrder
-  instagramAccountId?: Prisma.SortOrder
+  instagramAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrderInput | Prisma.SortOrder
   commentId?: Prisma.SortOrder
   commenterInstagramId?: Prisma.SortOrder
   commenterHandle?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -248,16 +267,20 @@ export type FlaggedCommentOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   automation?: Prisma.AutomationOrderByWithRelationInput
   instagramAccount?: Prisma.InstagramAccountOrderByWithRelationInput
+  facebookPage?: Prisma.FacebookPageOrderByWithRelationInput
 }
 
 export type FlaggedCommentWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   instagramAccountId_commentId?: Prisma.FlaggedCommentInstagramAccountIdCommentIdCompoundUniqueInput
+  facebookPageId_commentId?: Prisma.FlaggedCommentFacebookPageIdCommentIdCompoundUniqueInput
   AND?: Prisma.FlaggedCommentWhereInput | Prisma.FlaggedCommentWhereInput[]
   OR?: Prisma.FlaggedCommentWhereInput[]
   NOT?: Prisma.FlaggedCommentWhereInput | Prisma.FlaggedCommentWhereInput[]
+  platform?: Prisma.EnumSocialPlatformFilter<"FlaggedComment"> | $Enums.SocialPlatform
   automationId?: Prisma.UuidFilter<"FlaggedComment"> | string
-  instagramAccountId?: Prisma.UuidFilter<"FlaggedComment"> | string
+  instagramAccountId?: Prisma.UuidNullableFilter<"FlaggedComment"> | string | null
+  facebookPageId?: Prisma.UuidNullableFilter<"FlaggedComment"> | string | null
   commentId?: Prisma.StringFilter<"FlaggedComment"> | string
   commenterInstagramId?: Prisma.StringFilter<"FlaggedComment"> | string
   commenterHandle?: Prisma.StringNullableFilter<"FlaggedComment"> | string | null
@@ -267,13 +290,16 @@ export type FlaggedCommentWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"FlaggedComment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"FlaggedComment"> | Date | string
   automation?: Prisma.XOR<Prisma.AutomationScalarRelationFilter, Prisma.AutomationWhereInput>
-  instagramAccount?: Prisma.XOR<Prisma.InstagramAccountScalarRelationFilter, Prisma.InstagramAccountWhereInput>
-}, "id" | "instagramAccountId_commentId">
+  instagramAccount?: Prisma.XOR<Prisma.InstagramAccountNullableScalarRelationFilter, Prisma.InstagramAccountWhereInput> | null
+  facebookPage?: Prisma.XOR<Prisma.FacebookPageNullableScalarRelationFilter, Prisma.FacebookPageWhereInput> | null
+}, "id" | "instagramAccountId_commentId" | "facebookPageId_commentId">
 
 export type FlaggedCommentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
   automationId?: Prisma.SortOrder
-  instagramAccountId?: Prisma.SortOrder
+  instagramAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrderInput | Prisma.SortOrder
   commentId?: Prisma.SortOrder
   commenterInstagramId?: Prisma.SortOrder
   commenterHandle?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -292,8 +318,10 @@ export type FlaggedCommentScalarWhereWithAggregatesInput = {
   OR?: Prisma.FlaggedCommentScalarWhereWithAggregatesInput[]
   NOT?: Prisma.FlaggedCommentScalarWhereWithAggregatesInput | Prisma.FlaggedCommentScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"FlaggedComment"> | string
+  platform?: Prisma.EnumSocialPlatformWithAggregatesFilter<"FlaggedComment"> | $Enums.SocialPlatform
   automationId?: Prisma.UuidWithAggregatesFilter<"FlaggedComment"> | string
-  instagramAccountId?: Prisma.UuidWithAggregatesFilter<"FlaggedComment"> | string
+  instagramAccountId?: Prisma.UuidNullableWithAggregatesFilter<"FlaggedComment"> | string | null
+  facebookPageId?: Prisma.UuidNullableWithAggregatesFilter<"FlaggedComment"> | string | null
   commentId?: Prisma.StringWithAggregatesFilter<"FlaggedComment"> | string
   commenterInstagramId?: Prisma.StringWithAggregatesFilter<"FlaggedComment"> | string
   commenterHandle?: Prisma.StringNullableWithAggregatesFilter<"FlaggedComment"> | string | null
@@ -306,6 +334,7 @@ export type FlaggedCommentScalarWhereWithAggregatesInput = {
 
 export type FlaggedCommentCreateInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   commentId: string
   commenterInstagramId: string
   commenterHandle?: string | null
@@ -315,13 +344,16 @@ export type FlaggedCommentCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   automation: Prisma.AutomationCreateNestedOneWithoutFlaggedCommentsInput
-  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutFlaggedCommentsInput
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutFlaggedCommentsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutFlaggedCommentsInput
 }
 
 export type FlaggedCommentUncheckedCreateInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   automationId: string
-  instagramAccountId: string
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
   commentId: string
   commenterInstagramId: string
   commenterHandle?: string | null
@@ -334,6 +366,7 @@ export type FlaggedCommentUncheckedCreateInput = {
 
 export type FlaggedCommentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   commentId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -343,13 +376,16 @@ export type FlaggedCommentUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   automation?: Prisma.AutomationUpdateOneRequiredWithoutFlaggedCommentsNestedInput
-  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutFlaggedCommentsNestedInput
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutFlaggedCommentsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutFlaggedCommentsNestedInput
 }
 
 export type FlaggedCommentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   automationId?: Prisma.StringFieldUpdateOperationsInput | string
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commentId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -362,8 +398,10 @@ export type FlaggedCommentUncheckedUpdateInput = {
 
 export type FlaggedCommentCreateManyInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   automationId: string
-  instagramAccountId: string
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
   commentId: string
   commenterInstagramId: string
   commenterHandle?: string | null
@@ -376,6 +414,7 @@ export type FlaggedCommentCreateManyInput = {
 
 export type FlaggedCommentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   commentId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -388,8 +427,10 @@ export type FlaggedCommentUpdateManyMutationInput = {
 
 export type FlaggedCommentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   automationId?: Prisma.StringFieldUpdateOperationsInput | string
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commentId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -415,10 +456,17 @@ export type FlaggedCommentInstagramAccountIdCommentIdCompoundUniqueInput = {
   commentId: string
 }
 
+export type FlaggedCommentFacebookPageIdCommentIdCompoundUniqueInput = {
+  facebookPageId: string
+  commentId: string
+}
+
 export type FlaggedCommentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
   automationId?: Prisma.SortOrder
   instagramAccountId?: Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrder
   commentId?: Prisma.SortOrder
   commenterInstagramId?: Prisma.SortOrder
   commenterHandle?: Prisma.SortOrder
@@ -431,8 +479,10 @@ export type FlaggedCommentCountOrderByAggregateInput = {
 
 export type FlaggedCommentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
   automationId?: Prisma.SortOrder
   instagramAccountId?: Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrder
   commentId?: Prisma.SortOrder
   commenterInstagramId?: Prisma.SortOrder
   commenterHandle?: Prisma.SortOrder
@@ -445,8 +495,10 @@ export type FlaggedCommentMaxOrderByAggregateInput = {
 
 export type FlaggedCommentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
   automationId?: Prisma.SortOrder
   instagramAccountId?: Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrder
   commentId?: Prisma.SortOrder
   commenterInstagramId?: Prisma.SortOrder
   commenterHandle?: Prisma.SortOrder
@@ -499,6 +551,48 @@ export type FlaggedCommentUncheckedUpdateManyWithoutInstagramAccountNestedInput 
   deleteMany?: Prisma.FlaggedCommentScalarWhereInput | Prisma.FlaggedCommentScalarWhereInput[]
 }
 
+export type FlaggedCommentCreateNestedManyWithoutFacebookPageInput = {
+  create?: Prisma.XOR<Prisma.FlaggedCommentCreateWithoutFacebookPageInput, Prisma.FlaggedCommentUncheckedCreateWithoutFacebookPageInput> | Prisma.FlaggedCommentCreateWithoutFacebookPageInput[] | Prisma.FlaggedCommentUncheckedCreateWithoutFacebookPageInput[]
+  connectOrCreate?: Prisma.FlaggedCommentCreateOrConnectWithoutFacebookPageInput | Prisma.FlaggedCommentCreateOrConnectWithoutFacebookPageInput[]
+  createMany?: Prisma.FlaggedCommentCreateManyFacebookPageInputEnvelope
+  connect?: Prisma.FlaggedCommentWhereUniqueInput | Prisma.FlaggedCommentWhereUniqueInput[]
+}
+
+export type FlaggedCommentUncheckedCreateNestedManyWithoutFacebookPageInput = {
+  create?: Prisma.XOR<Prisma.FlaggedCommentCreateWithoutFacebookPageInput, Prisma.FlaggedCommentUncheckedCreateWithoutFacebookPageInput> | Prisma.FlaggedCommentCreateWithoutFacebookPageInput[] | Prisma.FlaggedCommentUncheckedCreateWithoutFacebookPageInput[]
+  connectOrCreate?: Prisma.FlaggedCommentCreateOrConnectWithoutFacebookPageInput | Prisma.FlaggedCommentCreateOrConnectWithoutFacebookPageInput[]
+  createMany?: Prisma.FlaggedCommentCreateManyFacebookPageInputEnvelope
+  connect?: Prisma.FlaggedCommentWhereUniqueInput | Prisma.FlaggedCommentWhereUniqueInput[]
+}
+
+export type FlaggedCommentUpdateManyWithoutFacebookPageNestedInput = {
+  create?: Prisma.XOR<Prisma.FlaggedCommentCreateWithoutFacebookPageInput, Prisma.FlaggedCommentUncheckedCreateWithoutFacebookPageInput> | Prisma.FlaggedCommentCreateWithoutFacebookPageInput[] | Prisma.FlaggedCommentUncheckedCreateWithoutFacebookPageInput[]
+  connectOrCreate?: Prisma.FlaggedCommentCreateOrConnectWithoutFacebookPageInput | Prisma.FlaggedCommentCreateOrConnectWithoutFacebookPageInput[]
+  upsert?: Prisma.FlaggedCommentUpsertWithWhereUniqueWithoutFacebookPageInput | Prisma.FlaggedCommentUpsertWithWhereUniqueWithoutFacebookPageInput[]
+  createMany?: Prisma.FlaggedCommentCreateManyFacebookPageInputEnvelope
+  set?: Prisma.FlaggedCommentWhereUniqueInput | Prisma.FlaggedCommentWhereUniqueInput[]
+  disconnect?: Prisma.FlaggedCommentWhereUniqueInput | Prisma.FlaggedCommentWhereUniqueInput[]
+  delete?: Prisma.FlaggedCommentWhereUniqueInput | Prisma.FlaggedCommentWhereUniqueInput[]
+  connect?: Prisma.FlaggedCommentWhereUniqueInput | Prisma.FlaggedCommentWhereUniqueInput[]
+  update?: Prisma.FlaggedCommentUpdateWithWhereUniqueWithoutFacebookPageInput | Prisma.FlaggedCommentUpdateWithWhereUniqueWithoutFacebookPageInput[]
+  updateMany?: Prisma.FlaggedCommentUpdateManyWithWhereWithoutFacebookPageInput | Prisma.FlaggedCommentUpdateManyWithWhereWithoutFacebookPageInput[]
+  deleteMany?: Prisma.FlaggedCommentScalarWhereInput | Prisma.FlaggedCommentScalarWhereInput[]
+}
+
+export type FlaggedCommentUncheckedUpdateManyWithoutFacebookPageNestedInput = {
+  create?: Prisma.XOR<Prisma.FlaggedCommentCreateWithoutFacebookPageInput, Prisma.FlaggedCommentUncheckedCreateWithoutFacebookPageInput> | Prisma.FlaggedCommentCreateWithoutFacebookPageInput[] | Prisma.FlaggedCommentUncheckedCreateWithoutFacebookPageInput[]
+  connectOrCreate?: Prisma.FlaggedCommentCreateOrConnectWithoutFacebookPageInput | Prisma.FlaggedCommentCreateOrConnectWithoutFacebookPageInput[]
+  upsert?: Prisma.FlaggedCommentUpsertWithWhereUniqueWithoutFacebookPageInput | Prisma.FlaggedCommentUpsertWithWhereUniqueWithoutFacebookPageInput[]
+  createMany?: Prisma.FlaggedCommentCreateManyFacebookPageInputEnvelope
+  set?: Prisma.FlaggedCommentWhereUniqueInput | Prisma.FlaggedCommentWhereUniqueInput[]
+  disconnect?: Prisma.FlaggedCommentWhereUniqueInput | Prisma.FlaggedCommentWhereUniqueInput[]
+  delete?: Prisma.FlaggedCommentWhereUniqueInput | Prisma.FlaggedCommentWhereUniqueInput[]
+  connect?: Prisma.FlaggedCommentWhereUniqueInput | Prisma.FlaggedCommentWhereUniqueInput[]
+  update?: Prisma.FlaggedCommentUpdateWithWhereUniqueWithoutFacebookPageInput | Prisma.FlaggedCommentUpdateWithWhereUniqueWithoutFacebookPageInput[]
+  updateMany?: Prisma.FlaggedCommentUpdateManyWithWhereWithoutFacebookPageInput | Prisma.FlaggedCommentUpdateManyWithWhereWithoutFacebookPageInput[]
+  deleteMany?: Prisma.FlaggedCommentScalarWhereInput | Prisma.FlaggedCommentScalarWhereInput[]
+}
+
 export type FlaggedCommentCreateNestedManyWithoutAutomationInput = {
   create?: Prisma.XOR<Prisma.FlaggedCommentCreateWithoutAutomationInput, Prisma.FlaggedCommentUncheckedCreateWithoutAutomationInput> | Prisma.FlaggedCommentCreateWithoutAutomationInput[] | Prisma.FlaggedCommentUncheckedCreateWithoutAutomationInput[]
   connectOrCreate?: Prisma.FlaggedCommentCreateOrConnectWithoutAutomationInput | Prisma.FlaggedCommentCreateOrConnectWithoutAutomationInput[]
@@ -547,6 +641,7 @@ export type EnumFlaggedCommentStatusFieldUpdateOperationsInput = {
 
 export type FlaggedCommentCreateWithoutInstagramAccountInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   commentId: string
   commenterInstagramId: string
   commenterHandle?: string | null
@@ -556,11 +651,14 @@ export type FlaggedCommentCreateWithoutInstagramAccountInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   automation: Prisma.AutomationCreateNestedOneWithoutFlaggedCommentsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutFlaggedCommentsInput
 }
 
 export type FlaggedCommentUncheckedCreateWithoutInstagramAccountInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   automationId: string
+  facebookPageId?: string | null
   commentId: string
   commenterInstagramId: string
   commenterHandle?: string | null
@@ -602,8 +700,10 @@ export type FlaggedCommentScalarWhereInput = {
   OR?: Prisma.FlaggedCommentScalarWhereInput[]
   NOT?: Prisma.FlaggedCommentScalarWhereInput | Prisma.FlaggedCommentScalarWhereInput[]
   id?: Prisma.UuidFilter<"FlaggedComment"> | string
+  platform?: Prisma.EnumSocialPlatformFilter<"FlaggedComment"> | $Enums.SocialPlatform
   automationId?: Prisma.UuidFilter<"FlaggedComment"> | string
-  instagramAccountId?: Prisma.UuidFilter<"FlaggedComment"> | string
+  instagramAccountId?: Prisma.UuidNullableFilter<"FlaggedComment"> | string | null
+  facebookPageId?: Prisma.UuidNullableFilter<"FlaggedComment"> | string | null
   commentId?: Prisma.StringFilter<"FlaggedComment"> | string
   commenterInstagramId?: Prisma.StringFilter<"FlaggedComment"> | string
   commenterHandle?: Prisma.StringNullableFilter<"FlaggedComment"> | string | null
@@ -614,8 +714,9 @@ export type FlaggedCommentScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"FlaggedComment"> | Date | string
 }
 
-export type FlaggedCommentCreateWithoutAutomationInput = {
+export type FlaggedCommentCreateWithoutFacebookPageInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   commentId: string
   commenterInstagramId: string
   commenterHandle?: string | null
@@ -624,12 +725,71 @@ export type FlaggedCommentCreateWithoutAutomationInput = {
   status?: $Enums.FlaggedCommentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutFlaggedCommentsInput
+  automation: Prisma.AutomationCreateNestedOneWithoutFlaggedCommentsInput
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutFlaggedCommentsInput
+}
+
+export type FlaggedCommentUncheckedCreateWithoutFacebookPageInput = {
+  id?: string
+  platform?: $Enums.SocialPlatform
+  automationId: string
+  instagramAccountId?: string | null
+  commentId: string
+  commenterInstagramId: string
+  commenterHandle?: string | null
+  commentText: string
+  reason: string
+  status?: $Enums.FlaggedCommentStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type FlaggedCommentCreateOrConnectWithoutFacebookPageInput = {
+  where: Prisma.FlaggedCommentWhereUniqueInput
+  create: Prisma.XOR<Prisma.FlaggedCommentCreateWithoutFacebookPageInput, Prisma.FlaggedCommentUncheckedCreateWithoutFacebookPageInput>
+}
+
+export type FlaggedCommentCreateManyFacebookPageInputEnvelope = {
+  data: Prisma.FlaggedCommentCreateManyFacebookPageInput | Prisma.FlaggedCommentCreateManyFacebookPageInput[]
+  skipDuplicates?: boolean
+}
+
+export type FlaggedCommentUpsertWithWhereUniqueWithoutFacebookPageInput = {
+  where: Prisma.FlaggedCommentWhereUniqueInput
+  update: Prisma.XOR<Prisma.FlaggedCommentUpdateWithoutFacebookPageInput, Prisma.FlaggedCommentUncheckedUpdateWithoutFacebookPageInput>
+  create: Prisma.XOR<Prisma.FlaggedCommentCreateWithoutFacebookPageInput, Prisma.FlaggedCommentUncheckedCreateWithoutFacebookPageInput>
+}
+
+export type FlaggedCommentUpdateWithWhereUniqueWithoutFacebookPageInput = {
+  where: Prisma.FlaggedCommentWhereUniqueInput
+  data: Prisma.XOR<Prisma.FlaggedCommentUpdateWithoutFacebookPageInput, Prisma.FlaggedCommentUncheckedUpdateWithoutFacebookPageInput>
+}
+
+export type FlaggedCommentUpdateManyWithWhereWithoutFacebookPageInput = {
+  where: Prisma.FlaggedCommentScalarWhereInput
+  data: Prisma.XOR<Prisma.FlaggedCommentUpdateManyMutationInput, Prisma.FlaggedCommentUncheckedUpdateManyWithoutFacebookPageInput>
+}
+
+export type FlaggedCommentCreateWithoutAutomationInput = {
+  id?: string
+  platform?: $Enums.SocialPlatform
+  commentId: string
+  commenterInstagramId: string
+  commenterHandle?: string | null
+  commentText: string
+  reason: string
+  status?: $Enums.FlaggedCommentStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutFlaggedCommentsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutFlaggedCommentsInput
 }
 
 export type FlaggedCommentUncheckedCreateWithoutAutomationInput = {
   id?: string
-  instagramAccountId: string
+  platform?: $Enums.SocialPlatform
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
   commentId: string
   commenterInstagramId: string
   commenterHandle?: string | null
@@ -668,7 +828,9 @@ export type FlaggedCommentUpdateManyWithWhereWithoutAutomationInput = {
 
 export type FlaggedCommentCreateManyInstagramAccountInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   automationId: string
+  facebookPageId?: string | null
   commentId: string
   commenterInstagramId: string
   commenterHandle?: string | null
@@ -681,6 +843,7 @@ export type FlaggedCommentCreateManyInstagramAccountInput = {
 
 export type FlaggedCommentUpdateWithoutInstagramAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   commentId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -690,11 +853,14 @@ export type FlaggedCommentUpdateWithoutInstagramAccountInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   automation?: Prisma.AutomationUpdateOneRequiredWithoutFlaggedCommentsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutFlaggedCommentsNestedInput
 }
 
 export type FlaggedCommentUncheckedUpdateWithoutInstagramAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   automationId?: Prisma.StringFieldUpdateOperationsInput | string
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commentId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -707,7 +873,69 @@ export type FlaggedCommentUncheckedUpdateWithoutInstagramAccountInput = {
 
 export type FlaggedCommentUncheckedUpdateManyWithoutInstagramAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   automationId?: Prisma.StringFieldUpdateOperationsInput | string
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commentId?: Prisma.StringFieldUpdateOperationsInput | string
+  commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
+  commenterHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commentText?: Prisma.StringFieldUpdateOperationsInput | string
+  reason?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumFlaggedCommentStatusFieldUpdateOperationsInput | $Enums.FlaggedCommentStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type FlaggedCommentCreateManyFacebookPageInput = {
+  id?: string
+  platform?: $Enums.SocialPlatform
+  automationId: string
+  instagramAccountId?: string | null
+  commentId: string
+  commenterInstagramId: string
+  commenterHandle?: string | null
+  commentText: string
+  reason: string
+  status?: $Enums.FlaggedCommentStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type FlaggedCommentUpdateWithoutFacebookPageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  commentId?: Prisma.StringFieldUpdateOperationsInput | string
+  commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
+  commenterHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commentText?: Prisma.StringFieldUpdateOperationsInput | string
+  reason?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumFlaggedCommentStatusFieldUpdateOperationsInput | $Enums.FlaggedCommentStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  automation?: Prisma.AutomationUpdateOneRequiredWithoutFlaggedCommentsNestedInput
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutFlaggedCommentsNestedInput
+}
+
+export type FlaggedCommentUncheckedUpdateWithoutFacebookPageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  automationId?: Prisma.StringFieldUpdateOperationsInput | string
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commentId?: Prisma.StringFieldUpdateOperationsInput | string
+  commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
+  commenterHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commentText?: Prisma.StringFieldUpdateOperationsInput | string
+  reason?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumFlaggedCommentStatusFieldUpdateOperationsInput | $Enums.FlaggedCommentStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type FlaggedCommentUncheckedUpdateManyWithoutFacebookPageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  automationId?: Prisma.StringFieldUpdateOperationsInput | string
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commentId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -720,7 +948,9 @@ export type FlaggedCommentUncheckedUpdateManyWithoutInstagramAccountInput = {
 
 export type FlaggedCommentCreateManyAutomationInput = {
   id?: string
-  instagramAccountId: string
+  platform?: $Enums.SocialPlatform
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
   commentId: string
   commenterInstagramId: string
   commenterHandle?: string | null
@@ -733,6 +963,7 @@ export type FlaggedCommentCreateManyAutomationInput = {
 
 export type FlaggedCommentUpdateWithoutAutomationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   commentId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -741,12 +972,15 @@ export type FlaggedCommentUpdateWithoutAutomationInput = {
   status?: Prisma.EnumFlaggedCommentStatusFieldUpdateOperationsInput | $Enums.FlaggedCommentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutFlaggedCommentsNestedInput
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutFlaggedCommentsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutFlaggedCommentsNestedInput
 }
 
 export type FlaggedCommentUncheckedUpdateWithoutAutomationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commentId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -759,7 +993,9 @@ export type FlaggedCommentUncheckedUpdateWithoutAutomationInput = {
 
 export type FlaggedCommentUncheckedUpdateManyWithoutAutomationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commentId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterHandle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -774,8 +1010,10 @@ export type FlaggedCommentUncheckedUpdateManyWithoutAutomationInput = {
 
 export type FlaggedCommentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  platform?: boolean
   automationId?: boolean
   instagramAccountId?: boolean
+  facebookPageId?: boolean
   commentId?: boolean
   commenterInstagramId?: boolean
   commenterHandle?: boolean
@@ -785,13 +1023,16 @@ export type FlaggedCommentSelect<ExtArgs extends runtime.Types.Extensions.Intern
   createdAt?: boolean
   updatedAt?: boolean
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.FlaggedComment$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.FlaggedComment$facebookPageArgs<ExtArgs>
 }, ExtArgs["result"]["flaggedComment"]>
 
 export type FlaggedCommentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  platform?: boolean
   automationId?: boolean
   instagramAccountId?: boolean
+  facebookPageId?: boolean
   commentId?: boolean
   commenterInstagramId?: boolean
   commenterHandle?: boolean
@@ -801,13 +1042,16 @@ export type FlaggedCommentSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   createdAt?: boolean
   updatedAt?: boolean
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.FlaggedComment$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.FlaggedComment$facebookPageArgs<ExtArgs>
 }, ExtArgs["result"]["flaggedComment"]>
 
 export type FlaggedCommentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  platform?: boolean
   automationId?: boolean
   instagramAccountId?: boolean
+  facebookPageId?: boolean
   commentId?: boolean
   commenterInstagramId?: boolean
   commenterHandle?: boolean
@@ -817,13 +1061,16 @@ export type FlaggedCommentSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   createdAt?: boolean
   updatedAt?: boolean
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.FlaggedComment$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.FlaggedComment$facebookPageArgs<ExtArgs>
 }, ExtArgs["result"]["flaggedComment"]>
 
 export type FlaggedCommentSelectScalar = {
   id?: boolean
+  platform?: boolean
   automationId?: boolean
   instagramAccountId?: boolean
+  facebookPageId?: boolean
   commentId?: boolean
   commenterInstagramId?: boolean
   commenterHandle?: boolean
@@ -834,30 +1081,36 @@ export type FlaggedCommentSelectScalar = {
   updatedAt?: boolean
 }
 
-export type FlaggedCommentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "automationId" | "instagramAccountId" | "commentId" | "commenterInstagramId" | "commenterHandle" | "commentText" | "reason" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["flaggedComment"]>
+export type FlaggedCommentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "platform" | "automationId" | "instagramAccountId" | "facebookPageId" | "commentId" | "commenterInstagramId" | "commenterHandle" | "commentText" | "reason" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["flaggedComment"]>
 export type FlaggedCommentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.FlaggedComment$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.FlaggedComment$facebookPageArgs<ExtArgs>
 }
 export type FlaggedCommentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.FlaggedComment$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.FlaggedComment$facebookPageArgs<ExtArgs>
 }
 export type FlaggedCommentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.FlaggedComment$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.FlaggedComment$facebookPageArgs<ExtArgs>
 }
 
 export type $FlaggedCommentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "FlaggedComment"
   objects: {
     automation: Prisma.$AutomationPayload<ExtArgs>
-    instagramAccount: Prisma.$InstagramAccountPayload<ExtArgs>
+    instagramAccount: Prisma.$InstagramAccountPayload<ExtArgs> | null
+    facebookPage: Prisma.$FacebookPagePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    platform: $Enums.SocialPlatform
     automationId: string
-    instagramAccountId: string
+    instagramAccountId: string | null
+    facebookPageId: string | null
     commentId: string
     commenterInstagramId: string
     commenterHandle: string | null
@@ -1261,7 +1514,8 @@ readonly fields: FlaggedCommentFieldRefs;
 export interface Prisma__FlaggedCommentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   automation<T extends Prisma.AutomationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AutomationDefaultArgs<ExtArgs>>): Prisma.Prisma__AutomationClient<runtime.Types.Result.GetResult<Prisma.$AutomationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  instagramAccount<T extends Prisma.InstagramAccountDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InstagramAccountDefaultArgs<ExtArgs>>): Prisma.Prisma__InstagramAccountClient<runtime.Types.Result.GetResult<Prisma.$InstagramAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  instagramAccount<T extends Prisma.FlaggedComment$instagramAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FlaggedComment$instagramAccountArgs<ExtArgs>>): Prisma.Prisma__InstagramAccountClient<runtime.Types.Result.GetResult<Prisma.$InstagramAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  facebookPage<T extends Prisma.FlaggedComment$facebookPageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FlaggedComment$facebookPageArgs<ExtArgs>>): Prisma.Prisma__FacebookPageClient<runtime.Types.Result.GetResult<Prisma.$FacebookPagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1292,8 +1546,10 @@ export interface Prisma__FlaggedCommentClient<T, Null = never, ExtArgs extends r
  */
 export interface FlaggedCommentFieldRefs {
   readonly id: Prisma.FieldRef<"FlaggedComment", 'String'>
+  readonly platform: Prisma.FieldRef<"FlaggedComment", 'SocialPlatform'>
   readonly automationId: Prisma.FieldRef<"FlaggedComment", 'String'>
   readonly instagramAccountId: Prisma.FieldRef<"FlaggedComment", 'String'>
+  readonly facebookPageId: Prisma.FieldRef<"FlaggedComment", 'String'>
   readonly commentId: Prisma.FieldRef<"FlaggedComment", 'String'>
   readonly commenterInstagramId: Prisma.FieldRef<"FlaggedComment", 'String'>
   readonly commenterHandle: Prisma.FieldRef<"FlaggedComment", 'String'>
@@ -1700,6 +1956,44 @@ export type FlaggedCommentDeleteManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many FlaggedComments to delete.
    */
   limit?: number
+}
+
+/**
+ * FlaggedComment.instagramAccount
+ */
+export type FlaggedComment$instagramAccountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InstagramAccount
+   */
+  select?: Prisma.InstagramAccountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InstagramAccount
+   */
+  omit?: Prisma.InstagramAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InstagramAccountInclude<ExtArgs> | null
+  where?: Prisma.InstagramAccountWhereInput
+}
+
+/**
+ * FlaggedComment.facebookPage
+ */
+export type FlaggedComment$facebookPageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FacebookPage
+   */
+  select?: Prisma.FacebookPageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FacebookPage
+   */
+  omit?: Prisma.FacebookPageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FacebookPageInclude<ExtArgs> | null
+  where?: Prisma.FacebookPageWhereInput
 }
 
 /**

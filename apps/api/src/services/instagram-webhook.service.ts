@@ -550,18 +550,20 @@ export async function persistInstagramCommentEvents(
                     .catch(() => {});
                 }
 
-                try {
-                  const token = decryptToken(
-                    recentExec.automation.instagramAccount.encryptedAccessToken
-                  );
-                  await metaGraphService.sendDirectMessage(
-                    recentExec.automation.instagramAccount.instagramUserId,
-                    senderId,
-                    replyText,
-                    token
-                  );
-                } catch {
-                  // Best-effort DM reply
+                if (recentExec.automation.instagramAccount) {
+                  try {
+                    const token = decryptToken(
+                      recentExec.automation.instagramAccount.encryptedAccessToken
+                    );
+                    await metaGraphService.sendDirectMessage(
+                      recentExec.automation.instagramAccount.instagramUserId,
+                      senderId,
+                      replyText,
+                      token
+                    );
+                  } catch {
+                    // Best-effort DM reply
+                  }
                 }
 
                 continue;
@@ -817,15 +819,13 @@ export async function persistInstagramCommentEvents(
       }
 
       let webhookEventId: string;
-      let prefetchedEvent:
-        | {
-            id: string;
-            instagramAccountId: string;
-            mediaId: string;
-            commenterInstagramId: string;
-            commentText: string;
-          }
-        | undefined;
+      let prefetchedEvent: {
+        id: string;
+        instagramAccountId: string | null;
+        mediaId: string;
+        commenterInstagramId: string;
+        commentText: string;
+      };
 
       try {
         const event = await prisma.webhookEvent.create({

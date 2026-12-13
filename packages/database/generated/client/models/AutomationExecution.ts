@@ -72,6 +72,8 @@ export type AutomationExecutionMinAggregateOutputType = {
   dmReadAt: Date | null
   unclickedFollowupSentAt: Date | null
   triggerSurface: $Enums.TriggerSurface | null
+  platform: $Enums.SocialPlatform | null
+  facebookPageId: string | null
   abVariant: $Enums.AbVariant | null
   detectedLanguage: string | null
 }
@@ -110,6 +112,8 @@ export type AutomationExecutionMaxAggregateOutputType = {
   dmReadAt: Date | null
   unclickedFollowupSentAt: Date | null
   triggerSurface: $Enums.TriggerSurface | null
+  platform: $Enums.SocialPlatform | null
+  facebookPageId: string | null
   abVariant: $Enums.AbVariant | null
   detectedLanguage: string | null
 }
@@ -148,6 +152,8 @@ export type AutomationExecutionCountAggregateOutputType = {
   dmReadAt: number
   unclickedFollowupSentAt: number
   triggerSurface: number
+  platform: number
+  facebookPageId: number
   abVariant: number
   detectedLanguage: number
   _all: number
@@ -200,6 +206,8 @@ export type AutomationExecutionMinAggregateInputType = {
   dmReadAt?: true
   unclickedFollowupSentAt?: true
   triggerSurface?: true
+  platform?: true
+  facebookPageId?: true
   abVariant?: true
   detectedLanguage?: true
 }
@@ -238,6 +246,8 @@ export type AutomationExecutionMaxAggregateInputType = {
   dmReadAt?: true
   unclickedFollowupSentAt?: true
   triggerSurface?: true
+  platform?: true
+  facebookPageId?: true
   abVariant?: true
   detectedLanguage?: true
 }
@@ -276,6 +286,8 @@ export type AutomationExecutionCountAggregateInputType = {
   dmReadAt?: true
   unclickedFollowupSentAt?: true
   triggerSurface?: true
+  platform?: true
+  facebookPageId?: true
   abVariant?: true
   detectedLanguage?: true
   _all?: true
@@ -401,6 +413,8 @@ export type AutomationExecutionGroupByOutputType = {
   dmReadAt: Date | null
   unclickedFollowupSentAt: Date | null
   triggerSurface: $Enums.TriggerSurface
+  platform: $Enums.SocialPlatform
+  facebookPageId: string | null
   abVariant: $Enums.AbVariant | null
   detectedLanguage: string | null
   _count: AutomationExecutionCountAggregateOutputType | null
@@ -462,10 +476,13 @@ export type AutomationExecutionWhereInput = {
   dmReadAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
   unclickedFollowupSentAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
   triggerSurface?: Prisma.EnumTriggerSurfaceFilter<"AutomationExecution"> | $Enums.TriggerSurface
+  platform?: Prisma.EnumSocialPlatformFilter<"AutomationExecution"> | $Enums.SocialPlatform
+  facebookPageId?: Prisma.UuidNullableFilter<"AutomationExecution"> | string | null
   abVariant?: Prisma.EnumAbVariantNullableFilter<"AutomationExecution"> | $Enums.AbVariant | null
   detectedLanguage?: Prisma.StringNullableFilter<"AutomationExecution"> | string | null
   automation?: Prisma.XOR<Prisma.AutomationScalarRelationFilter, Prisma.AutomationWhereInput>
   webhookEvent?: Prisma.XOR<Prisma.WebhookEventScalarRelationFilter, Prisma.WebhookEventWhereInput>
+  facebookPage?: Prisma.XOR<Prisma.FacebookPageNullableScalarRelationFilter, Prisma.FacebookPageWhereInput> | null
   messagingEvents?: Prisma.MessagingWebhookEventListRelationFilter
   deliveryActions?: Prisma.DeliveryActionListRelationFilter
   pendingFollowUnlock?: Prisma.XOR<Prisma.PendingFollowUnlockNullableScalarRelationFilter, Prisma.PendingFollowUnlockWhereInput> | null
@@ -505,10 +522,13 @@ export type AutomationExecutionOrderByWithRelationInput = {
   dmReadAt?: Prisma.SortOrderInput | Prisma.SortOrder
   unclickedFollowupSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
   triggerSurface?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrderInput | Prisma.SortOrder
   abVariant?: Prisma.SortOrderInput | Prisma.SortOrder
   detectedLanguage?: Prisma.SortOrderInput | Prisma.SortOrder
   automation?: Prisma.AutomationOrderByWithRelationInput
   webhookEvent?: Prisma.WebhookEventOrderByWithRelationInput
+  facebookPage?: Prisma.FacebookPageOrderByWithRelationInput
   messagingEvents?: Prisma.MessagingWebhookEventOrderByRelationAggregateInput
   deliveryActions?: Prisma.DeliveryActionOrderByRelationAggregateInput
   pendingFollowUnlock?: Prisma.PendingFollowUnlockOrderByWithRelationInput
@@ -551,10 +571,13 @@ export type AutomationExecutionWhereUniqueInput = Prisma.AtLeast<{
   dmReadAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
   unclickedFollowupSentAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
   triggerSurface?: Prisma.EnumTriggerSurfaceFilter<"AutomationExecution"> | $Enums.TriggerSurface
+  platform?: Prisma.EnumSocialPlatformFilter<"AutomationExecution"> | $Enums.SocialPlatform
+  facebookPageId?: Prisma.UuidNullableFilter<"AutomationExecution"> | string | null
   abVariant?: Prisma.EnumAbVariantNullableFilter<"AutomationExecution"> | $Enums.AbVariant | null
   detectedLanguage?: Prisma.StringNullableFilter<"AutomationExecution"> | string | null
   automation?: Prisma.XOR<Prisma.AutomationScalarRelationFilter, Prisma.AutomationWhereInput>
   webhookEvent?: Prisma.XOR<Prisma.WebhookEventScalarRelationFilter, Prisma.WebhookEventWhereInput>
+  facebookPage?: Prisma.XOR<Prisma.FacebookPageNullableScalarRelationFilter, Prisma.FacebookPageWhereInput> | null
   messagingEvents?: Prisma.MessagingWebhookEventListRelationFilter
   deliveryActions?: Prisma.DeliveryActionListRelationFilter
   pendingFollowUnlock?: Prisma.XOR<Prisma.PendingFollowUnlockNullableScalarRelationFilter, Prisma.PendingFollowUnlockWhereInput> | null
@@ -594,6 +617,8 @@ export type AutomationExecutionOrderByWithAggregationInput = {
   dmReadAt?: Prisma.SortOrderInput | Prisma.SortOrder
   unclickedFollowupSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
   triggerSurface?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrderInput | Prisma.SortOrder
   abVariant?: Prisma.SortOrderInput | Prisma.SortOrder
   detectedLanguage?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.AutomationExecutionCountOrderByAggregateInput
@@ -640,6 +665,8 @@ export type AutomationExecutionScalarWhereWithAggregatesInput = {
   dmReadAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AutomationExecution"> | Date | string | null
   unclickedFollowupSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AutomationExecution"> | Date | string | null
   triggerSurface?: Prisma.EnumTriggerSurfaceWithAggregatesFilter<"AutomationExecution"> | $Enums.TriggerSurface
+  platform?: Prisma.EnumSocialPlatformWithAggregatesFilter<"AutomationExecution"> | $Enums.SocialPlatform
+  facebookPageId?: Prisma.UuidNullableWithAggregatesFilter<"AutomationExecution"> | string | null
   abVariant?: Prisma.EnumAbVariantNullableWithAggregatesFilter<"AutomationExecution"> | $Enums.AbVariant | null
   detectedLanguage?: Prisma.StringNullableWithAggregatesFilter<"AutomationExecution"> | string | null
 }
@@ -676,10 +703,12 @@ export type AutomationExecutionCreateInput = {
   dmReadAt?: Date | string | null
   unclickedFollowupSentAt?: Date | string | null
   triggerSurface?: $Enums.TriggerSurface
+  platform?: $Enums.SocialPlatform
   abVariant?: $Enums.AbVariant | null
   detectedLanguage?: string | null
   automation: Prisma.AutomationCreateNestedOneWithoutExecutionsInput
   webhookEvent: Prisma.WebhookEventCreateNestedOneWithoutExecutionInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutExecutionsInput
   messagingEvents?: Prisma.MessagingWebhookEventCreateNestedManyWithoutExecutionInput
   deliveryActions?: Prisma.DeliveryActionCreateNestedManyWithoutExecutionInput
   pendingFollowUnlock?: Prisma.PendingFollowUnlockCreateNestedOneWithoutExecutionInput
@@ -719,6 +748,8 @@ export type AutomationExecutionUncheckedCreateInput = {
   dmReadAt?: Date | string | null
   unclickedFollowupSentAt?: Date | string | null
   triggerSurface?: $Enums.TriggerSurface
+  platform?: $Enums.SocialPlatform
+  facebookPageId?: string | null
   abVariant?: $Enums.AbVariant | null
   detectedLanguage?: string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedCreateNestedManyWithoutExecutionInput
@@ -758,10 +789,12 @@ export type AutomationExecutionUpdateInput = {
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   triggerSurface?: Prisma.EnumTriggerSurfaceFieldUpdateOperationsInput | $Enums.TriggerSurface
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   detectedLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   automation?: Prisma.AutomationUpdateOneRequiredWithoutExecutionsNestedInput
   webhookEvent?: Prisma.WebhookEventUpdateOneRequiredWithoutExecutionNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutExecutionsNestedInput
   messagingEvents?: Prisma.MessagingWebhookEventUpdateManyWithoutExecutionNestedInput
   deliveryActions?: Prisma.DeliveryActionUpdateManyWithoutExecutionNestedInput
   pendingFollowUnlock?: Prisma.PendingFollowUnlockUpdateOneWithoutExecutionNestedInput
@@ -801,6 +834,8 @@ export type AutomationExecutionUncheckedUpdateInput = {
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   triggerSurface?: Prisma.EnumTriggerSurfaceFieldUpdateOperationsInput | $Enums.TriggerSurface
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   detectedLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedUpdateManyWithoutExecutionNestedInput
@@ -842,6 +877,8 @@ export type AutomationExecutionCreateManyInput = {
   dmReadAt?: Date | string | null
   unclickedFollowupSentAt?: Date | string | null
   triggerSurface?: $Enums.TriggerSurface
+  platform?: $Enums.SocialPlatform
+  facebookPageId?: string | null
   abVariant?: $Enums.AbVariant | null
   detectedLanguage?: string | null
 }
@@ -878,6 +915,7 @@ export type AutomationExecutionUpdateManyMutationInput = {
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   triggerSurface?: Prisma.EnumTriggerSurfaceFieldUpdateOperationsInput | $Enums.TriggerSurface
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   detectedLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -916,6 +954,8 @@ export type AutomationExecutionUncheckedUpdateManyInput = {
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   triggerSurface?: Prisma.EnumTriggerSurfaceFieldUpdateOperationsInput | $Enums.TriggerSurface
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   detectedLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -969,6 +1009,8 @@ export type AutomationExecutionCountOrderByAggregateInput = {
   dmReadAt?: Prisma.SortOrder
   unclickedFollowupSentAt?: Prisma.SortOrder
   triggerSurface?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrder
   abVariant?: Prisma.SortOrder
   detectedLanguage?: Prisma.SortOrder
 }
@@ -1013,6 +1055,8 @@ export type AutomationExecutionMaxOrderByAggregateInput = {
   dmReadAt?: Prisma.SortOrder
   unclickedFollowupSentAt?: Prisma.SortOrder
   triggerSurface?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrder
   abVariant?: Prisma.SortOrder
   detectedLanguage?: Prisma.SortOrder
 }
@@ -1051,6 +1095,8 @@ export type AutomationExecutionMinOrderByAggregateInput = {
   dmReadAt?: Prisma.SortOrder
   unclickedFollowupSentAt?: Prisma.SortOrder
   triggerSurface?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrder
   abVariant?: Prisma.SortOrder
   detectedLanguage?: Prisma.SortOrder
 }
@@ -1064,6 +1110,48 @@ export type AutomationExecutionSumOrderByAggregateInput = {
 export type AutomationExecutionScalarRelationFilter = {
   is?: Prisma.AutomationExecutionWhereInput
   isNot?: Prisma.AutomationExecutionWhereInput
+}
+
+export type AutomationExecutionCreateNestedManyWithoutFacebookPageInput = {
+  create?: Prisma.XOR<Prisma.AutomationExecutionCreateWithoutFacebookPageInput, Prisma.AutomationExecutionUncheckedCreateWithoutFacebookPageInput> | Prisma.AutomationExecutionCreateWithoutFacebookPageInput[] | Prisma.AutomationExecutionUncheckedCreateWithoutFacebookPageInput[]
+  connectOrCreate?: Prisma.AutomationExecutionCreateOrConnectWithoutFacebookPageInput | Prisma.AutomationExecutionCreateOrConnectWithoutFacebookPageInput[]
+  createMany?: Prisma.AutomationExecutionCreateManyFacebookPageInputEnvelope
+  connect?: Prisma.AutomationExecutionWhereUniqueInput | Prisma.AutomationExecutionWhereUniqueInput[]
+}
+
+export type AutomationExecutionUncheckedCreateNestedManyWithoutFacebookPageInput = {
+  create?: Prisma.XOR<Prisma.AutomationExecutionCreateWithoutFacebookPageInput, Prisma.AutomationExecutionUncheckedCreateWithoutFacebookPageInput> | Prisma.AutomationExecutionCreateWithoutFacebookPageInput[] | Prisma.AutomationExecutionUncheckedCreateWithoutFacebookPageInput[]
+  connectOrCreate?: Prisma.AutomationExecutionCreateOrConnectWithoutFacebookPageInput | Prisma.AutomationExecutionCreateOrConnectWithoutFacebookPageInput[]
+  createMany?: Prisma.AutomationExecutionCreateManyFacebookPageInputEnvelope
+  connect?: Prisma.AutomationExecutionWhereUniqueInput | Prisma.AutomationExecutionWhereUniqueInput[]
+}
+
+export type AutomationExecutionUpdateManyWithoutFacebookPageNestedInput = {
+  create?: Prisma.XOR<Prisma.AutomationExecutionCreateWithoutFacebookPageInput, Prisma.AutomationExecutionUncheckedCreateWithoutFacebookPageInput> | Prisma.AutomationExecutionCreateWithoutFacebookPageInput[] | Prisma.AutomationExecutionUncheckedCreateWithoutFacebookPageInput[]
+  connectOrCreate?: Prisma.AutomationExecutionCreateOrConnectWithoutFacebookPageInput | Prisma.AutomationExecutionCreateOrConnectWithoutFacebookPageInput[]
+  upsert?: Prisma.AutomationExecutionUpsertWithWhereUniqueWithoutFacebookPageInput | Prisma.AutomationExecutionUpsertWithWhereUniqueWithoutFacebookPageInput[]
+  createMany?: Prisma.AutomationExecutionCreateManyFacebookPageInputEnvelope
+  set?: Prisma.AutomationExecutionWhereUniqueInput | Prisma.AutomationExecutionWhereUniqueInput[]
+  disconnect?: Prisma.AutomationExecutionWhereUniqueInput | Prisma.AutomationExecutionWhereUniqueInput[]
+  delete?: Prisma.AutomationExecutionWhereUniqueInput | Prisma.AutomationExecutionWhereUniqueInput[]
+  connect?: Prisma.AutomationExecutionWhereUniqueInput | Prisma.AutomationExecutionWhereUniqueInput[]
+  update?: Prisma.AutomationExecutionUpdateWithWhereUniqueWithoutFacebookPageInput | Prisma.AutomationExecutionUpdateWithWhereUniqueWithoutFacebookPageInput[]
+  updateMany?: Prisma.AutomationExecutionUpdateManyWithWhereWithoutFacebookPageInput | Prisma.AutomationExecutionUpdateManyWithWhereWithoutFacebookPageInput[]
+  deleteMany?: Prisma.AutomationExecutionScalarWhereInput | Prisma.AutomationExecutionScalarWhereInput[]
+}
+
+export type AutomationExecutionUncheckedUpdateManyWithoutFacebookPageNestedInput = {
+  create?: Prisma.XOR<Prisma.AutomationExecutionCreateWithoutFacebookPageInput, Prisma.AutomationExecutionUncheckedCreateWithoutFacebookPageInput> | Prisma.AutomationExecutionCreateWithoutFacebookPageInput[] | Prisma.AutomationExecutionUncheckedCreateWithoutFacebookPageInput[]
+  connectOrCreate?: Prisma.AutomationExecutionCreateOrConnectWithoutFacebookPageInput | Prisma.AutomationExecutionCreateOrConnectWithoutFacebookPageInput[]
+  upsert?: Prisma.AutomationExecutionUpsertWithWhereUniqueWithoutFacebookPageInput | Prisma.AutomationExecutionUpsertWithWhereUniqueWithoutFacebookPageInput[]
+  createMany?: Prisma.AutomationExecutionCreateManyFacebookPageInputEnvelope
+  set?: Prisma.AutomationExecutionWhereUniqueInput | Prisma.AutomationExecutionWhereUniqueInput[]
+  disconnect?: Prisma.AutomationExecutionWhereUniqueInput | Prisma.AutomationExecutionWhereUniqueInput[]
+  delete?: Prisma.AutomationExecutionWhereUniqueInput | Prisma.AutomationExecutionWhereUniqueInput[]
+  connect?: Prisma.AutomationExecutionWhereUniqueInput | Prisma.AutomationExecutionWhereUniqueInput[]
+  update?: Prisma.AutomationExecutionUpdateWithWhereUniqueWithoutFacebookPageInput | Prisma.AutomationExecutionUpdateWithWhereUniqueWithoutFacebookPageInput[]
+  updateMany?: Prisma.AutomationExecutionUpdateManyWithWhereWithoutFacebookPageInput | Prisma.AutomationExecutionUpdateManyWithWhereWithoutFacebookPageInput[]
+  deleteMany?: Prisma.AutomationExecutionScalarWhereInput | Prisma.AutomationExecutionScalarWhereInput[]
 }
 
 export type AutomationExecutionCreateNestedManyWithoutAutomationInput = {
@@ -1212,7 +1300,7 @@ export type AutomationExecutionUpdateOneRequiredWithoutPendingFollowUnlockNested
   update?: Prisma.XOR<Prisma.XOR<Prisma.AutomationExecutionUpdateToOneWithWhereWithoutPendingFollowUnlockInput, Prisma.AutomationExecutionUpdateWithoutPendingFollowUnlockInput>, Prisma.AutomationExecutionUncheckedUpdateWithoutPendingFollowUnlockInput>
 }
 
-export type AutomationExecutionCreateWithoutAutomationInput = {
+export type AutomationExecutionCreateWithoutFacebookPageInput = {
   id?: string
   status?: $Enums.ExecutionStatus
   publicReplyStatus?: $Enums.ActionStatus
@@ -1244,16 +1332,19 @@ export type AutomationExecutionCreateWithoutAutomationInput = {
   dmReadAt?: Date | string | null
   unclickedFollowupSentAt?: Date | string | null
   triggerSurface?: $Enums.TriggerSurface
+  platform?: $Enums.SocialPlatform
   abVariant?: $Enums.AbVariant | null
   detectedLanguage?: string | null
+  automation: Prisma.AutomationCreateNestedOneWithoutExecutionsInput
   webhookEvent: Prisma.WebhookEventCreateNestedOneWithoutExecutionInput
   messagingEvents?: Prisma.MessagingWebhookEventCreateNestedManyWithoutExecutionInput
   deliveryActions?: Prisma.DeliveryActionCreateNestedManyWithoutExecutionInput
   pendingFollowUnlock?: Prisma.PendingFollowUnlockCreateNestedOneWithoutExecutionInput
 }
 
-export type AutomationExecutionUncheckedCreateWithoutAutomationInput = {
+export type AutomationExecutionUncheckedCreateWithoutFacebookPageInput = {
   id?: string
+  automationId: string
   webhookEventId: string
   status?: $Enums.ExecutionStatus
   publicReplyStatus?: $Enums.ActionStatus
@@ -1285,6 +1376,7 @@ export type AutomationExecutionUncheckedCreateWithoutAutomationInput = {
   dmReadAt?: Date | string | null
   unclickedFollowupSentAt?: Date | string | null
   triggerSurface?: $Enums.TriggerSurface
+  platform?: $Enums.SocialPlatform
   abVariant?: $Enums.AbVariant | null
   detectedLanguage?: string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedCreateNestedManyWithoutExecutionInput
@@ -1292,30 +1384,30 @@ export type AutomationExecutionUncheckedCreateWithoutAutomationInput = {
   pendingFollowUnlock?: Prisma.PendingFollowUnlockUncheckedCreateNestedOneWithoutExecutionInput
 }
 
-export type AutomationExecutionCreateOrConnectWithoutAutomationInput = {
+export type AutomationExecutionCreateOrConnectWithoutFacebookPageInput = {
   where: Prisma.AutomationExecutionWhereUniqueInput
-  create: Prisma.XOR<Prisma.AutomationExecutionCreateWithoutAutomationInput, Prisma.AutomationExecutionUncheckedCreateWithoutAutomationInput>
+  create: Prisma.XOR<Prisma.AutomationExecutionCreateWithoutFacebookPageInput, Prisma.AutomationExecutionUncheckedCreateWithoutFacebookPageInput>
 }
 
-export type AutomationExecutionCreateManyAutomationInputEnvelope = {
-  data: Prisma.AutomationExecutionCreateManyAutomationInput | Prisma.AutomationExecutionCreateManyAutomationInput[]
+export type AutomationExecutionCreateManyFacebookPageInputEnvelope = {
+  data: Prisma.AutomationExecutionCreateManyFacebookPageInput | Prisma.AutomationExecutionCreateManyFacebookPageInput[]
   skipDuplicates?: boolean
 }
 
-export type AutomationExecutionUpsertWithWhereUniqueWithoutAutomationInput = {
+export type AutomationExecutionUpsertWithWhereUniqueWithoutFacebookPageInput = {
   where: Prisma.AutomationExecutionWhereUniqueInput
-  update: Prisma.XOR<Prisma.AutomationExecutionUpdateWithoutAutomationInput, Prisma.AutomationExecutionUncheckedUpdateWithoutAutomationInput>
-  create: Prisma.XOR<Prisma.AutomationExecutionCreateWithoutAutomationInput, Prisma.AutomationExecutionUncheckedCreateWithoutAutomationInput>
+  update: Prisma.XOR<Prisma.AutomationExecutionUpdateWithoutFacebookPageInput, Prisma.AutomationExecutionUncheckedUpdateWithoutFacebookPageInput>
+  create: Prisma.XOR<Prisma.AutomationExecutionCreateWithoutFacebookPageInput, Prisma.AutomationExecutionUncheckedCreateWithoutFacebookPageInput>
 }
 
-export type AutomationExecutionUpdateWithWhereUniqueWithoutAutomationInput = {
+export type AutomationExecutionUpdateWithWhereUniqueWithoutFacebookPageInput = {
   where: Prisma.AutomationExecutionWhereUniqueInput
-  data: Prisma.XOR<Prisma.AutomationExecutionUpdateWithoutAutomationInput, Prisma.AutomationExecutionUncheckedUpdateWithoutAutomationInput>
+  data: Prisma.XOR<Prisma.AutomationExecutionUpdateWithoutFacebookPageInput, Prisma.AutomationExecutionUncheckedUpdateWithoutFacebookPageInput>
 }
 
-export type AutomationExecutionUpdateManyWithWhereWithoutAutomationInput = {
+export type AutomationExecutionUpdateManyWithWhereWithoutFacebookPageInput = {
   where: Prisma.AutomationExecutionScalarWhereInput
-  data: Prisma.XOR<Prisma.AutomationExecutionUpdateManyMutationInput, Prisma.AutomationExecutionUncheckedUpdateManyWithoutAutomationInput>
+  data: Prisma.XOR<Prisma.AutomationExecutionUpdateManyMutationInput, Prisma.AutomationExecutionUncheckedUpdateManyWithoutFacebookPageInput>
 }
 
 export type AutomationExecutionScalarWhereInput = {
@@ -1355,8 +1447,120 @@ export type AutomationExecutionScalarWhereInput = {
   dmReadAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
   unclickedFollowupSentAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
   triggerSurface?: Prisma.EnumTriggerSurfaceFilter<"AutomationExecution"> | $Enums.TriggerSurface
+  platform?: Prisma.EnumSocialPlatformFilter<"AutomationExecution"> | $Enums.SocialPlatform
+  facebookPageId?: Prisma.UuidNullableFilter<"AutomationExecution"> | string | null
   abVariant?: Prisma.EnumAbVariantNullableFilter<"AutomationExecution"> | $Enums.AbVariant | null
   detectedLanguage?: Prisma.StringNullableFilter<"AutomationExecution"> | string | null
+}
+
+export type AutomationExecutionCreateWithoutAutomationInput = {
+  id?: string
+  status?: $Enums.ExecutionStatus
+  publicReplyStatus?: $Enums.ActionStatus
+  privateReplyStatus?: $Enums.ActionStatus
+  metaReplyId?: string | null
+  metaPrivateReplyId?: string | null
+  errorMessage?: string | null
+  startedAt?: Date | string | null
+  leaseExpiresAt?: Date | string | null
+  leaseToken?: string | null
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  retryCount?: number
+  lastAttemptAt?: Date | string | null
+  followCheckStatus?: $Enums.ActionStatus | null
+  followCheckSentAt?: Date | string | null
+  followCheckVerifiedAt?: Date | string | null
+  followCheckRetryCount?: number
+  metaFollowCheckReplyId?: string | null
+  followVerificationOutcome?: string | null
+  followCheckError?: string | null
+  conversationState?: $Enums.ConversationState | null
+  commenterIgsid?: string | null
+  tapEventMid?: string | null
+  requestedProductIndex?: number | null
+  commentReceivedAt?: Date | string | null
+  dmSentAt?: Date | string | null
+  dmDeliveredAt?: Date | string | null
+  dmReadAt?: Date | string | null
+  unclickedFollowupSentAt?: Date | string | null
+  triggerSurface?: $Enums.TriggerSurface
+  platform?: $Enums.SocialPlatform
+  abVariant?: $Enums.AbVariant | null
+  detectedLanguage?: string | null
+  webhookEvent: Prisma.WebhookEventCreateNestedOneWithoutExecutionInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutExecutionsInput
+  messagingEvents?: Prisma.MessagingWebhookEventCreateNestedManyWithoutExecutionInput
+  deliveryActions?: Prisma.DeliveryActionCreateNestedManyWithoutExecutionInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockCreateNestedOneWithoutExecutionInput
+}
+
+export type AutomationExecutionUncheckedCreateWithoutAutomationInput = {
+  id?: string
+  webhookEventId: string
+  status?: $Enums.ExecutionStatus
+  publicReplyStatus?: $Enums.ActionStatus
+  privateReplyStatus?: $Enums.ActionStatus
+  metaReplyId?: string | null
+  metaPrivateReplyId?: string | null
+  errorMessage?: string | null
+  startedAt?: Date | string | null
+  leaseExpiresAt?: Date | string | null
+  leaseToken?: string | null
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  retryCount?: number
+  lastAttemptAt?: Date | string | null
+  followCheckStatus?: $Enums.ActionStatus | null
+  followCheckSentAt?: Date | string | null
+  followCheckVerifiedAt?: Date | string | null
+  followCheckRetryCount?: number
+  metaFollowCheckReplyId?: string | null
+  followVerificationOutcome?: string | null
+  followCheckError?: string | null
+  conversationState?: $Enums.ConversationState | null
+  commenterIgsid?: string | null
+  tapEventMid?: string | null
+  requestedProductIndex?: number | null
+  commentReceivedAt?: Date | string | null
+  dmSentAt?: Date | string | null
+  dmDeliveredAt?: Date | string | null
+  dmReadAt?: Date | string | null
+  unclickedFollowupSentAt?: Date | string | null
+  triggerSurface?: $Enums.TriggerSurface
+  platform?: $Enums.SocialPlatform
+  facebookPageId?: string | null
+  abVariant?: $Enums.AbVariant | null
+  detectedLanguage?: string | null
+  messagingEvents?: Prisma.MessagingWebhookEventUncheckedCreateNestedManyWithoutExecutionInput
+  deliveryActions?: Prisma.DeliveryActionUncheckedCreateNestedManyWithoutExecutionInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockUncheckedCreateNestedOneWithoutExecutionInput
+}
+
+export type AutomationExecutionCreateOrConnectWithoutAutomationInput = {
+  where: Prisma.AutomationExecutionWhereUniqueInput
+  create: Prisma.XOR<Prisma.AutomationExecutionCreateWithoutAutomationInput, Prisma.AutomationExecutionUncheckedCreateWithoutAutomationInput>
+}
+
+export type AutomationExecutionCreateManyAutomationInputEnvelope = {
+  data: Prisma.AutomationExecutionCreateManyAutomationInput | Prisma.AutomationExecutionCreateManyAutomationInput[]
+  skipDuplicates?: boolean
+}
+
+export type AutomationExecutionUpsertWithWhereUniqueWithoutAutomationInput = {
+  where: Prisma.AutomationExecutionWhereUniqueInput
+  update: Prisma.XOR<Prisma.AutomationExecutionUpdateWithoutAutomationInput, Prisma.AutomationExecutionUncheckedUpdateWithoutAutomationInput>
+  create: Prisma.XOR<Prisma.AutomationExecutionCreateWithoutAutomationInput, Prisma.AutomationExecutionUncheckedCreateWithoutAutomationInput>
+}
+
+export type AutomationExecutionUpdateWithWhereUniqueWithoutAutomationInput = {
+  where: Prisma.AutomationExecutionWhereUniqueInput
+  data: Prisma.XOR<Prisma.AutomationExecutionUpdateWithoutAutomationInput, Prisma.AutomationExecutionUncheckedUpdateWithoutAutomationInput>
+}
+
+export type AutomationExecutionUpdateManyWithWhereWithoutAutomationInput = {
+  where: Prisma.AutomationExecutionScalarWhereInput
+  data: Prisma.XOR<Prisma.AutomationExecutionUpdateManyMutationInput, Prisma.AutomationExecutionUncheckedUpdateManyWithoutAutomationInput>
 }
 
 export type AutomationExecutionCreateWithoutWebhookEventInput = {
@@ -1391,9 +1595,11 @@ export type AutomationExecutionCreateWithoutWebhookEventInput = {
   dmReadAt?: Date | string | null
   unclickedFollowupSentAt?: Date | string | null
   triggerSurface?: $Enums.TriggerSurface
+  platform?: $Enums.SocialPlatform
   abVariant?: $Enums.AbVariant | null
   detectedLanguage?: string | null
   automation: Prisma.AutomationCreateNestedOneWithoutExecutionsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutExecutionsInput
   messagingEvents?: Prisma.MessagingWebhookEventCreateNestedManyWithoutExecutionInput
   deliveryActions?: Prisma.DeliveryActionCreateNestedManyWithoutExecutionInput
   pendingFollowUnlock?: Prisma.PendingFollowUnlockCreateNestedOneWithoutExecutionInput
@@ -1432,6 +1638,8 @@ export type AutomationExecutionUncheckedCreateWithoutWebhookEventInput = {
   dmReadAt?: Date | string | null
   unclickedFollowupSentAt?: Date | string | null
   triggerSurface?: $Enums.TriggerSurface
+  platform?: $Enums.SocialPlatform
+  facebookPageId?: string | null
   abVariant?: $Enums.AbVariant | null
   detectedLanguage?: string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedCreateNestedManyWithoutExecutionInput
@@ -1487,9 +1695,11 @@ export type AutomationExecutionUpdateWithoutWebhookEventInput = {
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   triggerSurface?: Prisma.EnumTriggerSurfaceFieldUpdateOperationsInput | $Enums.TriggerSurface
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   detectedLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   automation?: Prisma.AutomationUpdateOneRequiredWithoutExecutionsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutExecutionsNestedInput
   messagingEvents?: Prisma.MessagingWebhookEventUpdateManyWithoutExecutionNestedInput
   deliveryActions?: Prisma.DeliveryActionUpdateManyWithoutExecutionNestedInput
   pendingFollowUnlock?: Prisma.PendingFollowUnlockUpdateOneWithoutExecutionNestedInput
@@ -1528,6 +1738,8 @@ export type AutomationExecutionUncheckedUpdateWithoutWebhookEventInput = {
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   triggerSurface?: Prisma.EnumTriggerSurfaceFieldUpdateOperationsInput | $Enums.TriggerSurface
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   detectedLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedUpdateManyWithoutExecutionNestedInput
@@ -1567,10 +1779,12 @@ export type AutomationExecutionCreateWithoutDeliveryActionsInput = {
   dmReadAt?: Date | string | null
   unclickedFollowupSentAt?: Date | string | null
   triggerSurface?: $Enums.TriggerSurface
+  platform?: $Enums.SocialPlatform
   abVariant?: $Enums.AbVariant | null
   detectedLanguage?: string | null
   automation: Prisma.AutomationCreateNestedOneWithoutExecutionsInput
   webhookEvent: Prisma.WebhookEventCreateNestedOneWithoutExecutionInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutExecutionsInput
   messagingEvents?: Prisma.MessagingWebhookEventCreateNestedManyWithoutExecutionInput
   pendingFollowUnlock?: Prisma.PendingFollowUnlockCreateNestedOneWithoutExecutionInput
 }
@@ -1609,6 +1823,8 @@ export type AutomationExecutionUncheckedCreateWithoutDeliveryActionsInput = {
   dmReadAt?: Date | string | null
   unclickedFollowupSentAt?: Date | string | null
   triggerSurface?: $Enums.TriggerSurface
+  platform?: $Enums.SocialPlatform
+  facebookPageId?: string | null
   abVariant?: $Enums.AbVariant | null
   detectedLanguage?: string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedCreateNestedManyWithoutExecutionInput
@@ -1663,10 +1879,12 @@ export type AutomationExecutionUpdateWithoutDeliveryActionsInput = {
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   triggerSurface?: Prisma.EnumTriggerSurfaceFieldUpdateOperationsInput | $Enums.TriggerSurface
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   detectedLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   automation?: Prisma.AutomationUpdateOneRequiredWithoutExecutionsNestedInput
   webhookEvent?: Prisma.WebhookEventUpdateOneRequiredWithoutExecutionNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutExecutionsNestedInput
   messagingEvents?: Prisma.MessagingWebhookEventUpdateManyWithoutExecutionNestedInput
   pendingFollowUnlock?: Prisma.PendingFollowUnlockUpdateOneWithoutExecutionNestedInput
 }
@@ -1705,6 +1923,8 @@ export type AutomationExecutionUncheckedUpdateWithoutDeliveryActionsInput = {
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   triggerSurface?: Prisma.EnumTriggerSurfaceFieldUpdateOperationsInput | $Enums.TriggerSurface
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   detectedLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedUpdateManyWithoutExecutionNestedInput
@@ -1743,10 +1963,12 @@ export type AutomationExecutionCreateWithoutMessagingEventsInput = {
   dmReadAt?: Date | string | null
   unclickedFollowupSentAt?: Date | string | null
   triggerSurface?: $Enums.TriggerSurface
+  platform?: $Enums.SocialPlatform
   abVariant?: $Enums.AbVariant | null
   detectedLanguage?: string | null
   automation: Prisma.AutomationCreateNestedOneWithoutExecutionsInput
   webhookEvent: Prisma.WebhookEventCreateNestedOneWithoutExecutionInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutExecutionsInput
   deliveryActions?: Prisma.DeliveryActionCreateNestedManyWithoutExecutionInput
   pendingFollowUnlock?: Prisma.PendingFollowUnlockCreateNestedOneWithoutExecutionInput
 }
@@ -1785,6 +2007,8 @@ export type AutomationExecutionUncheckedCreateWithoutMessagingEventsInput = {
   dmReadAt?: Date | string | null
   unclickedFollowupSentAt?: Date | string | null
   triggerSurface?: $Enums.TriggerSurface
+  platform?: $Enums.SocialPlatform
+  facebookPageId?: string | null
   abVariant?: $Enums.AbVariant | null
   detectedLanguage?: string | null
   deliveryActions?: Prisma.DeliveryActionUncheckedCreateNestedManyWithoutExecutionInput
@@ -1839,10 +2063,12 @@ export type AutomationExecutionUpdateWithoutMessagingEventsInput = {
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   triggerSurface?: Prisma.EnumTriggerSurfaceFieldUpdateOperationsInput | $Enums.TriggerSurface
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   detectedLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   automation?: Prisma.AutomationUpdateOneRequiredWithoutExecutionsNestedInput
   webhookEvent?: Prisma.WebhookEventUpdateOneRequiredWithoutExecutionNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutExecutionsNestedInput
   deliveryActions?: Prisma.DeliveryActionUpdateManyWithoutExecutionNestedInput
   pendingFollowUnlock?: Prisma.PendingFollowUnlockUpdateOneWithoutExecutionNestedInput
 }
@@ -1881,6 +2107,8 @@ export type AutomationExecutionUncheckedUpdateWithoutMessagingEventsInput = {
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   triggerSurface?: Prisma.EnumTriggerSurfaceFieldUpdateOperationsInput | $Enums.TriggerSurface
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   detectedLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deliveryActions?: Prisma.DeliveryActionUncheckedUpdateManyWithoutExecutionNestedInput
@@ -1919,10 +2147,12 @@ export type AutomationExecutionCreateWithoutPendingFollowUnlockInput = {
   dmReadAt?: Date | string | null
   unclickedFollowupSentAt?: Date | string | null
   triggerSurface?: $Enums.TriggerSurface
+  platform?: $Enums.SocialPlatform
   abVariant?: $Enums.AbVariant | null
   detectedLanguage?: string | null
   automation: Prisma.AutomationCreateNestedOneWithoutExecutionsInput
   webhookEvent: Prisma.WebhookEventCreateNestedOneWithoutExecutionInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutExecutionsInput
   messagingEvents?: Prisma.MessagingWebhookEventCreateNestedManyWithoutExecutionInput
   deliveryActions?: Prisma.DeliveryActionCreateNestedManyWithoutExecutionInput
 }
@@ -1961,6 +2191,8 @@ export type AutomationExecutionUncheckedCreateWithoutPendingFollowUnlockInput = 
   dmReadAt?: Date | string | null
   unclickedFollowupSentAt?: Date | string | null
   triggerSurface?: $Enums.TriggerSurface
+  platform?: $Enums.SocialPlatform
+  facebookPageId?: string | null
   abVariant?: $Enums.AbVariant | null
   detectedLanguage?: string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedCreateNestedManyWithoutExecutionInput
@@ -2015,10 +2247,12 @@ export type AutomationExecutionUpdateWithoutPendingFollowUnlockInput = {
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   triggerSurface?: Prisma.EnumTriggerSurfaceFieldUpdateOperationsInput | $Enums.TriggerSurface
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   detectedLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   automation?: Prisma.AutomationUpdateOneRequiredWithoutExecutionsNestedInput
   webhookEvent?: Prisma.WebhookEventUpdateOneRequiredWithoutExecutionNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutExecutionsNestedInput
   messagingEvents?: Prisma.MessagingWebhookEventUpdateManyWithoutExecutionNestedInput
   deliveryActions?: Prisma.DeliveryActionUpdateManyWithoutExecutionNestedInput
 }
@@ -2057,10 +2291,174 @@ export type AutomationExecutionUncheckedUpdateWithoutPendingFollowUnlockInput = 
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   triggerSurface?: Prisma.EnumTriggerSurfaceFieldUpdateOperationsInput | $Enums.TriggerSurface
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   detectedLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedUpdateManyWithoutExecutionNestedInput
   deliveryActions?: Prisma.DeliveryActionUncheckedUpdateManyWithoutExecutionNestedInput
+}
+
+export type AutomationExecutionCreateManyFacebookPageInput = {
+  id?: string
+  automationId: string
+  webhookEventId: string
+  status?: $Enums.ExecutionStatus
+  publicReplyStatus?: $Enums.ActionStatus
+  privateReplyStatus?: $Enums.ActionStatus
+  metaReplyId?: string | null
+  metaPrivateReplyId?: string | null
+  errorMessage?: string | null
+  startedAt?: Date | string | null
+  leaseExpiresAt?: Date | string | null
+  leaseToken?: string | null
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  retryCount?: number
+  lastAttemptAt?: Date | string | null
+  followCheckStatus?: $Enums.ActionStatus | null
+  followCheckSentAt?: Date | string | null
+  followCheckVerifiedAt?: Date | string | null
+  followCheckRetryCount?: number
+  metaFollowCheckReplyId?: string | null
+  followVerificationOutcome?: string | null
+  followCheckError?: string | null
+  conversationState?: $Enums.ConversationState | null
+  commenterIgsid?: string | null
+  tapEventMid?: string | null
+  requestedProductIndex?: number | null
+  commentReceivedAt?: Date | string | null
+  dmSentAt?: Date | string | null
+  dmDeliveredAt?: Date | string | null
+  dmReadAt?: Date | string | null
+  unclickedFollowupSentAt?: Date | string | null
+  triggerSurface?: $Enums.TriggerSurface
+  platform?: $Enums.SocialPlatform
+  abVariant?: $Enums.AbVariant | null
+  detectedLanguage?: string | null
+}
+
+export type AutomationExecutionUpdateWithoutFacebookPageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
+  publicReplyStatus?: Prisma.EnumActionStatusFieldUpdateOperationsInput | $Enums.ActionStatus
+  privateReplyStatus?: Prisma.EnumActionStatusFieldUpdateOperationsInput | $Enums.ActionStatus
+  metaReplyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaPrivateReplyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  leaseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  leaseToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastAttemptAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  followCheckStatus?: Prisma.NullableEnumActionStatusFieldUpdateOperationsInput | $Enums.ActionStatus | null
+  followCheckSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  followCheckVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  followCheckRetryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  metaFollowCheckReplyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followVerificationOutcome?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followCheckError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversationState?: Prisma.NullableEnumConversationStateFieldUpdateOperationsInput | $Enums.ConversationState | null
+  commenterIgsid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tapEventMid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestedProductIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  commentReceivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  triggerSurface?: Prisma.EnumTriggerSurfaceFieldUpdateOperationsInput | $Enums.TriggerSurface
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
+  detectedLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  automation?: Prisma.AutomationUpdateOneRequiredWithoutExecutionsNestedInput
+  webhookEvent?: Prisma.WebhookEventUpdateOneRequiredWithoutExecutionNestedInput
+  messagingEvents?: Prisma.MessagingWebhookEventUpdateManyWithoutExecutionNestedInput
+  deliveryActions?: Prisma.DeliveryActionUpdateManyWithoutExecutionNestedInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockUpdateOneWithoutExecutionNestedInput
+}
+
+export type AutomationExecutionUncheckedUpdateWithoutFacebookPageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  automationId?: Prisma.StringFieldUpdateOperationsInput | string
+  webhookEventId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
+  publicReplyStatus?: Prisma.EnumActionStatusFieldUpdateOperationsInput | $Enums.ActionStatus
+  privateReplyStatus?: Prisma.EnumActionStatusFieldUpdateOperationsInput | $Enums.ActionStatus
+  metaReplyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaPrivateReplyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  leaseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  leaseToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastAttemptAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  followCheckStatus?: Prisma.NullableEnumActionStatusFieldUpdateOperationsInput | $Enums.ActionStatus | null
+  followCheckSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  followCheckVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  followCheckRetryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  metaFollowCheckReplyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followVerificationOutcome?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followCheckError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversationState?: Prisma.NullableEnumConversationStateFieldUpdateOperationsInput | $Enums.ConversationState | null
+  commenterIgsid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tapEventMid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestedProductIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  commentReceivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  triggerSurface?: Prisma.EnumTriggerSurfaceFieldUpdateOperationsInput | $Enums.TriggerSurface
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
+  detectedLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  messagingEvents?: Prisma.MessagingWebhookEventUncheckedUpdateManyWithoutExecutionNestedInput
+  deliveryActions?: Prisma.DeliveryActionUncheckedUpdateManyWithoutExecutionNestedInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockUncheckedUpdateOneWithoutExecutionNestedInput
+}
+
+export type AutomationExecutionUncheckedUpdateManyWithoutFacebookPageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  automationId?: Prisma.StringFieldUpdateOperationsInput | string
+  webhookEventId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
+  publicReplyStatus?: Prisma.EnumActionStatusFieldUpdateOperationsInput | $Enums.ActionStatus
+  privateReplyStatus?: Prisma.EnumActionStatusFieldUpdateOperationsInput | $Enums.ActionStatus
+  metaReplyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaPrivateReplyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  leaseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  leaseToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastAttemptAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  followCheckStatus?: Prisma.NullableEnumActionStatusFieldUpdateOperationsInput | $Enums.ActionStatus | null
+  followCheckSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  followCheckVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  followCheckRetryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  metaFollowCheckReplyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followVerificationOutcome?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followCheckError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversationState?: Prisma.NullableEnumConversationStateFieldUpdateOperationsInput | $Enums.ConversationState | null
+  commenterIgsid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tapEventMid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestedProductIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  commentReceivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  triggerSurface?: Prisma.EnumTriggerSurfaceFieldUpdateOperationsInput | $Enums.TriggerSurface
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
+  detectedLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AutomationExecutionCreateManyAutomationInput = {
@@ -2096,6 +2494,8 @@ export type AutomationExecutionCreateManyAutomationInput = {
   dmReadAt?: Date | string | null
   unclickedFollowupSentAt?: Date | string | null
   triggerSurface?: $Enums.TriggerSurface
+  platform?: $Enums.SocialPlatform
+  facebookPageId?: string | null
   abVariant?: $Enums.AbVariant | null
   detectedLanguage?: string | null
 }
@@ -2132,9 +2532,11 @@ export type AutomationExecutionUpdateWithoutAutomationInput = {
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   triggerSurface?: Prisma.EnumTriggerSurfaceFieldUpdateOperationsInput | $Enums.TriggerSurface
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   detectedLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   webhookEvent?: Prisma.WebhookEventUpdateOneRequiredWithoutExecutionNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutExecutionsNestedInput
   messagingEvents?: Prisma.MessagingWebhookEventUpdateManyWithoutExecutionNestedInput
   deliveryActions?: Prisma.DeliveryActionUpdateManyWithoutExecutionNestedInput
   pendingFollowUnlock?: Prisma.PendingFollowUnlockUpdateOneWithoutExecutionNestedInput
@@ -2173,6 +2575,8 @@ export type AutomationExecutionUncheckedUpdateWithoutAutomationInput = {
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   triggerSurface?: Prisma.EnumTriggerSurfaceFieldUpdateOperationsInput | $Enums.TriggerSurface
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   detectedLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedUpdateManyWithoutExecutionNestedInput
@@ -2213,6 +2617,8 @@ export type AutomationExecutionUncheckedUpdateManyWithoutAutomationInput = {
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   triggerSurface?: Prisma.EnumTriggerSurfaceFieldUpdateOperationsInput | $Enums.TriggerSurface
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   detectedLanguage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -2291,10 +2697,13 @@ export type AutomationExecutionSelect<ExtArgs extends runtime.Types.Extensions.I
   dmReadAt?: boolean
   unclickedFollowupSentAt?: boolean
   triggerSurface?: boolean
+  platform?: boolean
+  facebookPageId?: boolean
   abVariant?: boolean
   detectedLanguage?: boolean
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
   webhookEvent?: boolean | Prisma.WebhookEventDefaultArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.AutomationExecution$facebookPageArgs<ExtArgs>
   messagingEvents?: boolean | Prisma.AutomationExecution$messagingEventsArgs<ExtArgs>
   deliveryActions?: boolean | Prisma.AutomationExecution$deliveryActionsArgs<ExtArgs>
   pendingFollowUnlock?: boolean | Prisma.AutomationExecution$pendingFollowUnlockArgs<ExtArgs>
@@ -2335,10 +2744,13 @@ export type AutomationExecutionSelectCreateManyAndReturn<ExtArgs extends runtime
   dmReadAt?: boolean
   unclickedFollowupSentAt?: boolean
   triggerSurface?: boolean
+  platform?: boolean
+  facebookPageId?: boolean
   abVariant?: boolean
   detectedLanguage?: boolean
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
   webhookEvent?: boolean | Prisma.WebhookEventDefaultArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.AutomationExecution$facebookPageArgs<ExtArgs>
 }, ExtArgs["result"]["automationExecution"]>
 
 export type AutomationExecutionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2375,10 +2787,13 @@ export type AutomationExecutionSelectUpdateManyAndReturn<ExtArgs extends runtime
   dmReadAt?: boolean
   unclickedFollowupSentAt?: boolean
   triggerSurface?: boolean
+  platform?: boolean
+  facebookPageId?: boolean
   abVariant?: boolean
   detectedLanguage?: boolean
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
   webhookEvent?: boolean | Prisma.WebhookEventDefaultArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.AutomationExecution$facebookPageArgs<ExtArgs>
 }, ExtArgs["result"]["automationExecution"]>
 
 export type AutomationExecutionSelectScalar = {
@@ -2415,14 +2830,17 @@ export type AutomationExecutionSelectScalar = {
   dmReadAt?: boolean
   unclickedFollowupSentAt?: boolean
   triggerSurface?: boolean
+  platform?: boolean
+  facebookPageId?: boolean
   abVariant?: boolean
   detectedLanguage?: boolean
 }
 
-export type AutomationExecutionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "automationId" | "webhookEventId" | "status" | "publicReplyStatus" | "privateReplyStatus" | "metaReplyId" | "metaPrivateReplyId" | "errorMessage" | "startedAt" | "leaseExpiresAt" | "leaseToken" | "completedAt" | "createdAt" | "retryCount" | "lastAttemptAt" | "followCheckStatus" | "followCheckSentAt" | "followCheckVerifiedAt" | "followCheckRetryCount" | "metaFollowCheckReplyId" | "followVerificationOutcome" | "followCheckError" | "conversationState" | "commenterIgsid" | "tapEventMid" | "requestedProductIndex" | "commentReceivedAt" | "dmSentAt" | "dmDeliveredAt" | "dmReadAt" | "unclickedFollowupSentAt" | "triggerSurface" | "abVariant" | "detectedLanguage", ExtArgs["result"]["automationExecution"]>
+export type AutomationExecutionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "automationId" | "webhookEventId" | "status" | "publicReplyStatus" | "privateReplyStatus" | "metaReplyId" | "metaPrivateReplyId" | "errorMessage" | "startedAt" | "leaseExpiresAt" | "leaseToken" | "completedAt" | "createdAt" | "retryCount" | "lastAttemptAt" | "followCheckStatus" | "followCheckSentAt" | "followCheckVerifiedAt" | "followCheckRetryCount" | "metaFollowCheckReplyId" | "followVerificationOutcome" | "followCheckError" | "conversationState" | "commenterIgsid" | "tapEventMid" | "requestedProductIndex" | "commentReceivedAt" | "dmSentAt" | "dmDeliveredAt" | "dmReadAt" | "unclickedFollowupSentAt" | "triggerSurface" | "platform" | "facebookPageId" | "abVariant" | "detectedLanguage", ExtArgs["result"]["automationExecution"]>
 export type AutomationExecutionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
   webhookEvent?: boolean | Prisma.WebhookEventDefaultArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.AutomationExecution$facebookPageArgs<ExtArgs>
   messagingEvents?: boolean | Prisma.AutomationExecution$messagingEventsArgs<ExtArgs>
   deliveryActions?: boolean | Prisma.AutomationExecution$deliveryActionsArgs<ExtArgs>
   pendingFollowUnlock?: boolean | Prisma.AutomationExecution$pendingFollowUnlockArgs<ExtArgs>
@@ -2431,10 +2849,12 @@ export type AutomationExecutionInclude<ExtArgs extends runtime.Types.Extensions.
 export type AutomationExecutionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
   webhookEvent?: boolean | Prisma.WebhookEventDefaultArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.AutomationExecution$facebookPageArgs<ExtArgs>
 }
 export type AutomationExecutionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
   webhookEvent?: boolean | Prisma.WebhookEventDefaultArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.AutomationExecution$facebookPageArgs<ExtArgs>
 }
 
 export type $AutomationExecutionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2442,6 +2862,7 @@ export type $AutomationExecutionPayload<ExtArgs extends runtime.Types.Extensions
   objects: {
     automation: Prisma.$AutomationPayload<ExtArgs>
     webhookEvent: Prisma.$WebhookEventPayload<ExtArgs>
+    facebookPage: Prisma.$FacebookPagePayload<ExtArgs> | null
     messagingEvents: Prisma.$MessagingWebhookEventPayload<ExtArgs>[]
     deliveryActions: Prisma.$DeliveryActionPayload<ExtArgs>[]
     pendingFollowUnlock: Prisma.$PendingFollowUnlockPayload<ExtArgs> | null
@@ -2480,6 +2901,8 @@ export type $AutomationExecutionPayload<ExtArgs extends runtime.Types.Extensions
     dmReadAt: Date | null
     unclickedFollowupSentAt: Date | null
     triggerSurface: $Enums.TriggerSurface
+    platform: $Enums.SocialPlatform
+    facebookPageId: string | null
     abVariant: $Enums.AbVariant | null
     detectedLanguage: string | null
   }, ExtArgs["result"]["automationExecution"]>
@@ -2878,6 +3301,7 @@ export interface Prisma__AutomationExecutionClient<T, Null = never, ExtArgs exte
   readonly [Symbol.toStringTag]: "PrismaPromise"
   automation<T extends Prisma.AutomationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AutomationDefaultArgs<ExtArgs>>): Prisma.Prisma__AutomationClient<runtime.Types.Result.GetResult<Prisma.$AutomationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   webhookEvent<T extends Prisma.WebhookEventDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WebhookEventDefaultArgs<ExtArgs>>): Prisma.Prisma__WebhookEventClient<runtime.Types.Result.GetResult<Prisma.$WebhookEventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  facebookPage<T extends Prisma.AutomationExecution$facebookPageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AutomationExecution$facebookPageArgs<ExtArgs>>): Prisma.Prisma__FacebookPageClient<runtime.Types.Result.GetResult<Prisma.$FacebookPagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   messagingEvents<T extends Prisma.AutomationExecution$messagingEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AutomationExecution$messagingEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MessagingWebhookEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   deliveryActions<T extends Prisma.AutomationExecution$deliveryActionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AutomationExecution$deliveryActionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DeliveryActionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   pendingFollowUnlock<T extends Prisma.AutomationExecution$pendingFollowUnlockArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AutomationExecution$pendingFollowUnlockArgs<ExtArgs>>): Prisma.Prisma__PendingFollowUnlockClient<runtime.Types.Result.GetResult<Prisma.$PendingFollowUnlockPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -2943,6 +3367,8 @@ export interface AutomationExecutionFieldRefs {
   readonly dmReadAt: Prisma.FieldRef<"AutomationExecution", 'DateTime'>
   readonly unclickedFollowupSentAt: Prisma.FieldRef<"AutomationExecution", 'DateTime'>
   readonly triggerSurface: Prisma.FieldRef<"AutomationExecution", 'TriggerSurface'>
+  readonly platform: Prisma.FieldRef<"AutomationExecution", 'SocialPlatform'>
+  readonly facebookPageId: Prisma.FieldRef<"AutomationExecution", 'String'>
   readonly abVariant: Prisma.FieldRef<"AutomationExecution", 'AbVariant'>
   readonly detectedLanguage: Prisma.FieldRef<"AutomationExecution", 'String'>
 }
@@ -3343,6 +3769,25 @@ export type AutomationExecutionDeleteManyArgs<ExtArgs extends runtime.Types.Exte
    * Limit how many AutomationExecutions to delete.
    */
   limit?: number
+}
+
+/**
+ * AutomationExecution.facebookPage
+ */
+export type AutomationExecution$facebookPageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FacebookPage
+   */
+  select?: Prisma.FacebookPageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FacebookPage
+   */
+  omit?: Prisma.FacebookPageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FacebookPageInclude<ExtArgs> | null
+  where?: Prisma.FacebookPageWhereInput
 }
 
 /**

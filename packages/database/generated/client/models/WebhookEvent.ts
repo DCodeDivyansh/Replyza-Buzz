@@ -26,7 +26,9 @@ export type AggregateWebhookEvent = {
 
 export type WebhookEventMinAggregateOutputType = {
   id: string | null
+  platform: $Enums.SocialPlatform | null
   instagramAccountId: string | null
+  facebookPageId: string | null
   commentId: string | null
   mediaId: string | null
   commenterInstagramId: string | null
@@ -39,7 +41,9 @@ export type WebhookEventMinAggregateOutputType = {
 
 export type WebhookEventMaxAggregateOutputType = {
   id: string | null
+  platform: $Enums.SocialPlatform | null
   instagramAccountId: string | null
+  facebookPageId: string | null
   commentId: string | null
   mediaId: string | null
   commenterInstagramId: string | null
@@ -52,7 +56,9 @@ export type WebhookEventMaxAggregateOutputType = {
 
 export type WebhookEventCountAggregateOutputType = {
   id: number
+  platform: number
   instagramAccountId: number
+  facebookPageId: number
   commentId: number
   mediaId: number
   commenterInstagramId: number
@@ -68,7 +74,9 @@ export type WebhookEventCountAggregateOutputType = {
 
 export type WebhookEventMinAggregateInputType = {
   id?: true
+  platform?: true
   instagramAccountId?: true
+  facebookPageId?: true
   commentId?: true
   mediaId?: true
   commenterInstagramId?: true
@@ -81,7 +89,9 @@ export type WebhookEventMinAggregateInputType = {
 
 export type WebhookEventMaxAggregateInputType = {
   id?: true
+  platform?: true
   instagramAccountId?: true
+  facebookPageId?: true
   commentId?: true
   mediaId?: true
   commenterInstagramId?: true
@@ -94,7 +104,9 @@ export type WebhookEventMaxAggregateInputType = {
 
 export type WebhookEventCountAggregateInputType = {
   id?: true
+  platform?: true
   instagramAccountId?: true
+  facebookPageId?: true
   commentId?: true
   mediaId?: true
   commenterInstagramId?: true
@@ -181,7 +193,9 @@ export type WebhookEventGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
 
 export type WebhookEventGroupByOutputType = {
   id: string
-  instagramAccountId: string
+  platform: $Enums.SocialPlatform
+  instagramAccountId: string | null
+  facebookPageId: string | null
   commentId: string
   mediaId: string
   commenterInstagramId: string
@@ -216,7 +230,9 @@ export type WebhookEventWhereInput = {
   OR?: Prisma.WebhookEventWhereInput[]
   NOT?: Prisma.WebhookEventWhereInput | Prisma.WebhookEventWhereInput[]
   id?: Prisma.UuidFilter<"WebhookEvent"> | string
-  instagramAccountId?: Prisma.UuidFilter<"WebhookEvent"> | string
+  platform?: Prisma.EnumSocialPlatformFilter<"WebhookEvent"> | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.UuidNullableFilter<"WebhookEvent"> | string | null
+  facebookPageId?: Prisma.UuidNullableFilter<"WebhookEvent"> | string | null
   commentId?: Prisma.StringFilter<"WebhookEvent"> | string
   mediaId?: Prisma.StringFilter<"WebhookEvent"> | string
   commenterInstagramId?: Prisma.StringFilter<"WebhookEvent"> | string
@@ -226,13 +242,16 @@ export type WebhookEventWhereInput = {
   status?: Prisma.EnumWebhookEventStatusFilter<"WebhookEvent"> | $Enums.WebhookEventStatus
   receivedAt?: Prisma.DateTimeFilter<"WebhookEvent"> | Date | string
   processedAt?: Prisma.DateTimeNullableFilter<"WebhookEvent"> | Date | string | null
-  instagramAccount?: Prisma.XOR<Prisma.InstagramAccountScalarRelationFilter, Prisma.InstagramAccountWhereInput>
+  instagramAccount?: Prisma.XOR<Prisma.InstagramAccountNullableScalarRelationFilter, Prisma.InstagramAccountWhereInput> | null
+  facebookPage?: Prisma.XOR<Prisma.FacebookPageNullableScalarRelationFilter, Prisma.FacebookPageWhereInput> | null
   execution?: Prisma.XOR<Prisma.AutomationExecutionNullableScalarRelationFilter, Prisma.AutomationExecutionWhereInput> | null
 }
 
 export type WebhookEventOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  instagramAccountId?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
+  instagramAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrderInput | Prisma.SortOrder
   commentId?: Prisma.SortOrder
   mediaId?: Prisma.SortOrder
   commenterInstagramId?: Prisma.SortOrder
@@ -243,16 +262,20 @@ export type WebhookEventOrderByWithRelationInput = {
   receivedAt?: Prisma.SortOrder
   processedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   instagramAccount?: Prisma.InstagramAccountOrderByWithRelationInput
+  facebookPage?: Prisma.FacebookPageOrderByWithRelationInput
   execution?: Prisma.AutomationExecutionOrderByWithRelationInput
 }
 
 export type WebhookEventWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   instagramAccountId_commentId?: Prisma.WebhookEventInstagramAccountIdCommentIdCompoundUniqueInput
+  facebookPageId_commentId?: Prisma.WebhookEventFacebookPageIdCommentIdCompoundUniqueInput
   AND?: Prisma.WebhookEventWhereInput | Prisma.WebhookEventWhereInput[]
   OR?: Prisma.WebhookEventWhereInput[]
   NOT?: Prisma.WebhookEventWhereInput | Prisma.WebhookEventWhereInput[]
-  instagramAccountId?: Prisma.UuidFilter<"WebhookEvent"> | string
+  platform?: Prisma.EnumSocialPlatformFilter<"WebhookEvent"> | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.UuidNullableFilter<"WebhookEvent"> | string | null
+  facebookPageId?: Prisma.UuidNullableFilter<"WebhookEvent"> | string | null
   commentId?: Prisma.StringFilter<"WebhookEvent"> | string
   mediaId?: Prisma.StringFilter<"WebhookEvent"> | string
   commenterInstagramId?: Prisma.StringFilter<"WebhookEvent"> | string
@@ -262,13 +285,16 @@ export type WebhookEventWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumWebhookEventStatusFilter<"WebhookEvent"> | $Enums.WebhookEventStatus
   receivedAt?: Prisma.DateTimeFilter<"WebhookEvent"> | Date | string
   processedAt?: Prisma.DateTimeNullableFilter<"WebhookEvent"> | Date | string | null
-  instagramAccount?: Prisma.XOR<Prisma.InstagramAccountScalarRelationFilter, Prisma.InstagramAccountWhereInput>
+  instagramAccount?: Prisma.XOR<Prisma.InstagramAccountNullableScalarRelationFilter, Prisma.InstagramAccountWhereInput> | null
+  facebookPage?: Prisma.XOR<Prisma.FacebookPageNullableScalarRelationFilter, Prisma.FacebookPageWhereInput> | null
   execution?: Prisma.XOR<Prisma.AutomationExecutionNullableScalarRelationFilter, Prisma.AutomationExecutionWhereInput> | null
-}, "id" | "instagramAccountId_commentId">
+}, "id" | "instagramAccountId_commentId" | "facebookPageId_commentId">
 
 export type WebhookEventOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  instagramAccountId?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
+  instagramAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrderInput | Prisma.SortOrder
   commentId?: Prisma.SortOrder
   mediaId?: Prisma.SortOrder
   commenterInstagramId?: Prisma.SortOrder
@@ -288,7 +314,9 @@ export type WebhookEventScalarWhereWithAggregatesInput = {
   OR?: Prisma.WebhookEventScalarWhereWithAggregatesInput[]
   NOT?: Prisma.WebhookEventScalarWhereWithAggregatesInput | Prisma.WebhookEventScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"WebhookEvent"> | string
-  instagramAccountId?: Prisma.UuidWithAggregatesFilter<"WebhookEvent"> | string
+  platform?: Prisma.EnumSocialPlatformWithAggregatesFilter<"WebhookEvent"> | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.UuidNullableWithAggregatesFilter<"WebhookEvent"> | string | null
+  facebookPageId?: Prisma.UuidNullableWithAggregatesFilter<"WebhookEvent"> | string | null
   commentId?: Prisma.StringWithAggregatesFilter<"WebhookEvent"> | string
   mediaId?: Prisma.StringWithAggregatesFilter<"WebhookEvent"> | string
   commenterInstagramId?: Prisma.StringWithAggregatesFilter<"WebhookEvent"> | string
@@ -302,6 +330,7 @@ export type WebhookEventScalarWhereWithAggregatesInput = {
 
 export type WebhookEventCreateInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   commentId: string
   mediaId: string
   commenterInstagramId: string
@@ -311,13 +340,16 @@ export type WebhookEventCreateInput = {
   status?: $Enums.WebhookEventStatus
   receivedAt?: Date | string
   processedAt?: Date | string | null
-  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutWebhookEventsInput
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutWebhookEventsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutWebhookEventsInput
   execution?: Prisma.AutomationExecutionCreateNestedOneWithoutWebhookEventInput
 }
 
 export type WebhookEventUncheckedCreateInput = {
   id?: string
-  instagramAccountId: string
+  platform?: $Enums.SocialPlatform
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
   commentId: string
   mediaId: string
   commenterInstagramId: string
@@ -332,6 +364,7 @@ export type WebhookEventUncheckedCreateInput = {
 
 export type WebhookEventUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   commentId?: Prisma.StringFieldUpdateOperationsInput | string
   mediaId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -341,13 +374,16 @@ export type WebhookEventUpdateInput = {
   status?: Prisma.EnumWebhookEventStatusFieldUpdateOperationsInput | $Enums.WebhookEventStatus
   receivedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutWebhookEventsNestedInput
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutWebhookEventsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutWebhookEventsNestedInput
   execution?: Prisma.AutomationExecutionUpdateOneWithoutWebhookEventNestedInput
 }
 
 export type WebhookEventUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commentId?: Prisma.StringFieldUpdateOperationsInput | string
   mediaId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -362,7 +398,9 @@ export type WebhookEventUncheckedUpdateInput = {
 
 export type WebhookEventCreateManyInput = {
   id?: string
-  instagramAccountId: string
+  platform?: $Enums.SocialPlatform
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
   commentId: string
   mediaId: string
   commenterInstagramId: string
@@ -376,6 +414,7 @@ export type WebhookEventCreateManyInput = {
 
 export type WebhookEventUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   commentId?: Prisma.StringFieldUpdateOperationsInput | string
   mediaId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -389,7 +428,9 @@ export type WebhookEventUpdateManyMutationInput = {
 
 export type WebhookEventUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commentId?: Prisma.StringFieldUpdateOperationsInput | string
   mediaId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -416,9 +457,16 @@ export type WebhookEventInstagramAccountIdCommentIdCompoundUniqueInput = {
   commentId: string
 }
 
+export type WebhookEventFacebookPageIdCommentIdCompoundUniqueInput = {
+  facebookPageId: string
+  commentId: string
+}
+
 export type WebhookEventCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
   instagramAccountId?: Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrder
   commentId?: Prisma.SortOrder
   mediaId?: Prisma.SortOrder
   commenterInstagramId?: Prisma.SortOrder
@@ -432,7 +480,9 @@ export type WebhookEventCountOrderByAggregateInput = {
 
 export type WebhookEventMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
   instagramAccountId?: Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrder
   commentId?: Prisma.SortOrder
   mediaId?: Prisma.SortOrder
   commenterInstagramId?: Prisma.SortOrder
@@ -445,7 +495,9 @@ export type WebhookEventMaxOrderByAggregateInput = {
 
 export type WebhookEventMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
   instagramAccountId?: Prisma.SortOrder
+  facebookPageId?: Prisma.SortOrder
   commentId?: Prisma.SortOrder
   mediaId?: Prisma.SortOrder
   commenterInstagramId?: Prisma.SortOrder
@@ -503,6 +555,48 @@ export type WebhookEventUncheckedUpdateManyWithoutInstagramAccountNestedInput = 
   deleteMany?: Prisma.WebhookEventScalarWhereInput | Prisma.WebhookEventScalarWhereInput[]
 }
 
+export type WebhookEventCreateNestedManyWithoutFacebookPageInput = {
+  create?: Prisma.XOR<Prisma.WebhookEventCreateWithoutFacebookPageInput, Prisma.WebhookEventUncheckedCreateWithoutFacebookPageInput> | Prisma.WebhookEventCreateWithoutFacebookPageInput[] | Prisma.WebhookEventUncheckedCreateWithoutFacebookPageInput[]
+  connectOrCreate?: Prisma.WebhookEventCreateOrConnectWithoutFacebookPageInput | Prisma.WebhookEventCreateOrConnectWithoutFacebookPageInput[]
+  createMany?: Prisma.WebhookEventCreateManyFacebookPageInputEnvelope
+  connect?: Prisma.WebhookEventWhereUniqueInput | Prisma.WebhookEventWhereUniqueInput[]
+}
+
+export type WebhookEventUncheckedCreateNestedManyWithoutFacebookPageInput = {
+  create?: Prisma.XOR<Prisma.WebhookEventCreateWithoutFacebookPageInput, Prisma.WebhookEventUncheckedCreateWithoutFacebookPageInput> | Prisma.WebhookEventCreateWithoutFacebookPageInput[] | Prisma.WebhookEventUncheckedCreateWithoutFacebookPageInput[]
+  connectOrCreate?: Prisma.WebhookEventCreateOrConnectWithoutFacebookPageInput | Prisma.WebhookEventCreateOrConnectWithoutFacebookPageInput[]
+  createMany?: Prisma.WebhookEventCreateManyFacebookPageInputEnvelope
+  connect?: Prisma.WebhookEventWhereUniqueInput | Prisma.WebhookEventWhereUniqueInput[]
+}
+
+export type WebhookEventUpdateManyWithoutFacebookPageNestedInput = {
+  create?: Prisma.XOR<Prisma.WebhookEventCreateWithoutFacebookPageInput, Prisma.WebhookEventUncheckedCreateWithoutFacebookPageInput> | Prisma.WebhookEventCreateWithoutFacebookPageInput[] | Prisma.WebhookEventUncheckedCreateWithoutFacebookPageInput[]
+  connectOrCreate?: Prisma.WebhookEventCreateOrConnectWithoutFacebookPageInput | Prisma.WebhookEventCreateOrConnectWithoutFacebookPageInput[]
+  upsert?: Prisma.WebhookEventUpsertWithWhereUniqueWithoutFacebookPageInput | Prisma.WebhookEventUpsertWithWhereUniqueWithoutFacebookPageInput[]
+  createMany?: Prisma.WebhookEventCreateManyFacebookPageInputEnvelope
+  set?: Prisma.WebhookEventWhereUniqueInput | Prisma.WebhookEventWhereUniqueInput[]
+  disconnect?: Prisma.WebhookEventWhereUniqueInput | Prisma.WebhookEventWhereUniqueInput[]
+  delete?: Prisma.WebhookEventWhereUniqueInput | Prisma.WebhookEventWhereUniqueInput[]
+  connect?: Prisma.WebhookEventWhereUniqueInput | Prisma.WebhookEventWhereUniqueInput[]
+  update?: Prisma.WebhookEventUpdateWithWhereUniqueWithoutFacebookPageInput | Prisma.WebhookEventUpdateWithWhereUniqueWithoutFacebookPageInput[]
+  updateMany?: Prisma.WebhookEventUpdateManyWithWhereWithoutFacebookPageInput | Prisma.WebhookEventUpdateManyWithWhereWithoutFacebookPageInput[]
+  deleteMany?: Prisma.WebhookEventScalarWhereInput | Prisma.WebhookEventScalarWhereInput[]
+}
+
+export type WebhookEventUncheckedUpdateManyWithoutFacebookPageNestedInput = {
+  create?: Prisma.XOR<Prisma.WebhookEventCreateWithoutFacebookPageInput, Prisma.WebhookEventUncheckedCreateWithoutFacebookPageInput> | Prisma.WebhookEventCreateWithoutFacebookPageInput[] | Prisma.WebhookEventUncheckedCreateWithoutFacebookPageInput[]
+  connectOrCreate?: Prisma.WebhookEventCreateOrConnectWithoutFacebookPageInput | Prisma.WebhookEventCreateOrConnectWithoutFacebookPageInput[]
+  upsert?: Prisma.WebhookEventUpsertWithWhereUniqueWithoutFacebookPageInput | Prisma.WebhookEventUpsertWithWhereUniqueWithoutFacebookPageInput[]
+  createMany?: Prisma.WebhookEventCreateManyFacebookPageInputEnvelope
+  set?: Prisma.WebhookEventWhereUniqueInput | Prisma.WebhookEventWhereUniqueInput[]
+  disconnect?: Prisma.WebhookEventWhereUniqueInput | Prisma.WebhookEventWhereUniqueInput[]
+  delete?: Prisma.WebhookEventWhereUniqueInput | Prisma.WebhookEventWhereUniqueInput[]
+  connect?: Prisma.WebhookEventWhereUniqueInput | Prisma.WebhookEventWhereUniqueInput[]
+  update?: Prisma.WebhookEventUpdateWithWhereUniqueWithoutFacebookPageInput | Prisma.WebhookEventUpdateWithWhereUniqueWithoutFacebookPageInput[]
+  updateMany?: Prisma.WebhookEventUpdateManyWithWhereWithoutFacebookPageInput | Prisma.WebhookEventUpdateManyWithWhereWithoutFacebookPageInput[]
+  deleteMany?: Prisma.WebhookEventScalarWhereInput | Prisma.WebhookEventScalarWhereInput[]
+}
+
 export type EnumWebhookEventStatusFieldUpdateOperationsInput = {
   set?: $Enums.WebhookEventStatus
 }
@@ -523,6 +617,7 @@ export type WebhookEventUpdateOneRequiredWithoutExecutionNestedInput = {
 
 export type WebhookEventCreateWithoutInstagramAccountInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   commentId: string
   mediaId: string
   commenterInstagramId: string
@@ -532,11 +627,14 @@ export type WebhookEventCreateWithoutInstagramAccountInput = {
   status?: $Enums.WebhookEventStatus
   receivedAt?: Date | string
   processedAt?: Date | string | null
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutWebhookEventsInput
   execution?: Prisma.AutomationExecutionCreateNestedOneWithoutWebhookEventInput
 }
 
 export type WebhookEventUncheckedCreateWithoutInstagramAccountInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
+  facebookPageId?: string | null
   commentId: string
   mediaId: string
   commenterInstagramId: string
@@ -580,7 +678,9 @@ export type WebhookEventScalarWhereInput = {
   OR?: Prisma.WebhookEventScalarWhereInput[]
   NOT?: Prisma.WebhookEventScalarWhereInput | Prisma.WebhookEventScalarWhereInput[]
   id?: Prisma.UuidFilter<"WebhookEvent"> | string
-  instagramAccountId?: Prisma.UuidFilter<"WebhookEvent"> | string
+  platform?: Prisma.EnumSocialPlatformFilter<"WebhookEvent"> | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.UuidNullableFilter<"WebhookEvent"> | string | null
+  facebookPageId?: Prisma.UuidNullableFilter<"WebhookEvent"> | string | null
   commentId?: Prisma.StringFilter<"WebhookEvent"> | string
   mediaId?: Prisma.StringFilter<"WebhookEvent"> | string
   commenterInstagramId?: Prisma.StringFilter<"WebhookEvent"> | string
@@ -592,8 +692,9 @@ export type WebhookEventScalarWhereInput = {
   processedAt?: Prisma.DateTimeNullableFilter<"WebhookEvent"> | Date | string | null
 }
 
-export type WebhookEventCreateWithoutExecutionInput = {
+export type WebhookEventCreateWithoutFacebookPageInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
   commentId: string
   mediaId: string
   commenterInstagramId: string
@@ -603,12 +704,73 @@ export type WebhookEventCreateWithoutExecutionInput = {
   status?: $Enums.WebhookEventStatus
   receivedAt?: Date | string
   processedAt?: Date | string | null
-  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutWebhookEventsInput
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutWebhookEventsInput
+  execution?: Prisma.AutomationExecutionCreateNestedOneWithoutWebhookEventInput
+}
+
+export type WebhookEventUncheckedCreateWithoutFacebookPageInput = {
+  id?: string
+  platform?: $Enums.SocialPlatform
+  instagramAccountId?: string | null
+  commentId: string
+  mediaId: string
+  commenterInstagramId: string
+  commenterUsername?: string | null
+  commentText: string
+  eventPayload: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: $Enums.WebhookEventStatus
+  receivedAt?: Date | string
+  processedAt?: Date | string | null
+  execution?: Prisma.AutomationExecutionUncheckedCreateNestedOneWithoutWebhookEventInput
+}
+
+export type WebhookEventCreateOrConnectWithoutFacebookPageInput = {
+  where: Prisma.WebhookEventWhereUniqueInput
+  create: Prisma.XOR<Prisma.WebhookEventCreateWithoutFacebookPageInput, Prisma.WebhookEventUncheckedCreateWithoutFacebookPageInput>
+}
+
+export type WebhookEventCreateManyFacebookPageInputEnvelope = {
+  data: Prisma.WebhookEventCreateManyFacebookPageInput | Prisma.WebhookEventCreateManyFacebookPageInput[]
+  skipDuplicates?: boolean
+}
+
+export type WebhookEventUpsertWithWhereUniqueWithoutFacebookPageInput = {
+  where: Prisma.WebhookEventWhereUniqueInput
+  update: Prisma.XOR<Prisma.WebhookEventUpdateWithoutFacebookPageInput, Prisma.WebhookEventUncheckedUpdateWithoutFacebookPageInput>
+  create: Prisma.XOR<Prisma.WebhookEventCreateWithoutFacebookPageInput, Prisma.WebhookEventUncheckedCreateWithoutFacebookPageInput>
+}
+
+export type WebhookEventUpdateWithWhereUniqueWithoutFacebookPageInput = {
+  where: Prisma.WebhookEventWhereUniqueInput
+  data: Prisma.XOR<Prisma.WebhookEventUpdateWithoutFacebookPageInput, Prisma.WebhookEventUncheckedUpdateWithoutFacebookPageInput>
+}
+
+export type WebhookEventUpdateManyWithWhereWithoutFacebookPageInput = {
+  where: Prisma.WebhookEventScalarWhereInput
+  data: Prisma.XOR<Prisma.WebhookEventUpdateManyMutationInput, Prisma.WebhookEventUncheckedUpdateManyWithoutFacebookPageInput>
+}
+
+export type WebhookEventCreateWithoutExecutionInput = {
+  id?: string
+  platform?: $Enums.SocialPlatform
+  commentId: string
+  mediaId: string
+  commenterInstagramId: string
+  commenterUsername?: string | null
+  commentText: string
+  eventPayload: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: $Enums.WebhookEventStatus
+  receivedAt?: Date | string
+  processedAt?: Date | string | null
+  instagramAccount?: Prisma.InstagramAccountCreateNestedOneWithoutWebhookEventsInput
+  facebookPage?: Prisma.FacebookPageCreateNestedOneWithoutWebhookEventsInput
 }
 
 export type WebhookEventUncheckedCreateWithoutExecutionInput = {
   id?: string
-  instagramAccountId: string
+  platform?: $Enums.SocialPlatform
+  instagramAccountId?: string | null
+  facebookPageId?: string | null
   commentId: string
   mediaId: string
   commenterInstagramId: string
@@ -638,6 +800,7 @@ export type WebhookEventUpdateToOneWithWhereWithoutExecutionInput = {
 
 export type WebhookEventUpdateWithoutExecutionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   commentId?: Prisma.StringFieldUpdateOperationsInput | string
   mediaId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -647,12 +810,15 @@ export type WebhookEventUpdateWithoutExecutionInput = {
   status?: Prisma.EnumWebhookEventStatusFieldUpdateOperationsInput | $Enums.WebhookEventStatus
   receivedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutWebhookEventsNestedInput
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutWebhookEventsNestedInput
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutWebhookEventsNestedInput
 }
 
 export type WebhookEventUncheckedUpdateWithoutExecutionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commentId?: Prisma.StringFieldUpdateOperationsInput | string
   mediaId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -666,6 +832,8 @@ export type WebhookEventUncheckedUpdateWithoutExecutionInput = {
 
 export type WebhookEventCreateManyInstagramAccountInput = {
   id?: string
+  platform?: $Enums.SocialPlatform
+  facebookPageId?: string | null
   commentId: string
   mediaId: string
   commenterInstagramId: string
@@ -679,6 +847,7 @@ export type WebhookEventCreateManyInstagramAccountInput = {
 
 export type WebhookEventUpdateWithoutInstagramAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
   commentId?: Prisma.StringFieldUpdateOperationsInput | string
   mediaId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -688,11 +857,14 @@ export type WebhookEventUpdateWithoutInstagramAccountInput = {
   status?: Prisma.EnumWebhookEventStatusFieldUpdateOperationsInput | $Enums.WebhookEventStatus
   receivedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  facebookPage?: Prisma.FacebookPageUpdateOneWithoutWebhookEventsNestedInput
   execution?: Prisma.AutomationExecutionUpdateOneWithoutWebhookEventNestedInput
 }
 
 export type WebhookEventUncheckedUpdateWithoutInstagramAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commentId?: Prisma.StringFieldUpdateOperationsInput | string
   mediaId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -707,6 +879,70 @@ export type WebhookEventUncheckedUpdateWithoutInstagramAccountInput = {
 
 export type WebhookEventUncheckedUpdateManyWithoutInstagramAccountInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  facebookPageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commentId?: Prisma.StringFieldUpdateOperationsInput | string
+  mediaId?: Prisma.StringFieldUpdateOperationsInput | string
+  commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
+  commenterUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commentText?: Prisma.StringFieldUpdateOperationsInput | string
+  eventPayload?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumWebhookEventStatusFieldUpdateOperationsInput | $Enums.WebhookEventStatus
+  receivedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type WebhookEventCreateManyFacebookPageInput = {
+  id?: string
+  platform?: $Enums.SocialPlatform
+  instagramAccountId?: string | null
+  commentId: string
+  mediaId: string
+  commenterInstagramId: string
+  commenterUsername?: string | null
+  commentText: string
+  eventPayload: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: $Enums.WebhookEventStatus
+  receivedAt?: Date | string
+  processedAt?: Date | string | null
+}
+
+export type WebhookEventUpdateWithoutFacebookPageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  commentId?: Prisma.StringFieldUpdateOperationsInput | string
+  mediaId?: Prisma.StringFieldUpdateOperationsInput | string
+  commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
+  commenterUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commentText?: Prisma.StringFieldUpdateOperationsInput | string
+  eventPayload?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumWebhookEventStatusFieldUpdateOperationsInput | $Enums.WebhookEventStatus
+  receivedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  instagramAccount?: Prisma.InstagramAccountUpdateOneWithoutWebhookEventsNestedInput
+  execution?: Prisma.AutomationExecutionUpdateOneWithoutWebhookEventNestedInput
+}
+
+export type WebhookEventUncheckedUpdateWithoutFacebookPageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commentId?: Prisma.StringFieldUpdateOperationsInput | string
+  mediaId?: Prisma.StringFieldUpdateOperationsInput | string
+  commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
+  commenterUsername?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commentText?: Prisma.StringFieldUpdateOperationsInput | string
+  eventPayload?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumWebhookEventStatusFieldUpdateOperationsInput | $Enums.WebhookEventStatus
+  receivedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  execution?: Prisma.AutomationExecutionUncheckedUpdateOneWithoutWebhookEventNestedInput
+}
+
+export type WebhookEventUncheckedUpdateManyWithoutFacebookPageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.EnumSocialPlatformFieldUpdateOperationsInput | $Enums.SocialPlatform
+  instagramAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commentId?: Prisma.StringFieldUpdateOperationsInput | string
   mediaId?: Prisma.StringFieldUpdateOperationsInput | string
   commenterInstagramId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -722,7 +958,9 @@ export type WebhookEventUncheckedUpdateManyWithoutInstagramAccountInput = {
 
 export type WebhookEventSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  platform?: boolean
   instagramAccountId?: boolean
+  facebookPageId?: boolean
   commentId?: boolean
   mediaId?: boolean
   commenterInstagramId?: boolean
@@ -732,13 +970,16 @@ export type WebhookEventSelect<ExtArgs extends runtime.Types.Extensions.Internal
   status?: boolean
   receivedAt?: boolean
   processedAt?: boolean
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.WebhookEvent$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.WebhookEvent$facebookPageArgs<ExtArgs>
   execution?: boolean | Prisma.WebhookEvent$executionArgs<ExtArgs>
 }, ExtArgs["result"]["webhookEvent"]>
 
 export type WebhookEventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  platform?: boolean
   instagramAccountId?: boolean
+  facebookPageId?: boolean
   commentId?: boolean
   mediaId?: boolean
   commenterInstagramId?: boolean
@@ -748,12 +989,15 @@ export type WebhookEventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   status?: boolean
   receivedAt?: boolean
   processedAt?: boolean
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.WebhookEvent$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.WebhookEvent$facebookPageArgs<ExtArgs>
 }, ExtArgs["result"]["webhookEvent"]>
 
 export type WebhookEventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  platform?: boolean
   instagramAccountId?: boolean
+  facebookPageId?: boolean
   commentId?: boolean
   mediaId?: boolean
   commenterInstagramId?: boolean
@@ -763,12 +1007,15 @@ export type WebhookEventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   status?: boolean
   receivedAt?: boolean
   processedAt?: boolean
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.WebhookEvent$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.WebhookEvent$facebookPageArgs<ExtArgs>
 }, ExtArgs["result"]["webhookEvent"]>
 
 export type WebhookEventSelectScalar = {
   id?: boolean
+  platform?: boolean
   instagramAccountId?: boolean
+  facebookPageId?: boolean
   commentId?: boolean
   mediaId?: boolean
   commenterInstagramId?: boolean
@@ -780,27 +1027,33 @@ export type WebhookEventSelectScalar = {
   processedAt?: boolean
 }
 
-export type WebhookEventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "instagramAccountId" | "commentId" | "mediaId" | "commenterInstagramId" | "commenterUsername" | "commentText" | "eventPayload" | "status" | "receivedAt" | "processedAt", ExtArgs["result"]["webhookEvent"]>
+export type WebhookEventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "platform" | "instagramAccountId" | "facebookPageId" | "commentId" | "mediaId" | "commenterInstagramId" | "commenterUsername" | "commentText" | "eventPayload" | "status" | "receivedAt" | "processedAt", ExtArgs["result"]["webhookEvent"]>
 export type WebhookEventInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.WebhookEvent$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.WebhookEvent$facebookPageArgs<ExtArgs>
   execution?: boolean | Prisma.WebhookEvent$executionArgs<ExtArgs>
 }
 export type WebhookEventIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.WebhookEvent$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.WebhookEvent$facebookPageArgs<ExtArgs>
 }
 export type WebhookEventIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
+  instagramAccount?: boolean | Prisma.WebhookEvent$instagramAccountArgs<ExtArgs>
+  facebookPage?: boolean | Prisma.WebhookEvent$facebookPageArgs<ExtArgs>
 }
 
 export type $WebhookEventPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "WebhookEvent"
   objects: {
-    instagramAccount: Prisma.$InstagramAccountPayload<ExtArgs>
+    instagramAccount: Prisma.$InstagramAccountPayload<ExtArgs> | null
+    facebookPage: Prisma.$FacebookPagePayload<ExtArgs> | null
     execution: Prisma.$AutomationExecutionPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    instagramAccountId: string
+    platform: $Enums.SocialPlatform
+    instagramAccountId: string | null
+    facebookPageId: string | null
     commentId: string
     mediaId: string
     commenterInstagramId: string
@@ -1204,7 +1457,8 @@ readonly fields: WebhookEventFieldRefs;
  */
 export interface Prisma__WebhookEventClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  instagramAccount<T extends Prisma.InstagramAccountDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InstagramAccountDefaultArgs<ExtArgs>>): Prisma.Prisma__InstagramAccountClient<runtime.Types.Result.GetResult<Prisma.$InstagramAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  instagramAccount<T extends Prisma.WebhookEvent$instagramAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WebhookEvent$instagramAccountArgs<ExtArgs>>): Prisma.Prisma__InstagramAccountClient<runtime.Types.Result.GetResult<Prisma.$InstagramAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  facebookPage<T extends Prisma.WebhookEvent$facebookPageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WebhookEvent$facebookPageArgs<ExtArgs>>): Prisma.Prisma__FacebookPageClient<runtime.Types.Result.GetResult<Prisma.$FacebookPagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   execution<T extends Prisma.WebhookEvent$executionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WebhookEvent$executionArgs<ExtArgs>>): Prisma.Prisma__AutomationExecutionClient<runtime.Types.Result.GetResult<Prisma.$AutomationExecutionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1236,7 +1490,9 @@ export interface Prisma__WebhookEventClient<T, Null = never, ExtArgs extends run
  */
 export interface WebhookEventFieldRefs {
   readonly id: Prisma.FieldRef<"WebhookEvent", 'String'>
+  readonly platform: Prisma.FieldRef<"WebhookEvent", 'SocialPlatform'>
   readonly instagramAccountId: Prisma.FieldRef<"WebhookEvent", 'String'>
+  readonly facebookPageId: Prisma.FieldRef<"WebhookEvent", 'String'>
   readonly commentId: Prisma.FieldRef<"WebhookEvent", 'String'>
   readonly mediaId: Prisma.FieldRef<"WebhookEvent", 'String'>
   readonly commenterInstagramId: Prisma.FieldRef<"WebhookEvent", 'String'>
@@ -1644,6 +1900,44 @@ export type WebhookEventDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Limit how many WebhookEvents to delete.
    */
   limit?: number
+}
+
+/**
+ * WebhookEvent.instagramAccount
+ */
+export type WebhookEvent$instagramAccountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InstagramAccount
+   */
+  select?: Prisma.InstagramAccountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InstagramAccount
+   */
+  omit?: Prisma.InstagramAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InstagramAccountInclude<ExtArgs> | null
+  where?: Prisma.InstagramAccountWhereInput
+}
+
+/**
+ * WebhookEvent.facebookPage
+ */
+export type WebhookEvent$facebookPageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FacebookPage
+   */
+  select?: Prisma.FacebookPageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FacebookPage
+   */
+  omit?: Prisma.FacebookPageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FacebookPageInclude<ExtArgs> | null
+  where?: Prisma.FacebookPageWhereInput
 }
 
 /**

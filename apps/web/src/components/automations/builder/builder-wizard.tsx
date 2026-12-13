@@ -22,12 +22,15 @@ import {
   CreateAutomationPayload,
   TriggerSurface,
   DeliveryMode,
+  FacebookMediaType,
+  FacebookPageInfo,
   InstagramAccountInfo,
   InstagramMedia,
   KeywordMatchLogic,
   KeywordMatchMode,
   MediaTypeFilter,
   ProductDeliveryMode,
+  SocialPlatform,
   TargetMode,
   Template,
 } from "@/types/automation";
@@ -91,7 +94,31 @@ export function BuilderWizard({
   const [activeStep, setActiveStep] = useState<number>(0);
 
   // Step 1: Post & Trigger
+  const [platform, setPlatform] = useState<SocialPlatform>(
+    initialData?.platform || "INSTAGRAM"
+  );
+  const [facebookPages, setFacebookPages] = useState<FacebookPageInfo[]>([]);
+  const [facebookPageId, setFacebookPageId] = useState<string>(
+    initialData?.facebookPageId || ""
+  );
+  const [facebookMediaType, setFacebookMediaType] =
+    useState<FacebookMediaType | null>(initialData?.facebookMediaType || null);
   const [accountId, setAccountId] = useState<string>(defaultAccountId);
+
+  useEffect(() => {
+    let cancelled = false;
+    apiRequest<FacebookPageInfo[]>("/facebook/pages")
+      .then((res) => {
+        if (!cancelled && res.data) {
+          setFacebookPages(res.data);
+          setFacebookPageId((prev) => prev || res.data?.[0]?.id || "");
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const [name, setName] = useState<string>(initialData?.name || "");
   const [mediaId, setMediaId] = useState<string>(
     () => searchParams.get("mediaId") || initialData?.mediaId || ""
@@ -323,7 +350,15 @@ export function BuilderWizard({
   const buildPayload = (): CreateAutomationPayload | null => {
     setValidationError(null);
 
-    if (!accountId) {
+    if (platform === "FACEBOOK") {
+      if (!facebookPageId) {
+        setValidationError(
+          "Please connect and select a Facebook Page first."
+        );
+        setActiveStep(0);
+        return null;
+      }
+    } else if (!accountId) {
       setValidationError(
         "Please connect and select an Instagram account first."
       );
@@ -398,13 +433,22 @@ export function BuilderWizard({
       : deliveryMode;
 
     return {
-      instagramAccountId: accountId,
+      platform,
+      instagramAccountId: platform === "INSTAGRAM" ? accountId : null,
+      facebookPageId: platform === "FACEBOOK" ? facebookPageId : null,
+      facebookMediaType:
+        platform === "FACEBOOK" && targetMode === "SPECIFIC_POST"
+          ? facebookMediaType
+          : null,
       name: name.trim(),
       targetMode,
       mediaId: targetMode === "SPECIFIC_POST" ? mediaId : null,
       mediaPermalink:
         targetMode === "SPECIFIC_POST" ? mediaPermalink || null : null,
-      mediaType: targetMode === "SPECIFIC_POST" ? mediaType : null,
+      mediaType:
+        platform === "INSTAGRAM" && targetMode === "SPECIFIC_POST"
+          ? mediaType
+          : null,
       scheduledActivateAt: scheduledIso,
       bindingWindowMinutes:
         targetMode === "SCHEDULED_TIME" ? bindingWindowMinutes : undefined,
@@ -573,6 +617,24 @@ export function BuilderWizard({
             >
               {activeStep === 0 && (
                 <StepTrigger
+                  platform={platform}
+                  onChangePlatform={(p) => {
+                    setPlatform(p);
+                    setMediaId("");
+                    setMediaPermalink("");
+                  }}
+                  facebookPages={facebookPages}
+                  facebookPageId={facebookPageId}
+                  onChangeFacebookPageId={(id) => {
+                    setFacebookPageId(id);
+                    setMediaId("");
+                    setMediaPermalink("");
+                  }}
+                  onSelectFacebookMedia={(m) => {
+                    setMediaId(m.id);
+                    setMediaPermalink(m.permalinkUrl || "");
+                    setFacebookMediaType(m.mediaType);
+                  }}
                   name={name}
                   onChangeName={setName}
                   accountId={accountId}
