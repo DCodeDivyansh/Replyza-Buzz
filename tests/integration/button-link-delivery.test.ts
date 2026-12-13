@@ -252,7 +252,11 @@ describe("Button & Follow-Gate Link Delivery E2E Suite", () => {
     await processFollowCheckJob(followJob! as never);
 
     expect(sentLinkMessages).toHaveLength(1);
-    expect(sentLinkMessages[0]).toContain("https://replyza.buzz/button-deal");
+    const tracked1 = await prisma.trackedLink.findFirst({
+      where: { automationId: automation.id },
+    });
+    expect(tracked1?.destinationUrl).toBe("https://replyza.buzz/button-deal");
+    expect(sentLinkMessages[0]).toContain(`/r/${tracked1!.shortCode}`);
 
     const finalExec = await prisma.automationExecution.findUnique({
       where: { id: executionId },
@@ -577,7 +581,11 @@ describe("Button & Follow-Gate Link Delivery E2E Suite", () => {
     await drainAutomationJobsForExecution(exec!.id);
 
     expect(sentDms).toHaveLength(1);
-    expect(sentDms[0]).toContain("https://replyza.buzz/direct");
+    const tracked6 = await prisma.trackedLink.findFirst({
+      where: { automationId: automation.id },
+    });
+    expect(tracked6?.destinationUrl).toBe("https://replyza.buzz/direct");
+    expect(sentDms[0]).toContain(`/r/${tracked6!.shortCode}`);
     const finalExec = await prisma.automationExecution.findUnique({ where: { id: exec!.id } });
     expect(finalExec?.status).toBe("COMPLETED");
     expect(finalExec?.conversationState).toBe("COMPLETED");

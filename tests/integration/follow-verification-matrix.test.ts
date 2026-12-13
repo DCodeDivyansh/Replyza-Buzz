@@ -204,7 +204,11 @@ describe("Follow-Verification Full 20-Case Matrix", () => {
     });
 
     await processFollowCheckJob(job as any);
-    expect(sentText).toContain("https://replyza.buzz/matrix-product");
+    const tracked = await prisma.trackedLink.findFirst({
+      where: { automationId },
+    });
+    expect(tracked?.destinationUrl).toBe("https://replyza.buzz/matrix-product");
+    expect(sentText).toContain(`/r/${tracked!.shortCode}`);
   });
 
   it("3. Token error 190 marks account NEEDS_RECONNECT and burns zero retries", async () => {

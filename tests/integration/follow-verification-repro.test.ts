@@ -195,7 +195,11 @@ describe("Follow-Verification Root Cause Reproductions", () => {
       data: { executionId, igsid: commenterId, instagramUserId: igUserId },
     } as any);
 
-    expect(sentLink).toContain("https://replyza.buzz/product");
+    const tracked = await prisma.trackedLink.findFirst({
+      where: { automationId },
+    });
+    expect(tracked?.destinationUrl).toBe("https://replyza.buzz/product");
+    expect(sentLink).toContain(`/r/${tracked!.shortCode}`);
   });
 
   it("R3a: Typed text does NOT match an execution whose 24-hour window has expired", async () => {

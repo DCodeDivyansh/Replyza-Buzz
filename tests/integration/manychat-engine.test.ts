@@ -538,7 +538,11 @@ describe("ManyChat Automation Engine (End-to-End & Edge Cases)", () => {
       data: { executionId: execNoGate.id, igsid: "igsid_ng_1", instagramUserId: igUserId },
     } as any);
     expect(followGetCalled).toBe(false);
-    expect(sentLinkText).toContain("https://replyza.buzz/nogate");
+    const trackedNoGate = await prisma.trackedLink.findFirst({
+      where: { automationId: noGateAuto.id },
+    });
+    expect(trackedNoGate?.destinationUrl).toBe("https://replyza.buzz/nogate");
+    expect(sentLinkText).toContain(`/r/${trackedNoGate!.shortCode}`);
 
     // 6b. NOT_FOLLOWING retry cap at 3
     const gateAuto = await prisma.automation.create({

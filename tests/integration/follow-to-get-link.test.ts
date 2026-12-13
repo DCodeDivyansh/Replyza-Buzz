@@ -212,7 +212,11 @@ describe("Follow-to-Get-Link Compliant Workflow", () => {
     // Assertions
     expect(recipientId).toBe("igsid_messaging_user_888");
     expect(sentMessageText).toContain("Woohoo thanks for following Jessica Fan!");
-    expect(sentMessageText).toContain("https://superbrand.com/vip-coupon");
+    const tracked = await prisma.trackedLink.findFirst({
+      where: { automationId },
+    });
+    expect(tracked?.destinationUrl).toBe("https://superbrand.com/vip-coupon");
+    expect(sentMessageText).toContain(`/r/${tracked!.shortCode}`);
 
     // Execution marked COMPLETED with verified status
     const updated = await prisma.automationExecution.findUnique({
