@@ -124,18 +124,20 @@ export function StepTrigger({
       return;
     }
     let cancelled = false;
-    apiRequest<FacebookMediaItem[]>(`/facebook/pages/${facebookPageId}/media`)
-      .then((res) => {
+    async function loadFbMedia() {
+      setLoadingFbMedia(true);
+      try {
+        const res = await apiRequest<FacebookMediaItem[]>(`/facebook/pages/${facebookPageId}/media`);
         if (!cancelled && res.data) {
           setFbMedia(res.data);
         }
-      })
-      .catch(() => {
+      } catch {
         if (!cancelled) setFbMedia([]);
-      })
-      .finally(() => {
+      } finally {
         if (!cancelled) setLoadingFbMedia(false);
-      });
+      }
+    }
+    void loadFbMedia();
     return () => {
       cancelled = true;
     };

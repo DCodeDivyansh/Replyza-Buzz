@@ -36,7 +36,7 @@ export const startFacebookOAuthController: RequestHandler = async (req, res, nex
     });
 
     const url = `https://www.facebook.com/${env.META_GRAPH_API_VERSION}/dialog/oauth?${params.toString()}`;
-    res.status(200).json({ success: true, data: { url } });
+    res.status(200).json({ success: true, data: { url, authUrl: url } });
   } catch (err) {
     next(err);
   }

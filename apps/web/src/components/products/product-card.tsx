@@ -26,6 +26,13 @@ interface ProductCardProps {
   compact?: boolean;
 }
 
+export function formatDisplayPrice(raw?: string | null): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  return /^\d/.test(trimmed) ? `₹${trimmed}` : trimmed;
+}
+
 export function ProductCard({
   product,
   onEdit,
@@ -35,8 +42,11 @@ export function ProductCard({
   selected = false,
   compact = false,
 }: ProductCardProps) {
-  const displayPrice = product.discountPrice || product.price;
-  const strikePrice = product.discountPrice && product.price ? product.price : null;
+  const displayPrice = formatDisplayPrice(product.discountPrice || product.price);
+  const strikePrice =
+    product.discountPrice && product.price
+      ? formatDisplayPrice(product.price)
+      : null;
 
   return (
     <div

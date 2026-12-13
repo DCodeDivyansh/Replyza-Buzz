@@ -737,7 +737,7 @@ export default function ActivityPage() {
                 1. Webhook Event Received ({formatDateTime(selectedExec.webhookEvent.receivedAt)})
               </p>
               <p className="text-[#827D87]">
-                Comment ID: <span className="font-mono">{selectedExec.webhookEvent.commentId}</span>
+                Comment ID: <span className="font-mono break-all">{selectedExec.webhookEvent.commentId}</span>
               </p>
               <p className="text-[#17131D]">
                 “{selectedExec.webhookEvent.commentText}”
@@ -748,7 +748,7 @@ export default function ActivityPage() {
               <p className="font-semibold text-[#17131D]">
                 2. Public Comment Reply — {selectedExec.publicReplyStatus}
               </p>
-              <p className="text-[#827D87] font-mono">
+              <p className="text-[#827D87] font-mono break-all">
                 Meta Reply ID: {selectedExec.metaReplyId || "Not confirmed"}
               </p>
             </div>
@@ -757,7 +757,7 @@ export default function ActivityPage() {
               <p className="font-semibold text-[#17131D]">
                 3. Private DM — {selectedExec.privateReplyStatus}
               </p>
-              <p className="text-[#827D87] font-mono">
+              <p className="text-[#827D87] font-mono break-all">
                 Meta DM ID: {selectedExec.metaPrivateReplyId || "Not confirmed"}
               </p>
             </div>
@@ -771,7 +771,7 @@ export default function ActivityPage() {
                   Outcome: {selectedExec.followVerificationOutcome || "Awaiting button tap"}
                 </p>
                 {selectedExec.metaFollowCheckReplyId && (
-                  <p className="text-[#827D87] font-mono">
+                  <p className="text-[#827D87] font-mono break-all">
                     Success DM ID: {selectedExec.metaFollowCheckReplyId}
                   </p>
                 )}

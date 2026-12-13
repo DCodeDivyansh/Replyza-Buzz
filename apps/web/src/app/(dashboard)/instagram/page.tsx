@@ -79,8 +79,8 @@ export default function InstagramPage() {
     setIsStartingFbOAuth(true);
     setOauthError(null);
     try {
-      const res = await apiRequest<{ authUrl?: string }>("/facebook/oauth/start");
-      const targetUrl = res.data?.authUrl;
+      const res = await apiRequest<{ authUrl?: string; url?: string }>("/facebook/oauth/start");
+      const targetUrl = res.data?.authUrl || res.data?.url;
       if (targetUrl) {
         window.location.href = targetUrl;
       } else {
