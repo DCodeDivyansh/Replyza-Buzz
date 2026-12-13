@@ -4,7 +4,7 @@ import React, { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/hooks/use-auth";
-import { ReplyzaLogo } from "@/components/brand/replyza-logo";
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { Spinner } from "@/components/ui/spinner";
 import { Check, ShieldCheck } from "lucide-react";
 
@@ -35,7 +35,7 @@ export default function AuthLayout({
       {/* Left Editorial Panel */}
       <div className="hidden lg:flex lg:col-span-5 flex-col justify-between border-r border-[#E6E5E1] bg-[#FAF9F6] p-10">
         <Link href="/">
-          <ReplyzaLogo size="md" />
+          <BrandLogo size="md" priority />
         </Link>
 
         <div className="space-y-6 max-w-sm">
@@ -72,7 +72,7 @@ export default function AuthLayout({
         <div className="w-full max-w-md space-y-6">
           <div className="lg:hidden flex justify-center">
             <Link href="/">
-              <ReplyzaLogo size="md" />
+              <BrandLogo size="md" priority />
             </Link>
           </div>
           <div className="rounded-xl border border-[#E6E5E1] bg-[#FFFFFF] p-6 sm:p-8">

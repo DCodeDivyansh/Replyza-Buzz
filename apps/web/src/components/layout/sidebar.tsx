@@ -8,6 +8,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { apiRequest } from "@/lib/api-client";
 import { InstagramAccountInfo } from "@/types/automation";
 import { cn } from "@/lib/utils";
+import { BrandLogo } from "@/components/brand/brand-logo";
 import {
   LayoutDashboard,
   Bot,
@@ -65,13 +66,10 @@ export function Sidebar({ className }: { className?: string }) {
         className
       )}
     >
-      {/* Brand Wordmark */}
+      {/* Brand Logo */}
       <div className="h-16 flex items-center px-5 border-b border-[#E6DFD8]">
-        <Link
-          href="/dashboard"
-          className="font-editorial text-2xl tracking-tight text-[#E1306C] uppercase select-none"
-        >
-          Replyza Buzz
+        <Link href="/dashboard" className="inline-flex items-center">
+          <BrandLogo size="md" priority />
         </Link>
       </div>
 

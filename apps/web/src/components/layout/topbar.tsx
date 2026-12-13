@@ -23,6 +23,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { cn } from "@/lib/utils";
 import { InstagramIcon } from "@/components/ui/icons";
 
@@ -92,6 +93,14 @@ export function Topbar() {
             <Menu className="h-4 w-4" />
           </button>
 
+          <Link
+            href="/dashboard"
+            className="lg:hidden inline-flex items-center shrink-0"
+            aria-label="Replyza Buzz Dashboard"
+          >
+            <BrandLogo size="sm" showWordmark={false} priority />
+          </Link>
+
           <div className="flex items-center gap-2 text-xs text-[#6E655F] min-w-0">
             <Link
               href="/dashboard"
@@ -157,9 +166,13 @@ export function Topbar() {
           />
           <div className="relative w-72 max-w-[82%] bg-[#F7F1EC] border-r border-[#E6DFD8] flex flex-col h-full z-10">
             <div className="h-16 flex items-center justify-between px-5 border-b border-[#E6DFD8]">
-              <span className="font-editorial text-2xl text-[#E1306C] uppercase">
-                Replyza Buzz
-              </span>
+              <Link
+                href="/dashboard"
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex items-center"
+              >
+                <BrandLogo size="sm" />
+              </Link>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}

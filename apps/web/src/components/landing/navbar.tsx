@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
+import { BrandLogo } from "@/components/brand/brand-logo";
 
 export function LandingNavbar() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -43,20 +44,22 @@ export function LandingNavbar() {
           </a>
         </nav>
 
-        {/* Mobile Left: Wordmark */}
+        {/* Mobile Left: Brand Logo */}
         <Link
           href="/"
-          className="md:hidden font-editorial text-xl min-[390px]:text-2xl tracking-tight text-[#E1306C] uppercase select-none whitespace-nowrap"
+          className="md:hidden inline-flex items-center"
+          aria-label="Replyza Buzz Home"
         >
-          Replyza Buzz
+          <BrandLogo size="sm" priority />
         </Link>
 
-        {/* Center Wordmark (Desktop & Tablet) */}
+        {/* Center Brand Logo (Desktop & Tablet) */}
         <Link
           href="/"
-          className="hidden md:block font-editorial text-2xl lg:text-3xl tracking-tight text-[#E1306C] uppercase select-none whitespace-nowrap"
+          className="hidden md:inline-flex items-center"
+          aria-label="Replyza Buzz Home"
         >
-          Replyza Buzz
+          <BrandLogo size="md" priority />
         </Link>
 
         {/* Right: Live Status Pill (lg+ only) + CTA + Mobile Hamburger */}

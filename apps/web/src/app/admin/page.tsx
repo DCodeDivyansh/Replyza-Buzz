@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { ErrorAlert } from "@/components/feedback/error-alert";
 import { formatDate, formatDateTime } from "@/lib/utils";
+import { BrandLogo } from "@/components/brand/brand-logo";
 
 type AdminRange = "7d" | "30d" | "90d";
 
@@ -217,6 +218,16 @@ export default function AdminDashboardPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
+            <div className="flex items-center gap-3 mb-2">
+              <Link href="/dashboard" className="inline-flex items-center">
+                <BrandLogo size="sm" priority />
+              </Link>
+              <span className="text-[#D5CCC3]">|</span>
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#E1306C]">
+                <Lock className="h-3 w-3" />
+                Super Admin
+              </span>
+            </div>
             <div className="flex items-center gap-2 text-xs text-[#6E655F] mb-1">
               <Link
                 href="/dashboard"
@@ -225,11 +236,6 @@ export default function AdminDashboardPage() {
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Dashboard
               </Link>
-              <span>/</span>
-              <span className="inline-flex items-center gap-1 font-semibold text-[#E1306C]">
-                <Lock className="h-3 w-3" />
-                Super Admin
-              </span>
             </div>
             <h1 className="font-display text-2xl font-bold tracking-tight">
               Website &amp; Platform Insights

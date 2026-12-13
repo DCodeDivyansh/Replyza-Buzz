@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
+import { BrandLogo } from "@/components/brand/brand-logo";
 
 export function LandingFooter() {
   const { isAuthenticated } = useAuth();
@@ -15,6 +16,13 @@ export function LandingFooter() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 items-start">
           {/* Top-Left Conversational Headline + CTA */}
           <div className="sm:col-span-2 space-y-5 max-w-lg">
+            <Link href="/" className="inline-flex items-center">
+              <BrandLogo
+                size="md"
+                variant="auto"
+                wordmarkClassName="text-white"
+              />
+            </Link>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.08]">
               Okay, that&apos;s enough scrolling
             </h2>

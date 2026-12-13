@@ -1,8 +1,10 @@
 "use client";
 
 import React, { Suspense, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ExternalLink, Package, Search, ShoppingBag } from "lucide-react";
+import { BrandLogo } from "@/components/brand/brand-logo";
 
 interface ShopProduct {
   id: string;
@@ -220,6 +222,16 @@ function PublicShopContent() {
             ))}
           </div>
         )}
+
+        <footer className="pt-8 border-t border-[#E6DFD8] flex items-center justify-center">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-xs text-[#6E655F] hover:text-[#161413] transition-colors"
+          >
+            <span>Powered by</span>
+            <BrandLogo size="sm" wordmark="Replyza" />
+          </Link>
+        </footer>
       </div>
     </div>
   );

@@ -38,6 +38,19 @@ export const metadata: Metadata = {
   title: "Replyza Buzz — Instagram Comment-to-DM & Product Automation",
   description:
     "Turn Instagram comments into trackable product DMs. Automated public replies, interactive buttons, and multi-product link delivery via official Meta APIs.",
+  icons: {
+    icon: [
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  openGraph: {
+    title: "Replyza Buzz — Instagram Comment-to-DM & Product Automation",
+    description:
+      "Turn Instagram comments into trackable product DMs. Automated public replies, interactive buttons, and multi-product link delivery via official Meta APIs.",
+    images: [{ url: "/logo.png", width: 1024, height: 1024, alt: "Replyza Buzz" }],
+  },
 };
 
 export default function RootLayout({

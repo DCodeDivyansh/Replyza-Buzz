@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ReplyzaLogo } from "@/components/brand/replyza-logo";
+import { BrandLogo } from "@/components/brand/brand-logo";
 
 const STEPS = [
   {
@@ -68,7 +68,7 @@ export function LandingFooter() {
     <footer className="border-t border-[#E6E5E1] bg-[#FFFFFF]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <ReplyzaLogo size="sm" />
+          <BrandLogo size="sm" />
           <p className="text-xs text-[#5C5B57]">
             Instagram comment-to-DM &amp; affiliate link automation built on official Meta APIs.
           </p>

@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
 import Link from "next/link";
 import { ArrowLeft, Trash2, CheckCircle2 } from "lucide-react";
+import { BrandLogo } from "@/components/brand/brand-logo";
 
 export const metadata = {
   title: "Data Deletion Instructions | Replyza",
@@ -36,7 +37,10 @@ export default function DataDeletionPage({ searchParams }: DataDeletionPageProps
   return (
     <div className="min-h-screen bg-zinc-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto space-y-8 bg-white p-8 sm:p-12 rounded-2xl border border-zinc-200/80 shadow-xs">
-        <div className="flex items-center gap-3 border-b border-zinc-100 pb-6">
+        <div className="flex items-center justify-between gap-3 border-b border-zinc-100 pb-6">
+          <Link href="/" className="inline-flex items-center">
+            <BrandLogo size="sm" priority />
+          </Link>
           <Link
             href="/"
             className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-zinc-800 transition-colors"
