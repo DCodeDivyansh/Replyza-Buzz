@@ -62,6 +62,7 @@ jobs:
       - name: Build shared workspace packages
         run: |
           pnpm --filter @replyza/shared build
+          pnpm --filter @replyza/database db:generate
           pnpm --filter @replyza/database build
 
       - name: Typecheck all workspace packages

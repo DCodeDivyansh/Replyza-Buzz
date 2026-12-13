@@ -14,3 +14,5 @@ allowBuilds:
 
 overrides:
   effect: ">=3.22.1 <4.0.0"
+  cross-spawn: ">=7.1.1"
+  minimatch: ">=11.0.10"
