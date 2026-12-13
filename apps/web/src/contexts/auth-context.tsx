@@ -18,6 +18,7 @@ import {
   ApiClientError,
 } from "@/lib/api-client";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 interface AuthContextType {
   user: User | null;
@@ -96,6 +97,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setOnTokenExpired(() => {
       updateToken(null);
       setUser(null);
+      if (typeof window !== "undefined") {
+        window.localStorage.removeItem("replyza_had_session");
+      }
+      toast.error("Your session expired. Please sign in again.");
       router.push("/login?expired=1");
     });
   }, [fetchCurrentUser, updateToken, router]);
@@ -112,6 +117,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (res.data?.accessToken && res.data.user) {
         updateToken(res.data.accessToken);
         setUser(res.data.user);
+        if (typeof window !== "undefined") {
+          window.localStorage.setItem("replyza_had_session", "1");
+        }
       } else {
         throw new ApiClientError(500, "Unexpected login response format");
       }
@@ -148,6 +156,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } finally {
       updateToken(null);
       setUser(null);
+      if (typeof window !== "undefined") {
+        window.localStorage.removeItem("replyza_had_session");
+      }
       router.push("/login");
     }
   }, [updateToken, router]);

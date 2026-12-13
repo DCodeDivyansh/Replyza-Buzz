@@ -40,7 +40,22 @@ export function ProductCard({
 
   return (
     <div
+      onClick={onSelect ? () => onSelect(product) : undefined}
+      role={onSelect ? "button" : undefined}
+      tabIndex={onSelect ? 0 : undefined}
+      onKeyDown={
+        onSelect
+          ? (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onSelect(product);
+              }
+            }
+          : undefined
+      }
       className={`group flex flex-col rounded-2xl border bg-[#FFFFFF] overflow-hidden transition-all duration-200 ${
+        onSelect ? "cursor-pointer" : ""
+      } ${
         selected
           ? "border-[#E1306C] ring-2 ring-[#E1306C]/20"
           : "border-[#E6DFD8] hover:border-[#D5CCC3]"
@@ -207,7 +222,8 @@ export function ProductCard({
           </a>
           <button
             type="button"
-            onClick={() => {
+            onClick={(e) => {
+              e.stopPropagation();
               navigator.clipboard?.writeText(product.affiliateUrl);
               toast.success("Affiliate URL copied");
             }}
@@ -223,14 +239,17 @@ export function ProductCard({
           {onSelect ? (
             <button
               type="button"
-              onClick={() => onSelect(product)}
+              onClick={(e) => {
+                e.stopPropagation();
+                onSelect(product);
+              }}
               className={`w-full rounded-xl py-2 px-3 text-xs font-semibold transition-colors cursor-pointer ${
                 selected
                   ? "bg-[#17131D] text-white"
                   : "bg-[#F8F5F8] text-[#17131D] hover:bg-[#17131D] hover:text-white"
               }`}
             >
-              {selected ? "Selected" : product.ctaLabel || "Select Product"}
+              {selected ? "Selected" : "Select Product"}
             </button>
           ) : (
             <>

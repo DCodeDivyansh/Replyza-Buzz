@@ -174,6 +174,7 @@ export async function apiRequest<T = unknown>(
 
   // Handle 401 Unauthorized: Attempt token refresh once if authenticated
   if (res.status === 401 && !skipAuth && !skipRefreshOn401 && !isPublicAuthRoute(path)) {
+    setAccessToken(null);
     const newToken = await refreshSession();
     if (newToken) {
       // Retry original request with new token

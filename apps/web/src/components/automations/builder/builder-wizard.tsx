@@ -312,24 +312,79 @@ export function BuilderWizard({
   const [validationError, setValidationError] = useState<string | null>(null);
 
   const applyTemplate = useCallback((tmpl: Template) => {
+    const bp = (tmpl as Template & {
+      blueprint?: {
+        followGateConfig?: {
+          followRequired?: boolean;
+          followInstructionText?: string | null;
+          followSuccessText?: string | null;
+          followFallbackText?: string | null;
+          buttonLabel?: string | null;
+          deliveryMode?: DeliveryMode;
+        };
+        triggerConfig?: {
+          triggerType?: "ANY_COMMENT" | "KEYWORD";
+          keywords?: string[];
+        };
+        intentDetectionEnabled?: boolean;
+        customIntentPhrases?: string[];
+        carouselChoiceMode?: CarouselChoiceMode;
+        dmMessage?: string;
+        publicReplyText?: string;
+        cooldownMinutes?: number;
+      } | null;
+    }).blueprint;
+
+    const resolvedFollowRequired = Boolean(
+      bp?.followGateConfig?.followRequired ?? tmpl.followRequired
+    );
+    const resolvedDeliveryMode: DeliveryMode = resolvedFollowRequired
+      ? "BUTTON"
+      : bp?.followGateConfig?.deliveryMode ?? "DIRECT";
+
     setSelectedTemplateId(tmpl.id);
     setName((prev) => prev || `${tmpl.name} Automation`);
-    setTriggerType(tmpl.triggerType);
-    if (tmpl.keywords && tmpl.keywords.length > 0) {
-      setKeywords(tmpl.keywords);
+    setTriggerType(bp?.triggerConfig?.triggerType ?? tmpl.triggerType);
+    const nextKeywords = bp?.triggerConfig?.keywords ?? tmpl.keywords;
+    if (nextKeywords && nextKeywords.length > 0) {
+      setKeywords(nextKeywords);
     }
-    setPublicReplyText(tmpl.publicReplyText);
-    setDmMessageText(tmpl.dmMessageText);
-    setFollowRequired(tmpl.followRequired);
-    if (tmpl.followInstructionText) {
-      setFollowInstructionText(tmpl.followInstructionText);
+    setPublicReplyText(bp?.publicReplyText || tmpl.publicReplyText);
+    setDmMessageText(bp?.dmMessage || tmpl.dmMessageText);
+    setFollowRequired(resolvedFollowRequired);
+    setDeliveryMode(resolvedDeliveryMode);
+
+    const instr =
+      bp?.followGateConfig?.followInstructionText ?? tmpl.followInstructionText;
+    if (instr) setFollowInstructionText(instr);
+
+    const succ =
+      bp?.followGateConfig?.followSuccessText ?? tmpl.followSuccessText;
+    if (succ) setFollowSuccessText(succ);
+
+    const fb =
+      bp?.followGateConfig?.followFallbackText ?? tmpl.followFallbackText;
+    if (fb) setFollowFallbackText(fb);
+
+    if (bp?.followGateConfig?.buttonLabel) {
+      setButtonLabel(bp.followGateConfig.buttonLabel);
+    } else if (resolvedFollowRequired) {
+      setButtonLabel("I've followed! ✅");
     }
-    if (tmpl.followSuccessText) {
-      setFollowSuccessText(tmpl.followSuccessText);
+
+    if (bp?.intentDetectionEnabled !== undefined) {
+      setIntentDetectionEnabled(bp.intentDetectionEnabled);
     }
-    if (tmpl.followFallbackText) {
-      setFollowFallbackText(tmpl.followFallbackText);
+    if (bp?.customIntentPhrases) {
+      setCustomIntentPhrases(bp.customIntentPhrases);
     }
+    if (bp?.carouselChoiceMode) {
+      setCarouselChoiceMode(bp.carouselChoiceMode);
+    }
+    if (typeof bp?.cooldownMinutes === "number") {
+      setCooldownSeconds(Math.max(0, bp.cooldownMinutes) * 60);
+    }
+
     toast.success(`Applied "${tmpl.name}" template`);
   }, []);
 
@@ -841,11 +896,70 @@ export function BuilderWizard({
               {activeStep < WIZARD_STEPS.length - 1 ? (
                 <button
                   type="button"
-                  onClick={() =>
+                  onClick={() => {
+                    setValidationError(null);
+                    if (activeStep === 0) {
+                      if (platform === "FACEBOOK" && !facebookPageId) {
+                        const msg = "Please connect and select a Facebook Page first.";
+                        setValidationError(msg);
+                        toast.error(msg);
+                        return;
+                      }
+                      if (platform === "INSTAGRAM" && !accountId) {
+                        const msg = "Please connect and select an Instagram account first.";
+                        setValidationError(msg);
+                        toast.error(msg);
+                        return;
+                      }
+                      if (targetMode === "SPECIFIC_POST" && !mediaId) {
+                        const msg = "Select a post/Reel or switch target mode before continuing.";
+                        setValidationError(msg);
+                        toast.error(msg);
+                        return;
+                      }
+                      if (
+                        targetMode === "SCHEDULED_TIME" &&
+                        !localDateTimeInputToUtcIso(scheduledActivateAtLocal)
+                      ) {
+                        const msg = "Choose a valid scheduled date and time before continuing.";
+                        setValidationError(msg);
+                        toast.error(msg);
+                        return;
+                      }
+                      if (!name.trim()) {
+                        const msg = "Please enter an automation name before continuing.";
+                        setValidationError(msg);
+                        toast.error(msg);
+                        return;
+                      }
+                      if (
+                        triggerType === "KEYWORD" &&
+                        keywordMatchMode !== "ANY" &&
+                        keywords.length === 0
+                      ) {
+                        const msg = "Add at least one trigger keyword before continuing.";
+                        setValidationError(msg);
+                        toast.error(msg);
+                        return;
+                      }
+                      if (publicReplyEnabled && !publicReplyText.trim()) {
+                        const msg = "Enter a public comment reply or disable public replies.";
+                        setValidationError(msg);
+                        toast.error(msg);
+                        return;
+                      }
+                    } else if (activeStep === 1) {
+                      if (!dmMessageText.trim()) {
+                        const msg = "Enter your DM message copy before continuing.";
+                        setValidationError(msg);
+                        toast.error(msg);
+                        return;
+                      }
+                    }
                     setActiveStep((s) =>
                       Math.min(WIZARD_STEPS.length - 1, s + 1)
-                    )
-                  }
+                    );
+                  }}
                   className="inline-flex items-center gap-2 rounded-full bg-[#161413] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2A2624] cursor-pointer"
                 >
                   Continue

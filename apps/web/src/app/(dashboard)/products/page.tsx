@@ -7,6 +7,7 @@ import { ProductFormModal } from "@/components/products/product-form-modal";
 import { BulkImportModal } from "@/components/products/bulk-import-modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Modal } from "@/components/ui/modal";
 import { Spinner } from "@/components/ui/spinner";
 import { EmptyState } from "@/components/feedback/empty-state";
 import { ErrorAlert } from "@/components/feedback/error-alert";
@@ -26,6 +27,8 @@ export default function ProductsPage() {
   const [formOpen, setFormOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<AffiliateProduct | null>(null);
   const [bulkOpen, setBulkOpen] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<AffiliateProduct | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
     let ignore = false;
@@ -110,14 +113,23 @@ export default function ProductsPage() {
   };
 
   const handleDelete = async (product: AffiliateProduct) => {
+    setDeleteTarget(product);
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setIsDeleting(true);
     try {
-      await apiRequest(`/products/${product.id}`, { method: "DELETE" });
-      setProducts((prev) => prev.filter((p) => p.id !== product.id));
+      await apiRequest(`/products/${deleteTarget.id}`, { method: "DELETE" });
+      setProducts((prev) => prev.filter((p) => p.id !== deleteTarget.id));
       toast.success("Product removed from library");
+      setDeleteTarget(null);
     } catch (err) {
       toast.error(
         err instanceof ApiClientError ? err.message : "Failed to delete product"
       );
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -260,6 +272,39 @@ export default function ProductsPage() {
         onClose={() => setBulkOpen(false)}
         onImported={(imported) => setProducts((prev) => [...imported, ...prev])}
       />
+
+      <Modal
+        isOpen={Boolean(deleteTarget)}
+        onClose={() => setDeleteTarget(null)}
+        title="Delete Product"
+        description="Are you sure you want to remove this product from your library?"
+      >
+        <div className="space-y-4 pt-2">
+          <p className="text-xs text-zinc-600">
+            This will permanently delete <strong>{deleteTarget?.name}</strong> from your product catalog.
+          </p>
+          <div className="flex justify-end gap-2">
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              disabled={isDeleting}
+              onClick={() => setDeleteTarget(null)}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="button"
+              variant="danger"
+              size="sm"
+              isLoading={isDeleting}
+              onClick={() => void confirmDelete()}
+            >
+              Delete Product
+            </Button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 }

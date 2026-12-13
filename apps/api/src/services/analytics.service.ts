@@ -137,6 +137,14 @@ export async function getAnalyticsOverview(userId: string, rangeRaw?: string) {
           OR: [
             { dmSentAt: { not: null } },
             { privateReplyStatus: "SUCCESS" },
+            {
+              deliveryActions: {
+                some: {
+                  actionType: { in: ["HOOK_DM", "LINK_DM"] },
+                  status: "SENT",
+                },
+              },
+            },
           ],
         },
       }),

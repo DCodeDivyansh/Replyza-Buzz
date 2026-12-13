@@ -28,6 +28,7 @@ export function MediaGrid({
   initialAccountId,
 }: MediaGridProps) {
   const [accounts, setAccounts] = useState<AccountOption[]>([]);
+  const [accountsLoading, setAccountsLoading] = useState(true);
   const [selectedAccountId, setSelectedAccountId] = useState<string>(initialAccountId || "");
   const [mediaList, setMediaList] = useState<InstagramMedia[]>([]);
   const [loading, setLoading] = useState(Boolean(initialAccountId));
@@ -52,6 +53,10 @@ export function MediaGrid({
       } catch (err: unknown) {
         if (!ignore) {
           setError(err instanceof Error ? err.message : "Failed to load accounts");
+        }
+      } finally {
+        if (!ignore) {
+          setAccountsLoading(false);
         }
       }
     }
@@ -169,6 +174,14 @@ export function MediaGrid({
     return true;
   });
 
+  if (accountsLoading) {
+    return (
+      <div className="flex min-h-[300px] items-center justify-center">
+        <Spinner size="lg" label="Loading Instagram accounts..." />
+      </div>
+    );
+  }
+
   if (accounts.length === 0 && !loading) {
     return (
       <EmptyState
@@ -231,7 +244,7 @@ export function MediaGrid({
                 : "text-zinc-600 hover:bg-zinc-100"
             }`}
           >
-            All ({mediaList.length})
+            {loading ? "All" : `All (${mediaList.length})`}
           </button>
           <button
             type="button"

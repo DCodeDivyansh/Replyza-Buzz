@@ -200,43 +200,44 @@ export function StepFollowDm({
         </AnimatePresence>
       </div>
 
-      {/* Interaction Mode when Follow Gate is off */}
-      {!followRequired && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E6DFD8] bg-[#FAF9F6] px-4 py-3">
-          <div className="text-xs">
-            <span className="font-semibold text-[#161413]">Delivery Trigger: </span>
-            <span className="text-[#6E655F]">
-              {deliveryMode === "BUTTON"
+      {/* Interaction Mode */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E6DFD8] bg-[#FAF9F6] px-4 py-3">
+        <div className="text-xs">
+          <span className="font-semibold text-[#161413]">Delivery Trigger: </span>
+          <span className="text-[#6E655F]">
+            {followRequired
+              ? "2-Step Button is required while Follow Gate is enabled"
+              : deliveryMode === "BUTTON"
                 ? "Interactive Quick Reply button before products"
                 : "Send links immediately in Private Reply"}
-            </span>
-          </div>
-          <div className="inline-flex rounded-full border border-[#E6DFD8] bg-[#FFFFFF] p-0.5 text-[11px]">
-            <button
-              type="button"
-              onClick={() => onChangeDeliveryMode("DIRECT")}
-              className={`rounded-full px-3 py-1 font-semibold cursor-pointer ${
-                deliveryMode === "DIRECT"
-                  ? "bg-[#161413] text-[#F7F1EC]"
-                  : "text-[#6E655F]"
-              }`}
-            >
-              Direct DM
-            </button>
-            <button
-              type="button"
-              onClick={() => onChangeDeliveryMode("BUTTON")}
-              className={`rounded-full px-3 py-1 font-semibold cursor-pointer ${
-                deliveryMode === "BUTTON"
-                  ? "bg-[#161413] text-[#F7F1EC]"
-                  : "text-[#6E655F]"
-              }`}
-            >
-              2-Step Button
-            </button>
-          </div>
+          </span>
         </div>
-      )}
+        <div className="inline-flex rounded-full border border-[#E6DFD8] bg-[#FFFFFF] p-0.5 text-[11px]">
+          <button
+            type="button"
+            disabled={followRequired}
+            onClick={() => onChangeDeliveryMode("DIRECT")}
+            className={`rounded-full px-3 py-1 font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+              !followRequired && deliveryMode === "DIRECT"
+                ? "bg-[#161413] text-[#F7F1EC]"
+                : "text-[#6E655F]"
+            }`}
+          >
+            Direct DM
+          </button>
+          <button
+            type="button"
+            onClick={() => onChangeDeliveryMode("BUTTON")}
+            className={`rounded-full px-3 py-1 font-semibold cursor-pointer ${
+              followRequired || deliveryMode === "BUTTON"
+                ? "bg-[#161413] text-[#F7F1EC]"
+                : "text-[#6E655F]"
+            }`}
+          >
+            2-Step Button
+          </button>
+        </div>
+      </div>
 
       {/* DM Message Composer + Template Picker Trigger */}
       <div className="space-y-2.5 pt-2 border-t border-[#E6DFD8]">

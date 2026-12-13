@@ -23,6 +23,8 @@ export default function TemplatesPage() {
   const [filterCategory, setFilterCategory] = useState<string>("ALL");
   const [searchQuery, setSearchQuery] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<Template | null>(null);
+  const [isDeletingTemplate, setIsDeletingTemplate] = useState(false);
 
   // Create template modal state
   const [createOpen, setCreateOpen] = useState(false);
@@ -162,13 +164,18 @@ export default function TemplatesPage() {
   };
 
   const handleDeleteTemplate = async (id: string) => {
+    setIsDeletingTemplate(true);
     try {
       await apiRequest(`/templates/${id}`, { method: "DELETE" });
       setTemplates((prev) => prev.filter((t) => t.id !== id));
+      toast.success("Template deleted");
+      setDeleteTarget(null);
     } catch (err) {
       setError(
         err instanceof ApiClientError ? err.message : "Failed to delete template."
       );
+    } finally {
+      setIsDeletingTemplate(false);
     }
   };
 
@@ -268,7 +275,7 @@ export default function TemplatesPage() {
                 {!tmpl.isSystem && (
                   <button
                     type="button"
-                    onClick={() => void handleDeleteTemplate(tmpl.id)}
+                    onClick={() => setDeleteTarget(tmpl)}
                     className="p-1.5 rounded-full bg-[#FFFDFB] border border-[#17131D]/10 text-[#827D87] hover:text-red-600 hover:bg-red-50 cursor-pointer"
                     title="Delete custom template"
                     aria-label="Delete custom template"
@@ -371,6 +378,39 @@ export default function TemplatesPage() {
             </Button>
           </div>
         </form>
+      </Modal>
+
+      <Modal
+        isOpen={Boolean(deleteTarget)}
+        onClose={() => setDeleteTarget(null)}
+        title="Delete Custom Template"
+        description="Are you sure you want to delete this template?"
+      >
+        <div className="space-y-4 pt-2">
+          <p className="text-xs text-zinc-600">
+            This will permanently delete <strong>{deleteTarget?.name}</strong>. Existing automations created from it will not be affected.
+          </p>
+          <div className="flex justify-end gap-2">
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              disabled={isDeletingTemplate}
+              onClick={() => setDeleteTarget(null)}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="button"
+              variant="danger"
+              size="sm"
+              isLoading={isDeletingTemplate}
+              onClick={() => deleteTarget && void handleDeleteTemplate(deleteTarget.id)}
+            >
+              Delete Template
+            </Button>
+          </div>
+        </div>
       </Modal>
     </div>
   );

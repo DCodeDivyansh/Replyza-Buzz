@@ -212,7 +212,7 @@ export default function DashboardPage() {
     {
       label: "Comments Matched",
       value: isLoading ? "—" : totalExecutions,
-      badge: `${activeCount} active`,
+      badge: isLoading ? "…" : `${activeCount} active`,
       icon: MessageSquare,
     },
     {
@@ -466,7 +466,14 @@ export default function DashboardPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E6DFD8] text-xs">
-                  {automations.slice(0, 6).map((auto) => {
+                  {[...automations]
+                    .sort((a, b) => {
+                      const rank = (s: string) =>
+                        s === "ACTIVE" ? 0 : s === "SCHEDULED" ? 1 : 2;
+                      return rank(a.status) - rank(b.status);
+                    })
+                    .slice(0, 12)
+                    .map((auto) => {
                     const prodCount = auto.products?.length ?? (auto.dmLink ? 1 : 0);
                     return (
                       <tr key={auto.id} className="hover:bg-[#F7F1EC]/50 transition-colors">

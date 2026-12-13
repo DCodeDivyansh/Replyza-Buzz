@@ -18,7 +18,15 @@ export default function DashboardLayout({
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
-      router.replace("/login");
+      const hadSession =
+        typeof window !== "undefined" &&
+        window.localStorage.getItem("replyza_had_session") === "1";
+      if (hadSession) {
+        window.localStorage.removeItem("replyza_had_session");
+        router.replace("/login?expired=1");
+      } else {
+        router.replace("/login");
+      }
     }
   }, [isAuthenticated, isLoading, router]);
 
