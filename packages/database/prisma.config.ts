@@ -1,7 +1,7 @@
 import dotenv from "dotenv";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { defineConfig, env } from "prisma/config";
+import { defineConfig } from "prisma/config";
 
 const currentDirectory = path.dirname(
   fileURLToPath(import.meta.url)
@@ -19,6 +19,9 @@ export default defineConfig({
   },
 
   datasource: {
-    url: process.env.DIRECT_URL || process.env.DATABASE_URL || env("DIRECT_URL") || env("DATABASE_URL")
+    url:
+      process.env.DIRECT_URL ||
+      process.env.DATABASE_URL ||
+      "postgresql://postgres:pass@127.0.0.1:5433/replyza_test"
   }
 });
