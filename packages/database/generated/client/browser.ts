@@ -117,3 +117,8 @@ export type FaqHandoff = Prisma.FaqHandoffModel
  * 
  */
 export type CommissionEntry = Prisma.CommissionEntryModel
+/**
+ * Model ProductWatchSubscription
+ * 
+ */
+export type ProductWatchSubscription = Prisma.ProductWatchSubscriptionModel

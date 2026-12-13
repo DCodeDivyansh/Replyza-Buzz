@@ -12,7 +12,9 @@ import { logger } from "../utils/logger";
 import {
   classifyCommentIntent,
   extractRequestedProductIndex,
+  isSpamComment,
 } from "./comment-intent.service";
+import { detectCommentLanguage } from "./language-detect.service";
 
 interface MatchAutomationInput {
   instagramAccountId: string;
@@ -81,6 +83,12 @@ export interface PrefetchedWebhookEvent {
   mediaId: string;
   commenterInstagramId: string;
   commentText: string;
+  triggerSurface?:
+    | "POST_REEL_COMMENT"
+    | "STORY_REPLY"
+    | "LIVE_COMMENT"
+    | "AD_COMMENT"
+    | "DIRECT_DM";
 }
 
 /**
@@ -265,13 +273,27 @@ export async function matchAndQueueAutomation(
     });
 
     if (!execution) {
+      const surface = (
+        "triggerSurface" in event && typeof event.triggerSurface === "string"
+          ? event.triggerSurface
+          : "POST_REEL_COMMENT"
+      ) as
+        | "POST_REEL_COMMENT"
+        | "STORY_REPLY"
+        | "LIVE_COMMENT"
+        | "AD_COMMENT"
+        | "DIRECT_DM";
       const candidates = await tx.automation.findMany({
         where: {
           instagramAccountId: event.instagramAccountId,
           status: "ACTIVE",
+          triggerSurfaces: { has: surface },
           OR: [
             { mediaId: event.mediaId },
             { mediaId: null, targetMode: "ALL_POSTS" },
+            ...(surface === "STORY_REPLY" || surface === "DIRECT_DM" || surface === "LIVE_COMMENT"
+              ? [{ targetMode: "SPECIFIC_POST" as const }]
+              : []),
           ],
         },
         include: {
@@ -290,10 +312,21 @@ export async function matchAndQueueAutomation(
         return a.createdAt.getTime() - b.createdAt.getTime();
       });
 
-      let matchedAutomation = null;
+      let matchedAutomation: (typeof candidates)[number] | null = null;
       let ambiguousCandidate: { automationId: string; reason: string } | null = null;
+      const spamCheck = isSpamComment(event.commentText);
 
       for (const automation of candidates) {
+        if (automation.spamFilterEnabled && spamCheck.isSpam) {
+          if (!ambiguousCandidate) {
+            ambiguousCandidate = {
+              automationId: automation.id,
+              reason: `SPAM_DETECTED: ${spamCheck.reason ?? "Spam"}`,
+            };
+          }
+          continue;
+        }
+
         if (automation.triggerType === "ANY_COMMENT") {
           matchedAutomation = automation;
           break;
@@ -418,6 +451,8 @@ export async function matchAndQueueAutomation(
         }
       }
 
+      const detectedLanguage = detectCommentLanguage(event.commentText);
+
       try {
         execution = await tx.automationExecution.create({
           data: {
@@ -425,6 +460,8 @@ export async function matchAndQueueAutomation(
             webhookEventId: event.id,
             commenterIgsid: event.commenterInstagramId,
             requestedProductIndex,
+            triggerSurface: surface,
+            detectedLanguage,
             commentReceivedAt: new Date(),
             status: "PENDING",
           },

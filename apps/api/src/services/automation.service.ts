@@ -172,6 +172,7 @@ export async function createAutomation(
             : null,
         bindingError: null,
         triggerType: input.triggerType,
+        triggerSurfaces: input.triggerSurfaces ?? ["POST_REEL_COMMENT"],
         keywordMatchMode: input.keywordMatchMode ?? "CONTAINS",
         keywordMatchLogic: input.keywordMatchLogic ?? "ANY_KEYWORD",
         keywords: input.keywords,
@@ -204,6 +205,12 @@ export async function createAutomation(
         similarSuggestionsEnabled: input.similarSuggestionsEnabled ?? false,
         unclickedFollowupDelayMinutes:
           input.unclickedFollowupDelayMinutes ?? 120,
+        spamFilterEnabled: input.spamFilterEnabled ?? true,
+        hideSpamComments: input.hideSpamComments ?? false,
+        abTestEnabled: input.abTestEnabled ?? false,
+        variantBConfig: input.variantBConfig ?? undefined,
+        multilingualEnabled: input.multilingualEnabled ?? false,
+        localizedTemplates: input.localizedTemplates ?? undefined,
         templateId: resolvedTemplateId,
         status: "DRAFT",
         products: products.length > 0 ? { create: mapProductCreateData(products) } : undefined,
@@ -367,12 +374,15 @@ export async function updateAutomation(
       }
     }
 
+    const { variantBConfig, localizedTemplates, ...restScalar } = scalarInput;
     return tx.automation.update({
       where: {
         id: automationId
       },
       data: {
-        ...scalarInput,
+        ...restScalar,
+        ...(variantBConfig !== undefined && variantBConfig !== null ? { variantBConfig } : {}),
+        ...(localizedTemplates !== undefined && localizedTemplates !== null ? { localizedTemplates } : {}),
         ...(scalarInput.scheduledActivateAt !== undefined ? { scheduledActivateAt: nextScheduledAt } : {}),
         ...(nextWindowEnd !== existing.bindingWindowEndAt ? { bindingWindowEndAt: nextWindowEnd } : {}),
         ...(nextTargetMode === "SCHEDULED_TIME" && existing.status === "EXPIRED" && nextWindowEnd && nextWindowEnd.getTime() > Date.now()
@@ -1448,5 +1458,84 @@ export async function resolveFaqHandoff(userId: string, handoffId: string) {
   return prisma.faqHandoff.update({
     where: { id: handoff.id },
     data: { status: "RESOLVED" },
+  });
+}
+
+export function calculateAbStats(
+  sentA: number,
+  clicksA: number,
+  sentB: number,
+  clicksB: number
+) {
+  return {
+    A: {
+      dmsSent: sentA,
+      clicks: clicksA,
+      ctrPct: sentA > 0 ? Math.round((clicksA / sentA) * 1000) / 10 : 0,
+    },
+    B: {
+      dmsSent: sentB,
+      clicks: clicksB,
+      ctrPct: sentB > 0 ? Math.round((clicksB / sentB) * 1000) / 10 : 0,
+    },
+  };
+}
+
+export async function getAbResults(userId: string, automationId: string) {
+  const automation = await getAutomationById(userId, automationId);
+
+  const [sentA, sentB, clicksA, clicksB] = await Promise.all([
+    prisma.automationExecution.count({
+      where: {
+        automationId,
+        abVariant: "A",
+        OR: [{ dmSentAt: { not: null } }, { privateReplyStatus: "SUCCESS" }],
+      },
+    }),
+    prisma.automationExecution.count({
+      where: {
+        automationId,
+        abVariant: "B",
+        OR: [{ dmSentAt: { not: null } }, { privateReplyStatus: "SUCCESS" }],
+      },
+    }),
+    prisma.linkClick.count({
+      where: { automationId, abVariant: "A" },
+    }),
+    prisma.linkClick.count({
+      where: { automationId, abVariant: "B" },
+    }),
+  ]);
+
+  return {
+    automationId,
+    abTestEnabled: automation.abTestEnabled,
+    abWinner: automation.abWinner,
+    variants: calculateAbStats(sentA, clicksA, sentB, clicksB),
+  };
+}
+
+export async function applyAbWinner(
+  userId: string,
+  automationId: string,
+  winner: "A" | "B"
+) {
+  const automation = await getAutomationById(userId, automationId);
+  const variantB = automation.variantBConfig as
+    | { dmMessage?: string; ctaLabel?: string; followGateMessage?: string }
+    | null;
+
+  return prisma.automation.update({
+    where: { id: automationId },
+    data: {
+      abWinner: winner,
+      abTestEnabled: false,
+      ...(winner === "B" && variantB?.dmMessage
+        ? { dmMessageText: variantB.dmMessage }
+        : {}),
+      ...(winner === "B" && variantB?.followGateMessage
+        ? { followInstructionText: variantB.followGateMessage }
+        : {}),
+    },
   });
 }

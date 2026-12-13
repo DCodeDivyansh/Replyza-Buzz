@@ -170,6 +170,11 @@ export function ProductCard({
                 Out of Stock
               </span>
             )}
+            {typeof product.watcherCount === "number" && product.watcherCount > 0 && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 border border-indigo-200 px-2 py-0.5 text-[10px] font-semibold text-indigo-700">
+                {product.watcherCount} watching
+              </span>
+            )}
           </div>
         )}
         {(!product.linkStatus || product.linkStatus === "UNCHECKED") &&

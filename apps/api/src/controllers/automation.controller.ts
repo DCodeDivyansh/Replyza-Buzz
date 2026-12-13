@@ -19,6 +19,8 @@ import {
   dismissFlaggedComment,
   listFaqHandoffs,
   resolveFaqHandoff,
+  getAbResults,
+  applyAbWinner,
 } from "../services/automation.service";
 import { saveAutomationAsTemplate } from "../services/template.service";
 
@@ -612,6 +614,45 @@ export const resolveFaqHandoffController: RequestHandler = async (
       return;
     }
     const updated = await resolveFaqHandoff(req.user!.id, req.params.id as string);
+    res.status(200).json({ success: true, data: updated });
+  } catch (error) {
+    if (error instanceof AutomationError) {
+      res.status(error.statusCode).json({ success: false, message: error.message });
+      return;
+    }
+    next(error);
+  }
+};
+
+export const getAbResultsController: RequestHandler = async (req, res, next) => {
+  try {
+    if (!isValidUuid(req.params.id)) {
+      res.status(400).json({ success: false, message: "Invalid automation ID format" });
+      return;
+    }
+    const data = await getAbResults(req.user!.id, req.params.id as string);
+    res.status(200).json({ success: true, data });
+  } catch (error) {
+    if (error instanceof AutomationError) {
+      res.status(error.statusCode).json({ success: false, message: error.message });
+      return;
+    }
+    next(error);
+  }
+};
+
+export const applyAbWinnerController: RequestHandler = async (req, res, next) => {
+  try {
+    if (!isValidUuid(req.params.id)) {
+      res.status(400).json({ success: false, message: "Invalid automation ID format" });
+      return;
+    }
+    const winner = req.body?.winner;
+    if (winner !== "A" && winner !== "B") {
+      res.status(400).json({ success: false, message: "winner must be 'A' or 'B'" });
+      return;
+    }
+    const updated = await applyAbWinner(req.user!.id, req.params.id as string, winner);
     res.status(200).json({ success: true, data: updated });
   } catch (error) {
     if (error instanceof AutomationError) {

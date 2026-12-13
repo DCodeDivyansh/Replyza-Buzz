@@ -39,6 +39,14 @@ interface StepFollowDmProps {
   publicReplyText: string;
   triggerType: "ANY_COMMENT" | "KEYWORD";
   keywords: string[];
+  abTestEnabled?: boolean;
+  onChangeAbTestEnabled?: (v: boolean) => void;
+  variantBConfig?: { dmMessage?: string; ctaLabel?: string; followGateMessage?: string };
+  onChangeVariantBConfig?: (v: { dmMessage?: string; ctaLabel?: string; followGateMessage?: string }) => void;
+  multilingualEnabled?: boolean;
+  onChangeMultilingualEnabled?: (v: boolean) => void;
+  localizedTemplates?: { en?: string; hi?: string; hinglish?: string };
+  onChangeLocalizedTemplates?: (v: { en?: string; hi?: string; hinglish?: string }) => void;
 }
 
 export function StepFollowDm({
@@ -63,6 +71,14 @@ export function StepFollowDm({
   publicReplyText,
   triggerType,
   keywords,
+  abTestEnabled = false,
+  onChangeAbTestEnabled,
+  variantBConfig = {},
+  onChangeVariantBConfig,
+  multilingualEnabled = false,
+  onChangeMultilingualEnabled,
+  localizedTemplates = {},
+  onChangeLocalizedTemplates,
 }: StepFollowDmProps) {
   const [templateDrawerOpen, setTemplateDrawerOpen] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -281,6 +297,108 @@ export function StepFollowDm({
           </span>
         </div>
       </div>
+
+      {/* Phase 4: A/B Testing & Multilingual Replies */}
+      {(onChangeAbTestEnabled || onChangeMultilingualEnabled) && (
+        <div className="space-y-4 pt-3 border-t border-[#E6DFD8]">
+          {onChangeAbTestEnabled && (
+            <div className="rounded-xl border border-[#E6DFD8] bg-[#FAF8F5] p-3.5 space-y-3">
+              <label className="flex items-center justify-between gap-2 cursor-pointer">
+                <div>
+                  <p className="text-xs font-semibold text-[#161413]">
+                    A/B Test DM Copy (50/50 Split)
+                  </p>
+                  <p className="text-[11px] text-[#6E655F]">
+                    Compare click-through rate between Variant A (default) and Variant B.
+                  </p>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={abTestEnabled}
+                  onChange={(e) => onChangeAbTestEnabled(e.target.checked)}
+                  className="h-4 w-4 rounded border-[#E6DFD8] text-[#E1306C]"
+                />
+              </label>
+
+              {abTestEnabled && onChangeVariantBConfig && (
+                <div className="space-y-2.5 pt-1">
+                  <textarea
+                    rows={2}
+                    value={variantBConfig.dmMessage || ""}
+                    onChange={(e) =>
+                      onChangeVariantBConfig({
+                        ...variantBConfig,
+                        dmMessage: e.target.value,
+                      })
+                    }
+                    placeholder="Variant B DM copy..."
+                    className="w-full rounded-xl border border-[#E6DFD8] bg-white px-3 py-2 text-xs text-[#161413]"
+                  />
+                  <Input
+                    label="Variant B CTA Label (optional)"
+                    value={variantBConfig.ctaLabel || ""}
+                    onChange={(e) =>
+                      onChangeVariantBConfig({
+                        ...variantBConfig,
+                        ctaLabel: e.target.value,
+                      })
+                    }
+                    placeholder="e.g. Grab Deal Now"
+                  />
+                </div>
+              )}
+            </div>
+          )}
+
+          {onChangeMultilingualEnabled && (
+            <div className="rounded-xl border border-[#E6DFD8] bg-[#FAF8F5] p-3.5 space-y-3">
+              <label className="flex items-center justify-between gap-2 cursor-pointer">
+                <div>
+                  <p className="text-xs font-semibold text-[#161413]">
+                    Multilingual Replies (English / Hinglish / Hindi)
+                  </p>
+                  <p className="text-[11px] text-[#6E655F]">
+                    Auto-reply in the follower&apos;s comment language while keeping product facts identical.
+                  </p>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={multilingualEnabled}
+                  onChange={(e) => onChangeMultilingualEnabled(e.target.checked)}
+                  className="h-4 w-4 rounded border-[#E6DFD8] text-[#E1306C]"
+                />
+              </label>
+
+              {multilingualEnabled && onChangeLocalizedTemplates && (
+                <div className="space-y-2 pt-1">
+                  <Input
+                    label="Hinglish Reply"
+                    value={localizedTemplates.hinglish || ""}
+                    onChange={(e) =>
+                      onChangeLocalizedTemplates({
+                        ...localizedTemplates,
+                        hinglish: e.target.value,
+                      })
+                    }
+                    placeholder="Hey {{first_name}}! Ye raha aapka product link:"
+                  />
+                  <Input
+                    label="Hindi (Devanagari) Reply"
+                    value={localizedTemplates.hi || ""}
+                    onChange={(e) =>
+                      onChangeLocalizedTemplates({
+                        ...localizedTemplates,
+                        hi: e.target.value,
+                      })
+                    }
+                    placeholder="नमस्ते {{first_name}}! आपका प्रोडक्ट लिंक यहाँ है:"
+                  />
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Template Picker Modal Drawer */}
       <Modal

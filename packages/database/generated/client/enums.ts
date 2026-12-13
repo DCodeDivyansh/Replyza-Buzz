@@ -296,3 +296,40 @@ export const CommissionStatus = {
 } as const
 
 export type CommissionStatus = (typeof CommissionStatus)[keyof typeof CommissionStatus]
+
+
+export const WatchType = {
+  RESTOCK: 'RESTOCK',
+  PRICE_DROP: 'PRICE_DROP',
+  BOTH: 'BOTH'
+} as const
+
+export type WatchType = (typeof WatchType)[keyof typeof WatchType]
+
+
+export const WatchSubscriptionStatus = {
+  ACTIVE: 'ACTIVE',
+  NOTIFIED: 'NOTIFIED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type WatchSubscriptionStatus = (typeof WatchSubscriptionStatus)[keyof typeof WatchSubscriptionStatus]
+
+
+export const TriggerSurface = {
+  POST_REEL_COMMENT: 'POST_REEL_COMMENT',
+  STORY_REPLY: 'STORY_REPLY',
+  LIVE_COMMENT: 'LIVE_COMMENT',
+  AD_COMMENT: 'AD_COMMENT',
+  DIRECT_DM: 'DIRECT_DM'
+} as const
+
+export type TriggerSurface = (typeof TriggerSurface)[keyof typeof TriggerSurface]
+
+
+export const AbVariant = {
+  A: 'A',
+  B: 'B'
+} as const
+
+export type AbVariant = (typeof AbVariant)[keyof typeof AbVariant]

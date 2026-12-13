@@ -19,6 +19,8 @@ import {
   Info,
   Trash2,
   Link2,
+  Store,
+  Copy,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -41,6 +43,68 @@ export default function SettingsPage() {
   const [isTestingCuelinks, setIsTestingCuelinks] = useState(false);
   const [isDisconnectingCuelinks, setIsDisconnectingCuelinks] = useState(false);
   const [cuelinksTestResult, setCuelinksTestResult] = useState<string | null>(null);
+
+  // Mini Shop / Link-in-Bio State
+  const [shopSlug, setShopSlug] = useState("");
+  const [shopTitle, setShopTitle] = useState("");
+  const [shopBio, setShopBio] = useState("");
+  const [shopEnabled, setShopEnabled] = useState(false);
+  const [shopHideOutOfStock, setShopHideOutOfStock] = useState(false);
+  const [isSavingShop, setIsSavingShop] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    apiRequest<{
+      shopSlug: string | null;
+      shopTitle: string | null;
+      shopBio: string | null;
+      shopEnabled: boolean;
+      shopHideOutOfStock: boolean;
+    }>("/settings/shop")
+      .then((res) => {
+        if (cancelled || !res.data) return;
+        setShopSlug(res.data.shopSlug || "");
+        setShopTitle(res.data.shopTitle || "");
+        setShopBio(res.data.shopBio || "");
+        setShopEnabled(res.data.shopEnabled);
+        setShopHideOutOfStock(res.data.shopHideOutOfStock);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const handleSaveShop = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSavingShop(true);
+    try {
+      const res = await apiRequest<{
+        shopSlug: string | null;
+        shopTitle: string | null;
+        shopBio: string | null;
+        shopEnabled: boolean;
+        shopHideOutOfStock: boolean;
+      }>("/settings/shop", {
+        method: "PATCH",
+        body: JSON.stringify({
+          shopSlug: shopSlug.trim() || null,
+          shopTitle: shopTitle.trim() || null,
+          shopBio: shopBio.trim() || null,
+          shopEnabled,
+          shopHideOutOfStock,
+        }),
+      });
+      if (res.data) {
+        setShopSlug(res.data.shopSlug || "");
+        toast.success("Mini Shop settings saved");
+      }
+    } catch (err) {
+      toast.error(err instanceof ApiClientError ? err.message : "Failed to save Mini Shop");
+    } finally {
+      setIsSavingShop(false);
+    }
+  };
 
   useEffect(() => {
     async function checkHealth() {
@@ -330,6 +394,85 @@ export default function SettingsPage() {
                 Disconnect
               </Button>
             )}
+          </CardFooter>
+        </form>
+      </Card>
+
+      {/* Mini Shop / Link-in-Bio Sync */}
+      <Card>
+        <CardHeader>
+          <div className="flex items-center gap-2.5">
+            <Store className="h-4 w-4 text-[#E1306C]" />
+            <CardTitle>Mini Shop / Link-in-Bio Sync</CardTitle>
+          </div>
+          <CardDescription>
+            Auto-publish products from your automations to a public, searchable link-in-bio shop page.
+          </CardDescription>
+        </CardHeader>
+        <form onSubmit={handleSaveShop}>
+          <CardContent className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <Input
+                label="Shop URL Slug"
+                value={shopSlug}
+                onChange={(e) => setShopSlug(e.target.value)}
+                placeholder="e.g. shreya-finds"
+              />
+              <Input
+                label="Shop Title"
+                value={shopTitle}
+                onChange={(e) => setShopTitle(e.target.value)}
+                placeholder="Shreya's Curated Picks"
+              />
+            </div>
+            <Input
+              label="Shop Bio (optional)"
+              value={shopBio}
+              onChange={(e) => setShopBio(e.target.value)}
+              placeholder="All my reel outfits & skincare links in one place!"
+            />
+            <div className="flex flex-wrap gap-6 pt-1 text-xs text-zinc-700">
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={shopEnabled}
+                  onChange={(e) => setShopEnabled(e.target.checked)}
+                  className="h-4 w-4 rounded border-zinc-300 text-[#E1306C]"
+                />
+                Publish public shop page
+              </label>
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={shopHideOutOfStock}
+                  onChange={(e) => setShopHideOutOfStock(e.target.checked)}
+                  className="h-4 w-4 rounded border-zinc-300 text-[#E1306C]"
+                />
+                Automatically hide out-of-stock products
+              </label>
+            </div>
+            {shopEnabled && shopSlug && (
+              <div className="flex items-center justify-between gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-900">
+                <span className="truncate font-mono">/shop/{shopSlug}</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const url = `${window.location.origin}/shop/${shopSlug}`;
+                    navigator.clipboard?.writeText(url);
+                    toast.success("Public shop URL copied!");
+                  }}
+                  className="inline-flex items-center gap-1 font-semibold hover:underline shrink-0 cursor-pointer"
+                >
+                  <Copy className="h-3.5 w-3.5" />
+                  Copy Link
+                </button>
+              </div>
+            )}
+          </CardContent>
+          <CardFooter className="border-t border-zinc-100 pt-4">
+            <Button type="submit" size="sm" isLoading={isSavingShop}>
+              Save Shop Settings
+            </Button>
           </CardFooter>
         </form>
       </Card>

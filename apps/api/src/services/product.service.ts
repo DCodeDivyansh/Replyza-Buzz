@@ -481,10 +481,22 @@ export async function listProducts(userId: string, filters: ProductListFilters =
     ];
   }
 
-  return prisma.affiliateProduct.findMany({
+  const rows = await prisma.affiliateProduct.findMany({
     where,
+    include: {
+      _count: {
+        select: {
+          watchSubscriptions: { where: { status: "ACTIVE" } },
+        },
+      },
+    },
     orderBy: { createdAt: "desc" },
   });
+
+  return rows.map(({ _count, ...rest }) => ({
+    ...rest,
+    watcherCount: _count.watchSubscriptions,
+  }));
 }
 
 export async function getProductById(userId: string, productId: string) {
@@ -528,6 +540,7 @@ export async function createProduct(userId: string, input: CreateProductInput) {
       faqData: input.faqData ?? undefined,
       styleTags: input.styleTags ?? [],
       alternativeProductIds: input.alternativeProductIds ?? [],
+      notifyMeEnabled: input.notifyMeEnabled ?? false,
     },
   });
 }

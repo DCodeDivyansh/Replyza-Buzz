@@ -251,3 +251,27 @@ export function classifyCommentIntent(
 
   return { outcome: "NO_MATCH", reason: "No buying intent detected" };
 }
+
+const SPAM_PATTERNS: Array<{ pattern: RegExp; reason: string }> = [
+  { pattern: /\bfollow\s+me\b/i, reason: "Self-promotion (follow me)" },
+  { pattern: /\bcheck\s+(?:out\s+)?my\s+(?:bio|page|profile|channel)\b/i, reason: "Self-promotion (check bio/profile)" },
+  { pattern: /\bdm\s+(?:me\s+)?for\s+(?:collab|promotion|promo|paid)\b/i, reason: "Spam promo/collab solicitation" },
+  { pattern: /\bfree\s+followers\b/i, reason: "Spam bot phrase" },
+  { pattern: /\bhttps?:\/\/\S+/i, reason: "Unsolicited external URL in comment" },
+  { pattern: /\b(?:fuck|bitch|scammer|fraud|stupid\s+bot)\b/i, reason: "Abusive or spam language" },
+];
+
+export function isSpamComment(commentText: string): {
+  isSpam: boolean;
+  reason?: string;
+} {
+  const trimmed = commentText.trim();
+  if (!trimmed) return { isSpam: false };
+
+  for (const entry of SPAM_PATTERNS) {
+    if (entry.pattern.test(trimmed)) {
+      return { isSpam: true, reason: entry.reason };
+    }
+  }
+  return { isSpam: false };
+}

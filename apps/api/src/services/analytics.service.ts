@@ -26,6 +26,7 @@ export async function recordTrackedClick(
       id: true,
       productId: true,
       automationId: true,
+      abVariant: true,
       destinationUrl: true,
     },
   });
@@ -39,6 +40,7 @@ export async function recordTrackedClick(
         trackedLinkId: link.id,
         productId: link.productId,
         automationId: link.automationId,
+        abVariant: link.abVariant,
         userAgent: userAgent ? userAgent.slice(0, 300) : null,
         referer: referer ? referer.slice(0, 500) : null,
       },
@@ -80,6 +82,7 @@ export async function getAnalyticsOverview(userId: string, rangeRaw?: string) {
     linkClicks,
     pendingFollowUnlocks,
     autoUnlockedFollows,
+    surfaceGroups,
   ] =
     await Promise.all([
       prisma.webhookEvent.count({
@@ -133,6 +136,14 @@ export async function getAnalyticsOverview(userId: string, rangeRaw?: string) {
           unlockedAt: { gte: since },
         },
       }),
+      prisma.automationExecution.groupBy({
+        by: ["triggerSurface"],
+        where: {
+          automation: { instagramAccountId: { in: accountIds } },
+          createdAt: { gte: since },
+        },
+        _count: { _all: true },
+      }),
     ]);
 
   const ctrPct =
@@ -148,6 +159,10 @@ export async function getAnalyticsOverview(userId: string, rangeRaw?: string) {
     ctrPct,
     pendingFollowUnlocks,
     autoUnlockedFollows,
+    surfaceBreakdown: surfaceGroups.map((g) => ({
+      surface: g.triggerSurface,
+      count: g._count._all,
+    })),
   };
 }
 

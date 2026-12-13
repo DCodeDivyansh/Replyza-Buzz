@@ -62,6 +62,7 @@ export type AffiliateProductMinAggregateOutputType = {
   lastSyncedAt: Date | null
   outOfStockBehavior: $Enums.OutOfStockBehavior | null
   priceChangeThresholdPct: number | null
+  notifyMeEnabled: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -94,6 +95,7 @@ export type AffiliateProductMaxAggregateOutputType = {
   lastSyncedAt: Date | null
   outOfStockBehavior: $Enums.OutOfStockBehavior | null
   priceChangeThresholdPct: number | null
+  notifyMeEnabled: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -129,6 +131,7 @@ export type AffiliateProductCountAggregateOutputType = {
   faqData: number
   styleTags: number
   alternativeProductIds: number
+  notifyMeEnabled: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -171,6 +174,7 @@ export type AffiliateProductMinAggregateInputType = {
   lastSyncedAt?: true
   outOfStockBehavior?: true
   priceChangeThresholdPct?: true
+  notifyMeEnabled?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -203,6 +207,7 @@ export type AffiliateProductMaxAggregateInputType = {
   lastSyncedAt?: true
   outOfStockBehavior?: true
   priceChangeThresholdPct?: true
+  notifyMeEnabled?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -238,6 +243,7 @@ export type AffiliateProductCountAggregateInputType = {
   faqData?: true
   styleTags?: true
   alternativeProductIds?: true
+  notifyMeEnabled?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -360,6 +366,7 @@ export type AffiliateProductGroupByOutputType = {
   faqData: runtime.JsonValue | null
   styleTags: string[]
   alternativeProductIds: string[]
+  notifyMeEnabled: boolean
   createdAt: Date
   updatedAt: Date
   _count: AffiliateProductCountAggregateOutputType | null
@@ -418,6 +425,7 @@ export type AffiliateProductWhereInput = {
   faqData?: Prisma.JsonNullableFilter<"AffiliateProduct">
   styleTags?: Prisma.StringNullableListFilter<"AffiliateProduct">
   alternativeProductIds?: Prisma.StringNullableListFilter<"AffiliateProduct">
+  notifyMeEnabled?: Prisma.BoolFilter<"AffiliateProduct"> | boolean
   createdAt?: Prisma.DateTimeFilter<"AffiliateProduct"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AffiliateProduct"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -425,6 +433,7 @@ export type AffiliateProductWhereInput = {
   trackedLinks?: Prisma.TrackedLinkListRelationFilter
   faqHandoffs?: Prisma.FaqHandoffListRelationFilter
   commissionEntries?: Prisma.CommissionEntryListRelationFilter
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionListRelationFilter
 }
 
 export type AffiliateProductOrderByWithRelationInput = {
@@ -458,6 +467,7 @@ export type AffiliateProductOrderByWithRelationInput = {
   faqData?: Prisma.SortOrderInput | Prisma.SortOrder
   styleTags?: Prisma.SortOrder
   alternativeProductIds?: Prisma.SortOrder
+  notifyMeEnabled?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -465,6 +475,7 @@ export type AffiliateProductOrderByWithRelationInput = {
   trackedLinks?: Prisma.TrackedLinkOrderByRelationAggregateInput
   faqHandoffs?: Prisma.FaqHandoffOrderByRelationAggregateInput
   commissionEntries?: Prisma.CommissionEntryOrderByRelationAggregateInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionOrderByRelationAggregateInput
 }
 
 export type AffiliateProductWhereUniqueInput = Prisma.AtLeast<{
@@ -501,6 +512,7 @@ export type AffiliateProductWhereUniqueInput = Prisma.AtLeast<{
   faqData?: Prisma.JsonNullableFilter<"AffiliateProduct">
   styleTags?: Prisma.StringNullableListFilter<"AffiliateProduct">
   alternativeProductIds?: Prisma.StringNullableListFilter<"AffiliateProduct">
+  notifyMeEnabled?: Prisma.BoolFilter<"AffiliateProduct"> | boolean
   createdAt?: Prisma.DateTimeFilter<"AffiliateProduct"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AffiliateProduct"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -508,6 +520,7 @@ export type AffiliateProductWhereUniqueInput = Prisma.AtLeast<{
   trackedLinks?: Prisma.TrackedLinkListRelationFilter
   faqHandoffs?: Prisma.FaqHandoffListRelationFilter
   commissionEntries?: Prisma.CommissionEntryListRelationFilter
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionListRelationFilter
 }, "id">
 
 export type AffiliateProductOrderByWithAggregationInput = {
@@ -541,6 +554,7 @@ export type AffiliateProductOrderByWithAggregationInput = {
   faqData?: Prisma.SortOrderInput | Prisma.SortOrder
   styleTags?: Prisma.SortOrder
   alternativeProductIds?: Prisma.SortOrder
+  notifyMeEnabled?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.AffiliateProductCountOrderByAggregateInput
@@ -584,6 +598,7 @@ export type AffiliateProductScalarWhereWithAggregatesInput = {
   faqData?: Prisma.JsonNullableWithAggregatesFilter<"AffiliateProduct">
   styleTags?: Prisma.StringNullableListFilter<"AffiliateProduct">
   alternativeProductIds?: Prisma.StringNullableListFilter<"AffiliateProduct">
+  notifyMeEnabled?: Prisma.BoolWithAggregatesFilter<"AffiliateProduct"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AffiliateProduct"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"AffiliateProduct"> | Date | string
 }
@@ -618,6 +633,7 @@ export type AffiliateProductCreateInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductCreatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductCreatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutAffiliateProductsInput
@@ -625,6 +641,7 @@ export type AffiliateProductCreateInput = {
   trackedLinks?: Prisma.TrackedLinkCreateNestedManyWithoutProductInput
   faqHandoffs?: Prisma.FaqHandoffCreateNestedManyWithoutProductInput
   commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutProductInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionCreateNestedManyWithoutProductInput
 }
 
 export type AffiliateProductUncheckedCreateInput = {
@@ -658,12 +675,14 @@ export type AffiliateProductUncheckedCreateInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductCreatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductCreatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   automationProducts?: Prisma.AutomationProductUncheckedCreateNestedManyWithoutAffiliateProductInput
   trackedLinks?: Prisma.TrackedLinkUncheckedCreateNestedManyWithoutProductInput
   faqHandoffs?: Prisma.FaqHandoffUncheckedCreateNestedManyWithoutProductInput
   commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutProductInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type AffiliateProductUpdateInput = {
@@ -696,6 +715,7 @@ export type AffiliateProductUpdateInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductUpdatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductUpdatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutAffiliateProductsNestedInput
@@ -703,6 +723,7 @@ export type AffiliateProductUpdateInput = {
   trackedLinks?: Prisma.TrackedLinkUpdateManyWithoutProductNestedInput
   faqHandoffs?: Prisma.FaqHandoffUpdateManyWithoutProductNestedInput
   commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutProductNestedInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionUpdateManyWithoutProductNestedInput
 }
 
 export type AffiliateProductUncheckedUpdateInput = {
@@ -736,12 +757,14 @@ export type AffiliateProductUncheckedUpdateInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductUpdatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductUpdatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   automationProducts?: Prisma.AutomationProductUncheckedUpdateManyWithoutAffiliateProductNestedInput
   trackedLinks?: Prisma.TrackedLinkUncheckedUpdateManyWithoutProductNestedInput
   faqHandoffs?: Prisma.FaqHandoffUncheckedUpdateManyWithoutProductNestedInput
   commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutProductNestedInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type AffiliateProductCreateManyInput = {
@@ -775,6 +798,7 @@ export type AffiliateProductCreateManyInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductCreatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductCreatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -809,6 +833,7 @@ export type AffiliateProductUpdateManyMutationInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductUpdatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductUpdatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -844,6 +869,7 @@ export type AffiliateProductUncheckedUpdateManyInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductUpdatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductUpdatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -889,6 +915,7 @@ export type AffiliateProductCountOrderByAggregateInput = {
   faqData?: Prisma.SortOrder
   styleTags?: Prisma.SortOrder
   alternativeProductIds?: Prisma.SortOrder
+  notifyMeEnabled?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -925,6 +952,7 @@ export type AffiliateProductMaxOrderByAggregateInput = {
   lastSyncedAt?: Prisma.SortOrder
   outOfStockBehavior?: Prisma.SortOrder
   priceChangeThresholdPct?: Prisma.SortOrder
+  notifyMeEnabled?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -957,6 +985,7 @@ export type AffiliateProductMinOrderByAggregateInput = {
   lastSyncedAt?: Prisma.SortOrder
   outOfStockBehavior?: Prisma.SortOrder
   priceChangeThresholdPct?: Prisma.SortOrder
+  notifyMeEnabled?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -968,6 +997,11 @@ export type AffiliateProductSumOrderByAggregateInput = {
 export type AffiliateProductNullableScalarRelationFilter = {
   is?: Prisma.AffiliateProductWhereInput | null
   isNot?: Prisma.AffiliateProductWhereInput | null
+}
+
+export type AffiliateProductScalarRelationFilter = {
+  is?: Prisma.AffiliateProductWhereInput
+  isNot?: Prisma.AffiliateProductWhereInput
 }
 
 export type AffiliateProductCreateNestedManyWithoutUserInput = {
@@ -1114,6 +1148,20 @@ export type AffiliateProductUpdateOneWithoutCommissionEntriesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AffiliateProductUpdateToOneWithWhereWithoutCommissionEntriesInput, Prisma.AffiliateProductUpdateWithoutCommissionEntriesInput>, Prisma.AffiliateProductUncheckedUpdateWithoutCommissionEntriesInput>
 }
 
+export type AffiliateProductCreateNestedOneWithoutWatchSubscriptionsInput = {
+  create?: Prisma.XOR<Prisma.AffiliateProductCreateWithoutWatchSubscriptionsInput, Prisma.AffiliateProductUncheckedCreateWithoutWatchSubscriptionsInput>
+  connectOrCreate?: Prisma.AffiliateProductCreateOrConnectWithoutWatchSubscriptionsInput
+  connect?: Prisma.AffiliateProductWhereUniqueInput
+}
+
+export type AffiliateProductUpdateOneRequiredWithoutWatchSubscriptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.AffiliateProductCreateWithoutWatchSubscriptionsInput, Prisma.AffiliateProductUncheckedCreateWithoutWatchSubscriptionsInput>
+  connectOrCreate?: Prisma.AffiliateProductCreateOrConnectWithoutWatchSubscriptionsInput
+  upsert?: Prisma.AffiliateProductUpsertWithoutWatchSubscriptionsInput
+  connect?: Prisma.AffiliateProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AffiliateProductUpdateToOneWithWhereWithoutWatchSubscriptionsInput, Prisma.AffiliateProductUpdateWithoutWatchSubscriptionsInput>, Prisma.AffiliateProductUncheckedUpdateWithoutWatchSubscriptionsInput>
+}
+
 export type AffiliateProductCreateWithoutUserInput = {
   id?: string
   name: string
@@ -1144,12 +1192,14 @@ export type AffiliateProductCreateWithoutUserInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductCreatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductCreatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   automationProducts?: Prisma.AutomationProductCreateNestedManyWithoutAffiliateProductInput
   trackedLinks?: Prisma.TrackedLinkCreateNestedManyWithoutProductInput
   faqHandoffs?: Prisma.FaqHandoffCreateNestedManyWithoutProductInput
   commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutProductInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionCreateNestedManyWithoutProductInput
 }
 
 export type AffiliateProductUncheckedCreateWithoutUserInput = {
@@ -1182,12 +1232,14 @@ export type AffiliateProductUncheckedCreateWithoutUserInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductCreatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductCreatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   automationProducts?: Prisma.AutomationProductUncheckedCreateNestedManyWithoutAffiliateProductInput
   trackedLinks?: Prisma.TrackedLinkUncheckedCreateNestedManyWithoutProductInput
   faqHandoffs?: Prisma.FaqHandoffUncheckedCreateNestedManyWithoutProductInput
   commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutProductInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type AffiliateProductCreateOrConnectWithoutUserInput = {
@@ -1250,6 +1302,7 @@ export type AffiliateProductScalarWhereInput = {
   faqData?: Prisma.JsonNullableFilter<"AffiliateProduct">
   styleTags?: Prisma.StringNullableListFilter<"AffiliateProduct">
   alternativeProductIds?: Prisma.StringNullableListFilter<"AffiliateProduct">
+  notifyMeEnabled?: Prisma.BoolFilter<"AffiliateProduct"> | boolean
   createdAt?: Prisma.DateTimeFilter<"AffiliateProduct"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AffiliateProduct"> | Date | string
 }
@@ -1284,12 +1337,14 @@ export type AffiliateProductCreateWithoutAutomationProductsInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductCreatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductCreatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutAffiliateProductsInput
   trackedLinks?: Prisma.TrackedLinkCreateNestedManyWithoutProductInput
   faqHandoffs?: Prisma.FaqHandoffCreateNestedManyWithoutProductInput
   commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutProductInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionCreateNestedManyWithoutProductInput
 }
 
 export type AffiliateProductUncheckedCreateWithoutAutomationProductsInput = {
@@ -1323,11 +1378,13 @@ export type AffiliateProductUncheckedCreateWithoutAutomationProductsInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductCreatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductCreatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   trackedLinks?: Prisma.TrackedLinkUncheckedCreateNestedManyWithoutProductInput
   faqHandoffs?: Prisma.FaqHandoffUncheckedCreateNestedManyWithoutProductInput
   commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutProductInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type AffiliateProductCreateOrConnectWithoutAutomationProductsInput = {
@@ -1376,12 +1433,14 @@ export type AffiliateProductUpdateWithoutAutomationProductsInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductUpdatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductUpdatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutAffiliateProductsNestedInput
   trackedLinks?: Prisma.TrackedLinkUpdateManyWithoutProductNestedInput
   faqHandoffs?: Prisma.FaqHandoffUpdateManyWithoutProductNestedInput
   commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutProductNestedInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionUpdateManyWithoutProductNestedInput
 }
 
 export type AffiliateProductUncheckedUpdateWithoutAutomationProductsInput = {
@@ -1415,11 +1474,13 @@ export type AffiliateProductUncheckedUpdateWithoutAutomationProductsInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductUpdatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductUpdatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   trackedLinks?: Prisma.TrackedLinkUncheckedUpdateManyWithoutProductNestedInput
   faqHandoffs?: Prisma.FaqHandoffUncheckedUpdateManyWithoutProductNestedInput
   commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutProductNestedInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type AffiliateProductCreateWithoutTrackedLinksInput = {
@@ -1452,12 +1513,14 @@ export type AffiliateProductCreateWithoutTrackedLinksInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductCreatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductCreatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutAffiliateProductsInput
   automationProducts?: Prisma.AutomationProductCreateNestedManyWithoutAffiliateProductInput
   faqHandoffs?: Prisma.FaqHandoffCreateNestedManyWithoutProductInput
   commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutProductInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionCreateNestedManyWithoutProductInput
 }
 
 export type AffiliateProductUncheckedCreateWithoutTrackedLinksInput = {
@@ -1491,11 +1554,13 @@ export type AffiliateProductUncheckedCreateWithoutTrackedLinksInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductCreatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductCreatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   automationProducts?: Prisma.AutomationProductUncheckedCreateNestedManyWithoutAffiliateProductInput
   faqHandoffs?: Prisma.FaqHandoffUncheckedCreateNestedManyWithoutProductInput
   commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutProductInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type AffiliateProductCreateOrConnectWithoutTrackedLinksInput = {
@@ -1544,12 +1609,14 @@ export type AffiliateProductUpdateWithoutTrackedLinksInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductUpdatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductUpdatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutAffiliateProductsNestedInput
   automationProducts?: Prisma.AutomationProductUpdateManyWithoutAffiliateProductNestedInput
   faqHandoffs?: Prisma.FaqHandoffUpdateManyWithoutProductNestedInput
   commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutProductNestedInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionUpdateManyWithoutProductNestedInput
 }
 
 export type AffiliateProductUncheckedUpdateWithoutTrackedLinksInput = {
@@ -1583,11 +1650,13 @@ export type AffiliateProductUncheckedUpdateWithoutTrackedLinksInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductUpdatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductUpdatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   automationProducts?: Prisma.AutomationProductUncheckedUpdateManyWithoutAffiliateProductNestedInput
   faqHandoffs?: Prisma.FaqHandoffUncheckedUpdateManyWithoutProductNestedInput
   commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutProductNestedInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type AffiliateProductCreateWithoutFaqHandoffsInput = {
@@ -1620,12 +1689,14 @@ export type AffiliateProductCreateWithoutFaqHandoffsInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductCreatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductCreatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutAffiliateProductsInput
   automationProducts?: Prisma.AutomationProductCreateNestedManyWithoutAffiliateProductInput
   trackedLinks?: Prisma.TrackedLinkCreateNestedManyWithoutProductInput
   commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutProductInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionCreateNestedManyWithoutProductInput
 }
 
 export type AffiliateProductUncheckedCreateWithoutFaqHandoffsInput = {
@@ -1659,11 +1730,13 @@ export type AffiliateProductUncheckedCreateWithoutFaqHandoffsInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductCreatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductCreatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   automationProducts?: Prisma.AutomationProductUncheckedCreateNestedManyWithoutAffiliateProductInput
   trackedLinks?: Prisma.TrackedLinkUncheckedCreateNestedManyWithoutProductInput
   commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutProductInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type AffiliateProductCreateOrConnectWithoutFaqHandoffsInput = {
@@ -1712,12 +1785,14 @@ export type AffiliateProductUpdateWithoutFaqHandoffsInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductUpdatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductUpdatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutAffiliateProductsNestedInput
   automationProducts?: Prisma.AutomationProductUpdateManyWithoutAffiliateProductNestedInput
   trackedLinks?: Prisma.TrackedLinkUpdateManyWithoutProductNestedInput
   commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutProductNestedInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionUpdateManyWithoutProductNestedInput
 }
 
 export type AffiliateProductUncheckedUpdateWithoutFaqHandoffsInput = {
@@ -1751,11 +1826,13 @@ export type AffiliateProductUncheckedUpdateWithoutFaqHandoffsInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductUpdatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductUpdatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   automationProducts?: Prisma.AutomationProductUncheckedUpdateManyWithoutAffiliateProductNestedInput
   trackedLinks?: Prisma.TrackedLinkUncheckedUpdateManyWithoutProductNestedInput
   commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutProductNestedInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type AffiliateProductCreateWithoutCommissionEntriesInput = {
@@ -1788,12 +1865,14 @@ export type AffiliateProductCreateWithoutCommissionEntriesInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductCreatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductCreatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutAffiliateProductsInput
   automationProducts?: Prisma.AutomationProductCreateNestedManyWithoutAffiliateProductInput
   trackedLinks?: Prisma.TrackedLinkCreateNestedManyWithoutProductInput
   faqHandoffs?: Prisma.FaqHandoffCreateNestedManyWithoutProductInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionCreateNestedManyWithoutProductInput
 }
 
 export type AffiliateProductUncheckedCreateWithoutCommissionEntriesInput = {
@@ -1827,11 +1906,13 @@ export type AffiliateProductUncheckedCreateWithoutCommissionEntriesInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductCreatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductCreatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   automationProducts?: Prisma.AutomationProductUncheckedCreateNestedManyWithoutAffiliateProductInput
   trackedLinks?: Prisma.TrackedLinkUncheckedCreateNestedManyWithoutProductInput
   faqHandoffs?: Prisma.FaqHandoffUncheckedCreateNestedManyWithoutProductInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type AffiliateProductCreateOrConnectWithoutCommissionEntriesInput = {
@@ -1880,12 +1961,14 @@ export type AffiliateProductUpdateWithoutCommissionEntriesInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductUpdatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductUpdatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutAffiliateProductsNestedInput
   automationProducts?: Prisma.AutomationProductUpdateManyWithoutAffiliateProductNestedInput
   trackedLinks?: Prisma.TrackedLinkUpdateManyWithoutProductNestedInput
   faqHandoffs?: Prisma.FaqHandoffUpdateManyWithoutProductNestedInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionUpdateManyWithoutProductNestedInput
 }
 
 export type AffiliateProductUncheckedUpdateWithoutCommissionEntriesInput = {
@@ -1919,11 +2002,189 @@ export type AffiliateProductUncheckedUpdateWithoutCommissionEntriesInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductUpdatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductUpdatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   automationProducts?: Prisma.AutomationProductUncheckedUpdateManyWithoutAffiliateProductNestedInput
   trackedLinks?: Prisma.TrackedLinkUncheckedUpdateManyWithoutProductNestedInput
   faqHandoffs?: Prisma.FaqHandoffUncheckedUpdateManyWithoutProductNestedInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type AffiliateProductCreateWithoutWatchSubscriptionsInput = {
+  id?: string
+  name: string
+  brand?: string | null
+  description?: string | null
+  imageUrl?: string | null
+  affiliateUrl: string
+  originalUrl?: string | null
+  price?: string | null
+  discountPrice?: string | null
+  discountInfo?: string | null
+  couponCode?: string | null
+  affiliatePartner?: string | null
+  category?: string | null
+  ctaLabel?: string
+  notes?: string | null
+  status?: $Enums.ProductStatus
+  linkStatus?: $Enums.LinkStatus
+  isAffiliateLink?: boolean
+  affiliateNetwork?: $Enums.AffiliateNetwork
+  lastCheckedAt?: Date | string | null
+  lastCheckError?: string | null
+  stockStatus?: $Enums.StockStatus
+  previousPrice?: string | null
+  lastSyncedAt?: Date | string | null
+  outOfStockBehavior?: $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: number
+  faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleTags?: Prisma.AffiliateProductCreatestyleTagsInput | string[]
+  alternativeProductIds?: Prisma.AffiliateProductCreatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutAffiliateProductsInput
+  automationProducts?: Prisma.AutomationProductCreateNestedManyWithoutAffiliateProductInput
+  trackedLinks?: Prisma.TrackedLinkCreateNestedManyWithoutProductInput
+  faqHandoffs?: Prisma.FaqHandoffCreateNestedManyWithoutProductInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutProductInput
+}
+
+export type AffiliateProductUncheckedCreateWithoutWatchSubscriptionsInput = {
+  id?: string
+  userId: string
+  name: string
+  brand?: string | null
+  description?: string | null
+  imageUrl?: string | null
+  affiliateUrl: string
+  originalUrl?: string | null
+  price?: string | null
+  discountPrice?: string | null
+  discountInfo?: string | null
+  couponCode?: string | null
+  affiliatePartner?: string | null
+  category?: string | null
+  ctaLabel?: string
+  notes?: string | null
+  status?: $Enums.ProductStatus
+  linkStatus?: $Enums.LinkStatus
+  isAffiliateLink?: boolean
+  affiliateNetwork?: $Enums.AffiliateNetwork
+  lastCheckedAt?: Date | string | null
+  lastCheckError?: string | null
+  stockStatus?: $Enums.StockStatus
+  previousPrice?: string | null
+  lastSyncedAt?: Date | string | null
+  outOfStockBehavior?: $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: number
+  faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleTags?: Prisma.AffiliateProductCreatestyleTagsInput | string[]
+  alternativeProductIds?: Prisma.AffiliateProductCreatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  automationProducts?: Prisma.AutomationProductUncheckedCreateNestedManyWithoutAffiliateProductInput
+  trackedLinks?: Prisma.TrackedLinkUncheckedCreateNestedManyWithoutProductInput
+  faqHandoffs?: Prisma.FaqHandoffUncheckedCreateNestedManyWithoutProductInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type AffiliateProductCreateOrConnectWithoutWatchSubscriptionsInput = {
+  where: Prisma.AffiliateProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.AffiliateProductCreateWithoutWatchSubscriptionsInput, Prisma.AffiliateProductUncheckedCreateWithoutWatchSubscriptionsInput>
+}
+
+export type AffiliateProductUpsertWithoutWatchSubscriptionsInput = {
+  update: Prisma.XOR<Prisma.AffiliateProductUpdateWithoutWatchSubscriptionsInput, Prisma.AffiliateProductUncheckedUpdateWithoutWatchSubscriptionsInput>
+  create: Prisma.XOR<Prisma.AffiliateProductCreateWithoutWatchSubscriptionsInput, Prisma.AffiliateProductUncheckedCreateWithoutWatchSubscriptionsInput>
+  where?: Prisma.AffiliateProductWhereInput
+}
+
+export type AffiliateProductUpdateToOneWithWhereWithoutWatchSubscriptionsInput = {
+  where?: Prisma.AffiliateProductWhereInput
+  data: Prisma.XOR<Prisma.AffiliateProductUpdateWithoutWatchSubscriptionsInput, Prisma.AffiliateProductUncheckedUpdateWithoutWatchSubscriptionsInput>
+}
+
+export type AffiliateProductUpdateWithoutWatchSubscriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiliateUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  originalUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountPrice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  couponCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiliatePartner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ctaLabel?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  linkStatus?: Prisma.EnumLinkStatusFieldUpdateOperationsInput | $Enums.LinkStatus
+  isAffiliateLink?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  affiliateNetwork?: Prisma.EnumAffiliateNetworkFieldUpdateOperationsInput | $Enums.AffiliateNetwork
+  lastCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastCheckError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stockStatus?: Prisma.EnumStockStatusFieldUpdateOperationsInput | $Enums.StockStatus
+  previousPrice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  outOfStockBehavior?: Prisma.EnumOutOfStockBehaviorFieldUpdateOperationsInput | $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: Prisma.IntFieldUpdateOperationsInput | number
+  faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleTags?: Prisma.AffiliateProductUpdatestyleTagsInput | string[]
+  alternativeProductIds?: Prisma.AffiliateProductUpdatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutAffiliateProductsNestedInput
+  automationProducts?: Prisma.AutomationProductUpdateManyWithoutAffiliateProductNestedInput
+  trackedLinks?: Prisma.TrackedLinkUpdateManyWithoutProductNestedInput
+  faqHandoffs?: Prisma.FaqHandoffUpdateManyWithoutProductNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutProductNestedInput
+}
+
+export type AffiliateProductUncheckedUpdateWithoutWatchSubscriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  brand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiliateUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  originalUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountPrice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  couponCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  affiliatePartner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ctaLabel?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  linkStatus?: Prisma.EnumLinkStatusFieldUpdateOperationsInput | $Enums.LinkStatus
+  isAffiliateLink?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  affiliateNetwork?: Prisma.EnumAffiliateNetworkFieldUpdateOperationsInput | $Enums.AffiliateNetwork
+  lastCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastCheckError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stockStatus?: Prisma.EnumStockStatusFieldUpdateOperationsInput | $Enums.StockStatus
+  previousPrice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastSyncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  outOfStockBehavior?: Prisma.EnumOutOfStockBehaviorFieldUpdateOperationsInput | $Enums.OutOfStockBehavior
+  priceChangeThresholdPct?: Prisma.IntFieldUpdateOperationsInput | number
+  faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  styleTags?: Prisma.AffiliateProductUpdatestyleTagsInput | string[]
+  alternativeProductIds?: Prisma.AffiliateProductUpdatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  automationProducts?: Prisma.AutomationProductUncheckedUpdateManyWithoutAffiliateProductNestedInput
+  trackedLinks?: Prisma.TrackedLinkUncheckedUpdateManyWithoutProductNestedInput
+  faqHandoffs?: Prisma.FaqHandoffUncheckedUpdateManyWithoutProductNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type AffiliateProductCreateManyUserInput = {
@@ -1956,6 +2217,7 @@ export type AffiliateProductCreateManyUserInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductCreatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductCreatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1990,12 +2252,14 @@ export type AffiliateProductUpdateWithoutUserInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductUpdatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductUpdatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   automationProducts?: Prisma.AutomationProductUpdateManyWithoutAffiliateProductNestedInput
   trackedLinks?: Prisma.TrackedLinkUpdateManyWithoutProductNestedInput
   faqHandoffs?: Prisma.FaqHandoffUpdateManyWithoutProductNestedInput
   commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutProductNestedInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionUpdateManyWithoutProductNestedInput
 }
 
 export type AffiliateProductUncheckedUpdateWithoutUserInput = {
@@ -2028,12 +2292,14 @@ export type AffiliateProductUncheckedUpdateWithoutUserInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductUpdatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductUpdatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   automationProducts?: Prisma.AutomationProductUncheckedUpdateManyWithoutAffiliateProductNestedInput
   trackedLinks?: Prisma.TrackedLinkUncheckedUpdateManyWithoutProductNestedInput
   faqHandoffs?: Prisma.FaqHandoffUncheckedUpdateManyWithoutProductNestedInput
   commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutProductNestedInput
+  watchSubscriptions?: Prisma.ProductWatchSubscriptionUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type AffiliateProductUncheckedUpdateManyWithoutUserInput = {
@@ -2066,6 +2332,7 @@ export type AffiliateProductUncheckedUpdateManyWithoutUserInput = {
   faqData?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   styleTags?: Prisma.AffiliateProductUpdatestyleTagsInput | string[]
   alternativeProductIds?: Prisma.AffiliateProductUpdatealternativeProductIdsInput | string[]
+  notifyMeEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -2080,6 +2347,7 @@ export type AffiliateProductCountOutputType = {
   trackedLinks: number
   faqHandoffs: number
   commissionEntries: number
+  watchSubscriptions: number
 }
 
 export type AffiliateProductCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2087,6 +2355,7 @@ export type AffiliateProductCountOutputTypeSelect<ExtArgs extends runtime.Types.
   trackedLinks?: boolean | AffiliateProductCountOutputTypeCountTrackedLinksArgs
   faqHandoffs?: boolean | AffiliateProductCountOutputTypeCountFaqHandoffsArgs
   commissionEntries?: boolean | AffiliateProductCountOutputTypeCountCommissionEntriesArgs
+  watchSubscriptions?: boolean | AffiliateProductCountOutputTypeCountWatchSubscriptionsArgs
 }
 
 /**
@@ -2127,6 +2396,13 @@ export type AffiliateProductCountOutputTypeCountCommissionEntriesArgs<ExtArgs ex
   where?: Prisma.CommissionEntryWhereInput
 }
 
+/**
+ * AffiliateProductCountOutputType without action
+ */
+export type AffiliateProductCountOutputTypeCountWatchSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductWatchSubscriptionWhereInput
+}
+
 
 export type AffiliateProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2159,6 +2435,7 @@ export type AffiliateProductSelect<ExtArgs extends runtime.Types.Extensions.Inte
   faqData?: boolean
   styleTags?: boolean
   alternativeProductIds?: boolean
+  notifyMeEnabled?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -2166,6 +2443,7 @@ export type AffiliateProductSelect<ExtArgs extends runtime.Types.Extensions.Inte
   trackedLinks?: boolean | Prisma.AffiliateProduct$trackedLinksArgs<ExtArgs>
   faqHandoffs?: boolean | Prisma.AffiliateProduct$faqHandoffsArgs<ExtArgs>
   commissionEntries?: boolean | Prisma.AffiliateProduct$commissionEntriesArgs<ExtArgs>
+  watchSubscriptions?: boolean | Prisma.AffiliateProduct$watchSubscriptionsArgs<ExtArgs>
   _count?: boolean | Prisma.AffiliateProductCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["affiliateProduct"]>
 
@@ -2200,6 +2478,7 @@ export type AffiliateProductSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   faqData?: boolean
   styleTags?: boolean
   alternativeProductIds?: boolean
+  notifyMeEnabled?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -2236,6 +2515,7 @@ export type AffiliateProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   faqData?: boolean
   styleTags?: boolean
   alternativeProductIds?: boolean
+  notifyMeEnabled?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -2272,17 +2552,19 @@ export type AffiliateProductSelectScalar = {
   faqData?: boolean
   styleTags?: boolean
   alternativeProductIds?: boolean
+  notifyMeEnabled?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AffiliateProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "name" | "brand" | "description" | "imageUrl" | "affiliateUrl" | "originalUrl" | "price" | "discountPrice" | "discountInfo" | "couponCode" | "affiliatePartner" | "category" | "ctaLabel" | "notes" | "status" | "linkStatus" | "isAffiliateLink" | "affiliateNetwork" | "lastCheckedAt" | "lastCheckError" | "stockStatus" | "previousPrice" | "lastSyncedAt" | "outOfStockBehavior" | "priceChangeThresholdPct" | "faqData" | "styleTags" | "alternativeProductIds" | "createdAt" | "updatedAt", ExtArgs["result"]["affiliateProduct"]>
+export type AffiliateProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "name" | "brand" | "description" | "imageUrl" | "affiliateUrl" | "originalUrl" | "price" | "discountPrice" | "discountInfo" | "couponCode" | "affiliatePartner" | "category" | "ctaLabel" | "notes" | "status" | "linkStatus" | "isAffiliateLink" | "affiliateNetwork" | "lastCheckedAt" | "lastCheckError" | "stockStatus" | "previousPrice" | "lastSyncedAt" | "outOfStockBehavior" | "priceChangeThresholdPct" | "faqData" | "styleTags" | "alternativeProductIds" | "notifyMeEnabled" | "createdAt" | "updatedAt", ExtArgs["result"]["affiliateProduct"]>
 export type AffiliateProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   automationProducts?: boolean | Prisma.AffiliateProduct$automationProductsArgs<ExtArgs>
   trackedLinks?: boolean | Prisma.AffiliateProduct$trackedLinksArgs<ExtArgs>
   faqHandoffs?: boolean | Prisma.AffiliateProduct$faqHandoffsArgs<ExtArgs>
   commissionEntries?: boolean | Prisma.AffiliateProduct$commissionEntriesArgs<ExtArgs>
+  watchSubscriptions?: boolean | Prisma.AffiliateProduct$watchSubscriptionsArgs<ExtArgs>
   _count?: boolean | Prisma.AffiliateProductCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AffiliateProductIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2300,6 +2582,7 @@ export type $AffiliateProductPayload<ExtArgs extends runtime.Types.Extensions.In
     trackedLinks: Prisma.$TrackedLinkPayload<ExtArgs>[]
     faqHandoffs: Prisma.$FaqHandoffPayload<ExtArgs>[]
     commissionEntries: Prisma.$CommissionEntryPayload<ExtArgs>[]
+    watchSubscriptions: Prisma.$ProductWatchSubscriptionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2332,6 +2615,7 @@ export type $AffiliateProductPayload<ExtArgs extends runtime.Types.Extensions.In
     faqData: runtime.JsonValue | null
     styleTags: string[]
     alternativeProductIds: string[]
+    notifyMeEnabled: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["affiliateProduct"]>
@@ -2733,6 +3017,7 @@ export interface Prisma__AffiliateProductClient<T, Null = never, ExtArgs extends
   trackedLinks<T extends Prisma.AffiliateProduct$trackedLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AffiliateProduct$trackedLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TrackedLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   faqHandoffs<T extends Prisma.AffiliateProduct$faqHandoffsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AffiliateProduct$faqHandoffsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FaqHandoffPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   commissionEntries<T extends Prisma.AffiliateProduct$commissionEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AffiliateProduct$commissionEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  watchSubscriptions<T extends Prisma.AffiliateProduct$watchSubscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AffiliateProduct$watchSubscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductWatchSubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2792,6 +3077,7 @@ export interface AffiliateProductFieldRefs {
   readonly faqData: Prisma.FieldRef<"AffiliateProduct", 'Json'>
   readonly styleTags: Prisma.FieldRef<"AffiliateProduct", 'String[]'>
   readonly alternativeProductIds: Prisma.FieldRef<"AffiliateProduct", 'String[]'>
+  readonly notifyMeEnabled: Prisma.FieldRef<"AffiliateProduct", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"AffiliateProduct", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"AffiliateProduct", 'DateTime'>
 }
@@ -3288,6 +3574,30 @@ export type AffiliateProduct$commissionEntriesArgs<ExtArgs extends runtime.Types
   take?: number
   skip?: number
   distinct?: Prisma.CommissionEntryScalarFieldEnum | Prisma.CommissionEntryScalarFieldEnum[]
+}
+
+/**
+ * AffiliateProduct.watchSubscriptions
+ */
+export type AffiliateProduct$watchSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductWatchSubscription
+   */
+  select?: Prisma.ProductWatchSubscriptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductWatchSubscription
+   */
+  omit?: Prisma.ProductWatchSubscriptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductWatchSubscriptionInclude<ExtArgs> | null
+  where?: Prisma.ProductWatchSubscriptionWhereInput
+  orderBy?: Prisma.ProductWatchSubscriptionOrderByWithRelationInput | Prisma.ProductWatchSubscriptionOrderByWithRelationInput[]
+  cursor?: Prisma.ProductWatchSubscriptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductWatchSubscriptionScalarFieldEnum | Prisma.ProductWatchSubscriptionScalarFieldEnum[]
 }
 
 /**

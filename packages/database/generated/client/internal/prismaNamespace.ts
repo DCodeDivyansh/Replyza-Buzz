@@ -416,7 +416,8 @@ export const ModelName = {
   LinkClick: 'LinkClick',
   PendingFollowUnlock: 'PendingFollowUnlock',
   FaqHandoff: 'FaqHandoff',
-  CommissionEntry: 'CommissionEntry'
+  CommissionEntry: 'CommissionEntry',
+  ProductWatchSubscription: 'ProductWatchSubscription'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -432,7 +433,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "affiliateIntegration" | "instagramAccount" | "refreshToken" | "automation" | "webhookEvent" | "automationExecution" | "deliveryAction" | "outboxEvent" | "messagingWebhookEvent" | "automationTemplate" | "affiliateProduct" | "ownerAlert" | "automationProduct" | "flaggedComment" | "trackedLink" | "linkClick" | "pendingFollowUnlock" | "faqHandoff" | "commissionEntry"
+    modelProps: "user" | "affiliateIntegration" | "instagramAccount" | "refreshToken" | "automation" | "webhookEvent" | "automationExecution" | "deliveryAction" | "outboxEvent" | "messagingWebhookEvent" | "automationTemplate" | "affiliateProduct" | "ownerAlert" | "automationProduct" | "flaggedComment" | "trackedLink" | "linkClick" | "pendingFollowUnlock" | "faqHandoff" | "commissionEntry" | "productWatchSubscription"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1916,6 +1917,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ProductWatchSubscription: {
+      payload: Prisma.$ProductWatchSubscriptionPayload<ExtArgs>
+      fields: Prisma.ProductWatchSubscriptionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ProductWatchSubscriptionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductWatchSubscriptionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ProductWatchSubscriptionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductWatchSubscriptionPayload>
+        }
+        findFirst: {
+          args: Prisma.ProductWatchSubscriptionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductWatchSubscriptionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ProductWatchSubscriptionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductWatchSubscriptionPayload>
+        }
+        findMany: {
+          args: Prisma.ProductWatchSubscriptionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductWatchSubscriptionPayload>[]
+        }
+        create: {
+          args: Prisma.ProductWatchSubscriptionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductWatchSubscriptionPayload>
+        }
+        createMany: {
+          args: Prisma.ProductWatchSubscriptionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ProductWatchSubscriptionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductWatchSubscriptionPayload>[]
+        }
+        delete: {
+          args: Prisma.ProductWatchSubscriptionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductWatchSubscriptionPayload>
+        }
+        update: {
+          args: Prisma.ProductWatchSubscriptionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductWatchSubscriptionPayload>
+        }
+        deleteMany: {
+          args: Prisma.ProductWatchSubscriptionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ProductWatchSubscriptionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ProductWatchSubscriptionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductWatchSubscriptionPayload>[]
+        }
+        upsert: {
+          args: Prisma.ProductWatchSubscriptionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductWatchSubscriptionPayload>
+        }
+        aggregate: {
+          args: Prisma.ProductWatchSubscriptionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProductWatchSubscription>
+        }
+        groupBy: {
+          args: Prisma.ProductWatchSubscriptionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProductWatchSubscriptionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ProductWatchSubscriptionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProductWatchSubscriptionCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1959,6 +2034,11 @@ export const UserScalarFieldEnum = {
   id: 'id',
   email: 'email',
   passwordHash: 'passwordHash',
+  shopSlug: 'shopSlug',
+  shopTitle: 'shopTitle',
+  shopBio: 'shopBio',
+  shopEnabled: 'shopEnabled',
+  shopHideOutOfStock: 'shopHideOutOfStock',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2030,6 +2110,7 @@ export const AutomationScalarFieldEnum = {
   bindingStatus: 'bindingStatus',
   bindingError: 'bindingError',
   triggerType: 'triggerType',
+  triggerSurfaces: 'triggerSurfaces',
   keywordMatchMode: 'keywordMatchMode',
   keywordMatchLogic: 'keywordMatchLogic',
   keywords: 'keywords',
@@ -2039,6 +2120,9 @@ export const AutomationScalarFieldEnum = {
   publicReplyEnabled: 'publicReplyEnabled',
   publicReplyText: 'publicReplyText',
   publicReplyVariations: 'publicReplyVariations',
+  lastPublicReplyIndex: 'lastPublicReplyIndex',
+  spamFilterEnabled: 'spamFilterEnabled',
+  hideSpamComments: 'hideSpamComments',
   dmMessageText: 'dmMessageText',
   dmLink: 'dmLink',
   productDeliveryMode: 'productDeliveryMode',
@@ -2059,6 +2143,11 @@ export const AutomationScalarFieldEnum = {
   faqHoldingReply: 'faqHoldingReply',
   similarSuggestionsEnabled: 'similarSuggestionsEnabled',
   unclickedFollowupDelayMinutes: 'unclickedFollowupDelayMinutes',
+  abTestEnabled: 'abTestEnabled',
+  variantBConfig: 'variantBConfig',
+  abWinner: 'abWinner',
+  multilingualEnabled: 'multilingualEnabled',
+  localizedTemplates: 'localizedTemplates',
   templateId: 'templateId',
   status: 'status',
   createdAt: 'createdAt',
@@ -2117,7 +2206,10 @@ export const AutomationExecutionScalarFieldEnum = {
   dmSentAt: 'dmSentAt',
   dmDeliveredAt: 'dmDeliveredAt',
   dmReadAt: 'dmReadAt',
-  unclickedFollowupSentAt: 'unclickedFollowupSentAt'
+  unclickedFollowupSentAt: 'unclickedFollowupSentAt',
+  triggerSurface: 'triggerSurface',
+  abVariant: 'abVariant',
+  detectedLanguage: 'detectedLanguage'
 } as const
 
 export type AutomationExecutionScalarFieldEnum = (typeof AutomationExecutionScalarFieldEnum)[keyof typeof AutomationExecutionScalarFieldEnum]
@@ -2229,6 +2321,7 @@ export const AffiliateProductScalarFieldEnum = {
   faqData: 'faqData',
   styleTags: 'styleTags',
   alternativeProductIds: 'alternativeProductIds',
+  notifyMeEnabled: 'notifyMeEnabled',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2298,6 +2391,7 @@ export const TrackedLinkScalarFieldEnum = {
   shortCode: 'shortCode',
   productId: 'productId',
   automationId: 'automationId',
+  abVariant: 'abVariant',
   destinationUrl: 'destinationUrl',
   createdAt: 'createdAt'
 } as const
@@ -2310,6 +2404,7 @@ export const LinkClickScalarFieldEnum = {
   trackedLinkId: 'trackedLinkId',
   productId: 'productId',
   automationId: 'automationId',
+  abVariant: 'abVariant',
   clickedAt: 'clickedAt',
   userAgent: 'userAgent',
   referer: 'referer'
@@ -2370,6 +2465,22 @@ export const CommissionEntryScalarFieldEnum = {
 export type CommissionEntryScalarFieldEnum = (typeof CommissionEntryScalarFieldEnum)[keyof typeof CommissionEntryScalarFieldEnum]
 
 
+export const ProductWatchSubscriptionScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  automationId: 'automationId',
+  instagramAccountId: 'instagramAccountId',
+  recipientIgId: 'recipientIgId',
+  watchType: 'watchType',
+  subscribedPrice: 'subscribedPrice',
+  status: 'status',
+  notifiedAt: 'notifiedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ProductWatchSubscriptionScalarFieldEnum = (typeof ProductWatchSubscriptionScalarFieldEnum)[keyof typeof ProductWatchSubscriptionScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2378,19 +2489,19 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
-export const JsonNullValueInput = {
-  JsonNull: JsonNull
-} as const
-
-export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
-
-
 export const NullableJsonNullValueInput = {
   DbNull: DbNull,
   JsonNull: JsonNull
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -2439,6 +2550,13 @@ export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMod
 
 
 /**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -2463,13 +2581,6 @@ export type EnumAffiliateProviderFieldRefInput<$PrismaModel> = FieldRefInputType
  * Reference to a field of type 'AffiliateProvider[]'
  */
 export type ListEnumAffiliateProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AffiliateProvider[]'>
-    
-
-
-/**
- * Reference to a field of type 'Boolean'
- */
-export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -2544,6 +2655,20 @@ export type ListEnumAutomationTriggerFieldRefInput<$PrismaModel> = FieldRefInput
 
 
 /**
+ * Reference to a field of type 'TriggerSurface[]'
+ */
+export type ListEnumTriggerSurfaceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TriggerSurface[]'>
+    
+
+
+/**
+ * Reference to a field of type 'TriggerSurface'
+ */
+export type EnumTriggerSurfaceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TriggerSurface'>
+    
+
+
+/**
  * Reference to a field of type 'KeywordMatchMode'
  */
 export type EnumKeywordMatchModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KeywordMatchMode'>
@@ -2568,6 +2693,20 @@ export type EnumKeywordMatchLogicFieldRefInput<$PrismaModel> = FieldRefInputType
  * Reference to a field of type 'KeywordMatchLogic[]'
  */
 export type ListEnumKeywordMatchLogicFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KeywordMatchLogic[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Int'
+ */
+export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+/**
+ * Reference to a field of type 'Int[]'
+ */
+export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
 
@@ -2614,16 +2753,30 @@ export type ListEnumDeliveryModeFieldRefInput<$PrismaModel> = FieldRefInputType<
 
 
 /**
- * Reference to a field of type 'Int'
+ * Reference to a field of type 'Json'
  */
-export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
     
 
 
 /**
- * Reference to a field of type 'Int[]'
+ * Reference to a field of type 'QueryMode'
  */
-export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
+ * Reference to a field of type 'AbVariant'
+ */
+export type EnumAbVariantFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AbVariant'>
+    
+
+
+/**
+ * Reference to a field of type 'AbVariant[]'
+ */
+export type ListEnumAbVariantFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AbVariant[]'>
     
 
 
@@ -2638,20 +2791,6 @@ export type EnumAutomationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<
  * Reference to a field of type 'AutomationStatus[]'
  */
 export type ListEnumAutomationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AutomationStatus[]'>
-    
-
-
-/**
- * Reference to a field of type 'Json'
- */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -2920,6 +3059,34 @@ export type EnumCommissionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<
 export type ListEnumCommissionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommissionStatus[]'>
     
 
+
+/**
+ * Reference to a field of type 'WatchType'
+ */
+export type EnumWatchTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WatchType'>
+    
+
+
+/**
+ * Reference to a field of type 'WatchType[]'
+ */
+export type ListEnumWatchTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WatchType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'WatchSubscriptionStatus'
+ */
+export type EnumWatchSubscriptionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WatchSubscriptionStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'WatchSubscriptionStatus[]'
+ */
+export type ListEnumWatchSubscriptionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WatchSubscriptionStatus[]'>
+    
+
 /**
  * Batch Payload for updateMany & deleteMany & createMany
  */
@@ -3091,6 +3258,7 @@ export type GlobalOmitConfig = {
   pendingFollowUnlock?: Prisma.PendingFollowUnlockOmit
   faqHandoff?: Prisma.FaqHandoffOmit
   commissionEntry?: Prisma.CommissionEntryOmit
+  productWatchSubscription?: Prisma.ProductWatchSubscriptionOmit
 }
 
 /* Types for Logging */

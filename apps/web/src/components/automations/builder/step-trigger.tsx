@@ -8,6 +8,7 @@ import {
   KeywordMatchMode,
   MediaTypeFilter,
   TargetMode,
+  TriggerSurface,
 } from "@/types/automation";
 import { MediaGrid } from "@/components/media/media-grid";
 import { CalendarClock, Plus, Sparkles, Trash2, X } from "lucide-react";
@@ -33,6 +34,10 @@ interface StepTriggerProps {
   onSelectMedia: (m: InstagramMedia) => void;
   triggerType: "ANY_COMMENT" | "KEYWORD";
   onChangeTriggerType: (v: "ANY_COMMENT" | "KEYWORD") => void;
+  triggerSurfaces?: TriggerSurface[];
+  onChangeTriggerSurfaces?: (next: TriggerSurface[]) => void;
+  spamFilterEnabled?: boolean;
+  onChangeSpamFilterEnabled?: (v: boolean) => void;
   keywords: string[];
   onChangeKeywords: (next: string[]) => void;
   keywordMatchMode: KeywordMatchMode;
@@ -72,6 +77,10 @@ export function StepTrigger({
   onSelectMedia,
   triggerType,
   onChangeTriggerType,
+  triggerSurfaces = ["POST_REEL_COMMENT"],
+  onChangeTriggerSurfaces,
+  spamFilterEnabled = true,
+  onChangeSpamFilterEnabled,
   keywords,
   onChangeKeywords,
   keywordMatchMode,
@@ -541,23 +550,113 @@ export function StepTrigger({
               </div>
             ))}
             {publicReplyVariations.length < 10 && (
-              <button
-                type="button"
-                onClick={() =>
-                  onChangePublicReplyVariations([
-                    ...publicReplyVariations,
-                    "Check your inbox {{username}}! 💌",
-                  ])
-                }
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E1306C] hover:underline cursor-pointer"
-              >
-                <Plus className="h-3.5 w-3.5" />
-                Add reply variation
-              </button>
+              <div className="flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() =>
+                    onChangePublicReplyVariations([
+                      ...publicReplyVariations,
+                      "Check your inbox {{username}}! 💌",
+                    ])
+                  }
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E1306C] hover:underline cursor-pointer"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  Add reply variation
+                </button>
+                {publicReplyVariations.length === 0 && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onChangePublicReplyVariations([
+                        "Check your DM!",
+                        "Sent, please check your inbox ✨",
+                        "Link sent!",
+                        "Just sent you the details!",
+                      ])
+                    }
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#161413] hover:underline cursor-pointer"
+                  >
+                    <Sparkles className="h-3.5 w-3.5 text-[#E1306C]" />
+                    Pre-fill 4 natural variations
+                  </button>
+                )}
+              </div>
             )}
           </div>
         )}
       </div>
+
+      {/* Phase 4: Multi-Surface Triggers & Spam Guard */}
+      {(onChangeTriggerSurfaces || onChangeSpamFilterEnabled) && (
+        <div className="space-y-4 pt-3 border-t border-[#E6DFD8]">
+          {onChangeTriggerSurfaces && (
+            <div className="space-y-2">
+              <p className="text-xs font-semibold text-[#161413]">
+                Trigger Surfaces
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {(
+                  [
+                    { id: "POST_REEL_COMMENT", label: "Posts & Reels" },
+                    { id: "STORY_REPLY", label: "Story Replies" },
+                    { id: "LIVE_COMMENT", label: "Live Comments" },
+                    { id: "AD_COMMENT", label: "Ad Comments" },
+                    { id: "DIRECT_DM", label: "Direct DMs" },
+                  ] as const
+                ).map((s) => {
+                  const active = triggerSurfaces.includes(s.id);
+                  return (
+                    <label
+                      key={s.id}
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold cursor-pointer ${
+                        active
+                          ? "border-[#161413] bg-[#161413] text-white"
+                          : "border-[#E6DFD8] bg-white text-[#161413]"
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={active}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            onChangeTriggerSurfaces([...triggerSurfaces, s.id]);
+                          } else if (triggerSurfaces.length > 1) {
+                            onChangeTriggerSurfaces(
+                              triggerSurfaces.filter((x) => x !== s.id)
+                            );
+                          }
+                        }}
+                        className="hidden"
+                      />
+                      {s.label}
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {onChangeSpamFilterEnabled && (
+            <label className="flex items-center justify-between gap-3 rounded-xl border border-[#E6DFD8] bg-[#FAF8F5] p-3 cursor-pointer">
+              <div>
+                <p className="text-xs font-semibold text-[#161413]">
+                  Spam &amp; Promo Guard
+                </p>
+                <p className="text-[11px] text-[#6E655F]">
+                  Block promo links, &ldquo;follow me&rdquo;, and abusive comments from triggering DMs.
+                </p>
+              </div>
+              <input
+                type="checkbox"
+                checked={spamFilterEnabled}
+                onChange={(e) => onChangeSpamFilterEnabled(e.target.checked)}
+                className="h-4 w-4 rounded border-[#E6DFD8] text-[#E1306C]"
+              />
+            </label>
+          )}
+        </div>
+      )}
     </div>
   );
 }

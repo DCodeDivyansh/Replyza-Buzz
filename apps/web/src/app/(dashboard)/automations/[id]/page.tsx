@@ -4,7 +4,12 @@ import React, { useEffect, useState, use } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { apiRequest, ApiClientError } from "@/lib/api-client";
-import { Automation, ExecutionListResponse, ExecutionRecord } from "@/types/automation";
+import {
+  AbResultsResponse,
+  Automation,
+  ExecutionListResponse,
+  ExecutionRecord,
+} from "@/types/automation";
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -45,6 +50,21 @@ export default function AutomationDetailsPage({
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
+  const [abResults, setAbResults] = useState<AbResultsResponse | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    apiRequest<AbResultsResponse>(`/automations/${id}/ab-results`)
+      .then((res) => {
+        if (!cancelled && res.data) {
+          setAbResults(res.data);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
   const [isDeleting, setIsDeleting] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
 
@@ -128,6 +148,22 @@ export default function AutomationDetailsPage({
       }
     } catch (err) {
       alert(err instanceof ApiClientError ? err.message : "Failed to retry binding.");
+    } finally {
+      setIsUpdatingStatus(false);
+    }
+  };
+
+  const handleApplyWinner = async (winner: "A" | "B") => {
+    setIsUpdatingStatus(true);
+    try {
+      await apiRequest(`/automations/${id}/ab-winner`, {
+        method: "POST",
+        body: JSON.stringify({ winner }),
+      });
+      setAbResults((prev) => (prev ? { ...prev, abWinner: winner, abTestEnabled: false } : prev));
+      alert(`Applied Variant ${winner} as the winning DM!`);
+    } catch (err) {
+      alert(err instanceof ApiClientError ? err.message : "Failed to apply winner.");
     } finally {
       setIsUpdatingStatus(false);
     }
@@ -338,6 +374,59 @@ export default function AutomationDetailsPage({
                     .
                   </p>
                 )}
+              </CardContent>
+            </Card>
+          )}
+
+          {/* A/B Test Results Card */}
+          {(automation.abTestEnabled || automation.abWinner || abResults?.abTestEnabled || abResults?.abWinner) && abResults && (
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0">
+                <CardTitle>A/B Test DM Performance</CardTitle>
+                {abResults.abWinner && (
+                  <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+                    Winner: Variant {abResults.abWinner}
+                  </span>
+                )}
+              </CardHeader>
+              <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {(["A", "B"] as const).map((variantKey) => {
+                  const stats = abResults.variants[variantKey];
+                  const isWinner = abResults.abWinner === variantKey;
+                  return (
+                    <div
+                      key={variantKey}
+                      className={`rounded-xl border p-3.5 space-y-2 ${
+                        isWinner
+                          ? "border-emerald-300 bg-emerald-50/40"
+                          : "border-zinc-200 bg-zinc-50"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold text-zinc-900">
+                          Variant {variantKey}
+                        </span>
+                        <span className="text-xs font-mono font-bold text-[#E1306C]">
+                          {stats.ctrPct}% CTR
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-zinc-600">
+                        {stats.dmsSent} DMs sent · {stats.clicks} link clicks
+                      </p>
+                      {!abResults.abWinner && (
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          isLoading={isUpdatingStatus}
+                          onClick={() => void handleApplyWinner(variantKey)}
+                          className="w-full text-xs"
+                        >
+                          Apply Variant {variantKey} as Winner
+                        </Button>
+                      )}
+                    </div>
+                  );
+                })}
               </CardContent>
             </Card>
           )}

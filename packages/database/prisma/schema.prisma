@@ -12,6 +12,11 @@ model User {
   id                String   @id @default(uuid()) @db.Uuid
   email             String   @unique
   passwordHash      String
+  shopSlug          String?  @unique
+  shopTitle         String?
+  shopBio           String?
+  shopEnabled       Boolean  @default(false)
+  shopHideOutOfStock Boolean @default(false)
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
 
@@ -73,6 +78,7 @@ model InstagramAccount {
   flaggedComments FlaggedComment[]
   pendingFollowUnlocks PendingFollowUnlock[]
   faqHandoffs     FaqHandoff[]
+  watchSubscriptions ProductWatchSubscription[]
 
   @@index([userId])
   @@map("instagram_accounts")
@@ -286,6 +292,31 @@ enum CommissionStatus {
   CANCELLED
 }
 
+enum WatchType {
+  RESTOCK
+  PRICE_DROP
+  BOTH
+}
+
+enum WatchSubscriptionStatus {
+  ACTIVE
+  NOTIFIED
+  CANCELLED
+}
+
+enum TriggerSurface {
+  POST_REEL_COMMENT
+  STORY_REPLY
+  LIVE_COMMENT
+  AD_COMMENT
+  DIRECT_DM
+}
+
+enum AbVariant {
+  A
+  B
+}
+
 model Automation {
   id                 String            @id @default(uuid()) @db.Uuid
   instagramAccountId String            @db.Uuid
@@ -307,6 +338,7 @@ model Automation {
   bindingError       String?
 
   triggerType        AutomationTrigger
+  triggerSurfaces    TriggerSurface[]  @default([POST_REEL_COMMENT])
   keywordMatchMode   KeywordMatchMode  @default(CONTAINS)
   keywordMatchLogic  KeywordMatchLogic @default(ANY_KEYWORD)
   keywords           String[]          @default([])
@@ -317,6 +349,9 @@ model Automation {
   publicReplyEnabled    Boolean        @default(true)
   publicReplyText       String
   publicReplyVariations String[]       @default([])
+  lastPublicReplyIndex  Int            @default(-1)
+  spamFilterEnabled     Boolean        @default(true)
+  hideSpamComments      Boolean        @default(false)
   dmMessageText         String
   dmLink                String?
 
@@ -340,6 +375,11 @@ model Automation {
   faqHoldingReply       String            @default("Thanks for asking! Checking this for you and will reply shortly.")
   similarSuggestionsEnabled Boolean       @default(false)
   unclickedFollowupDelayMinutes Int       @default(120)
+  abTestEnabled         Boolean           @default(false)
+  variantBConfig        Json?
+  abWinner              AbVariant?
+  multilingualEnabled   Boolean           @default(false)
+  localizedTemplates    Json?
   templateId            String?           @db.Uuid
 
   status             AutomationStatus  @default(DRAFT)
@@ -357,6 +397,7 @@ model Automation {
   pendingFollowUnlocks PendingFollowUnlock[]
   faqHandoffs        FaqHandoff[]
   commissionEntries  CommissionEntry[]
+  watchSubscriptions ProductWatchSubscription[]
 
   @@index([instagramAccountId, mediaId])
   @@index([instagramAccountId, status])
@@ -430,6 +471,9 @@ model AutomationExecution {
   dmDeliveredAt             DateTime?
   dmReadAt                  DateTime?
   unclickedFollowupSentAt   DateTime?
+  triggerSurface            TriggerSurface @default(POST_REEL_COMMENT)
+  abVariant                 AbVariant?
+  detectedLanguage          String?
 
   automation         Automation      @relation(fields: [automationId], references: [id], onDelete: Cascade)
   webhookEvent       WebhookEvent    @relation(fields: [webhookEventId], references: [id], onDelete: Cascade)
@@ -562,6 +606,7 @@ model AffiliateProduct {
   faqData                 Json?
   styleTags               String[]           @default([])
   alternativeProductIds   String[]           @default([])
+  notifyMeEnabled         Boolean            @default(false)
   createdAt        DateTime         @default(now())
   updatedAt        DateTime         @updatedAt
 
@@ -570,6 +615,7 @@ model AffiliateProduct {
   trackedLinks       TrackedLink[]
   faqHandoffs        FaqHandoff[]
   commissionEntries  CommissionEntry[]
+  watchSubscriptions ProductWatchSubscription[]
 
   @@index([userId, status])
   @@index([userId, linkStatus])
@@ -648,12 +694,13 @@ model FlaggedComment {
 }
 
 model TrackedLink {
-  id             String   @id @default(uuid()) @db.Uuid
-  shortCode      String   @unique
-  productId      String?  @db.Uuid
-  automationId   String   @db.Uuid
+  id             String     @id @default(uuid()) @db.Uuid
+  shortCode      String     @unique
+  productId      String?    @db.Uuid
+  automationId   String     @db.Uuid
+  abVariant      AbVariant?
   destinationUrl String
-  createdAt      DateTime @default(now())
+  createdAt      DateTime   @default(now())
 
   product    AffiliateProduct? @relation(fields: [productId], references: [id], onDelete: SetNull)
   automation Automation        @relation(fields: [automationId], references: [id], onDelete: Cascade)
@@ -665,11 +712,12 @@ model TrackedLink {
 }
 
 model LinkClick {
-  id            String   @id @default(uuid()) @db.Uuid
-  trackedLinkId String   @db.Uuid
-  productId     String?  @db.Uuid
-  automationId  String   @db.Uuid
-  clickedAt     DateTime @default(now())
+  id            String     @id @default(uuid()) @db.Uuid
+  trackedLinkId String     @db.Uuid
+  productId     String?    @db.Uuid
+  automationId  String     @db.Uuid
+  abVariant     AbVariant?
+  clickedAt     DateTime   @default(now())
   userAgent     String?
   referer       String?
 
@@ -748,4 +796,26 @@ model CommissionEntry {
   @@index([productId])
   @@index([automationId])
   @@map("commission_entries")
+}
+
+model ProductWatchSubscription {
+  id                 String                  @id @default(uuid()) @db.Uuid
+  productId          String                  @db.Uuid
+  automationId       String?                 @db.Uuid
+  instagramAccountId String                  @db.Uuid
+  recipientIgId      String
+  watchType          WatchType
+  subscribedPrice    Float?
+  status             WatchSubscriptionStatus @default(ACTIVE)
+  notifiedAt         DateTime?
+  createdAt          DateTime                @default(now())
+
+  product          AffiliateProduct @relation(fields: [productId], references: [id], onDelete: Cascade)
+  automation       Automation?      @relation(fields: [automationId], references: [id], onDelete: SetNull)
+  instagramAccount InstagramAccount @relation(fields: [instagramAccountId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, recipientIgId, watchType])
+  @@index([productId, status])
+  @@index([instagramAccountId, status])
+  @@map("product_watch_subscriptions")
 }

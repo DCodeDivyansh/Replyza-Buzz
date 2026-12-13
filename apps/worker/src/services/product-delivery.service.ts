@@ -27,6 +27,7 @@ export interface DeliverableProduct {
   brand?: string | null;
   stockStatus?: "IN_STOCK" | "OUT_OF_STOCK" | "UNKNOWN";
   outOfStockBehavior?: "PAUSE" | "SHOW_UNAVAILABLE" | "SWAP_ALTERNATIVE";
+  notifyMeEnabled?: boolean;
   unavailable?: boolean;
 }
 
@@ -55,6 +56,7 @@ export interface DeliverProductsParams {
   productDeliveryMode: ProductDeliveryModeType;
   carouselChoiceMode?: CarouselChoiceModeType;
   requestedProductIndex?: number | null;
+  abVariant?: "A" | "B" | null;
   productIntroText?: string | null;
   productClosingText?: string | null;
   followUpEnabled?: boolean;
@@ -127,7 +129,8 @@ function formatSingleMessageText(params: DeliverProductsParams): string {
 async function getOrCreateTrackedUrl(
   automationId: string,
   productId: string | null | undefined,
-  destinationUrl: string
+  destinationUrl: string,
+  abVariant?: "A" | "B" | null
 ): Promise<string> {
   if (!destinationUrl.startsWith("http://") && !destinationUrl.startsWith("https://")) {
     return destinationUrl;
@@ -141,6 +144,7 @@ async function getOrCreateTrackedUrl(
         automationId,
         productId: productId ?? null,
         destinationUrl,
+        abVariant: abVariant ?? null,
       },
       select: { shortCode: true },
     });
@@ -153,6 +157,7 @@ async function getOrCreateTrackedUrl(
         shortCode,
         automationId,
         productId: productId ?? null,
+        abVariant: abVariant ?? null,
         destinationUrl,
       },
     });
@@ -240,7 +245,8 @@ export async function deliverProducts(rawParams: DeliverProductsParams): Promise
               affiliateUrl: await getOrCreateTrackedUrl(
                 rawParams.automationId!,
                 p.affiliateProductId,
-                p.affiliateUrl
+                p.affiliateUrl,
+                rawParams.abVariant
               ),
             }
       )
@@ -249,7 +255,8 @@ export async function deliverProducts(rawParams: DeliverProductsParams): Promise
       effectiveDmLink = await getOrCreateTrackedUrl(
         rawParams.automationId,
         null,
-        effectiveDmLink
+        effectiveDmLink,
+        rawParams.abVariant
       );
     }
   }
@@ -311,9 +318,30 @@ export async function deliverProducts(rawParams: DeliverProductsParams): Promise
       );
     }
 
-    // For SINGLE_MESSAGE, SEPARATE_MESSAGES, or GENERIC_CARDS in Direct Private Reply mode,
-    // Meta's comment_id endpoint only accepts 1 text message, so we send the formatted text list.
+    // Feature 12: Include "Notify me" quick reply when a product is out-of-stock or notifyMeEnabled
+    const watchable = products.find(
+      (p) => p.affiliateProductId && (p.unavailable || p.stockStatus === "OUT_OF_STOCK" || p.notifyMeEnabled)
+    );
     const messageText = formatSingleMessageText(params);
+    if (watchable?.affiliateProductId) {
+      const watchType =
+        watchable.unavailable || watchable.stockStatus === "OUT_OF_STOCK"
+          ? "RESTOCK"
+          : "PRICE_DROP";
+      return sendPrivateReplyWithQuickReply(
+        instagramUserId,
+        commentId,
+        messageText,
+        [
+          {
+            content_type: "text",
+            title: watchType === "RESTOCK" ? "Notify me on restock" : "Notify on price drop",
+            payload: `WATCH_PRODUCT:${watchable.affiliateProductId}:${watchType}`,
+          },
+        ],
+        accessToken
+      );
+    }
     return sendPrivateReply(instagramUserId, commentId, messageText, accessToken);
   }
 

@@ -669,6 +669,23 @@ export default function DashboardPage() {
           </div>
         )}
 
+        {analyticsOverview?.surfaceBreakdown && analyticsOverview.surfaceBreakdown.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-semibold text-[#6E655F]">
+              By Trigger Surface:
+            </span>
+            {analyticsOverview.surfaceBreakdown.map((s) => (
+              <span
+                key={s.surface}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#E6DFD8] bg-[#FAF8F5] px-2.5 py-0.5 text-[11px] font-medium text-[#161413]"
+              >
+                {s.surface.replace(/_/g, " ")}:{" "}
+                <strong className="font-mono-num">{s.count}</strong>
+              </span>
+            ))}
+          </div>
+        )}
+
         {analyticsRankings && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <div className="rounded-xl border border-[#E6DFD8] p-4 space-y-2.5">

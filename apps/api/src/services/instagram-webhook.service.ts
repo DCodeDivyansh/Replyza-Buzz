@@ -17,6 +17,30 @@ import { matchProductFaq, type ProductFaqData } from "./faq-matcher.service";
 
 type UnknownRecord = Record<string, unknown>;
 
+export type WebhookTriggerSurface =
+  | "POST_REEL_COMMENT"
+  | "STORY_REPLY"
+  | "LIVE_COMMENT"
+  | "AD_COMMENT"
+  | "DIRECT_DM";
+
+export function detectMessagingSurface(rawMsg: UnknownRecord): WebhookTriggerSurface {
+  const msgObj = isRecord(rawMsg.message) ? rawMsg.message : null;
+  if (msgObj && isRecord(msgObj.reply_to) && isRecord(msgObj.reply_to.story)) {
+    return "STORY_REPLY";
+  }
+  return "DIRECT_DM";
+}
+
+export function detectCommentChangeSurface(
+  field: string,
+  value: UnknownRecord
+): WebhookTriggerSurface {
+  if (field === "live_comments") return "LIVE_COMMENT";
+  if (isNonEmptyString(value.ad_id) || isRecord(value.ad)) return "AD_COMMENT";
+  return "POST_REEL_COMMENT";
+}
+
 function isRecord(value: unknown): value is UnknownRecord {
   return (
     typeof value === "object" &&
@@ -71,7 +95,7 @@ export async function persistInstagramCommentEvents(
 
     const instagramAccount = await prisma.instagramAccount.findUnique({
       where: { instagramUserId: entryInstagramUserId },
-      select: { id: true },
+      select: { id: true, userId: true, encryptedAccessToken: true },
     });
 
     if (!instagramAccount) {
@@ -195,7 +219,65 @@ export async function persistInstagramCommentEvents(
         let validExecution = false;
         let selectedProductIndex: number | undefined = undefined;
 
-        if (payloadString && payloadString.startsWith("SELECT_PRODUCT:")) {
+        if (payloadString && payloadString.startsWith("WATCH_PRODUCT:")) {
+          const parts = payloadString.slice("WATCH_PRODUCT:".length).split(":");
+          const productId = parts[0];
+          const watchTypeRaw = parts[1];
+          const watchType =
+            watchTypeRaw === "PRICE_DROP"
+              ? "PRICE_DROP"
+              : watchTypeRaw === "BOTH"
+                ? "BOTH"
+                : "RESTOCK";
+
+          if (productId && isValidUuid(productId)) {
+            const product = await prisma.affiliateProduct.findFirst({
+              where: { id: productId, userId: instagramAccount.userId },
+              select: { id: true, price: true },
+            });
+            if (product) {
+              const numericPrice = product.price
+                ? Number.parseFloat(product.price.replace(/,/g, "").match(/\d+(?:\.\d+)?/)?.[0] ?? "")
+                : Number.NaN;
+              await prisma.productWatchSubscription.upsert({
+                where: {
+                  productId_recipientIgId_watchType: {
+                    productId: product.id,
+                    recipientIgId: senderId,
+                    watchType,
+                  },
+                },
+                create: {
+                  productId: product.id,
+                  instagramAccountId: instagramAccount.id,
+                  recipientIgId: senderId,
+                  watchType,
+                  subscribedPrice: Number.isFinite(numericPrice) ? numericPrice : null,
+                  status: "ACTIVE",
+                },
+                update: {
+                  status: "ACTIVE",
+                  notifiedAt: null,
+                  subscribedPrice: Number.isFinite(numericPrice) ? numericPrice : null,
+                },
+              });
+
+              try {
+                const token = decryptToken(instagramAccount.encryptedAccessToken);
+                await metaGraphService.sendDirectMessage(
+                  entryInstagramUserId,
+                  senderId,
+                  "You're on the list! We'll DM you as soon as this restocks or drops in price.",
+                  token
+                );
+              } catch {
+                // Best-effort confirmation
+              }
+              saved++;
+              continue;
+            }
+          }
+        } else if (payloadString && payloadString.startsWith("SELECT_PRODUCT:")) {
           const parts = payloadString.slice("SELECT_PRODUCT:".length).split(":");
           const targetAutomationId = parts[0];
           const targetProductId = parts[1];
@@ -485,6 +567,49 @@ export async function persistInstagramCommentEvents(
                 continue;
               }
             }
+
+            // Feature 13: Route Story Replies & Direct DMs through the automation matcher
+            const msgSurface = detectMessagingSurface(rawMsg);
+            const surfaceCandidates = await prisma.automation.count({
+              where: {
+                instagramAccountId: instagramAccount.id,
+                status: "ACTIVE",
+                triggerSurfaces: { has: msgSurface },
+              },
+            });
+            if (surfaceCandidates > 0) {
+              const we = await prisma.webhookEvent.upsert({
+                where: {
+                  instagramAccountId_commentId: {
+                    instagramAccountId: instagramAccount.id,
+                    commentId: `${msgSurface.toLowerCase()}:${providerEventId}`,
+                  },
+                },
+                create: {
+                  instagramAccountId: instagramAccount.id,
+                  commentId: `${msgSurface.toLowerCase()}:${providerEventId}`,
+                  mediaId: msgSurface,
+                  commenterInstagramId: senderId,
+                  commentText: inboundText,
+                  eventPayload: JSON.parse(JSON.stringify(rawMsg)),
+                  status: "RECEIVED",
+                },
+                update: {},
+                select: {
+                  id: true,
+                  instagramAccountId: true,
+                  mediaId: true,
+                  commenterInstagramId: true,
+                  commentText: true,
+                },
+              });
+              await matchAndQueueAutomation(we.id, {
+                ...we,
+                triggerSurface: msgSurface,
+              });
+              saved++;
+              continue;
+            }
           }
         }
 
@@ -648,7 +773,7 @@ export async function persistInstagramCommentEvents(
     for (const rawChange of rawEntry.changes) {
       if (
         !isRecord(rawChange) ||
-        rawChange.field !== "comments" ||
+        (rawChange.field !== "comments" && rawChange.field !== "live_comments") ||
         !isRecord(rawChange.value)
       ) {
         ignored++;
@@ -656,6 +781,7 @@ export async function persistInstagramCommentEvents(
       }
 
       const comment = rawChange.value;
+      const changeSurface = detectCommentChangeSurface(rawChange.field, comment);
       const media = comment.media;
       const commenter = comment.from;
 
@@ -759,7 +885,10 @@ export async function persistInstagramCommentEvents(
         prefetchedEvent = existingEvent;
       }
 
-      await matchAndQueueAutomation(webhookEventId, prefetchedEvent);
+      await matchAndQueueAutomation(webhookEventId, {
+        ...prefetchedEvent,
+        triggerSurface: changeSurface,
+      });
     }
   }
 

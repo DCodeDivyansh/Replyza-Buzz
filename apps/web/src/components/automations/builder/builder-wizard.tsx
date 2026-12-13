@@ -20,6 +20,7 @@ import {
   AutomationProductItem,
   CarouselChoiceMode,
   CreateAutomationPayload,
+  TriggerSurface,
   DeliveryMode,
   InstagramAccountInfo,
   InstagramMedia,
@@ -145,6 +146,28 @@ export function BuilderWizard({
   const [keywords, setKeywords] = useState<string[]>(
     initialData?.keywords || ["LINK"]
   );
+  const [triggerSurfaces, setTriggerSurfaces] = useState<TriggerSurface[]>(
+    initialData?.triggerSurfaces || ["POST_REEL_COMMENT"]
+  );
+  const [spamFilterEnabled, setSpamFilterEnabled] = useState<boolean>(
+    initialData?.spamFilterEnabled ?? true
+  );
+  const [abTestEnabled, setAbTestEnabled] = useState<boolean>(
+    initialData?.abTestEnabled ?? false
+  );
+  const [variantBConfig, setVariantBConfig] = useState<{
+    dmMessage?: string;
+    ctaLabel?: string;
+    followGateMessage?: string;
+  }>(initialData?.variantBConfig || {});
+  const [multilingualEnabled, setMultilingualEnabled] = useState<boolean>(
+    initialData?.multilingualEnabled ?? false
+  );
+  const [localizedTemplates, setLocalizedTemplates] = useState<{
+    en?: string;
+    hi?: string;
+    hinglish?: string;
+  }>(initialData?.localizedTemplates || {});
   const [intentDetectionEnabled, setIntentDetectionEnabled] = useState<boolean>(
     initialData?.intentDetectionEnabled ?? true
   );
@@ -388,6 +411,12 @@ export function BuilderWizard({
       mediaTypeFilter,
       captionKeywordFilter: captionKeywordFilter.trim() || null,
       triggerType,
+      triggerSurfaces,
+      spamFilterEnabled,
+      abTestEnabled,
+      variantBConfig: abTestEnabled ? variantBConfig : null,
+      multilingualEnabled,
+      localizedTemplates: multilingualEnabled ? localizedTemplates : null,
       keywordMatchMode,
       keywordMatchLogic,
       keywords: triggerType === "KEYWORD" ? keywords : [],
@@ -569,6 +598,10 @@ export function BuilderWizard({
                   }}
                   triggerType={triggerType}
                   onChangeTriggerType={setTriggerType}
+                  triggerSurfaces={triggerSurfaces}
+                  onChangeTriggerSurfaces={setTriggerSurfaces}
+                  spamFilterEnabled={spamFilterEnabled}
+                  onChangeSpamFilterEnabled={setSpamFilterEnabled}
                   keywords={keywords}
                   onChangeKeywords={setKeywords}
                   keywordMatchMode={keywordMatchMode}
@@ -613,6 +646,14 @@ export function BuilderWizard({
                   publicReplyText={publicReplyText}
                   triggerType={triggerType}
                   keywords={keywords}
+                  abTestEnabled={abTestEnabled}
+                  onChangeAbTestEnabled={setAbTestEnabled}
+                  variantBConfig={variantBConfig}
+                  onChangeVariantBConfig={setVariantBConfig}
+                  multilingualEnabled={multilingualEnabled}
+                  onChangeMultilingualEnabled={setMultilingualEnabled}
+                  localizedTemplates={localizedTemplates}
+                  onChangeLocalizedTemplates={setLocalizedTemplates}
                 />
               )}
 

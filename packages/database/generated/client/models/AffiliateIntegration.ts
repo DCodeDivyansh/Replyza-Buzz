@@ -435,14 +435,6 @@ export type EnumAffiliateProviderFieldUpdateOperationsInput = {
   set?: $Enums.AffiliateProvider
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
 export type AffiliateIntegrationCreateWithoutUserInput = {
   id?: string
   provider: $Enums.AffiliateProvider

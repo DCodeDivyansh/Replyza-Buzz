@@ -107,6 +107,19 @@ export const createAutomationSchema = z
 
     triggerType: z.enum(["ANY_COMMENT", "KEYWORD"]),
 
+    triggerSurfaces: z
+      .array(
+        z.enum([
+          "POST_REEL_COMMENT",
+          "STORY_REPLY",
+          "LIVE_COMMENT",
+          "AD_COMMENT",
+          "DIRECT_DM",
+        ])
+      )
+      .min(1)
+      .default(["POST_REEL_COMMENT"]),
+
     keywordMatchMode: z.enum(["CONTAINS", "EXACT", "ANY"]).default("CONTAINS"),
 
     keywordMatchLogic: z.enum(["ANY_KEYWORD", "ALL_KEYWORDS"]).default("ANY_KEYWORD"),
@@ -187,6 +200,32 @@ export const createAutomationSchema = z
     similarSuggestionsEnabled: z.boolean().default(false),
 
     unclickedFollowupDelayMinutes: z.number().int().min(5).max(1440).default(120),
+
+    spamFilterEnabled: z.boolean().default(true),
+
+    hideSpamComments: z.boolean().default(false),
+
+    abTestEnabled: z.boolean().default(false),
+
+    variantBConfig: z
+      .object({
+        dmMessage: z.string().trim().max(2000).optional(),
+        ctaLabel: z.string().trim().max(30).optional(),
+        followGateMessage: z.string().trim().max(1000).optional(),
+      })
+      .nullable()
+      .optional(),
+
+    multilingualEnabled: z.boolean().default(false),
+
+    localizedTemplates: z
+      .object({
+        en: z.string().trim().max(2000).optional(),
+        hi: z.string().trim().max(2000).optional(),
+        hinglish: z.string().trim().max(2000).optional(),
+      })
+      .nullable()
+      .optional(),
 
     templateId: z.string().regex(uuidRegex, "Invalid template ID UUID").nullable().optional()
   })
@@ -273,6 +312,19 @@ export const updateAutomationSchema = z
 
     triggerType: z.enum(["ANY_COMMENT", "KEYWORD"]).optional(),
 
+    triggerSurfaces: z
+      .array(
+        z.enum([
+          "POST_REEL_COMMENT",
+          "STORY_REPLY",
+          "LIVE_COMMENT",
+          "AD_COMMENT",
+          "DIRECT_DM",
+        ])
+      )
+      .min(1)
+      .optional(),
+
     keywordMatchMode: z.enum(["CONTAINS", "EXACT", "ANY"]).optional(),
 
     keywordMatchLogic: z.enum(["ANY_KEYWORD", "ALL_KEYWORDS"]).optional(),
@@ -348,6 +400,32 @@ export const updateAutomationSchema = z
     similarSuggestionsEnabled: z.boolean().optional(),
 
     unclickedFollowupDelayMinutes: z.number().int().min(5).max(1440).optional(),
+
+    spamFilterEnabled: z.boolean().optional(),
+
+    hideSpamComments: z.boolean().optional(),
+
+    abTestEnabled: z.boolean().optional(),
+
+    variantBConfig: z
+      .object({
+        dmMessage: z.string().trim().max(2000).optional(),
+        ctaLabel: z.string().trim().max(30).optional(),
+        followGateMessage: z.string().trim().max(1000).optional(),
+      })
+      .nullable()
+      .optional(),
+
+    multilingualEnabled: z.boolean().optional(),
+
+    localizedTemplates: z
+      .object({
+        en: z.string().trim().max(2000).optional(),
+        hi: z.string().trim().max(2000).optional(),
+        hinglish: z.string().trim().max(2000).optional(),
+      })
+      .nullable()
+      .optional(),
 
     templateId: z.string().regex(uuidRegex, "Invalid template ID UUID").nullable().optional()
   })

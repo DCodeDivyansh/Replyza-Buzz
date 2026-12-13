@@ -1,6 +1,26 @@
 import dns from "node:dns/promises";
 import net from "node:net";
 import { prisma, type StockStatus } from "@replyza/database";
+import { decryptToken } from "@replyza/shared";
+import { workerEnv } from "../config/env";
+import { sendDirectMessage } from "../services/instagram-graph.service";
+
+export function shouldNotifyWatchers(
+  prevStock: StockStatus,
+  nextStock: StockStatus,
+  oldPriceNum: number | null,
+  newPriceNum: number | null,
+  thresholdPct: number
+): { notifyRestock: boolean; notifyPriceDrop: boolean } {
+  const notifyRestock = prevStock === "OUT_OF_STOCK" && nextStock === "IN_STOCK";
+  const notifyPriceDrop =
+    oldPriceNum !== null &&
+    newPriceNum !== null &&
+    oldPriceNum > 0 &&
+    newPriceNum < oldPriceNum &&
+    ((oldPriceNum - newPriceNum) / oldPriceNum) * 100 >= thresholdPct;
+  return { notifyRestock, notifyPriceDrop };
+}
 
 function isPrivateIp(ip: string): boolean {
   const lower = ip.toLowerCase();
@@ -224,6 +244,56 @@ export async function runProductSyncScan(): Promise<{
           },
         });
         stockAlerts++;
+      }
+
+      // Feature 12: Notify active ProductWatchSubscription subscribers on restock or price drop
+      const { notifyRestock, notifyPriceDrop } = shouldNotifyWatchers(
+        product.stockStatus,
+        nextStock,
+        oldNum,
+        newNum,
+        product.priceChangeThresholdPct ?? 10
+      );
+
+      if (notifyRestock || notifyPriceDrop) {
+        const watchTypes: Array<"RESTOCK" | "PRICE_DROP" | "BOTH"> = ["BOTH"];
+        if (notifyRestock) watchTypes.push("RESTOCK");
+        if (notifyPriceDrop) watchTypes.push("PRICE_DROP");
+
+        const subscribers = await prisma.productWatchSubscription.findMany({
+          where: {
+            productId: product.id,
+            status: "ACTIVE",
+            watchType: { in: watchTypes },
+          },
+          include: {
+            instagramAccount: {
+              select: { instagramUserId: true, encryptedAccessToken: true },
+            },
+          },
+        });
+
+        for (const sub of subscribers) {
+          try {
+            const token = decryptToken(
+              sub.instagramAccount.encryptedAccessToken,
+              workerEnv.metaTokenEncryptionKey
+            );
+            const reason = notifyRestock ? "is back in stock" : `dropped in price to ${nextPrice}`;
+            await sendDirectMessage(
+              sub.instagramAccount.instagramUserId,
+              sub.recipientIgId,
+              `Good news! ${product.name} ${reason} 🎉\nShop here: ${product.affiliateUrl}`,
+              token
+            );
+            await prisma.productWatchSubscription.update({
+              where: { id: sub.id },
+              data: { status: "NOTIFIED", notifiedAt: now },
+            });
+          } catch {
+            // Keep ACTIVE for next sync retry if transient
+          }
+        }
       }
     } catch {
       // Skip transient scrape failures cleanly

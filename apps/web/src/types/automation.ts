@@ -30,6 +30,23 @@ export type AffiliateNetwork = "EARNKARO" | "MEESHO" | "CUELINKS" | "OTHER" | "N
 export type StockStatus = "IN_STOCK" | "OUT_OF_STOCK" | "UNKNOWN";
 export type OutOfStockBehavior = "PAUSE" | "SHOW_UNAVAILABLE" | "SWAP_ALTERNATIVE";
 export type CarouselChoiceMode = "SEND_ALL" | "ASK_IN_DM" | "COMMENT_NUMBER_OR_ASK";
+export type TriggerSurface =
+  | "POST_REEL_COMMENT"
+  | "STORY_REPLY"
+  | "LIVE_COMMENT"
+  | "AD_COMMENT"
+  | "DIRECT_DM";
+export type AbVariant = "A" | "B";
+
+export interface AbResultsResponse {
+  automationId: string;
+  abTestEnabled: boolean;
+  abWinner: AbVariant | null;
+  variants: {
+    A: { dmsSent: number; clicks: number; ctrPct: number };
+    B: { dmsSent: number; clicks: number; ctrPct: number };
+  };
+}
 
 export interface OwnerAlert {
   id: string;
@@ -119,6 +136,7 @@ export interface AnalyticsOverview {
   ctrPct: number;
   pendingFollowUnlocks?: number;
   autoUnlockedFollows?: number;
+  surfaceBreakdown?: Array<{ surface: TriggerSurface; count: number }>;
 }
 
 export interface AnalyticsRankings {
@@ -189,6 +207,8 @@ export interface AffiliateProduct {
   faqData?: ProductFaqData | null;
   styleTags?: string[];
   alternativeProductIds?: string[];
+  notifyMeEnabled?: boolean;
+  watcherCount?: number;
   createdAt: string;
   updatedAt: string;
 }
@@ -232,6 +252,7 @@ export interface Automation {
   bindingError?: string | null;
   alerts?: OwnerAlert[];
   triggerType: AutomationTrigger;
+  triggerSurfaces?: TriggerSurface[];
   keywordMatchMode?: KeywordMatchMode;
   keywordMatchLogic?: KeywordMatchLogic;
   keywords: string[];
@@ -262,6 +283,13 @@ export interface Automation {
   faqHoldingReply?: string;
   similarSuggestionsEnabled?: boolean;
   unclickedFollowupDelayMinutes?: number;
+  spamFilterEnabled?: boolean;
+  hideSpamComments?: boolean;
+  abTestEnabled?: boolean;
+  variantBConfig?: { dmMessage?: string; ctaLabel?: string; followGateMessage?: string } | null;
+  abWinner?: AbVariant | null;
+  multilingualEnabled?: boolean;
+  localizedTemplates?: { en?: string; hi?: string; hinglish?: string } | null;
   templateId: string | null;
   status: AutomationStatus;
   createdAt: string;
@@ -289,6 +317,7 @@ export interface CreateAutomationPayload {
   bindingError?: string | null;
   alerts?: OwnerAlert[];
   triggerType: AutomationTrigger;
+  triggerSurfaces?: TriggerSurface[];
   keywordMatchMode?: KeywordMatchMode;
   keywordMatchLogic?: KeywordMatchLogic;
   keywords: string[];
@@ -319,6 +348,12 @@ export interface CreateAutomationPayload {
   faqHoldingReply?: string;
   similarSuggestionsEnabled?: boolean;
   unclickedFollowupDelayMinutes?: number;
+  spamFilterEnabled?: boolean;
+  hideSpamComments?: boolean;
+  abTestEnabled?: boolean;
+  variantBConfig?: { dmMessage?: string; ctaLabel?: string; followGateMessage?: string } | null;
+  multilingualEnabled?: boolean;
+  localizedTemplates?: { en?: string; hi?: string; hinglish?: string } | null;
   templateId?: string | null;
 }
 
@@ -339,6 +374,7 @@ export interface UpdateAutomationPayload {
   bindingError?: string | null;
   alerts?: OwnerAlert[];
   triggerType?: AutomationTrigger;
+  triggerSurfaces?: TriggerSurface[];
   keywordMatchMode?: KeywordMatchMode;
   keywordMatchLogic?: KeywordMatchLogic;
   keywords?: string[];
@@ -369,6 +405,12 @@ export interface UpdateAutomationPayload {
   faqHoldingReply?: string;
   similarSuggestionsEnabled?: boolean;
   unclickedFollowupDelayMinutes?: number;
+  spamFilterEnabled?: boolean;
+  hideSpamComments?: boolean;
+  abTestEnabled?: boolean;
+  variantBConfig?: { dmMessage?: string; ctaLabel?: string; followGateMessage?: string } | null;
+  multilingualEnabled?: boolean;
+  localizedTemplates?: { en?: string; hi?: string; hinglish?: string } | null;
   templateId?: string | null;
 }
 

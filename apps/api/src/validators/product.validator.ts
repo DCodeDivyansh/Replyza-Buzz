@@ -76,6 +76,7 @@ export const createProductSchema = z.object({
     .optional(),
   styleTags: z.array(z.string().trim().min(1).max(40)).max(15).default([]),
   alternativeProductIds: z.array(z.string().uuid()).max(5).default([]),
+  notifyMeEnabled: z.boolean().default(false),
 });
 
 export const updateProductSchema = createProductSchema.partial().strict();

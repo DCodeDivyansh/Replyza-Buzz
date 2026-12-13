@@ -29,6 +29,7 @@ export type TrackedLinkMinAggregateOutputType = {
   shortCode: string | null
   productId: string | null
   automationId: string | null
+  abVariant: $Enums.AbVariant | null
   destinationUrl: string | null
   createdAt: Date | null
 }
@@ -38,6 +39,7 @@ export type TrackedLinkMaxAggregateOutputType = {
   shortCode: string | null
   productId: string | null
   automationId: string | null
+  abVariant: $Enums.AbVariant | null
   destinationUrl: string | null
   createdAt: Date | null
 }
@@ -47,6 +49,7 @@ export type TrackedLinkCountAggregateOutputType = {
   shortCode: number
   productId: number
   automationId: number
+  abVariant: number
   destinationUrl: number
   createdAt: number
   _all: number
@@ -58,6 +61,7 @@ export type TrackedLinkMinAggregateInputType = {
   shortCode?: true
   productId?: true
   automationId?: true
+  abVariant?: true
   destinationUrl?: true
   createdAt?: true
 }
@@ -67,6 +71,7 @@ export type TrackedLinkMaxAggregateInputType = {
   shortCode?: true
   productId?: true
   automationId?: true
+  abVariant?: true
   destinationUrl?: true
   createdAt?: true
 }
@@ -76,6 +81,7 @@ export type TrackedLinkCountAggregateInputType = {
   shortCode?: true
   productId?: true
   automationId?: true
+  abVariant?: true
   destinationUrl?: true
   createdAt?: true
   _all?: true
@@ -158,6 +164,7 @@ export type TrackedLinkGroupByOutputType = {
   shortCode: string
   productId: string | null
   automationId: string
+  abVariant: $Enums.AbVariant | null
   destinationUrl: string
   createdAt: Date
   _count: TrackedLinkCountAggregateOutputType | null
@@ -188,6 +195,7 @@ export type TrackedLinkWhereInput = {
   shortCode?: Prisma.StringFilter<"TrackedLink"> | string
   productId?: Prisma.UuidNullableFilter<"TrackedLink"> | string | null
   automationId?: Prisma.UuidFilter<"TrackedLink"> | string
+  abVariant?: Prisma.EnumAbVariantNullableFilter<"TrackedLink"> | $Enums.AbVariant | null
   destinationUrl?: Prisma.StringFilter<"TrackedLink"> | string
   createdAt?: Prisma.DateTimeFilter<"TrackedLink"> | Date | string
   product?: Prisma.XOR<Prisma.AffiliateProductNullableScalarRelationFilter, Prisma.AffiliateProductWhereInput> | null
@@ -200,6 +208,7 @@ export type TrackedLinkOrderByWithRelationInput = {
   shortCode?: Prisma.SortOrder
   productId?: Prisma.SortOrderInput | Prisma.SortOrder
   automationId?: Prisma.SortOrder
+  abVariant?: Prisma.SortOrderInput | Prisma.SortOrder
   destinationUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   product?: Prisma.AffiliateProductOrderByWithRelationInput
@@ -215,6 +224,7 @@ export type TrackedLinkWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.TrackedLinkWhereInput | Prisma.TrackedLinkWhereInput[]
   productId?: Prisma.UuidNullableFilter<"TrackedLink"> | string | null
   automationId?: Prisma.UuidFilter<"TrackedLink"> | string
+  abVariant?: Prisma.EnumAbVariantNullableFilter<"TrackedLink"> | $Enums.AbVariant | null
   destinationUrl?: Prisma.StringFilter<"TrackedLink"> | string
   createdAt?: Prisma.DateTimeFilter<"TrackedLink"> | Date | string
   product?: Prisma.XOR<Prisma.AffiliateProductNullableScalarRelationFilter, Prisma.AffiliateProductWhereInput> | null
@@ -227,6 +237,7 @@ export type TrackedLinkOrderByWithAggregationInput = {
   shortCode?: Prisma.SortOrder
   productId?: Prisma.SortOrderInput | Prisma.SortOrder
   automationId?: Prisma.SortOrder
+  abVariant?: Prisma.SortOrderInput | Prisma.SortOrder
   destinationUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.TrackedLinkCountOrderByAggregateInput
@@ -242,6 +253,7 @@ export type TrackedLinkScalarWhereWithAggregatesInput = {
   shortCode?: Prisma.StringWithAggregatesFilter<"TrackedLink"> | string
   productId?: Prisma.UuidNullableWithAggregatesFilter<"TrackedLink"> | string | null
   automationId?: Prisma.UuidWithAggregatesFilter<"TrackedLink"> | string
+  abVariant?: Prisma.EnumAbVariantNullableWithAggregatesFilter<"TrackedLink"> | $Enums.AbVariant | null
   destinationUrl?: Prisma.StringWithAggregatesFilter<"TrackedLink"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TrackedLink"> | Date | string
 }
@@ -249,6 +261,7 @@ export type TrackedLinkScalarWhereWithAggregatesInput = {
 export type TrackedLinkCreateInput = {
   id?: string
   shortCode: string
+  abVariant?: $Enums.AbVariant | null
   destinationUrl: string
   createdAt?: Date | string
   product?: Prisma.AffiliateProductCreateNestedOneWithoutTrackedLinksInput
@@ -261,6 +274,7 @@ export type TrackedLinkUncheckedCreateInput = {
   shortCode: string
   productId?: string | null
   automationId: string
+  abVariant?: $Enums.AbVariant | null
   destinationUrl: string
   createdAt?: Date | string
   clicks?: Prisma.LinkClickUncheckedCreateNestedManyWithoutTrackedLinkInput
@@ -269,6 +283,7 @@ export type TrackedLinkUncheckedCreateInput = {
 export type TrackedLinkUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   shortCode?: Prisma.StringFieldUpdateOperationsInput | string
+  abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   destinationUrl?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   product?: Prisma.AffiliateProductUpdateOneWithoutTrackedLinksNestedInput
@@ -281,6 +296,7 @@ export type TrackedLinkUncheckedUpdateInput = {
   shortCode?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   automationId?: Prisma.StringFieldUpdateOperationsInput | string
+  abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   destinationUrl?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clicks?: Prisma.LinkClickUncheckedUpdateManyWithoutTrackedLinkNestedInput
@@ -291,6 +307,7 @@ export type TrackedLinkCreateManyInput = {
   shortCode: string
   productId?: string | null
   automationId: string
+  abVariant?: $Enums.AbVariant | null
   destinationUrl: string
   createdAt?: Date | string
 }
@@ -298,6 +315,7 @@ export type TrackedLinkCreateManyInput = {
 export type TrackedLinkUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   shortCode?: Prisma.StringFieldUpdateOperationsInput | string
+  abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   destinationUrl?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -307,6 +325,7 @@ export type TrackedLinkUncheckedUpdateManyInput = {
   shortCode?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   automationId?: Prisma.StringFieldUpdateOperationsInput | string
+  abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   destinationUrl?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -326,6 +345,7 @@ export type TrackedLinkCountOrderByAggregateInput = {
   shortCode?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   automationId?: Prisma.SortOrder
+  abVariant?: Prisma.SortOrder
   destinationUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -335,6 +355,7 @@ export type TrackedLinkMaxOrderByAggregateInput = {
   shortCode?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   automationId?: Prisma.SortOrder
+  abVariant?: Prisma.SortOrder
   destinationUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -344,6 +365,7 @@ export type TrackedLinkMinOrderByAggregateInput = {
   shortCode?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   automationId?: Prisma.SortOrder
+  abVariant?: Prisma.SortOrder
   destinationUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -454,6 +476,7 @@ export type TrackedLinkUpdateOneRequiredWithoutClicksNestedInput = {
 export type TrackedLinkCreateWithoutAutomationInput = {
   id?: string
   shortCode: string
+  abVariant?: $Enums.AbVariant | null
   destinationUrl: string
   createdAt?: Date | string
   product?: Prisma.AffiliateProductCreateNestedOneWithoutTrackedLinksInput
@@ -464,6 +487,7 @@ export type TrackedLinkUncheckedCreateWithoutAutomationInput = {
   id?: string
   shortCode: string
   productId?: string | null
+  abVariant?: $Enums.AbVariant | null
   destinationUrl: string
   createdAt?: Date | string
   clicks?: Prisma.LinkClickUncheckedCreateNestedManyWithoutTrackedLinkInput
@@ -503,6 +527,7 @@ export type TrackedLinkScalarWhereInput = {
   shortCode?: Prisma.StringFilter<"TrackedLink"> | string
   productId?: Prisma.UuidNullableFilter<"TrackedLink"> | string | null
   automationId?: Prisma.UuidFilter<"TrackedLink"> | string
+  abVariant?: Prisma.EnumAbVariantNullableFilter<"TrackedLink"> | $Enums.AbVariant | null
   destinationUrl?: Prisma.StringFilter<"TrackedLink"> | string
   createdAt?: Prisma.DateTimeFilter<"TrackedLink"> | Date | string
 }
@@ -510,6 +535,7 @@ export type TrackedLinkScalarWhereInput = {
 export type TrackedLinkCreateWithoutProductInput = {
   id?: string
   shortCode: string
+  abVariant?: $Enums.AbVariant | null
   destinationUrl: string
   createdAt?: Date | string
   automation: Prisma.AutomationCreateNestedOneWithoutTrackedLinksInput
@@ -520,6 +546,7 @@ export type TrackedLinkUncheckedCreateWithoutProductInput = {
   id?: string
   shortCode: string
   automationId: string
+  abVariant?: $Enums.AbVariant | null
   destinationUrl: string
   createdAt?: Date | string
   clicks?: Prisma.LinkClickUncheckedCreateNestedManyWithoutTrackedLinkInput
@@ -554,6 +581,7 @@ export type TrackedLinkUpdateManyWithWhereWithoutProductInput = {
 export type TrackedLinkCreateWithoutClicksInput = {
   id?: string
   shortCode: string
+  abVariant?: $Enums.AbVariant | null
   destinationUrl: string
   createdAt?: Date | string
   product?: Prisma.AffiliateProductCreateNestedOneWithoutTrackedLinksInput
@@ -565,6 +593,7 @@ export type TrackedLinkUncheckedCreateWithoutClicksInput = {
   shortCode: string
   productId?: string | null
   automationId: string
+  abVariant?: $Enums.AbVariant | null
   destinationUrl: string
   createdAt?: Date | string
 }
@@ -588,6 +617,7 @@ export type TrackedLinkUpdateToOneWithWhereWithoutClicksInput = {
 export type TrackedLinkUpdateWithoutClicksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   shortCode?: Prisma.StringFieldUpdateOperationsInput | string
+  abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   destinationUrl?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   product?: Prisma.AffiliateProductUpdateOneWithoutTrackedLinksNestedInput
@@ -599,6 +629,7 @@ export type TrackedLinkUncheckedUpdateWithoutClicksInput = {
   shortCode?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   automationId?: Prisma.StringFieldUpdateOperationsInput | string
+  abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   destinationUrl?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -607,6 +638,7 @@ export type TrackedLinkCreateManyAutomationInput = {
   id?: string
   shortCode: string
   productId?: string | null
+  abVariant?: $Enums.AbVariant | null
   destinationUrl: string
   createdAt?: Date | string
 }
@@ -614,6 +646,7 @@ export type TrackedLinkCreateManyAutomationInput = {
 export type TrackedLinkUpdateWithoutAutomationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   shortCode?: Prisma.StringFieldUpdateOperationsInput | string
+  abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   destinationUrl?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   product?: Prisma.AffiliateProductUpdateOneWithoutTrackedLinksNestedInput
@@ -624,6 +657,7 @@ export type TrackedLinkUncheckedUpdateWithoutAutomationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   shortCode?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   destinationUrl?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clicks?: Prisma.LinkClickUncheckedUpdateManyWithoutTrackedLinkNestedInput
@@ -633,6 +667,7 @@ export type TrackedLinkUncheckedUpdateManyWithoutAutomationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   shortCode?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   destinationUrl?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -641,6 +676,7 @@ export type TrackedLinkCreateManyProductInput = {
   id?: string
   shortCode: string
   automationId: string
+  abVariant?: $Enums.AbVariant | null
   destinationUrl: string
   createdAt?: Date | string
 }
@@ -648,6 +684,7 @@ export type TrackedLinkCreateManyProductInput = {
 export type TrackedLinkUpdateWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   shortCode?: Prisma.StringFieldUpdateOperationsInput | string
+  abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   destinationUrl?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   automation?: Prisma.AutomationUpdateOneRequiredWithoutTrackedLinksNestedInput
@@ -658,6 +695,7 @@ export type TrackedLinkUncheckedUpdateWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   shortCode?: Prisma.StringFieldUpdateOperationsInput | string
   automationId?: Prisma.StringFieldUpdateOperationsInput | string
+  abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   destinationUrl?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clicks?: Prisma.LinkClickUncheckedUpdateManyWithoutTrackedLinkNestedInput
@@ -667,6 +705,7 @@ export type TrackedLinkUncheckedUpdateManyWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   shortCode?: Prisma.StringFieldUpdateOperationsInput | string
   automationId?: Prisma.StringFieldUpdateOperationsInput | string
+  abVariant?: Prisma.NullableEnumAbVariantFieldUpdateOperationsInput | $Enums.AbVariant | null
   destinationUrl?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -707,6 +746,7 @@ export type TrackedLinkSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   shortCode?: boolean
   productId?: boolean
   automationId?: boolean
+  abVariant?: boolean
   destinationUrl?: boolean
   createdAt?: boolean
   product?: boolean | Prisma.TrackedLink$productArgs<ExtArgs>
@@ -720,6 +760,7 @@ export type TrackedLinkSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   shortCode?: boolean
   productId?: boolean
   automationId?: boolean
+  abVariant?: boolean
   destinationUrl?: boolean
   createdAt?: boolean
   product?: boolean | Prisma.TrackedLink$productArgs<ExtArgs>
@@ -731,6 +772,7 @@ export type TrackedLinkSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   shortCode?: boolean
   productId?: boolean
   automationId?: boolean
+  abVariant?: boolean
   destinationUrl?: boolean
   createdAt?: boolean
   product?: boolean | Prisma.TrackedLink$productArgs<ExtArgs>
@@ -742,11 +784,12 @@ export type TrackedLinkSelectScalar = {
   shortCode?: boolean
   productId?: boolean
   automationId?: boolean
+  abVariant?: boolean
   destinationUrl?: boolean
   createdAt?: boolean
 }
 
-export type TrackedLinkOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "shortCode" | "productId" | "automationId" | "destinationUrl" | "createdAt", ExtArgs["result"]["trackedLink"]>
+export type TrackedLinkOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "shortCode" | "productId" | "automationId" | "abVariant" | "destinationUrl" | "createdAt", ExtArgs["result"]["trackedLink"]>
 export type TrackedLinkInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   product?: boolean | Prisma.TrackedLink$productArgs<ExtArgs>
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
@@ -774,6 +817,7 @@ export type $TrackedLinkPayload<ExtArgs extends runtime.Types.Extensions.Interna
     shortCode: string
     productId: string | null
     automationId: string
+    abVariant: $Enums.AbVariant | null
     destinationUrl: string
     createdAt: Date
   }, ExtArgs["result"]["trackedLink"]>
@@ -1206,6 +1250,7 @@ export interface TrackedLinkFieldRefs {
   readonly shortCode: Prisma.FieldRef<"TrackedLink", 'String'>
   readonly productId: Prisma.FieldRef<"TrackedLink", 'String'>
   readonly automationId: Prisma.FieldRef<"TrackedLink", 'String'>
+  readonly abVariant: Prisma.FieldRef<"TrackedLink", 'AbVariant'>
   readonly destinationUrl: Prisma.FieldRef<"TrackedLink", 'String'>
   readonly createdAt: Prisma.FieldRef<"TrackedLink", 'DateTime'>
 }

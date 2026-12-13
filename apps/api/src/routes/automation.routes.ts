@@ -19,6 +19,8 @@ import {
   saveAutomationAsTemplateController,
   listFaqHandoffsController,
   resolveFaqHandoffController,
+  getAbResultsController,
+  applyAbWinnerController,
 } from "../controllers/automation.controller";
 
 import { authenticate } from "../middleware/auth.middleware";
@@ -46,6 +48,8 @@ router.post("/:id/rebind", rebindAutomationController);
 router.post("/:id/preflight", preflightAutomationController);
 router.post("/:id/test-dm", testDmController);
 router.post("/:id/save-as-template", saveAutomationAsTemplateController);
+router.get("/:id/ab-results", getAbResultsController);
+router.post("/:id/ab-winner", applyAbWinnerController);
 router.patch("/:id", updateAutomationController);
 router.patch("/:id/status", updateAutomationStatusController);
 router.delete("/:id", deleteAutomationController);

@@ -372,6 +372,30 @@ async function finalizeExecution(
 
 
 
+export function pickNextPublicReplyVariation(
+  variations: string[],
+  fallbackText: string,
+  lastIndex: number
+): { text: string; nextIndex: number } {
+  const pool = variations.filter((v) => v.trim().length > 0);
+  if (pool.length === 0) {
+    return { text: fallbackText, nextIndex: -1 };
+  }
+  if (pool.length === 1) {
+    return { text: pool[0], nextIndex: 0 };
+  }
+  const nextIndex = (lastIndex + 1) % pool.length;
+  return { text: pool[nextIndex], nextIndex };
+}
+
+export function assignAbVariant(executionId: string): "A" | "B" {
+  let hash = 0;
+  for (let i = 0; i < executionId.length; i++) {
+    hash = (hash * 31 + executionId.charCodeAt(i)) | 0;
+  }
+  return Math.abs(hash) % 2 === 0 ? "A" : "B";
+}
+
 export async function processAutomationJob(
   job: Job<AutomationJobData>
 ): Promise<void> {
@@ -808,7 +832,11 @@ async function processIndependentActionJob(
             orderBy: { sortOrder: "asc" },
             include: {
               affiliateProduct: {
-                select: { stockStatus: true, outOfStockBehavior: true },
+                select: {
+                  stockStatus: true,
+                  outOfStockBehavior: true,
+                  notifyMeEnabled: true,
+                },
               },
             },
           },
@@ -887,13 +915,11 @@ async function processIndependentActionJob(
       await syncExecutionFromDeliveryActions(executionId, webhookEventId);
       return;
     }
-    const variations =
-      automation.publicReplyVariations.length > 0
-        ? automation.publicReplyVariations
-        : [automation.publicReplyText];
-    const selectedTemplate =
-      variations[(claimed.attempts - 1) % variations.length] ||
-      automation.publicReplyText;
+    const { text: selectedTemplate, nextIndex } = pickNextPublicReplyVariation(
+      automation.publicReplyVariations,
+      automation.publicReplyText,
+      automation.lastPublicReplyIndex
+    );
     let replyText = interpolateVariables(selectedTemplate, variableContext);
 
     if (automation.dmMeFallbackEnabled && !replyText.toLowerCase().includes("dm me")) {
@@ -907,6 +933,14 @@ async function processIndependentActionJob(
         replyText,
         accessToken
       );
+      if (nextIndex >= 0) {
+        await prisma.automation
+          .update({
+            where: { id: automation.id },
+            data: { lastPublicReplyIndex: nextIndex },
+          })
+          .catch(() => {});
+      }
       await markDeliveryActionSent(executionId, "PUBLIC_REPLY", replyId);
       await syncExecutionFromDeliveryActions(executionId, webhookEventId);
     } catch (err) {
@@ -926,15 +960,52 @@ async function processIndependentActionJob(
   }
 
   // HOOK_DM
+  // Feature 15 (A/B Testing) & Feature 19 (Multilingual Replies)
+  const resolvedVariant: "A" | "B" | null =
+    automation.abWinner ??
+    (automation.abTestEnabled ? assignAbVariant(executionId) : null);
+  const variantB = automation.variantBConfig as
+    | { dmMessage?: string; ctaLabel?: string; followGateMessage?: string }
+    | null;
+
+  let effectiveDmMessage =
+    resolvedVariant === "B" && variantB?.dmMessage
+      ? variantB.dmMessage
+      : automation.dmMessageText;
+
+  if (automation.multilingualEnabled && execution.detectedLanguage) {
+    const localized = automation.localizedTemplates as
+      | { en?: string; hi?: string; hinglish?: string }
+      | null;
+    const langKey = execution.detectedLanguage as "en" | "hi" | "hinglish";
+    if (localized?.[langKey]) {
+      effectiveDmMessage = localized[langKey]!;
+    }
+  }
+
+  const effectiveFollowText =
+    resolvedVariant === "B" && variantB?.followGateMessage
+      ? variantB.followGateMessage
+      : automation.followInstructionText;
+
+  if (resolvedVariant && execution.abVariant !== resolvedVariant) {
+    await prisma.automationExecution
+      .update({
+        where: { id: executionId },
+        data: { abVariant: resolvedVariant },
+      })
+      .catch(() => {});
+  }
+
   const isTwoStepButton =
     automation.followRequired || automation.deliveryMode === "BUTTON";
   try {
     let messageId: string;
     if (isTwoStepButton) {
       const rawHookText = automation.followRequired
-        ? automation.followInstructionText ||
+        ? effectiveFollowText ||
           "Hey {{first_name}}! Thanks for commenting. Follow our page and tap below (or reply FOLLOWED once you've followed) to get your link 👇"
-        : `${automation.dmMessageText}\n\nTap below or reply LINK to get it 👇`;
+        : `${effectiveDmMessage}\n\nTap below or reply LINK to get it 👇`;
       const hookText = interpolateVariables(rawHookText, variableContext);
       const buttonTitle = (
         automation.buttonLabel ||
@@ -966,6 +1037,11 @@ async function processIndependentActionJob(
         ...p,
         stockStatus: p.affiliateProduct?.stockStatus,
         outOfStockBehavior: p.affiliateProduct?.outOfStockBehavior,
+        notifyMeEnabled: p.affiliateProduct?.notifyMeEnabled,
+        ctaLabel:
+          resolvedVariant === "B" && variantB?.ctaLabel
+            ? variantB.ctaLabel
+            : p.ctaLabel,
       }));
       messageId = await deliverProducts({
         executionId,
@@ -974,12 +1050,13 @@ async function processIndependentActionJob(
         accessToken,
         isPrivateReply: true,
         commentId: webhookEvent.commentId,
-        baseText: automation.dmMessageText,
+        baseText: effectiveDmMessage,
         dmLink: automation.dmLink,
         products: mappedProducts,
         productDeliveryMode: automation.productDeliveryMode,
         carouselChoiceMode: automation.carouselChoiceMode,
         requestedProductIndex: execution.requestedProductIndex,
+        abVariant: resolvedVariant,
         productIntroText: automation.productIntroText,
         productClosingText: automation.productClosingText,
         followUpEnabled: automation.followUpEnabled,

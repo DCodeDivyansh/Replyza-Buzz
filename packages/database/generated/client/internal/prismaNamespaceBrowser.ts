@@ -70,7 +70,8 @@ export const ModelName = {
   LinkClick: 'LinkClick',
   PendingFollowUnlock: 'PendingFollowUnlock',
   FaqHandoff: 'FaqHandoff',
-  CommissionEntry: 'CommissionEntry'
+  CommissionEntry: 'CommissionEntry',
+  ProductWatchSubscription: 'ProductWatchSubscription'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -93,6 +94,11 @@ export const UserScalarFieldEnum = {
   id: 'id',
   email: 'email',
   passwordHash: 'passwordHash',
+  shopSlug: 'shopSlug',
+  shopTitle: 'shopTitle',
+  shopBio: 'shopBio',
+  shopEnabled: 'shopEnabled',
+  shopHideOutOfStock: 'shopHideOutOfStock',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -164,6 +170,7 @@ export const AutomationScalarFieldEnum = {
   bindingStatus: 'bindingStatus',
   bindingError: 'bindingError',
   triggerType: 'triggerType',
+  triggerSurfaces: 'triggerSurfaces',
   keywordMatchMode: 'keywordMatchMode',
   keywordMatchLogic: 'keywordMatchLogic',
   keywords: 'keywords',
@@ -173,6 +180,9 @@ export const AutomationScalarFieldEnum = {
   publicReplyEnabled: 'publicReplyEnabled',
   publicReplyText: 'publicReplyText',
   publicReplyVariations: 'publicReplyVariations',
+  lastPublicReplyIndex: 'lastPublicReplyIndex',
+  spamFilterEnabled: 'spamFilterEnabled',
+  hideSpamComments: 'hideSpamComments',
   dmMessageText: 'dmMessageText',
   dmLink: 'dmLink',
   productDeliveryMode: 'productDeliveryMode',
@@ -193,6 +203,11 @@ export const AutomationScalarFieldEnum = {
   faqHoldingReply: 'faqHoldingReply',
   similarSuggestionsEnabled: 'similarSuggestionsEnabled',
   unclickedFollowupDelayMinutes: 'unclickedFollowupDelayMinutes',
+  abTestEnabled: 'abTestEnabled',
+  variantBConfig: 'variantBConfig',
+  abWinner: 'abWinner',
+  multilingualEnabled: 'multilingualEnabled',
+  localizedTemplates: 'localizedTemplates',
   templateId: 'templateId',
   status: 'status',
   createdAt: 'createdAt',
@@ -251,7 +266,10 @@ export const AutomationExecutionScalarFieldEnum = {
   dmSentAt: 'dmSentAt',
   dmDeliveredAt: 'dmDeliveredAt',
   dmReadAt: 'dmReadAt',
-  unclickedFollowupSentAt: 'unclickedFollowupSentAt'
+  unclickedFollowupSentAt: 'unclickedFollowupSentAt',
+  triggerSurface: 'triggerSurface',
+  abVariant: 'abVariant',
+  detectedLanguage: 'detectedLanguage'
 } as const
 
 export type AutomationExecutionScalarFieldEnum = (typeof AutomationExecutionScalarFieldEnum)[keyof typeof AutomationExecutionScalarFieldEnum]
@@ -363,6 +381,7 @@ export const AffiliateProductScalarFieldEnum = {
   faqData: 'faqData',
   styleTags: 'styleTags',
   alternativeProductIds: 'alternativeProductIds',
+  notifyMeEnabled: 'notifyMeEnabled',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -432,6 +451,7 @@ export const TrackedLinkScalarFieldEnum = {
   shortCode: 'shortCode',
   productId: 'productId',
   automationId: 'automationId',
+  abVariant: 'abVariant',
   destinationUrl: 'destinationUrl',
   createdAt: 'createdAt'
 } as const
@@ -444,6 +464,7 @@ export const LinkClickScalarFieldEnum = {
   trackedLinkId: 'trackedLinkId',
   productId: 'productId',
   automationId: 'automationId',
+  abVariant: 'abVariant',
   clickedAt: 'clickedAt',
   userAgent: 'userAgent',
   referer: 'referer'
@@ -504,6 +525,22 @@ export const CommissionEntryScalarFieldEnum = {
 export type CommissionEntryScalarFieldEnum = (typeof CommissionEntryScalarFieldEnum)[keyof typeof CommissionEntryScalarFieldEnum]
 
 
+export const ProductWatchSubscriptionScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  automationId: 'automationId',
+  instagramAccountId: 'instagramAccountId',
+  recipientIgId: 'recipientIgId',
+  watchType: 'watchType',
+  subscribedPrice: 'subscribedPrice',
+  status: 'status',
+  notifiedAt: 'notifiedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ProductWatchSubscriptionScalarFieldEnum = (typeof ProductWatchSubscriptionScalarFieldEnum)[keyof typeof ProductWatchSubscriptionScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -512,19 +549,19 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
-export const JsonNullValueInput = {
-  JsonNull: JsonNull
-} as const
-
-export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
-
-
 export const NullableJsonNullValueInput = {
   DbNull: DbNull,
   JsonNull: JsonNull
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {

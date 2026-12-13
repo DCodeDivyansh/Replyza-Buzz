@@ -22,6 +22,7 @@ import productRoutes from "./routes/product.routes";
 import cuelinksRoutes from "./routes/cuelinks.routes";
 import analyticsRoutes from "./routes/analytics.routes";
 import commissionRoutes from "./routes/commission.routes";
+import { publicShopRouter, shopSettingsRouter } from "./routes/shop.routes";
 import { redirectTrackedLinkController } from "./controllers/analytics.controller";
 
 import { notFoundHandler } from "./middleware/not-found.middleware";
@@ -104,6 +105,8 @@ app.use("/api/v1/meta", metaRoutes);
 app.use("/api/v1/integrations/cuelinks", cuelinksRoutes);
 app.use("/api/v1/analytics", analyticsRoutes);
 app.use("/api/v1/commissions", commissionRoutes);
+app.use("/api/v1/public/shop", publicShopRouter);
+app.use("/api/v1/settings", shopSettingsRouter);
 
 // Error handling must come after all routes.
 app.use(notFoundHandler);
