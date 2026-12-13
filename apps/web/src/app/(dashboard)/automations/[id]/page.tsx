@@ -27,6 +27,7 @@ import {
   CheckCircle2,
   AlertTriangle,
   RefreshCw,
+  BookmarkPlus,
 } from "lucide-react";
 import { InstagramIcon } from "@/components/ui/icons";
 import { WorkflowDiagram } from "@/components/automations/workflow-diagram";
@@ -132,6 +133,21 @@ export default function AutomationDetailsPage({
     }
   };
 
+  const handleSaveAsTemplate = async () => {
+    setIsUpdatingStatus(true);
+    try {
+      await apiRequest(`/automations/${id}/save-as-template`, {
+        method: "POST",
+        body: JSON.stringify({}),
+      });
+      alert("Saved as a reusable template in Templates!");
+    } catch (err) {
+      alert(err instanceof ApiClientError ? err.message : "Failed to save template.");
+    } finally {
+      setIsUpdatingStatus(false);
+    }
+  };
+
   if (isLoading) {
     return (
       <div className="py-20 flex justify-center">
@@ -208,6 +224,17 @@ export default function AutomationDetailsPage({
               <span>Edit</span>
             </Button>
           </Link>
+
+          <Button
+            variant="secondary"
+            size="sm"
+            isLoading={isUpdatingStatus}
+            onClick={() => void handleSaveAsTemplate()}
+            className="gap-1.5"
+          >
+            <BookmarkPlus className="h-3.5 w-3.5" />
+            <span>Save as Template</span>
+          </Button>
 
           <Button
             variant="ghost"

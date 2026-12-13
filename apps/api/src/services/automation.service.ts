@@ -197,6 +197,13 @@ export async function createAutomation(
         followFallbackText: input.followFallbackText,
         followUpEnabled: input.followUpEnabled ?? false,
         followUpText: input.followUpText ?? null,
+        faqAutoReplyEnabled: input.faqAutoReplyEnabled ?? false,
+        faqHoldingReply:
+          input.faqHoldingReply ??
+          "Thanks for asking! Checking this for you and will reply shortly.",
+        similarSuggestionsEnabled: input.similarSuggestionsEnabled ?? false,
+        unclickedFollowupDelayMinutes:
+          input.unclickedFollowupDelayMinutes ?? 120,
         templateId: resolvedTemplateId,
         status: "DRAFT",
         products: products.length > 0 ? { create: mapProductCreateData(products) } : undefined,
@@ -609,6 +616,14 @@ export async function listUserExecutions(
             status: true,
             receivedAt: true,
             processedAt: true,
+          },
+        },
+        pendingFollowUnlock: {
+          select: {
+            id: true,
+            status: true,
+            unlockedAt: true,
+            expiresAt: true,
           },
         },
       },
@@ -1395,5 +1410,43 @@ export async function dismissFlaggedComment(userId: string, flaggedId: string) {
   return prisma.flaggedComment.update({
     where: { id: flagged.id },
     data: { status: "DISMISSED" },
+  });
+}
+
+export async function listFaqHandoffs(
+  userId: string,
+  status?: "OPEN" | "RESOLVED"
+) {
+  return prisma.faqHandoff.findMany({
+    where: {
+      instagramAccount: { userId },
+      ...(status ? { status } : {}),
+    },
+    include: {
+      automation: { select: { id: true, name: true } },
+      product: { select: { id: true, name: true } },
+      instagramAccount: { select: { id: true, username: true } },
+    },
+    orderBy: { createdAt: "desc" },
+    take: 100,
+  });
+}
+
+export async function resolveFaqHandoff(userId: string, handoffId: string) {
+  const handoff = await prisma.faqHandoff.findFirst({
+    where: {
+      id: handoffId,
+      instagramAccount: { userId },
+    },
+    select: { id: true },
+  });
+
+  if (!handoff) {
+    throw new AutomationError("FAQ handoff not found", 404);
+  }
+
+  return prisma.faqHandoff.update({
+    where: { id: handoff.id },
+    data: { status: "RESOLVED" },
   });
 }

@@ -523,6 +523,11 @@ export async function createProduct(userId: string, input: CreateProductInput) {
       affiliateNetwork: linkCheck.affiliateNetwork,
       lastCheckedAt: linkCheck.lastCheckedAt,
       lastCheckError: linkCheck.lastCheckError,
+      outOfStockBehavior: input.outOfStockBehavior ?? "SHOW_UNAVAILABLE",
+      priceChangeThresholdPct: input.priceChangeThresholdPct ?? 10,
+      faqData: input.faqData ?? undefined,
+      styleTags: input.styleTags ?? [],
+      alternativeProductIds: input.alternativeProductIds ?? [],
     },
   });
 }
@@ -545,10 +550,12 @@ export async function updateProduct(
     };
   }
 
+  const { faqData, ...restInput } = input;
   return prisma.affiliateProduct.update({
     where: { id: productId },
     data: {
-      ...input,
+      ...restInput,
+      ...(faqData !== undefined && faqData !== null ? { faqData } : {}),
       ...linkData,
     },
   });

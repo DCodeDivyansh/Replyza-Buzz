@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
+import { useRouter } from "next/navigation";
 import { Template, AutomationTrigger } from "@/types/automation";
 import { TemplateCard } from "@/components/templates/template-card";
 import { Button } from "@/components/ui/button";
@@ -11,11 +12,13 @@ import { Spinner } from "@/components/ui/spinner";
 import { EmptyState } from "@/components/feedback/empty-state";
 import { ErrorAlert } from "@/components/feedback/error-alert";
 import { apiRequest, ApiClientError } from "@/lib/api-client";
-import { Copy, LayoutTemplate, Plus, Search, Trash2 } from "lucide-react";
+import { Copy, LayoutTemplate, Plus, Rocket, Search, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 export default function TemplatesPage() {
+  const router = useRouter();
   const [templates, setTemplates] = useState<Template[]>([]);
+  const [cloningId, setCloningId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [filterCategory, setFilterCategory] = useState<string>("ALL");
   const [searchQuery, setSearchQuery] = useState("");
@@ -55,6 +58,26 @@ export default function TemplatesPage() {
       ignore = true;
     };
   }, []);
+
+  const handleUseTemplate = async (templateId: string) => {
+    setCloningId(templateId);
+    try {
+      const res = await apiRequest<{ id: string }>(`/templates/${templateId}/clone`, {
+        method: "POST",
+        body: JSON.stringify({}),
+      });
+      if (res.data?.id) {
+        toast.success("Template cloned to Draft! Attach a post and products.");
+        router.push(`/automations/${res.data.id}/edit`);
+      }
+    } catch (err) {
+      toast.error(
+        err instanceof ApiClientError ? err.message : "Failed to clone template"
+      );
+    } finally {
+      setCloningId(null);
+    }
+  };
 
   const categories = useMemo(
     () => ["ALL", ...Array.from(new Set(templates.map((t) => t.category)))],
@@ -220,6 +243,18 @@ export default function TemplatesPage() {
           {filtered.map((tmpl) => (
             <div key={tmpl.id} className="relative group">
               <TemplateCard template={tmpl} />
+              <div className="mt-2 flex justify-end">
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  isLoading={cloningId === tmpl.id}
+                  onClick={() => void handleUseTemplate(tmpl.id)}
+                  className="gap-1.5 text-xs"
+                >
+                  <Rocket className="h-3.5 w-3.5 text-[#E1306C]" />
+                  <span>Use Template</span>
+                </Button>
+              </div>
               <div className="absolute top-3 right-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                 <button
                   type="button"

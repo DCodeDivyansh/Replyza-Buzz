@@ -67,10 +67,20 @@ export async function getAnalyticsOverview(userId: string, rangeRaw?: string) {
       dmsRead: 0,
       linkClicks: 0,
       ctrPct: 0,
+      pendingFollowUnlocks: 0,
+      autoUnlockedFollows: 0,
     };
   }
 
-  const [commentsReceived, dmsSent, dmsDelivered, dmsRead, linkClicks] =
+  const [
+    commentsReceived,
+    dmsSent,
+    dmsDelivered,
+    dmsRead,
+    linkClicks,
+    pendingFollowUnlocks,
+    autoUnlockedFollows,
+  ] =
     await Promise.all([
       prisma.webhookEvent.count({
         where: {
@@ -110,6 +120,19 @@ export async function getAnalyticsOverview(userId: string, rangeRaw?: string) {
           clickedAt: { gte: since },
         },
       }),
+      prisma.pendingFollowUnlock.count({
+        where: {
+          instagramAccountId: { in: accountIds },
+          status: "PENDING",
+        },
+      }),
+      prisma.pendingFollowUnlock.count({
+        where: {
+          instagramAccountId: { in: accountIds },
+          status: "UNLOCKED",
+          unlockedAt: { gte: since },
+        },
+      }),
     ]);
 
   const ctrPct =
@@ -123,6 +146,8 @@ export async function getAnalyticsOverview(userId: string, rangeRaw?: string) {
     dmsRead,
     linkClicks,
     ctrPct,
+    pendingFollowUnlocks,
+    autoUnlockedFollows,
   };
 }
 

@@ -6,6 +6,7 @@ import { apiRequest, ApiClientError } from "@/lib/api-client";
 import type {
   ExecutionListResponse,
   ExecutionRecord,
+  FaqHandoffRecord,
   FlaggedCommentRecord,
   ActionStatusType,
   ExecutionStatusType,
@@ -194,9 +195,11 @@ export default function ActivityPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedExec, setSelectedExec] = useState<ExecutionRecord | null>(null);
-  const [activeTab, setActiveTab] = useState<"executions" | "needs_review">("executions");
+  const [activeTab, setActiveTab] = useState<"executions" | "needs_review" | "faq_handoffs">("executions");
   const [flaggedComments, setFlaggedComments] = useState<FlaggedCommentRecord[]>([]);
   const [actingFlaggedId, setActingFlaggedId] = useState<string | null>(null);
+  const [faqHandoffs, setFaqHandoffs] = useState<FaqHandoffRecord[]>([]);
+  const [resolvingHandoffId, setResolvingHandoffId] = useState<string | null>(null);
 
   const handleApproveFlagged = async (id: string) => {
     setActingFlaggedId(id);
@@ -210,6 +213,21 @@ export default function ActivityPage() {
       toast.error(err instanceof ApiClientError ? err.message : "Failed to approve comment");
     } finally {
       setActingFlaggedId(null);
+    }
+  };
+
+  const handleResolveHandoff = async (id: string) => {
+    setResolvingHandoffId(id);
+    try {
+      await apiRequest(`/automations/faq-handoffs/${id}/resolve`, {
+        method: "PATCH",
+      });
+      setFaqHandoffs((prev) => prev.filter((h) => h.id !== id));
+      toast.success("FAQ handoff marked resolved");
+    } catch (err) {
+      toast.error(err instanceof ApiClientError ? err.message : "Failed to resolve handoff");
+    } finally {
+      setResolvingHandoffId(null);
     }
   };
 
@@ -306,6 +324,15 @@ export default function ActivityPage() {
       .catch(() => {
         // Non-blocking
       });
+    apiRequest<FaqHandoffRecord[]>("/automations/faq-handoffs?status=OPEN")
+      .then((res) => {
+        if (!cancelled && res.data) {
+          setFaqHandoffs(res.data);
+        }
+      })
+      .catch(() => {
+        // Non-blocking
+      });
     return () => {
       cancelled = true;
     };
@@ -384,9 +411,70 @@ export default function ActivityPage() {
             </span>
           )}
         </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("faq_handoffs")}
+          className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+            activeTab === "faq_handoffs"
+              ? "bg-zinc-900 text-white"
+              : "text-zinc-600 hover:bg-zinc-100"
+          }`}
+        >
+          FAQ Handoffs
+          {faqHandoffs.length > 0 && (
+            <span className="rounded-full bg-indigo-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+              {faqHandoffs.length}
+            </span>
+          )}
+        </button>
       </div>
 
-      {activeTab === "needs_review" ? (
+      {activeTab === "faq_handoffs" ? (
+        <div className="space-y-3">
+          {faqHandoffs.length === 0 ? (
+            <EmptyState
+              icon={<CheckCircle2 className="h-5 w-5" />}
+              title="No open FAQ handoffs"
+              description="Unanswered customer questions will appear here when FAQ Auto-Reply hands them off."
+            />
+          ) : (
+            faqHandoffs.map((h) => (
+              <Card key={h.id}>
+                <CardContent className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex items-center gap-2 text-xs">
+                      <span className="font-semibold text-zinc-900">
+                        @{h.senderHandle || h.senderIgId}
+                      </span>
+                      <span className="rounded-full bg-indigo-50 border border-indigo-200 px-2 py-0.5 text-[10px] font-semibold text-indigo-700">
+                        {h.channel}
+                      </span>
+                      {h.automation && (
+                        <span className="text-[11px] text-zinc-500">
+                          {h.automation.name}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-zinc-800 bg-zinc-50 rounded-lg border border-zinc-200 px-3 py-2">
+                      &ldquo;{h.questionText}&rdquo;
+                    </p>
+                    <p className="text-[10px] text-zinc-400">
+                      Asked {formatDateTime(h.createdAt)}
+                    </p>
+                  </div>
+                  <Button
+                    size="sm"
+                    isLoading={resolvingHandoffId === h.id}
+                    onClick={() => void handleResolveHandoff(h.id)}
+                  >
+                    Mark Resolved
+                  </Button>
+                </CardContent>
+              </Card>
+            ))
+          )}
+        </div>
+      ) : activeTab === "needs_review" ? (
         <div className="space-y-3">
           {flaggedComments.length === 0 ? (
             <EmptyState

@@ -17,7 +17,10 @@ import {
   listFlaggedComments,
   approveFlaggedComment,
   dismissFlaggedComment,
+  listFaqHandoffs,
+  resolveFaqHandoff,
 } from "../services/automation.service";
+import { saveAutomationAsTemplate } from "../services/template.service";
 
 import {
   createAutomationSchema,
@@ -543,6 +546,72 @@ export const dismissFlaggedCommentController: RequestHandler = async (
       return;
     }
     const updated = await dismissFlaggedComment(req.user!.id, req.params.id as string);
+    res.status(200).json({ success: true, data: updated });
+  } catch (error) {
+    if (error instanceof AutomationError) {
+      res.status(error.statusCode).json({ success: false, message: error.message });
+      return;
+    }
+    next(error);
+  }
+};
+
+export const saveAutomationAsTemplateController: RequestHandler = async (
+  req,
+  res,
+  next
+) => {
+  try {
+    if (!isValidUuid(req.params.id)) {
+      res.status(400).json({ success: false, message: "Invalid automation ID format" });
+      return;
+    }
+
+    const template = await saveAutomationAsTemplate(
+      req.user!.id,
+      req.params.id as string,
+      {
+        name: typeof req.body?.name === "string" ? req.body.name : undefined,
+        category: typeof req.body?.category === "string" ? req.body.category : undefined,
+        description:
+          typeof req.body?.description === "string" ? req.body.description : undefined,
+      }
+    );
+
+    if (!template) {
+      res.status(404).json({ success: false, message: "Automation not found" });
+      return;
+    }
+
+    res.status(201).json({ success: true, data: template });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const listFaqHandoffsController: RequestHandler = async (req, res, next) => {
+  try {
+    const rawStatus = typeof req.query.status === "string" ? req.query.status : undefined;
+    const status =
+      rawStatus === "OPEN" || rawStatus === "RESOLVED" ? rawStatus : undefined;
+    const items = await listFaqHandoffs(req.user!.id, status);
+    res.status(200).json({ success: true, data: items });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const resolveFaqHandoffController: RequestHandler = async (
+  req,
+  res,
+  next
+) => {
+  try {
+    if (!isValidUuid(req.params.id)) {
+      res.status(400).json({ success: false, message: "Invalid FAQ handoff ID" });
+      return;
+    }
+    const updated = await resolveFaqHandoff(req.user!.id, req.params.id as string);
     res.status(200).json({ success: true, data: updated });
   } catch (error) {
     if (error instanceof AutomationError) {

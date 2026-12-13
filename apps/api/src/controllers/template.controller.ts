@@ -8,6 +8,7 @@ import {
   updateCustomTemplate,
   duplicateTemplate,
   deleteCustomTemplate,
+  cloneTemplateToAutomation,
 } from "../services/template.service";
 import { isValidUuid } from "../utils/uuid";
 
@@ -216,5 +217,39 @@ export const deleteTemplateController: RequestHandler = async (req, res, next) =
     });
   } catch (error) {
     next(error);
+  }
+};
+
+export const cloneTemplateController: RequestHandler = async (req, res, next) => {
+  try {
+    if (!isValidUuid(req.params.id)) {
+      res.status(400).json({ success: false, message: "Invalid template ID" });
+      return;
+    }
+
+    const instagramAccountId =
+      typeof req.body?.instagramAccountId === "string"
+        ? req.body.instagramAccountId
+        : undefined;
+    const name = typeof req.body?.name === "string" ? req.body.name : undefined;
+
+    const created = await cloneTemplateToAutomation(
+      req.user!.id,
+      req.params.id as string,
+      { instagramAccountId, name }
+    );
+
+    if (!created) {
+      res.status(404).json({ success: false, message: "Template not found" });
+      return;
+    }
+
+    res.status(201).json({ success: true, data: created });
+  } catch (err) {
+    if (err instanceof Error && err.message.includes("Instagram account")) {
+      res.status(400).json({ success: false, message: err.message });
+      return;
+    }
+    next(err);
   }
 };

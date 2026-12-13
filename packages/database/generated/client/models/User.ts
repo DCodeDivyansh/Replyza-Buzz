@@ -188,6 +188,7 @@ export type UserWhereInput = {
   affiliateProducts?: Prisma.AffiliateProductListRelationFilter
   affiliateIntegrations?: Prisma.AffiliateIntegrationListRelationFilter
   ownerAlerts?: Prisma.OwnerAlertListRelationFilter
+  commissionEntries?: Prisma.CommissionEntryListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -202,6 +203,7 @@ export type UserOrderByWithRelationInput = {
   affiliateProducts?: Prisma.AffiliateProductOrderByRelationAggregateInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationOrderByRelationAggregateInput
   ownerAlerts?: Prisma.OwnerAlertOrderByRelationAggregateInput
+  commissionEntries?: Prisma.CommissionEntryOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -219,6 +221,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   affiliateProducts?: Prisma.AffiliateProductListRelationFilter
   affiliateIntegrations?: Prisma.AffiliateIntegrationListRelationFilter
   ownerAlerts?: Prisma.OwnerAlertListRelationFilter
+  commissionEntries?: Prisma.CommissionEntryListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -255,6 +258,7 @@ export type UserCreateInput = {
   affiliateProducts?: Prisma.AffiliateProductCreateNestedManyWithoutUserInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -269,6 +273,7 @@ export type UserUncheckedCreateInput = {
   affiliateProducts?: Prisma.AffiliateProductUncheckedCreateNestedManyWithoutUserInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -283,6 +288,7 @@ export type UserUpdateInput = {
   affiliateProducts?: Prisma.AffiliateProductUpdateManyWithoutUserNestedInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -297,6 +303,7 @@ export type UserUncheckedUpdateInput = {
   affiliateProducts?: Prisma.AffiliateProductUncheckedUpdateManyWithoutUserNestedInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -451,6 +458,20 @@ export type UserUpdateOneRequiredWithoutOwnerAlertsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOwnerAlertsInput, Prisma.UserUpdateWithoutOwnerAlertsInput>, Prisma.UserUncheckedUpdateWithoutOwnerAlertsInput>
 }
 
+export type UserCreateNestedOneWithoutCommissionEntriesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommissionEntriesInput, Prisma.UserUncheckedCreateWithoutCommissionEntriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommissionEntriesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCommissionEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommissionEntriesInput, Prisma.UserUncheckedCreateWithoutCommissionEntriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommissionEntriesInput
+  upsert?: Prisma.UserUpsertWithoutCommissionEntriesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCommissionEntriesInput, Prisma.UserUpdateWithoutCommissionEntriesInput>, Prisma.UserUncheckedUpdateWithoutCommissionEntriesInput>
+}
+
 export type UserCreateWithoutAffiliateIntegrationsInput = {
   id?: string
   email: string
@@ -462,6 +483,7 @@ export type UserCreateWithoutAffiliateIntegrationsInput = {
   automationTemplates?: Prisma.AutomationTemplateCreateNestedManyWithoutUserInput
   affiliateProducts?: Prisma.AffiliateProductCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAffiliateIntegrationsInput = {
@@ -475,6 +497,7 @@ export type UserUncheckedCreateWithoutAffiliateIntegrationsInput = {
   automationTemplates?: Prisma.AutomationTemplateUncheckedCreateNestedManyWithoutUserInput
   affiliateProducts?: Prisma.AffiliateProductUncheckedCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAffiliateIntegrationsInput = {
@@ -504,6 +527,7 @@ export type UserUpdateWithoutAffiliateIntegrationsInput = {
   automationTemplates?: Prisma.AutomationTemplateUpdateManyWithoutUserNestedInput
   affiliateProducts?: Prisma.AffiliateProductUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAffiliateIntegrationsInput = {
@@ -517,6 +541,7 @@ export type UserUncheckedUpdateWithoutAffiliateIntegrationsInput = {
   automationTemplates?: Prisma.AutomationTemplateUncheckedUpdateManyWithoutUserNestedInput
   affiliateProducts?: Prisma.AffiliateProductUncheckedUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutInstagramAccountsInput = {
@@ -530,6 +555,7 @@ export type UserCreateWithoutInstagramAccountsInput = {
   affiliateProducts?: Prisma.AffiliateProductCreateNestedManyWithoutUserInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutInstagramAccountsInput = {
@@ -543,6 +569,7 @@ export type UserUncheckedCreateWithoutInstagramAccountsInput = {
   affiliateProducts?: Prisma.AffiliateProductUncheckedCreateNestedManyWithoutUserInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutInstagramAccountsInput = {
@@ -572,6 +599,7 @@ export type UserUpdateWithoutInstagramAccountsInput = {
   affiliateProducts?: Prisma.AffiliateProductUpdateManyWithoutUserNestedInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInstagramAccountsInput = {
@@ -585,6 +613,7 @@ export type UserUncheckedUpdateWithoutInstagramAccountsInput = {
   affiliateProducts?: Prisma.AffiliateProductUncheckedUpdateManyWithoutUserNestedInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRefreshTokensInput = {
@@ -598,6 +627,7 @@ export type UserCreateWithoutRefreshTokensInput = {
   affiliateProducts?: Prisma.AffiliateProductCreateNestedManyWithoutUserInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRefreshTokensInput = {
@@ -611,6 +641,7 @@ export type UserUncheckedCreateWithoutRefreshTokensInput = {
   affiliateProducts?: Prisma.AffiliateProductUncheckedCreateNestedManyWithoutUserInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRefreshTokensInput = {
@@ -640,6 +671,7 @@ export type UserUpdateWithoutRefreshTokensInput = {
   affiliateProducts?: Prisma.AffiliateProductUpdateManyWithoutUserNestedInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRefreshTokensInput = {
@@ -653,6 +685,7 @@ export type UserUncheckedUpdateWithoutRefreshTokensInput = {
   affiliateProducts?: Prisma.AffiliateProductUncheckedUpdateManyWithoutUserNestedInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAutomationTemplatesInput = {
@@ -666,6 +699,7 @@ export type UserCreateWithoutAutomationTemplatesInput = {
   affiliateProducts?: Prisma.AffiliateProductCreateNestedManyWithoutUserInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAutomationTemplatesInput = {
@@ -679,6 +713,7 @@ export type UserUncheckedCreateWithoutAutomationTemplatesInput = {
   affiliateProducts?: Prisma.AffiliateProductUncheckedCreateNestedManyWithoutUserInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAutomationTemplatesInput = {
@@ -708,6 +743,7 @@ export type UserUpdateWithoutAutomationTemplatesInput = {
   affiliateProducts?: Prisma.AffiliateProductUpdateManyWithoutUserNestedInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAutomationTemplatesInput = {
@@ -721,6 +757,7 @@ export type UserUncheckedUpdateWithoutAutomationTemplatesInput = {
   affiliateProducts?: Prisma.AffiliateProductUncheckedUpdateManyWithoutUserNestedInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAffiliateProductsInput = {
@@ -734,6 +771,7 @@ export type UserCreateWithoutAffiliateProductsInput = {
   automationTemplates?: Prisma.AutomationTemplateCreateNestedManyWithoutUserInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAffiliateProductsInput = {
@@ -747,6 +785,7 @@ export type UserUncheckedCreateWithoutAffiliateProductsInput = {
   automationTemplates?: Prisma.AutomationTemplateUncheckedCreateNestedManyWithoutUserInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAffiliateProductsInput = {
@@ -776,6 +815,7 @@ export type UserUpdateWithoutAffiliateProductsInput = {
   automationTemplates?: Prisma.AutomationTemplateUpdateManyWithoutUserNestedInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAffiliateProductsInput = {
@@ -789,6 +829,7 @@ export type UserUncheckedUpdateWithoutAffiliateProductsInput = {
   automationTemplates?: Prisma.AutomationTemplateUncheckedUpdateManyWithoutUserNestedInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutOwnerAlertsInput = {
@@ -802,6 +843,7 @@ export type UserCreateWithoutOwnerAlertsInput = {
   automationTemplates?: Prisma.AutomationTemplateCreateNestedManyWithoutUserInput
   affiliateProducts?: Prisma.AffiliateProductCreateNestedManyWithoutUserInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutOwnerAlertsInput = {
@@ -815,6 +857,7 @@ export type UserUncheckedCreateWithoutOwnerAlertsInput = {
   automationTemplates?: Prisma.AutomationTemplateUncheckedCreateNestedManyWithoutUserInput
   affiliateProducts?: Prisma.AffiliateProductUncheckedCreateNestedManyWithoutUserInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutOwnerAlertsInput = {
@@ -844,6 +887,7 @@ export type UserUpdateWithoutOwnerAlertsInput = {
   automationTemplates?: Prisma.AutomationTemplateUpdateManyWithoutUserNestedInput
   affiliateProducts?: Prisma.AffiliateProductUpdateManyWithoutUserNestedInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOwnerAlertsInput = {
@@ -857,6 +901,79 @@ export type UserUncheckedUpdateWithoutOwnerAlertsInput = {
   automationTemplates?: Prisma.AutomationTemplateUncheckedUpdateManyWithoutUserNestedInput
   affiliateProducts?: Prisma.AffiliateProductUncheckedUpdateManyWithoutUserNestedInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCommissionEntriesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccounts?: Prisma.InstagramAccountCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  automationTemplates?: Prisma.AutomationTemplateCreateNestedManyWithoutUserInput
+  affiliateProducts?: Prisma.AffiliateProductCreateNestedManyWithoutUserInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationCreateNestedManyWithoutUserInput
+  ownerAlerts?: Prisma.OwnerAlertCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCommissionEntriesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccounts?: Prisma.InstagramAccountUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  automationTemplates?: Prisma.AutomationTemplateUncheckedCreateNestedManyWithoutUserInput
+  affiliateProducts?: Prisma.AffiliateProductUncheckedCreateNestedManyWithoutUserInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedCreateNestedManyWithoutUserInput
+  ownerAlerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCommissionEntriesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommissionEntriesInput, Prisma.UserUncheckedCreateWithoutCommissionEntriesInput>
+}
+
+export type UserUpsertWithoutCommissionEntriesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCommissionEntriesInput, Prisma.UserUncheckedUpdateWithoutCommissionEntriesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommissionEntriesInput, Prisma.UserUncheckedCreateWithoutCommissionEntriesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCommissionEntriesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCommissionEntriesInput, Prisma.UserUncheckedUpdateWithoutCommissionEntriesInput>
+}
+
+export type UserUpdateWithoutCommissionEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccounts?: Prisma.InstagramAccountUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  automationTemplates?: Prisma.AutomationTemplateUpdateManyWithoutUserNestedInput
+  affiliateProducts?: Prisma.AffiliateProductUpdateManyWithoutUserNestedInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUpdateManyWithoutUserNestedInput
+  ownerAlerts?: Prisma.OwnerAlertUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCommissionEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  automationTemplates?: Prisma.AutomationTemplateUncheckedUpdateManyWithoutUserNestedInput
+  affiliateProducts?: Prisma.AffiliateProductUncheckedUpdateManyWithoutUserNestedInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedUpdateManyWithoutUserNestedInput
+  ownerAlerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -871,6 +988,7 @@ export type UserCountOutputType = {
   affiliateProducts: number
   affiliateIntegrations: number
   ownerAlerts: number
+  commissionEntries: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -880,6 +998,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   affiliateProducts?: boolean | UserCountOutputTypeCountAffiliateProductsArgs
   affiliateIntegrations?: boolean | UserCountOutputTypeCountAffiliateIntegrationsArgs
   ownerAlerts?: boolean | UserCountOutputTypeCountOwnerAlertsArgs
+  commissionEntries?: boolean | UserCountOutputTypeCountCommissionEntriesArgs
 }
 
 /**
@@ -934,6 +1053,13 @@ export type UserCountOutputTypeCountOwnerAlertsArgs<ExtArgs extends runtime.Type
   where?: Prisma.OwnerAlertWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCommissionEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommissionEntryWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -947,6 +1073,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   affiliateProducts?: boolean | Prisma.User$affiliateProductsArgs<ExtArgs>
   affiliateIntegrations?: boolean | Prisma.User$affiliateIntegrationsArgs<ExtArgs>
   ownerAlerts?: boolean | Prisma.User$ownerAlertsArgs<ExtArgs>
+  commissionEntries?: boolean | Prisma.User$commissionEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -982,6 +1109,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   affiliateProducts?: boolean | Prisma.User$affiliateProductsArgs<ExtArgs>
   affiliateIntegrations?: boolean | Prisma.User$affiliateIntegrationsArgs<ExtArgs>
   ownerAlerts?: boolean | Prisma.User$ownerAlertsArgs<ExtArgs>
+  commissionEntries?: boolean | Prisma.User$commissionEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -996,6 +1124,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     affiliateProducts: Prisma.$AffiliateProductPayload<ExtArgs>[]
     affiliateIntegrations: Prisma.$AffiliateIntegrationPayload<ExtArgs>[]
     ownerAlerts: Prisma.$OwnerAlertPayload<ExtArgs>[]
+    commissionEntries: Prisma.$CommissionEntryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1403,6 +1532,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   affiliateProducts<T extends Prisma.User$affiliateProductsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$affiliateProductsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AffiliateProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   affiliateIntegrations<T extends Prisma.User$affiliateIntegrationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$affiliateIntegrationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AffiliateIntegrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ownerAlerts<T extends Prisma.User$ownerAlertsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ownerAlertsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OwnerAlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  commissionEntries<T extends Prisma.User$commissionEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$commissionEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1971,6 +2101,30 @@ export type User$ownerAlertsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.OwnerAlertScalarFieldEnum | Prisma.OwnerAlertScalarFieldEnum[]
+}
+
+/**
+ * User.commissionEntries
+ */
+export type User$commissionEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommissionEntry
+   */
+  select?: Prisma.CommissionEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommissionEntry
+   */
+  omit?: Prisma.CommissionEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommissionEntryInclude<ExtArgs> | null
+  where?: Prisma.CommissionEntryWhereInput
+  orderBy?: Prisma.CommissionEntryOrderByWithRelationInput | Prisma.CommissionEntryOrderByWithRelationInput[]
+  cursor?: Prisma.CommissionEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommissionEntryScalarFieldEnum | Prisma.CommissionEntryScalarFieldEnum[]
 }
 
 /**

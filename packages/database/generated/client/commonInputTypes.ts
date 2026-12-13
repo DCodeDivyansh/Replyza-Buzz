@@ -817,6 +817,101 @@ export type EnumFlaggedCommentStatusWithAggregatesFilter<$PrismaModel = never> =
   _max?: Prisma.NestedEnumFlaggedCommentStatusFilter<$PrismaModel>
 }
 
+export type EnumPendingFollowUnlockStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.PendingFollowUnlockStatus | Prisma.EnumPendingFollowUnlockStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PendingFollowUnlockStatus[] | Prisma.ListEnumPendingFollowUnlockStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PendingFollowUnlockStatus[] | Prisma.ListEnumPendingFollowUnlockStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPendingFollowUnlockStatusFilter<$PrismaModel> | $Enums.PendingFollowUnlockStatus
+}
+
+export type EnumPendingFollowUnlockStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PendingFollowUnlockStatus | Prisma.EnumPendingFollowUnlockStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PendingFollowUnlockStatus[] | Prisma.ListEnumPendingFollowUnlockStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PendingFollowUnlockStatus[] | Prisma.ListEnumPendingFollowUnlockStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPendingFollowUnlockStatusWithAggregatesFilter<$PrismaModel> | $Enums.PendingFollowUnlockStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPendingFollowUnlockStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPendingFollowUnlockStatusFilter<$PrismaModel>
+}
+
+export type EnumFaqChannelFilter<$PrismaModel = never> = {
+  equals?: $Enums.FaqChannel | Prisma.EnumFaqChannelFieldRefInput<$PrismaModel>
+  in?: $Enums.FaqChannel[] | Prisma.ListEnumFaqChannelFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FaqChannel[] | Prisma.ListEnumFaqChannelFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFaqChannelFilter<$PrismaModel> | $Enums.FaqChannel
+}
+
+export type EnumFaqHandoffStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.FaqHandoffStatus | Prisma.EnumFaqHandoffStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.FaqHandoffStatus[] | Prisma.ListEnumFaqHandoffStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FaqHandoffStatus[] | Prisma.ListEnumFaqHandoffStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFaqHandoffStatusFilter<$PrismaModel> | $Enums.FaqHandoffStatus
+}
+
+export type EnumFaqChannelWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.FaqChannel | Prisma.EnumFaqChannelFieldRefInput<$PrismaModel>
+  in?: $Enums.FaqChannel[] | Prisma.ListEnumFaqChannelFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FaqChannel[] | Prisma.ListEnumFaqChannelFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFaqChannelWithAggregatesFilter<$PrismaModel> | $Enums.FaqChannel
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumFaqChannelFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumFaqChannelFilter<$PrismaModel>
+}
+
+export type EnumFaqHandoffStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.FaqHandoffStatus | Prisma.EnumFaqHandoffStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.FaqHandoffStatus[] | Prisma.ListEnumFaqHandoffStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FaqHandoffStatus[] | Prisma.ListEnumFaqHandoffStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFaqHandoffStatusWithAggregatesFilter<$PrismaModel> | $Enums.FaqHandoffStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumFaqHandoffStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumFaqHandoffStatusFilter<$PrismaModel>
+}
+
+export type FloatFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>
+  notIn?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>
+  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedFloatFilter<$PrismaModel> | number
+}
+
+export type EnumCommissionStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommissionStatus | Prisma.EnumCommissionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CommissionStatus[] | Prisma.ListEnumCommissionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommissionStatus[] | Prisma.ListEnumCommissionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommissionStatusFilter<$PrismaModel> | $Enums.CommissionStatus
+}
+
+export type FloatWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>
+  notIn?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>
+  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedFloatWithAggregatesFilter<$PrismaModel> | number
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _avg?: Prisma.NestedFloatFilter<$PrismaModel>
+  _sum?: Prisma.NestedFloatFilter<$PrismaModel>
+  _min?: Prisma.NestedFloatFilter<$PrismaModel>
+  _max?: Prisma.NestedFloatFilter<$PrismaModel>
+}
+
+export type EnumCommissionStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommissionStatus | Prisma.EnumCommissionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CommissionStatus[] | Prisma.ListEnumCommissionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommissionStatus[] | Prisma.ListEnumCommissionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommissionStatusWithAggregatesFilter<$PrismaModel> | $Enums.CommissionStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCommissionStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCommissionStatusFilter<$PrismaModel>
+}
+
 export type NestedUuidFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -1573,6 +1668,90 @@ export type NestedEnumFlaggedCommentStatusWithAggregatesFilter<$PrismaModel = ne
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumFlaggedCommentStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumFlaggedCommentStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumPendingFollowUnlockStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.PendingFollowUnlockStatus | Prisma.EnumPendingFollowUnlockStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PendingFollowUnlockStatus[] | Prisma.ListEnumPendingFollowUnlockStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PendingFollowUnlockStatus[] | Prisma.ListEnumPendingFollowUnlockStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPendingFollowUnlockStatusFilter<$PrismaModel> | $Enums.PendingFollowUnlockStatus
+}
+
+export type NestedEnumPendingFollowUnlockStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PendingFollowUnlockStatus | Prisma.EnumPendingFollowUnlockStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PendingFollowUnlockStatus[] | Prisma.ListEnumPendingFollowUnlockStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PendingFollowUnlockStatus[] | Prisma.ListEnumPendingFollowUnlockStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPendingFollowUnlockStatusWithAggregatesFilter<$PrismaModel> | $Enums.PendingFollowUnlockStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPendingFollowUnlockStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPendingFollowUnlockStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumFaqChannelFilter<$PrismaModel = never> = {
+  equals?: $Enums.FaqChannel | Prisma.EnumFaqChannelFieldRefInput<$PrismaModel>
+  in?: $Enums.FaqChannel[] | Prisma.ListEnumFaqChannelFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FaqChannel[] | Prisma.ListEnumFaqChannelFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFaqChannelFilter<$PrismaModel> | $Enums.FaqChannel
+}
+
+export type NestedEnumFaqHandoffStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.FaqHandoffStatus | Prisma.EnumFaqHandoffStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.FaqHandoffStatus[] | Prisma.ListEnumFaqHandoffStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FaqHandoffStatus[] | Prisma.ListEnumFaqHandoffStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFaqHandoffStatusFilter<$PrismaModel> | $Enums.FaqHandoffStatus
+}
+
+export type NestedEnumFaqChannelWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.FaqChannel | Prisma.EnumFaqChannelFieldRefInput<$PrismaModel>
+  in?: $Enums.FaqChannel[] | Prisma.ListEnumFaqChannelFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FaqChannel[] | Prisma.ListEnumFaqChannelFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFaqChannelWithAggregatesFilter<$PrismaModel> | $Enums.FaqChannel
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumFaqChannelFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumFaqChannelFilter<$PrismaModel>
+}
+
+export type NestedEnumFaqHandoffStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.FaqHandoffStatus | Prisma.EnumFaqHandoffStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.FaqHandoffStatus[] | Prisma.ListEnumFaqHandoffStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.FaqHandoffStatus[] | Prisma.ListEnumFaqHandoffStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumFaqHandoffStatusWithAggregatesFilter<$PrismaModel> | $Enums.FaqHandoffStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumFaqHandoffStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumFaqHandoffStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumCommissionStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommissionStatus | Prisma.EnumCommissionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CommissionStatus[] | Prisma.ListEnumCommissionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommissionStatus[] | Prisma.ListEnumCommissionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommissionStatusFilter<$PrismaModel> | $Enums.CommissionStatus
+}
+
+export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>
+  notIn?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>
+  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedFloatWithAggregatesFilter<$PrismaModel> | number
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _avg?: Prisma.NestedFloatFilter<$PrismaModel>
+  _sum?: Prisma.NestedFloatFilter<$PrismaModel>
+  _min?: Prisma.NestedFloatFilter<$PrismaModel>
+  _max?: Prisma.NestedFloatFilter<$PrismaModel>
+}
+
+export type NestedEnumCommissionStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommissionStatus | Prisma.EnumCommissionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CommissionStatus[] | Prisma.ListEnumCommissionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommissionStatus[] | Prisma.ListEnumCommissionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommissionStatusWithAggregatesFilter<$PrismaModel> | $Enums.CommissionStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCommissionStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCommissionStatusFilter<$PrismaModel>
 }
 
 

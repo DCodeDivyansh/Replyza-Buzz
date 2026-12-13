@@ -70,6 +70,7 @@ export type AutomationExecutionMinAggregateOutputType = {
   dmSentAt: Date | null
   dmDeliveredAt: Date | null
   dmReadAt: Date | null
+  unclickedFollowupSentAt: Date | null
 }
 
 export type AutomationExecutionMaxAggregateOutputType = {
@@ -104,6 +105,7 @@ export type AutomationExecutionMaxAggregateOutputType = {
   dmSentAt: Date | null
   dmDeliveredAt: Date | null
   dmReadAt: Date | null
+  unclickedFollowupSentAt: Date | null
 }
 
 export type AutomationExecutionCountAggregateOutputType = {
@@ -138,6 +140,7 @@ export type AutomationExecutionCountAggregateOutputType = {
   dmSentAt: number
   dmDeliveredAt: number
   dmReadAt: number
+  unclickedFollowupSentAt: number
   _all: number
 }
 
@@ -186,6 +189,7 @@ export type AutomationExecutionMinAggregateInputType = {
   dmSentAt?: true
   dmDeliveredAt?: true
   dmReadAt?: true
+  unclickedFollowupSentAt?: true
 }
 
 export type AutomationExecutionMaxAggregateInputType = {
@@ -220,6 +224,7 @@ export type AutomationExecutionMaxAggregateInputType = {
   dmSentAt?: true
   dmDeliveredAt?: true
   dmReadAt?: true
+  unclickedFollowupSentAt?: true
 }
 
 export type AutomationExecutionCountAggregateInputType = {
@@ -254,6 +259,7 @@ export type AutomationExecutionCountAggregateInputType = {
   dmSentAt?: true
   dmDeliveredAt?: true
   dmReadAt?: true
+  unclickedFollowupSentAt?: true
   _all?: true
 }
 
@@ -375,6 +381,7 @@ export type AutomationExecutionGroupByOutputType = {
   dmSentAt: Date | null
   dmDeliveredAt: Date | null
   dmReadAt: Date | null
+  unclickedFollowupSentAt: Date | null
   _count: AutomationExecutionCountAggregateOutputType | null
   _avg: AutomationExecutionAvgAggregateOutputType | null
   _sum: AutomationExecutionSumAggregateOutputType | null
@@ -432,10 +439,12 @@ export type AutomationExecutionWhereInput = {
   dmSentAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
   dmDeliveredAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
   dmReadAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
+  unclickedFollowupSentAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
   automation?: Prisma.XOR<Prisma.AutomationScalarRelationFilter, Prisma.AutomationWhereInput>
   webhookEvent?: Prisma.XOR<Prisma.WebhookEventScalarRelationFilter, Prisma.WebhookEventWhereInput>
   messagingEvents?: Prisma.MessagingWebhookEventListRelationFilter
   deliveryActions?: Prisma.DeliveryActionListRelationFilter
+  pendingFollowUnlock?: Prisma.XOR<Prisma.PendingFollowUnlockNullableScalarRelationFilter, Prisma.PendingFollowUnlockWhereInput> | null
 }
 
 export type AutomationExecutionOrderByWithRelationInput = {
@@ -470,10 +479,12 @@ export type AutomationExecutionOrderByWithRelationInput = {
   dmSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
   dmDeliveredAt?: Prisma.SortOrderInput | Prisma.SortOrder
   dmReadAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  unclickedFollowupSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
   automation?: Prisma.AutomationOrderByWithRelationInput
   webhookEvent?: Prisma.WebhookEventOrderByWithRelationInput
   messagingEvents?: Prisma.MessagingWebhookEventOrderByRelationAggregateInput
   deliveryActions?: Prisma.DeliveryActionOrderByRelationAggregateInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockOrderByWithRelationInput
 }
 
 export type AutomationExecutionWhereUniqueInput = Prisma.AtLeast<{
@@ -511,10 +522,12 @@ export type AutomationExecutionWhereUniqueInput = Prisma.AtLeast<{
   dmSentAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
   dmDeliveredAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
   dmReadAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
+  unclickedFollowupSentAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
   automation?: Prisma.XOR<Prisma.AutomationScalarRelationFilter, Prisma.AutomationWhereInput>
   webhookEvent?: Prisma.XOR<Prisma.WebhookEventScalarRelationFilter, Prisma.WebhookEventWhereInput>
   messagingEvents?: Prisma.MessagingWebhookEventListRelationFilter
   deliveryActions?: Prisma.DeliveryActionListRelationFilter
+  pendingFollowUnlock?: Prisma.XOR<Prisma.PendingFollowUnlockNullableScalarRelationFilter, Prisma.PendingFollowUnlockWhereInput> | null
 }, "id" | "webhookEventId" | "tapEventMid">
 
 export type AutomationExecutionOrderByWithAggregationInput = {
@@ -549,6 +562,7 @@ export type AutomationExecutionOrderByWithAggregationInput = {
   dmSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
   dmDeliveredAt?: Prisma.SortOrderInput | Prisma.SortOrder
   dmReadAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  unclickedFollowupSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.AutomationExecutionCountOrderByAggregateInput
   _avg?: Prisma.AutomationExecutionAvgOrderByAggregateInput
   _max?: Prisma.AutomationExecutionMaxOrderByAggregateInput
@@ -591,6 +605,7 @@ export type AutomationExecutionScalarWhereWithAggregatesInput = {
   dmSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AutomationExecution"> | Date | string | null
   dmDeliveredAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AutomationExecution"> | Date | string | null
   dmReadAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AutomationExecution"> | Date | string | null
+  unclickedFollowupSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AutomationExecution"> | Date | string | null
 }
 
 export type AutomationExecutionCreateInput = {
@@ -623,10 +638,12 @@ export type AutomationExecutionCreateInput = {
   dmSentAt?: Date | string | null
   dmDeliveredAt?: Date | string | null
   dmReadAt?: Date | string | null
+  unclickedFollowupSentAt?: Date | string | null
   automation: Prisma.AutomationCreateNestedOneWithoutExecutionsInput
   webhookEvent: Prisma.WebhookEventCreateNestedOneWithoutExecutionInput
   messagingEvents?: Prisma.MessagingWebhookEventCreateNestedManyWithoutExecutionInput
   deliveryActions?: Prisma.DeliveryActionCreateNestedManyWithoutExecutionInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockCreateNestedOneWithoutExecutionInput
 }
 
 export type AutomationExecutionUncheckedCreateInput = {
@@ -661,8 +678,10 @@ export type AutomationExecutionUncheckedCreateInput = {
   dmSentAt?: Date | string | null
   dmDeliveredAt?: Date | string | null
   dmReadAt?: Date | string | null
+  unclickedFollowupSentAt?: Date | string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedCreateNestedManyWithoutExecutionInput
   deliveryActions?: Prisma.DeliveryActionUncheckedCreateNestedManyWithoutExecutionInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockUncheckedCreateNestedOneWithoutExecutionInput
 }
 
 export type AutomationExecutionUpdateInput = {
@@ -695,10 +714,12 @@ export type AutomationExecutionUpdateInput = {
   dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   automation?: Prisma.AutomationUpdateOneRequiredWithoutExecutionsNestedInput
   webhookEvent?: Prisma.WebhookEventUpdateOneRequiredWithoutExecutionNestedInput
   messagingEvents?: Prisma.MessagingWebhookEventUpdateManyWithoutExecutionNestedInput
   deliveryActions?: Prisma.DeliveryActionUpdateManyWithoutExecutionNestedInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockUpdateOneWithoutExecutionNestedInput
 }
 
 export type AutomationExecutionUncheckedUpdateInput = {
@@ -733,8 +754,10 @@ export type AutomationExecutionUncheckedUpdateInput = {
   dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedUpdateManyWithoutExecutionNestedInput
   deliveryActions?: Prisma.DeliveryActionUncheckedUpdateManyWithoutExecutionNestedInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockUncheckedUpdateOneWithoutExecutionNestedInput
 }
 
 export type AutomationExecutionCreateManyInput = {
@@ -769,6 +792,7 @@ export type AutomationExecutionCreateManyInput = {
   dmSentAt?: Date | string | null
   dmDeliveredAt?: Date | string | null
   dmReadAt?: Date | string | null
+  unclickedFollowupSentAt?: Date | string | null
 }
 
 export type AutomationExecutionUpdateManyMutationInput = {
@@ -801,6 +825,7 @@ export type AutomationExecutionUpdateManyMutationInput = {
   dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type AutomationExecutionUncheckedUpdateManyInput = {
@@ -835,6 +860,7 @@ export type AutomationExecutionUncheckedUpdateManyInput = {
   dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type AutomationExecutionListRelationFilter = {
@@ -884,6 +910,7 @@ export type AutomationExecutionCountOrderByAggregateInput = {
   dmSentAt?: Prisma.SortOrder
   dmDeliveredAt?: Prisma.SortOrder
   dmReadAt?: Prisma.SortOrder
+  unclickedFollowupSentAt?: Prisma.SortOrder
 }
 
 export type AutomationExecutionAvgOrderByAggregateInput = {
@@ -924,6 +951,7 @@ export type AutomationExecutionMaxOrderByAggregateInput = {
   dmSentAt?: Prisma.SortOrder
   dmDeliveredAt?: Prisma.SortOrder
   dmReadAt?: Prisma.SortOrder
+  unclickedFollowupSentAt?: Prisma.SortOrder
 }
 
 export type AutomationExecutionMinOrderByAggregateInput = {
@@ -958,6 +986,7 @@ export type AutomationExecutionMinOrderByAggregateInput = {
   dmSentAt?: Prisma.SortOrder
   dmDeliveredAt?: Prisma.SortOrder
   dmReadAt?: Prisma.SortOrder
+  unclickedFollowupSentAt?: Prisma.SortOrder
 }
 
 export type AutomationExecutionSumOrderByAggregateInput = {
@@ -1099,6 +1128,20 @@ export type AutomationExecutionUpdateOneWithoutMessagingEventsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AutomationExecutionUpdateToOneWithWhereWithoutMessagingEventsInput, Prisma.AutomationExecutionUpdateWithoutMessagingEventsInput>, Prisma.AutomationExecutionUncheckedUpdateWithoutMessagingEventsInput>
 }
 
+export type AutomationExecutionCreateNestedOneWithoutPendingFollowUnlockInput = {
+  create?: Prisma.XOR<Prisma.AutomationExecutionCreateWithoutPendingFollowUnlockInput, Prisma.AutomationExecutionUncheckedCreateWithoutPendingFollowUnlockInput>
+  connectOrCreate?: Prisma.AutomationExecutionCreateOrConnectWithoutPendingFollowUnlockInput
+  connect?: Prisma.AutomationExecutionWhereUniqueInput
+}
+
+export type AutomationExecutionUpdateOneRequiredWithoutPendingFollowUnlockNestedInput = {
+  create?: Prisma.XOR<Prisma.AutomationExecutionCreateWithoutPendingFollowUnlockInput, Prisma.AutomationExecutionUncheckedCreateWithoutPendingFollowUnlockInput>
+  connectOrCreate?: Prisma.AutomationExecutionCreateOrConnectWithoutPendingFollowUnlockInput
+  upsert?: Prisma.AutomationExecutionUpsertWithoutPendingFollowUnlockInput
+  connect?: Prisma.AutomationExecutionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AutomationExecutionUpdateToOneWithWhereWithoutPendingFollowUnlockInput, Prisma.AutomationExecutionUpdateWithoutPendingFollowUnlockInput>, Prisma.AutomationExecutionUncheckedUpdateWithoutPendingFollowUnlockInput>
+}
+
 export type AutomationExecutionCreateWithoutAutomationInput = {
   id?: string
   status?: $Enums.ExecutionStatus
@@ -1129,9 +1172,11 @@ export type AutomationExecutionCreateWithoutAutomationInput = {
   dmSentAt?: Date | string | null
   dmDeliveredAt?: Date | string | null
   dmReadAt?: Date | string | null
+  unclickedFollowupSentAt?: Date | string | null
   webhookEvent: Prisma.WebhookEventCreateNestedOneWithoutExecutionInput
   messagingEvents?: Prisma.MessagingWebhookEventCreateNestedManyWithoutExecutionInput
   deliveryActions?: Prisma.DeliveryActionCreateNestedManyWithoutExecutionInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockCreateNestedOneWithoutExecutionInput
 }
 
 export type AutomationExecutionUncheckedCreateWithoutAutomationInput = {
@@ -1165,8 +1210,10 @@ export type AutomationExecutionUncheckedCreateWithoutAutomationInput = {
   dmSentAt?: Date | string | null
   dmDeliveredAt?: Date | string | null
   dmReadAt?: Date | string | null
+  unclickedFollowupSentAt?: Date | string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedCreateNestedManyWithoutExecutionInput
   deliveryActions?: Prisma.DeliveryActionUncheckedCreateNestedManyWithoutExecutionInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockUncheckedCreateNestedOneWithoutExecutionInput
 }
 
 export type AutomationExecutionCreateOrConnectWithoutAutomationInput = {
@@ -1230,6 +1277,7 @@ export type AutomationExecutionScalarWhereInput = {
   dmSentAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
   dmDeliveredAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
   dmReadAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
+  unclickedFollowupSentAt?: Prisma.DateTimeNullableFilter<"AutomationExecution"> | Date | string | null
 }
 
 export type AutomationExecutionCreateWithoutWebhookEventInput = {
@@ -1262,9 +1310,11 @@ export type AutomationExecutionCreateWithoutWebhookEventInput = {
   dmSentAt?: Date | string | null
   dmDeliveredAt?: Date | string | null
   dmReadAt?: Date | string | null
+  unclickedFollowupSentAt?: Date | string | null
   automation: Prisma.AutomationCreateNestedOneWithoutExecutionsInput
   messagingEvents?: Prisma.MessagingWebhookEventCreateNestedManyWithoutExecutionInput
   deliveryActions?: Prisma.DeliveryActionCreateNestedManyWithoutExecutionInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockCreateNestedOneWithoutExecutionInput
 }
 
 export type AutomationExecutionUncheckedCreateWithoutWebhookEventInput = {
@@ -1298,8 +1348,10 @@ export type AutomationExecutionUncheckedCreateWithoutWebhookEventInput = {
   dmSentAt?: Date | string | null
   dmDeliveredAt?: Date | string | null
   dmReadAt?: Date | string | null
+  unclickedFollowupSentAt?: Date | string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedCreateNestedManyWithoutExecutionInput
   deliveryActions?: Prisma.DeliveryActionUncheckedCreateNestedManyWithoutExecutionInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockUncheckedCreateNestedOneWithoutExecutionInput
 }
 
 export type AutomationExecutionCreateOrConnectWithoutWebhookEventInput = {
@@ -1348,9 +1400,11 @@ export type AutomationExecutionUpdateWithoutWebhookEventInput = {
   dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   automation?: Prisma.AutomationUpdateOneRequiredWithoutExecutionsNestedInput
   messagingEvents?: Prisma.MessagingWebhookEventUpdateManyWithoutExecutionNestedInput
   deliveryActions?: Prisma.DeliveryActionUpdateManyWithoutExecutionNestedInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockUpdateOneWithoutExecutionNestedInput
 }
 
 export type AutomationExecutionUncheckedUpdateWithoutWebhookEventInput = {
@@ -1384,8 +1438,10 @@ export type AutomationExecutionUncheckedUpdateWithoutWebhookEventInput = {
   dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedUpdateManyWithoutExecutionNestedInput
   deliveryActions?: Prisma.DeliveryActionUncheckedUpdateManyWithoutExecutionNestedInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockUncheckedUpdateOneWithoutExecutionNestedInput
 }
 
 export type AutomationExecutionCreateWithoutDeliveryActionsInput = {
@@ -1418,9 +1474,11 @@ export type AutomationExecutionCreateWithoutDeliveryActionsInput = {
   dmSentAt?: Date | string | null
   dmDeliveredAt?: Date | string | null
   dmReadAt?: Date | string | null
+  unclickedFollowupSentAt?: Date | string | null
   automation: Prisma.AutomationCreateNestedOneWithoutExecutionsInput
   webhookEvent: Prisma.WebhookEventCreateNestedOneWithoutExecutionInput
   messagingEvents?: Prisma.MessagingWebhookEventCreateNestedManyWithoutExecutionInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockCreateNestedOneWithoutExecutionInput
 }
 
 export type AutomationExecutionUncheckedCreateWithoutDeliveryActionsInput = {
@@ -1455,7 +1513,9 @@ export type AutomationExecutionUncheckedCreateWithoutDeliveryActionsInput = {
   dmSentAt?: Date | string | null
   dmDeliveredAt?: Date | string | null
   dmReadAt?: Date | string | null
+  unclickedFollowupSentAt?: Date | string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedCreateNestedManyWithoutExecutionInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockUncheckedCreateNestedOneWithoutExecutionInput
 }
 
 export type AutomationExecutionCreateOrConnectWithoutDeliveryActionsInput = {
@@ -1504,9 +1564,11 @@ export type AutomationExecutionUpdateWithoutDeliveryActionsInput = {
   dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   automation?: Prisma.AutomationUpdateOneRequiredWithoutExecutionsNestedInput
   webhookEvent?: Prisma.WebhookEventUpdateOneRequiredWithoutExecutionNestedInput
   messagingEvents?: Prisma.MessagingWebhookEventUpdateManyWithoutExecutionNestedInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockUpdateOneWithoutExecutionNestedInput
 }
 
 export type AutomationExecutionUncheckedUpdateWithoutDeliveryActionsInput = {
@@ -1541,7 +1603,9 @@ export type AutomationExecutionUncheckedUpdateWithoutDeliveryActionsInput = {
   dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedUpdateManyWithoutExecutionNestedInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockUncheckedUpdateOneWithoutExecutionNestedInput
 }
 
 export type AutomationExecutionCreateWithoutMessagingEventsInput = {
@@ -1574,9 +1638,11 @@ export type AutomationExecutionCreateWithoutMessagingEventsInput = {
   dmSentAt?: Date | string | null
   dmDeliveredAt?: Date | string | null
   dmReadAt?: Date | string | null
+  unclickedFollowupSentAt?: Date | string | null
   automation: Prisma.AutomationCreateNestedOneWithoutExecutionsInput
   webhookEvent: Prisma.WebhookEventCreateNestedOneWithoutExecutionInput
   deliveryActions?: Prisma.DeliveryActionCreateNestedManyWithoutExecutionInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockCreateNestedOneWithoutExecutionInput
 }
 
 export type AutomationExecutionUncheckedCreateWithoutMessagingEventsInput = {
@@ -1611,7 +1677,9 @@ export type AutomationExecutionUncheckedCreateWithoutMessagingEventsInput = {
   dmSentAt?: Date | string | null
   dmDeliveredAt?: Date | string | null
   dmReadAt?: Date | string | null
+  unclickedFollowupSentAt?: Date | string | null
   deliveryActions?: Prisma.DeliveryActionUncheckedCreateNestedManyWithoutExecutionInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockUncheckedCreateNestedOneWithoutExecutionInput
 }
 
 export type AutomationExecutionCreateOrConnectWithoutMessagingEventsInput = {
@@ -1660,9 +1728,11 @@ export type AutomationExecutionUpdateWithoutMessagingEventsInput = {
   dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   automation?: Prisma.AutomationUpdateOneRequiredWithoutExecutionsNestedInput
   webhookEvent?: Prisma.WebhookEventUpdateOneRequiredWithoutExecutionNestedInput
   deliveryActions?: Prisma.DeliveryActionUpdateManyWithoutExecutionNestedInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockUpdateOneWithoutExecutionNestedInput
 }
 
 export type AutomationExecutionUncheckedUpdateWithoutMessagingEventsInput = {
@@ -1697,6 +1767,172 @@ export type AutomationExecutionUncheckedUpdateWithoutMessagingEventsInput = {
   dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deliveryActions?: Prisma.DeliveryActionUncheckedUpdateManyWithoutExecutionNestedInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockUncheckedUpdateOneWithoutExecutionNestedInput
+}
+
+export type AutomationExecutionCreateWithoutPendingFollowUnlockInput = {
+  id?: string
+  status?: $Enums.ExecutionStatus
+  publicReplyStatus?: $Enums.ActionStatus
+  privateReplyStatus?: $Enums.ActionStatus
+  metaReplyId?: string | null
+  metaPrivateReplyId?: string | null
+  errorMessage?: string | null
+  startedAt?: Date | string | null
+  leaseExpiresAt?: Date | string | null
+  leaseToken?: string | null
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  retryCount?: number
+  lastAttemptAt?: Date | string | null
+  followCheckStatus?: $Enums.ActionStatus | null
+  followCheckSentAt?: Date | string | null
+  followCheckVerifiedAt?: Date | string | null
+  followCheckRetryCount?: number
+  metaFollowCheckReplyId?: string | null
+  followVerificationOutcome?: string | null
+  followCheckError?: string | null
+  conversationState?: $Enums.ConversationState | null
+  commenterIgsid?: string | null
+  tapEventMid?: string | null
+  requestedProductIndex?: number | null
+  commentReceivedAt?: Date | string | null
+  dmSentAt?: Date | string | null
+  dmDeliveredAt?: Date | string | null
+  dmReadAt?: Date | string | null
+  unclickedFollowupSentAt?: Date | string | null
+  automation: Prisma.AutomationCreateNestedOneWithoutExecutionsInput
+  webhookEvent: Prisma.WebhookEventCreateNestedOneWithoutExecutionInput
+  messagingEvents?: Prisma.MessagingWebhookEventCreateNestedManyWithoutExecutionInput
+  deliveryActions?: Prisma.DeliveryActionCreateNestedManyWithoutExecutionInput
+}
+
+export type AutomationExecutionUncheckedCreateWithoutPendingFollowUnlockInput = {
+  id?: string
+  automationId: string
+  webhookEventId: string
+  status?: $Enums.ExecutionStatus
+  publicReplyStatus?: $Enums.ActionStatus
+  privateReplyStatus?: $Enums.ActionStatus
+  metaReplyId?: string | null
+  metaPrivateReplyId?: string | null
+  errorMessage?: string | null
+  startedAt?: Date | string | null
+  leaseExpiresAt?: Date | string | null
+  leaseToken?: string | null
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  retryCount?: number
+  lastAttemptAt?: Date | string | null
+  followCheckStatus?: $Enums.ActionStatus | null
+  followCheckSentAt?: Date | string | null
+  followCheckVerifiedAt?: Date | string | null
+  followCheckRetryCount?: number
+  metaFollowCheckReplyId?: string | null
+  followVerificationOutcome?: string | null
+  followCheckError?: string | null
+  conversationState?: $Enums.ConversationState | null
+  commenterIgsid?: string | null
+  tapEventMid?: string | null
+  requestedProductIndex?: number | null
+  commentReceivedAt?: Date | string | null
+  dmSentAt?: Date | string | null
+  dmDeliveredAt?: Date | string | null
+  dmReadAt?: Date | string | null
+  unclickedFollowupSentAt?: Date | string | null
+  messagingEvents?: Prisma.MessagingWebhookEventUncheckedCreateNestedManyWithoutExecutionInput
+  deliveryActions?: Prisma.DeliveryActionUncheckedCreateNestedManyWithoutExecutionInput
+}
+
+export type AutomationExecutionCreateOrConnectWithoutPendingFollowUnlockInput = {
+  where: Prisma.AutomationExecutionWhereUniqueInput
+  create: Prisma.XOR<Prisma.AutomationExecutionCreateWithoutPendingFollowUnlockInput, Prisma.AutomationExecutionUncheckedCreateWithoutPendingFollowUnlockInput>
+}
+
+export type AutomationExecutionUpsertWithoutPendingFollowUnlockInput = {
+  update: Prisma.XOR<Prisma.AutomationExecutionUpdateWithoutPendingFollowUnlockInput, Prisma.AutomationExecutionUncheckedUpdateWithoutPendingFollowUnlockInput>
+  create: Prisma.XOR<Prisma.AutomationExecutionCreateWithoutPendingFollowUnlockInput, Prisma.AutomationExecutionUncheckedCreateWithoutPendingFollowUnlockInput>
+  where?: Prisma.AutomationExecutionWhereInput
+}
+
+export type AutomationExecutionUpdateToOneWithWhereWithoutPendingFollowUnlockInput = {
+  where?: Prisma.AutomationExecutionWhereInput
+  data: Prisma.XOR<Prisma.AutomationExecutionUpdateWithoutPendingFollowUnlockInput, Prisma.AutomationExecutionUncheckedUpdateWithoutPendingFollowUnlockInput>
+}
+
+export type AutomationExecutionUpdateWithoutPendingFollowUnlockInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
+  publicReplyStatus?: Prisma.EnumActionStatusFieldUpdateOperationsInput | $Enums.ActionStatus
+  privateReplyStatus?: Prisma.EnumActionStatusFieldUpdateOperationsInput | $Enums.ActionStatus
+  metaReplyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaPrivateReplyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  leaseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  leaseToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastAttemptAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  followCheckStatus?: Prisma.NullableEnumActionStatusFieldUpdateOperationsInput | $Enums.ActionStatus | null
+  followCheckSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  followCheckVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  followCheckRetryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  metaFollowCheckReplyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followVerificationOutcome?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followCheckError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversationState?: Prisma.NullableEnumConversationStateFieldUpdateOperationsInput | $Enums.ConversationState | null
+  commenterIgsid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tapEventMid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestedProductIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  commentReceivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  automation?: Prisma.AutomationUpdateOneRequiredWithoutExecutionsNestedInput
+  webhookEvent?: Prisma.WebhookEventUpdateOneRequiredWithoutExecutionNestedInput
+  messagingEvents?: Prisma.MessagingWebhookEventUpdateManyWithoutExecutionNestedInput
+  deliveryActions?: Prisma.DeliveryActionUpdateManyWithoutExecutionNestedInput
+}
+
+export type AutomationExecutionUncheckedUpdateWithoutPendingFollowUnlockInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  automationId?: Prisma.StringFieldUpdateOperationsInput | string
+  webhookEventId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
+  publicReplyStatus?: Prisma.EnumActionStatusFieldUpdateOperationsInput | $Enums.ActionStatus
+  privateReplyStatus?: Prisma.EnumActionStatusFieldUpdateOperationsInput | $Enums.ActionStatus
+  metaReplyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaPrivateReplyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  leaseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  leaseToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastAttemptAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  followCheckStatus?: Prisma.NullableEnumActionStatusFieldUpdateOperationsInput | $Enums.ActionStatus | null
+  followCheckSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  followCheckVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  followCheckRetryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  metaFollowCheckReplyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followVerificationOutcome?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followCheckError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversationState?: Prisma.NullableEnumConversationStateFieldUpdateOperationsInput | $Enums.ConversationState | null
+  commenterIgsid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tapEventMid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestedProductIndex?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  commentReceivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  messagingEvents?: Prisma.MessagingWebhookEventUncheckedUpdateManyWithoutExecutionNestedInput
   deliveryActions?: Prisma.DeliveryActionUncheckedUpdateManyWithoutExecutionNestedInput
 }
 
@@ -1731,6 +1967,7 @@ export type AutomationExecutionCreateManyAutomationInput = {
   dmSentAt?: Date | string | null
   dmDeliveredAt?: Date | string | null
   dmReadAt?: Date | string | null
+  unclickedFollowupSentAt?: Date | string | null
 }
 
 export type AutomationExecutionUpdateWithoutAutomationInput = {
@@ -1763,9 +2000,11 @@ export type AutomationExecutionUpdateWithoutAutomationInput = {
   dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   webhookEvent?: Prisma.WebhookEventUpdateOneRequiredWithoutExecutionNestedInput
   messagingEvents?: Prisma.MessagingWebhookEventUpdateManyWithoutExecutionNestedInput
   deliveryActions?: Prisma.DeliveryActionUpdateManyWithoutExecutionNestedInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockUpdateOneWithoutExecutionNestedInput
 }
 
 export type AutomationExecutionUncheckedUpdateWithoutAutomationInput = {
@@ -1799,8 +2038,10 @@ export type AutomationExecutionUncheckedUpdateWithoutAutomationInput = {
   dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   messagingEvents?: Prisma.MessagingWebhookEventUncheckedUpdateManyWithoutExecutionNestedInput
   deliveryActions?: Prisma.DeliveryActionUncheckedUpdateManyWithoutExecutionNestedInput
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockUncheckedUpdateOneWithoutExecutionNestedInput
 }
 
 export type AutomationExecutionUncheckedUpdateManyWithoutAutomationInput = {
@@ -1834,6 +2075,7 @@ export type AutomationExecutionUncheckedUpdateManyWithoutAutomationInput = {
   dmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dmReadAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unclickedFollowupSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -1908,10 +2150,12 @@ export type AutomationExecutionSelect<ExtArgs extends runtime.Types.Extensions.I
   dmSentAt?: boolean
   dmDeliveredAt?: boolean
   dmReadAt?: boolean
+  unclickedFollowupSentAt?: boolean
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
   webhookEvent?: boolean | Prisma.WebhookEventDefaultArgs<ExtArgs>
   messagingEvents?: boolean | Prisma.AutomationExecution$messagingEventsArgs<ExtArgs>
   deliveryActions?: boolean | Prisma.AutomationExecution$deliveryActionsArgs<ExtArgs>
+  pendingFollowUnlock?: boolean | Prisma.AutomationExecution$pendingFollowUnlockArgs<ExtArgs>
   _count?: boolean | Prisma.AutomationExecutionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["automationExecution"]>
 
@@ -1947,6 +2191,7 @@ export type AutomationExecutionSelectCreateManyAndReturn<ExtArgs extends runtime
   dmSentAt?: boolean
   dmDeliveredAt?: boolean
   dmReadAt?: boolean
+  unclickedFollowupSentAt?: boolean
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
   webhookEvent?: boolean | Prisma.WebhookEventDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["automationExecution"]>
@@ -1983,6 +2228,7 @@ export type AutomationExecutionSelectUpdateManyAndReturn<ExtArgs extends runtime
   dmSentAt?: boolean
   dmDeliveredAt?: boolean
   dmReadAt?: boolean
+  unclickedFollowupSentAt?: boolean
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
   webhookEvent?: boolean | Prisma.WebhookEventDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["automationExecution"]>
@@ -2019,14 +2265,16 @@ export type AutomationExecutionSelectScalar = {
   dmSentAt?: boolean
   dmDeliveredAt?: boolean
   dmReadAt?: boolean
+  unclickedFollowupSentAt?: boolean
 }
 
-export type AutomationExecutionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "automationId" | "webhookEventId" | "status" | "publicReplyStatus" | "privateReplyStatus" | "metaReplyId" | "metaPrivateReplyId" | "errorMessage" | "startedAt" | "leaseExpiresAt" | "leaseToken" | "completedAt" | "createdAt" | "retryCount" | "lastAttemptAt" | "followCheckStatus" | "followCheckSentAt" | "followCheckVerifiedAt" | "followCheckRetryCount" | "metaFollowCheckReplyId" | "followVerificationOutcome" | "followCheckError" | "conversationState" | "commenterIgsid" | "tapEventMid" | "requestedProductIndex" | "commentReceivedAt" | "dmSentAt" | "dmDeliveredAt" | "dmReadAt", ExtArgs["result"]["automationExecution"]>
+export type AutomationExecutionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "automationId" | "webhookEventId" | "status" | "publicReplyStatus" | "privateReplyStatus" | "metaReplyId" | "metaPrivateReplyId" | "errorMessage" | "startedAt" | "leaseExpiresAt" | "leaseToken" | "completedAt" | "createdAt" | "retryCount" | "lastAttemptAt" | "followCheckStatus" | "followCheckSentAt" | "followCheckVerifiedAt" | "followCheckRetryCount" | "metaFollowCheckReplyId" | "followVerificationOutcome" | "followCheckError" | "conversationState" | "commenterIgsid" | "tapEventMid" | "requestedProductIndex" | "commentReceivedAt" | "dmSentAt" | "dmDeliveredAt" | "dmReadAt" | "unclickedFollowupSentAt", ExtArgs["result"]["automationExecution"]>
 export type AutomationExecutionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   automation?: boolean | Prisma.AutomationDefaultArgs<ExtArgs>
   webhookEvent?: boolean | Prisma.WebhookEventDefaultArgs<ExtArgs>
   messagingEvents?: boolean | Prisma.AutomationExecution$messagingEventsArgs<ExtArgs>
   deliveryActions?: boolean | Prisma.AutomationExecution$deliveryActionsArgs<ExtArgs>
+  pendingFollowUnlock?: boolean | Prisma.AutomationExecution$pendingFollowUnlockArgs<ExtArgs>
   _count?: boolean | Prisma.AutomationExecutionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AutomationExecutionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2045,6 +2293,7 @@ export type $AutomationExecutionPayload<ExtArgs extends runtime.Types.Extensions
     webhookEvent: Prisma.$WebhookEventPayload<ExtArgs>
     messagingEvents: Prisma.$MessagingWebhookEventPayload<ExtArgs>[]
     deliveryActions: Prisma.$DeliveryActionPayload<ExtArgs>[]
+    pendingFollowUnlock: Prisma.$PendingFollowUnlockPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2078,6 +2327,7 @@ export type $AutomationExecutionPayload<ExtArgs extends runtime.Types.Extensions
     dmSentAt: Date | null
     dmDeliveredAt: Date | null
     dmReadAt: Date | null
+    unclickedFollowupSentAt: Date | null
   }, ExtArgs["result"]["automationExecution"]>
   composites: {}
 }
@@ -2476,6 +2726,7 @@ export interface Prisma__AutomationExecutionClient<T, Null = never, ExtArgs exte
   webhookEvent<T extends Prisma.WebhookEventDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WebhookEventDefaultArgs<ExtArgs>>): Prisma.Prisma__WebhookEventClient<runtime.Types.Result.GetResult<Prisma.$WebhookEventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   messagingEvents<T extends Prisma.AutomationExecution$messagingEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AutomationExecution$messagingEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MessagingWebhookEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   deliveryActions<T extends Prisma.AutomationExecution$deliveryActionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AutomationExecution$deliveryActionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DeliveryActionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pendingFollowUnlock<T extends Prisma.AutomationExecution$pendingFollowUnlockArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AutomationExecution$pendingFollowUnlockArgs<ExtArgs>>): Prisma.Prisma__PendingFollowUnlockClient<runtime.Types.Result.GetResult<Prisma.$PendingFollowUnlockPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2536,6 +2787,7 @@ export interface AutomationExecutionFieldRefs {
   readonly dmSentAt: Prisma.FieldRef<"AutomationExecution", 'DateTime'>
   readonly dmDeliveredAt: Prisma.FieldRef<"AutomationExecution", 'DateTime'>
   readonly dmReadAt: Prisma.FieldRef<"AutomationExecution", 'DateTime'>
+  readonly unclickedFollowupSentAt: Prisma.FieldRef<"AutomationExecution", 'DateTime'>
 }
     
 
@@ -2982,6 +3234,25 @@ export type AutomationExecution$deliveryActionsArgs<ExtArgs extends runtime.Type
   take?: number
   skip?: number
   distinct?: Prisma.DeliveryActionScalarFieldEnum | Prisma.DeliveryActionScalarFieldEnum[]
+}
+
+/**
+ * AutomationExecution.pendingFollowUnlock
+ */
+export type AutomationExecution$pendingFollowUnlockArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PendingFollowUnlock
+   */
+  select?: Prisma.PendingFollowUnlockSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PendingFollowUnlock
+   */
+  omit?: Prisma.PendingFollowUnlockOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PendingFollowUnlockInclude<ExtArgs> | null
+  where?: Prisma.PendingFollowUnlockWhereInput
 }
 
 /**

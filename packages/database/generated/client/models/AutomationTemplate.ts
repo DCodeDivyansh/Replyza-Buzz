@@ -77,6 +77,7 @@ export type AutomationTemplateCountAggregateOutputType = {
   followInstructionText: number
   followSuccessText: number
   followFallbackText: number
+  blueprint: number
   isSystem: number
   createdAt: number
   updatedAt: number
@@ -137,6 +138,7 @@ export type AutomationTemplateCountAggregateInputType = {
   followInstructionText?: true
   followSuccessText?: true
   followFallbackText?: true
+  blueprint?: true
   isSystem?: true
   createdAt?: true
   updatedAt?: true
@@ -230,6 +232,7 @@ export type AutomationTemplateGroupByOutputType = {
   followInstructionText: string | null
   followSuccessText: string | null
   followFallbackText: string | null
+  blueprint: runtime.JsonValue | null
   isSystem: boolean
   createdAt: Date
   updatedAt: Date
@@ -271,6 +274,7 @@ export type AutomationTemplateWhereInput = {
   followInstructionText?: Prisma.StringNullableFilter<"AutomationTemplate"> | string | null
   followSuccessText?: Prisma.StringNullableFilter<"AutomationTemplate"> | string | null
   followFallbackText?: Prisma.StringNullableFilter<"AutomationTemplate"> | string | null
+  blueprint?: Prisma.JsonNullableFilter<"AutomationTemplate">
   isSystem?: Prisma.BoolFilter<"AutomationTemplate"> | boolean
   createdAt?: Prisma.DateTimeFilter<"AutomationTemplate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AutomationTemplate"> | Date | string
@@ -293,6 +297,7 @@ export type AutomationTemplateOrderByWithRelationInput = {
   followInstructionText?: Prisma.SortOrderInput | Prisma.SortOrder
   followSuccessText?: Prisma.SortOrderInput | Prisma.SortOrder
   followFallbackText?: Prisma.SortOrderInput | Prisma.SortOrder
+  blueprint?: Prisma.SortOrderInput | Prisma.SortOrder
   isSystem?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -318,6 +323,7 @@ export type AutomationTemplateWhereUniqueInput = Prisma.AtLeast<{
   followInstructionText?: Prisma.StringNullableFilter<"AutomationTemplate"> | string | null
   followSuccessText?: Prisma.StringNullableFilter<"AutomationTemplate"> | string | null
   followFallbackText?: Prisma.StringNullableFilter<"AutomationTemplate"> | string | null
+  blueprint?: Prisma.JsonNullableFilter<"AutomationTemplate">
   isSystem?: Prisma.BoolFilter<"AutomationTemplate"> | boolean
   createdAt?: Prisma.DateTimeFilter<"AutomationTemplate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AutomationTemplate"> | Date | string
@@ -340,6 +346,7 @@ export type AutomationTemplateOrderByWithAggregationInput = {
   followInstructionText?: Prisma.SortOrderInput | Prisma.SortOrder
   followSuccessText?: Prisma.SortOrderInput | Prisma.SortOrder
   followFallbackText?: Prisma.SortOrderInput | Prisma.SortOrder
+  blueprint?: Prisma.SortOrderInput | Prisma.SortOrder
   isSystem?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -366,6 +373,7 @@ export type AutomationTemplateScalarWhereWithAggregatesInput = {
   followInstructionText?: Prisma.StringNullableWithAggregatesFilter<"AutomationTemplate"> | string | null
   followSuccessText?: Prisma.StringNullableWithAggregatesFilter<"AutomationTemplate"> | string | null
   followFallbackText?: Prisma.StringNullableWithAggregatesFilter<"AutomationTemplate"> | string | null
+  blueprint?: Prisma.JsonNullableWithAggregatesFilter<"AutomationTemplate">
   isSystem?: Prisma.BoolWithAggregatesFilter<"AutomationTemplate"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AutomationTemplate"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"AutomationTemplate"> | Date | string
@@ -385,6 +393,7 @@ export type AutomationTemplateCreateInput = {
   followInstructionText?: string | null
   followSuccessText?: string | null
   followFallbackText?: string | null
+  blueprint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isSystem?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -407,6 +416,7 @@ export type AutomationTemplateUncheckedCreateInput = {
   followInstructionText?: string | null
   followSuccessText?: string | null
   followFallbackText?: string | null
+  blueprint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isSystem?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -427,6 +437,7 @@ export type AutomationTemplateUpdateInput = {
   followInstructionText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followSuccessText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blueprint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -449,6 +460,7 @@ export type AutomationTemplateUncheckedUpdateInput = {
   followInstructionText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followSuccessText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blueprint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -470,6 +482,7 @@ export type AutomationTemplateCreateManyInput = {
   followInstructionText?: string | null
   followSuccessText?: string | null
   followFallbackText?: string | null
+  blueprint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isSystem?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -489,6 +502,7 @@ export type AutomationTemplateUpdateManyMutationInput = {
   followInstructionText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followSuccessText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blueprint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -509,6 +523,7 @@ export type AutomationTemplateUncheckedUpdateManyInput = {
   followInstructionText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followSuccessText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blueprint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -544,6 +559,7 @@ export type AutomationTemplateCountOrderByAggregateInput = {
   followInstructionText?: Prisma.SortOrder
   followSuccessText?: Prisma.SortOrder
   followFallbackText?: Prisma.SortOrder
+  blueprint?: Prisma.SortOrder
   isSystem?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -668,6 +684,7 @@ export type AutomationTemplateCreateWithoutUserInput = {
   followInstructionText?: string | null
   followSuccessText?: string | null
   followFallbackText?: string | null
+  blueprint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isSystem?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -688,6 +705,7 @@ export type AutomationTemplateUncheckedCreateWithoutUserInput = {
   followInstructionText?: string | null
   followSuccessText?: string | null
   followFallbackText?: string | null
+  blueprint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isSystem?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -738,6 +756,7 @@ export type AutomationTemplateScalarWhereInput = {
   followInstructionText?: Prisma.StringNullableFilter<"AutomationTemplate"> | string | null
   followSuccessText?: Prisma.StringNullableFilter<"AutomationTemplate"> | string | null
   followFallbackText?: Prisma.StringNullableFilter<"AutomationTemplate"> | string | null
+  blueprint?: Prisma.JsonNullableFilter<"AutomationTemplate">
   isSystem?: Prisma.BoolFilter<"AutomationTemplate"> | boolean
   createdAt?: Prisma.DateTimeFilter<"AutomationTemplate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AutomationTemplate"> | Date | string
@@ -757,6 +776,7 @@ export type AutomationTemplateCreateWithoutAutomationsInput = {
   followInstructionText?: string | null
   followSuccessText?: string | null
   followFallbackText?: string | null
+  blueprint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isSystem?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -778,6 +798,7 @@ export type AutomationTemplateUncheckedCreateWithoutAutomationsInput = {
   followInstructionText?: string | null
   followSuccessText?: string | null
   followFallbackText?: string | null
+  blueprint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isSystem?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -813,6 +834,7 @@ export type AutomationTemplateUpdateWithoutAutomationsInput = {
   followInstructionText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followSuccessText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blueprint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -834,6 +856,7 @@ export type AutomationTemplateUncheckedUpdateWithoutAutomationsInput = {
   followInstructionText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followSuccessText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blueprint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -853,6 +876,7 @@ export type AutomationTemplateCreateManyUserInput = {
   followInstructionText?: string | null
   followSuccessText?: string | null
   followFallbackText?: string | null
+  blueprint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isSystem?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -872,6 +896,7 @@ export type AutomationTemplateUpdateWithoutUserInput = {
   followInstructionText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followSuccessText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blueprint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -892,6 +917,7 @@ export type AutomationTemplateUncheckedUpdateWithoutUserInput = {
   followInstructionText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followSuccessText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blueprint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -912,6 +938,7 @@ export type AutomationTemplateUncheckedUpdateManyWithoutUserInput = {
   followInstructionText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followSuccessText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  blueprint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -963,6 +990,7 @@ export type AutomationTemplateSelect<ExtArgs extends runtime.Types.Extensions.In
   followInstructionText?: boolean
   followSuccessText?: boolean
   followFallbackText?: boolean
+  blueprint?: boolean
   isSystem?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -986,6 +1014,7 @@ export type AutomationTemplateSelectCreateManyAndReturn<ExtArgs extends runtime.
   followInstructionText?: boolean
   followSuccessText?: boolean
   followFallbackText?: boolean
+  blueprint?: boolean
   isSystem?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1007,6 +1036,7 @@ export type AutomationTemplateSelectUpdateManyAndReturn<ExtArgs extends runtime.
   followInstructionText?: boolean
   followSuccessText?: boolean
   followFallbackText?: boolean
+  blueprint?: boolean
   isSystem?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1028,12 +1058,13 @@ export type AutomationTemplateSelectScalar = {
   followInstructionText?: boolean
   followSuccessText?: boolean
   followFallbackText?: boolean
+  blueprint?: boolean
   isSystem?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AutomationTemplateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "name" | "category" | "description" | "triggerType" | "keywords" | "publicReplyText" | "dmMessageText" | "dmLink" | "followRequired" | "followInstructionText" | "followSuccessText" | "followFallbackText" | "isSystem" | "createdAt" | "updatedAt", ExtArgs["result"]["automationTemplate"]>
+export type AutomationTemplateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "name" | "category" | "description" | "triggerType" | "keywords" | "publicReplyText" | "dmMessageText" | "dmLink" | "followRequired" | "followInstructionText" | "followSuccessText" | "followFallbackText" | "blueprint" | "isSystem" | "createdAt" | "updatedAt", ExtArgs["result"]["automationTemplate"]>
 export type AutomationTemplateInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.AutomationTemplate$userArgs<ExtArgs>
   automations?: boolean | Prisma.AutomationTemplate$automationsArgs<ExtArgs>
@@ -1067,6 +1098,7 @@ export type $AutomationTemplatePayload<ExtArgs extends runtime.Types.Extensions.
     followInstructionText: string | null
     followSuccessText: string | null
     followFallbackText: string | null
+    blueprint: runtime.JsonValue | null
     isSystem: boolean
     createdAt: Date
     updatedAt: Date
@@ -1509,6 +1541,7 @@ export interface AutomationTemplateFieldRefs {
   readonly followInstructionText: Prisma.FieldRef<"AutomationTemplate", 'String'>
   readonly followSuccessText: Prisma.FieldRef<"AutomationTemplate", 'String'>
   readonly followFallbackText: Prisma.FieldRef<"AutomationTemplate", 'String'>
+  readonly blueprint: Prisma.FieldRef<"AutomationTemplate", 'Json'>
   readonly isSystem: Prisma.FieldRef<"AutomationTemplate", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"AutomationTemplate", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"AutomationTemplate", 'DateTime'>

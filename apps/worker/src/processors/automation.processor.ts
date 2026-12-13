@@ -9,6 +9,7 @@ import {
 } from "@replyza/shared";
 
 import type { AutomationJobData } from "../queues/automation.queue";
+import { scheduleUnclickedFollowup } from "../queues/unclicked-followup.queue";
 
 import { workerEnv } from "../config/env";
 import {
@@ -1003,6 +1004,12 @@ async function processIndependentActionJob(
           conversationState: awaitingSelection ? "AWAITING_TAP" : "COMPLETED",
         },
       });
+      if (!awaitingSelection && automation.similarSuggestionsEnabled) {
+        await scheduleUnclickedFollowup(
+          executionId,
+          automation.unclickedFollowupDelayMinutes
+        ).catch(() => {});
+      }
     }
 
     await markDeliveryActionSent(executionId, "HOOK_DM", messageId);

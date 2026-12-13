@@ -5,6 +5,7 @@ import {
   getAnalyticsRankings,
   recordTrackedClick,
 } from "../services/analytics.service";
+import { getCommissionAnalytics } from "../services/commission.service";
 
 export const redirectTrackedLinkController: RequestHandler = async (
   req,
@@ -77,6 +78,20 @@ export const exportAnalyticsCsvController: RequestHandler = async (
       `attachment; filename="replyza-analytics-${range}.csv"`
     );
     res.status(200).send(csv);
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const getCommissionAnalyticsController: RequestHandler = async (
+  req,
+  res,
+  next
+) => {
+  try {
+    const range = typeof req.query.range === "string" ? req.query.range : "30d";
+    const data = await getCommissionAnalytics(req.user!.id, range);
+    res.status(200).json({ success: true, data });
   } catch (err) {
     next(err);
   }

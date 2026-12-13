@@ -102,3 +102,18 @@ export type TrackedLink = Prisma.TrackedLinkModel
  * 
  */
 export type LinkClick = Prisma.LinkClickModel
+/**
+ * Model PendingFollowUnlock
+ * 
+ */
+export type PendingFollowUnlock = Prisma.PendingFollowUnlockModel
+/**
+ * Model FaqHandoff
+ * 
+ */
+export type FaqHandoff = Prisma.FaqHandoffModel
+/**
+ * Model CommissionEntry
+ * 
+ */
+export type CommissionEntry = Prisma.CommissionEntryModel

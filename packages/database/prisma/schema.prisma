@@ -21,6 +21,7 @@ model User {
   affiliateProducts AffiliateProduct[]
   affiliateIntegrations AffiliateIntegration[]
   ownerAlerts       OwnerAlert[]
+  commissionEntries CommissionEntry[]
 
   @@map("users")
 }
@@ -70,6 +71,8 @@ model InstagramAccount {
   webhookEvents WebhookEvent[]
   messagingEvents MessagingWebhookEvent[]
   flaggedComments FlaggedComment[]
+  pendingFollowUnlocks PendingFollowUnlock[]
+  faqHandoffs     FaqHandoff[]
 
   @@index([userId])
   @@map("instagram_accounts")
@@ -261,6 +264,28 @@ enum FlaggedCommentStatus {
   DISMISSED
 }
 
+enum PendingFollowUnlockStatus {
+  PENDING
+  UNLOCKED
+  EXPIRED
+}
+
+enum FaqChannel {
+  COMMENT
+  DM
+}
+
+enum FaqHandoffStatus {
+  OPEN
+  RESOLVED
+}
+
+enum CommissionStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
 model Automation {
   id                 String            @id @default(uuid()) @db.Uuid
   instagramAccountId String            @db.Uuid
@@ -311,6 +336,10 @@ model Automation {
   followFallbackText    String?
   followUpEnabled       Boolean           @default(false)
   followUpText          String?
+  faqAutoReplyEnabled   Boolean           @default(false)
+  faqHoldingReply       String            @default("Thanks for asking! Checking this for you and will reply shortly.")
+  similarSuggestionsEnabled Boolean       @default(false)
+  unclickedFollowupDelayMinutes Int       @default(120)
   templateId            String?           @db.Uuid
 
   status             AutomationStatus  @default(DRAFT)
@@ -325,6 +354,9 @@ model Automation {
   alerts             OwnerAlert[]
   flaggedComments    FlaggedComment[]
   trackedLinks       TrackedLink[]
+  pendingFollowUnlocks PendingFollowUnlock[]
+  faqHandoffs        FaqHandoff[]
+  commissionEntries  CommissionEntry[]
 
   @@index([instagramAccountId, mediaId])
   @@index([instagramAccountId, status])
@@ -397,11 +429,13 @@ model AutomationExecution {
   dmSentAt                  DateTime?
   dmDeliveredAt             DateTime?
   dmReadAt                  DateTime?
+  unclickedFollowupSentAt   DateTime?
 
   automation         Automation      @relation(fields: [automationId], references: [id], onDelete: Cascade)
   webhookEvent       WebhookEvent    @relation(fields: [webhookEventId], references: [id], onDelete: Cascade)
   messagingEvents    MessagingWebhookEvent[]
   deliveryActions    DeliveryAction[]
+  pendingFollowUnlock PendingFollowUnlock?
 
   @@index([automationId, createdAt])
   @@index([commenterIgsid, createdAt])
@@ -484,6 +518,7 @@ model AutomationTemplate {
   followInstructionText String?
   followSuccessText     String?
   followFallbackText    String?
+  blueprint             Json?
   isSystem              Boolean           @default(false)
   createdAt             DateTime          @default(now())
   updatedAt             DateTime          @updatedAt
@@ -524,12 +559,17 @@ model AffiliateProduct {
   lastSyncedAt            DateTime?
   outOfStockBehavior      OutOfStockBehavior @default(SHOW_UNAVAILABLE)
   priceChangeThresholdPct Int                @default(10)
+  faqData                 Json?
+  styleTags               String[]           @default([])
+  alternativeProductIds   String[]           @default([])
   createdAt        DateTime         @default(now())
   updatedAt        DateTime         @updatedAt
 
   user               User                @relation(fields: [userId], references: [id], onDelete: Cascade)
   automationProducts AutomationProduct[]
   trackedLinks       TrackedLink[]
+  faqHandoffs        FaqHandoff[]
+  commissionEntries  CommissionEntry[]
 
   @@index([userId, status])
   @@index([userId, linkStatus])
@@ -639,4 +679,73 @@ model LinkClick {
   @@index([productId, clickedAt])
   @@index([trackedLinkId, clickedAt])
   @@map("link_clicks")
+}
+
+model PendingFollowUnlock {
+  id                    String                    @id @default(uuid()) @db.Uuid
+  automationId          String                    @db.Uuid
+  executionId           String                    @unique @db.Uuid
+  instagramAccountId    String                    @db.Uuid
+  recipientIgId         String
+  requestedProductIndex Int?
+  status                PendingFollowUnlockStatus @default(PENDING)
+  attempts              Int                       @default(0)
+  nextCheckAt           DateTime
+  unlockedAt            DateTime?
+  expiresAt             DateTime
+  createdAt             DateTime                  @default(now())
+
+  automation       Automation          @relation(fields: [automationId], references: [id], onDelete: Cascade)
+  execution        AutomationExecution @relation(fields: [executionId], references: [id], onDelete: Cascade)
+  instagramAccount InstagramAccount    @relation(fields: [instagramAccountId], references: [id], onDelete: Cascade)
+
+  @@index([status, nextCheckAt])
+  @@index([instagramAccountId, status])
+  @@map("pending_follow_unlocks")
+}
+
+model FaqHandoff {
+  id                 String           @id @default(uuid()) @db.Uuid
+  automationId       String           @db.Uuid
+  productId          String?          @db.Uuid
+  instagramAccountId String           @db.Uuid
+  senderIgId         String
+  senderHandle       String?
+  channel            FaqChannel
+  questionText       String
+  status             FaqHandoffStatus @default(OPEN)
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  automation       Automation        @relation(fields: [automationId], references: [id], onDelete: Cascade)
+  product          AffiliateProduct? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  instagramAccount InstagramAccount  @relation(fields: [instagramAccountId], references: [id], onDelete: Cascade)
+
+  @@index([instagramAccountId, status, createdAt])
+  @@index([automationId, status])
+  @@map("faq_handoffs")
+}
+
+model CommissionEntry {
+  id               String           @id @default(uuid()) @db.Uuid
+  userId           String           @db.Uuid
+  affiliateNetwork AffiliateNetwork
+  productId        String?          @db.Uuid
+  automationId     String?          @db.Uuid
+  externalOrderId  String?
+  amount           Float
+  currency         String           @default("INR")
+  status           CommissionStatus @default(PENDING)
+  earnedAt         DateTime
+  createdAt        DateTime         @default(now())
+
+  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product    AffiliateProduct? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  automation Automation?       @relation(fields: [automationId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, affiliateNetwork, externalOrderId])
+  @@index([userId, earnedAt])
+  @@index([productId])
+  @@index([automationId])
+  @@map("commission_entries")
 }

@@ -58,6 +58,57 @@ export interface FlaggedCommentRecord {
   instagramAccount?: { id: string; username: string | null };
 }
 
+export interface ProductFaqData {
+  codAvailable?: boolean | null;
+  deliveryDays?: string | null;
+  returnPolicy?: string | null;
+  sizesAvailable?: string | null;
+  customFaqs?: Array<{ question: string; answer: string }>;
+}
+
+export interface FaqHandoffRecord {
+  id: string;
+  automationId: string;
+  productId: string | null;
+  instagramAccountId: string;
+  senderIgId: string;
+  senderHandle: string | null;
+  channel: "COMMENT" | "DM";
+  questionText: string;
+  status: "OPEN" | "RESOLVED";
+  createdAt: string;
+  automation?: { id: string; name: string };
+  product?: { id: string; name: string } | null;
+}
+
+export interface CommissionAnalytics {
+  range: "7d" | "30d" | "90d";
+  confirmedEarnings: number;
+  pendingEarnings: number;
+  totalClicks: number;
+  avgEpc: number;
+  topEarningPosts: Array<{
+    automationId: string;
+    name: string;
+    earnings: number;
+    clicks: number;
+    epc: number;
+  }>;
+  topEarningProducts: Array<{
+    productId: string;
+    name: string;
+    affiliateNetwork: AffiliateNetwork;
+    earnings: number;
+    clicks: number;
+    epc: number;
+  }>;
+  highClickZeroCommissionProducts: Array<{
+    productId: string;
+    name: string;
+    clicks: number;
+  }>;
+}
+
 export interface AnalyticsOverview {
   range: "7d" | "30d" | "90d";
   commentsReceived: number;
@@ -66,6 +117,8 @@ export interface AnalyticsOverview {
   dmsRead: number;
   linkClicks: number;
   ctrPct: number;
+  pendingFollowUnlocks?: number;
+  autoUnlockedFollows?: number;
 }
 
 export interface AnalyticsRankings {
@@ -133,6 +186,9 @@ export interface AffiliateProduct {
   lastSyncedAt?: string | null;
   outOfStockBehavior?: OutOfStockBehavior;
   priceChangeThresholdPct?: number;
+  faqData?: ProductFaqData | null;
+  styleTags?: string[];
+  alternativeProductIds?: string[];
   createdAt: string;
   updatedAt: string;
 }
@@ -202,6 +258,10 @@ export interface Automation {
   followFallbackText: string | null;
   followUpEnabled?: boolean;
   followUpText?: string | null;
+  faqAutoReplyEnabled?: boolean;
+  faqHoldingReply?: string;
+  similarSuggestionsEnabled?: boolean;
+  unclickedFollowupDelayMinutes?: number;
   templateId: string | null;
   status: AutomationStatus;
   createdAt: string;
@@ -255,6 +315,10 @@ export interface CreateAutomationPayload {
   followFallbackText?: string | null;
   followUpEnabled?: boolean;
   followUpText?: string | null;
+  faqAutoReplyEnabled?: boolean;
+  faqHoldingReply?: string;
+  similarSuggestionsEnabled?: boolean;
+  unclickedFollowupDelayMinutes?: number;
   templateId?: string | null;
 }
 
@@ -301,6 +365,10 @@ export interface UpdateAutomationPayload {
   followFallbackText?: string | null;
   followUpEnabled?: boolean;
   followUpText?: string | null;
+  faqAutoReplyEnabled?: boolean;
+  faqHoldingReply?: string;
+  similarSuggestionsEnabled?: boolean;
+  unclickedFollowupDelayMinutes?: number;
   templateId?: string | null;
 }
 

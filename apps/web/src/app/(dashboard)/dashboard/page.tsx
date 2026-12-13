@@ -9,11 +9,13 @@ import type {
   AnalyticsOverview,
   AnalyticsRankings,
   Automation,
+  CommissionAnalytics,
   ExecutionListResponse,
   ExecutionRecord,
   InstagramAccountInfo,
   OwnerAlert,
 } from "@/types/automation";
+import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Modal } from "@/components/ui/modal";
 import { Input } from "@/components/ui/input";
@@ -38,6 +40,8 @@ import {
   Download,
   MousePointerClick,
   BarChart3,
+  IndianRupee,
+  Upload,
 } from "lucide-react";
 
 interface BrokenProductAlert {
@@ -70,6 +74,11 @@ export default function DashboardPage() {
   const [analyticsRange, setAnalyticsRange] = useState<"7d" | "30d" | "90d">("30d");
   const [analyticsOverview, setAnalyticsOverview] = useState<AnalyticsOverview | null>(null);
   const [analyticsRankings, setAnalyticsRankings] = useState<AnalyticsRankings | null>(null);
+  const [commissionData, setCommissionData] = useState<CommissionAnalytics | null>(null);
+  const [csvModalOpen, setCsvModalOpen] = useState(false);
+  const [csvText, setCsvText] = useState("");
+  const [csvNetwork, setCsvNetwork] = useState<"CUELINKS" | "EARNKARO" | "MEESHO">("CUELINKS");
+  const [isImportingCsv, setIsImportingCsv] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -114,10 +123,12 @@ export default function DashboardPage() {
     Promise.all([
       apiRequest<AnalyticsOverview>(`/analytics/overview?range=${analyticsRange}`).catch(() => null),
       apiRequest<AnalyticsRankings>(`/analytics/rankings?range=${analyticsRange}`).catch(() => null),
-    ]).then(([ov, rk]) => {
+      apiRequest<CommissionAnalytics>(`/analytics/commissions?range=${analyticsRange}`).catch(() => null),
+    ]).then(([ov, rk, cm]) => {
       if (cancelled) return;
       if (ov?.data) setAnalyticsOverview(ov.data);
       if (rk?.data) setAnalyticsRankings(rk.data);
+      if (cm?.data) setCommissionData(cm.data);
     });
     return () => {
       cancelled = true;
@@ -161,6 +172,27 @@ export default function DashboardPage() {
       toast.error(err instanceof ApiClientError ? err.message : "Failed to swap link");
     } finally {
       setIsSwapping(false);
+    }
+  };
+
+  const handleImportCommissionCsv = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!csvText.trim()) return;
+    setIsImportingCsv(true);
+    try {
+      const res = await apiRequest<{ imported: number }>("/commissions/import-csv", {
+        method: "POST",
+        body: JSON.stringify({ csvText, defaultNetwork: csvNetwork }),
+      });
+      toast.success(`Imported ${res.data?.imported ?? 0} commission row(s)`);
+      setCsvModalOpen(false);
+      setCsvText("");
+      const cm = await apiRequest<CommissionAnalytics>(`/analytics/commissions?range=${analyticsRange}`).catch(() => null);
+      if (cm?.data) setCommissionData(cm.data);
+    } catch (err) {
+      toast.error(err instanceof ApiClientError ? err.message : "Failed to import CSV");
+    } finally {
+      setIsImportingCsv(false);
     }
   };
 
@@ -710,6 +742,128 @@ export default function DashboardPage() {
           </div>
         )}
       </div>
+
+      {/* Commission & Revenue Dashboard */}
+      <div className="rounded-2xl border border-[#E6DFD8] bg-[#FFFFFF] p-5 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="font-mono-num text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6E655F]">
+              AFFILIATE REVENUE
+            </p>
+            <h3 className="font-display text-sm sm:text-base font-bold text-[#161413] flex items-center gap-2">
+              <IndianRupee className="h-4 w-4 text-emerald-600" />
+              Commission &amp; Earnings Per Click
+            </h3>
+          </div>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => setCsvModalOpen(true)}
+            className="gap-1.5 rounded-full"
+          >
+            <Upload className="h-3.5 w-3.5" />
+            Import Affiliate Report (CSV)
+          </Button>
+        </div>
+
+        {commissionData && (
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="rounded-xl border border-[#E6DFD8] bg-[#FAF8F5] p-3.5">
+                <p className="text-[11px] font-medium text-[#6E655F]">Confirmed Earnings</p>
+                <p className="font-mono-num text-xl font-bold text-emerald-700 mt-1">
+                  ₹{commissionData.confirmedEarnings.toFixed(2)}
+                </p>
+              </div>
+              <div className="rounded-xl border border-[#E6DFD8] bg-[#FAF8F5] p-3.5">
+                <p className="text-[11px] font-medium text-[#6E655F]">Pending Earnings</p>
+                <p className="font-mono-num text-xl font-bold text-amber-700 mt-1">
+                  ₹{commissionData.pendingEarnings.toFixed(2)}
+                </p>
+              </div>
+              <div className="rounded-xl border border-[#E6DFD8] bg-[#FAF8F5] p-3.5">
+                <p className="text-[11px] font-medium text-[#6E655F]">Average EPC</p>
+                <p className="font-mono-num text-xl font-bold text-[#161413] mt-1">
+                  ₹{commissionData.avgEpc.toFixed(2)} / click
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div className="rounded-xl border border-[#E6DFD8] p-4 space-y-2">
+                <h4 className="text-xs font-bold text-[#161413]">Top Earning Posts / Reels</h4>
+                {commissionData.topEarningPosts.length === 0 ? (
+                  <p className="text-xs text-[#6E655F]">No post commission data yet.</p>
+                ) : (
+                  commissionData.topEarningPosts.slice(0, 5).map((p) => (
+                    <div key={p.automationId} className="flex items-center justify-between text-xs border-b border-[#E6DFD8]/60 pb-1.5 last:border-0">
+                      <span className="font-medium text-[#161413] truncate pr-2">{p.name}</span>
+                      <span className="font-mono-num text-[11px] text-[#6E655F] shrink-0">
+                        ₹{p.earnings.toFixed(2)} ({p.clicks} clicks · ₹{p.epc.toFixed(2)} EPC)
+                      </span>
+                    </div>
+                  ))
+                )}
+              </div>
+
+              <div className="rounded-xl border border-[#E6DFD8] p-4 space-y-2">
+                <h4 className="text-xs font-bold text-[#161413]">Top Earning Products</h4>
+                {commissionData.topEarningProducts.length === 0 ? (
+                  <p className="text-xs text-[#6E655F]">No product commission data yet.</p>
+                ) : (
+                  commissionData.topEarningProducts.slice(0, 5).map((prod) => (
+                    <div key={prod.productId} className="flex items-center justify-between text-xs border-b border-[#E6DFD8]/60 pb-1.5 last:border-0">
+                      <span className="font-medium text-[#161413] truncate pr-2">{prod.name}</span>
+                      <span className="font-mono-num text-[11px] text-[#6E655F] shrink-0">
+                        ₹{prod.earnings.toFixed(2)} ({prod.clicks} clicks · ₹{prod.epc.toFixed(2)} EPC)
+                      </span>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+
+      <Modal
+        isOpen={csvModalOpen}
+        onClose={() => setCsvModalOpen(false)}
+        title="Import Affiliate Commission Report (CSV)"
+        description="Paste your EarnKaro, Meesho Creator, or Cuelinks CSV export to attribute earnings to posts and products."
+      >
+        <form onSubmit={handleImportCommissionCsv} className="space-y-4">
+          <div className="space-y-1">
+            <label className="block text-xs font-medium text-[#161413]">
+              Default Affiliate Network
+            </label>
+            <select
+              value={csvNetwork}
+              onChange={(e) => setCsvNetwork(e.target.value as "CUELINKS" | "EARNKARO" | "MEESHO")}
+              className="w-full rounded-xl border border-[#E6DFD8] bg-white px-3 py-2 text-xs text-[#161413]"
+            >
+              <option value="CUELINKS">Cuelinks</option>
+              <option value="EARNKARO">EarnKaro</option>
+              <option value="MEESHO">Meesho Creator</option>
+            </select>
+          </div>
+          <Textarea
+            label="CSV Content"
+            rows={5}
+            value={csvText}
+            onChange={(e) => setCsvText(e.target.value)}
+            placeholder="Order ID,Commission,Status,Date,Product&#10;ORD-101,145.50,Confirmed,2026-12-10,Glow Serum"
+          />
+          <div className="flex justify-end gap-2">
+            <Button type="button" variant="secondary" onClick={() => setCsvModalOpen(false)}>
+              Cancel
+            </Button>
+            <Button type="submit" isLoading={isImportingCsv}>
+              Import Commissions
+            </Button>
+          </div>
+        </form>
+      </Modal>
     </div>
   );
 }

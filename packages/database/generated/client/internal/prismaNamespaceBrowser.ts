@@ -67,7 +67,10 @@ export const ModelName = {
   AutomationProduct: 'AutomationProduct',
   FlaggedComment: 'FlaggedComment',
   TrackedLink: 'TrackedLink',
-  LinkClick: 'LinkClick'
+  LinkClick: 'LinkClick',
+  PendingFollowUnlock: 'PendingFollowUnlock',
+  FaqHandoff: 'FaqHandoff',
+  CommissionEntry: 'CommissionEntry'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -186,6 +189,10 @@ export const AutomationScalarFieldEnum = {
   followFallbackText: 'followFallbackText',
   followUpEnabled: 'followUpEnabled',
   followUpText: 'followUpText',
+  faqAutoReplyEnabled: 'faqAutoReplyEnabled',
+  faqHoldingReply: 'faqHoldingReply',
+  similarSuggestionsEnabled: 'similarSuggestionsEnabled',
+  unclickedFollowupDelayMinutes: 'unclickedFollowupDelayMinutes',
   templateId: 'templateId',
   status: 'status',
   createdAt: 'createdAt',
@@ -243,7 +250,8 @@ export const AutomationExecutionScalarFieldEnum = {
   commentReceivedAt: 'commentReceivedAt',
   dmSentAt: 'dmSentAt',
   dmDeliveredAt: 'dmDeliveredAt',
-  dmReadAt: 'dmReadAt'
+  dmReadAt: 'dmReadAt',
+  unclickedFollowupSentAt: 'unclickedFollowupSentAt'
 } as const
 
 export type AutomationExecutionScalarFieldEnum = (typeof AutomationExecutionScalarFieldEnum)[keyof typeof AutomationExecutionScalarFieldEnum]
@@ -315,6 +323,7 @@ export const AutomationTemplateScalarFieldEnum = {
   followInstructionText: 'followInstructionText',
   followSuccessText: 'followSuccessText',
   followFallbackText: 'followFallbackText',
+  blueprint: 'blueprint',
   isSystem: 'isSystem',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -351,6 +360,9 @@ export const AffiliateProductScalarFieldEnum = {
   lastSyncedAt: 'lastSyncedAt',
   outOfStockBehavior: 'outOfStockBehavior',
   priceChangeThresholdPct: 'priceChangeThresholdPct',
+  faqData: 'faqData',
+  styleTags: 'styleTags',
+  alternativeProductIds: 'alternativeProductIds',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -438,6 +450,58 @@ export const LinkClickScalarFieldEnum = {
 } as const
 
 export type LinkClickScalarFieldEnum = (typeof LinkClickScalarFieldEnum)[keyof typeof LinkClickScalarFieldEnum]
+
+
+export const PendingFollowUnlockScalarFieldEnum = {
+  id: 'id',
+  automationId: 'automationId',
+  executionId: 'executionId',
+  instagramAccountId: 'instagramAccountId',
+  recipientIgId: 'recipientIgId',
+  requestedProductIndex: 'requestedProductIndex',
+  status: 'status',
+  attempts: 'attempts',
+  nextCheckAt: 'nextCheckAt',
+  unlockedAt: 'unlockedAt',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PendingFollowUnlockScalarFieldEnum = (typeof PendingFollowUnlockScalarFieldEnum)[keyof typeof PendingFollowUnlockScalarFieldEnum]
+
+
+export const FaqHandoffScalarFieldEnum = {
+  id: 'id',
+  automationId: 'automationId',
+  productId: 'productId',
+  instagramAccountId: 'instagramAccountId',
+  senderIgId: 'senderIgId',
+  senderHandle: 'senderHandle',
+  channel: 'channel',
+  questionText: 'questionText',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FaqHandoffScalarFieldEnum = (typeof FaqHandoffScalarFieldEnum)[keyof typeof FaqHandoffScalarFieldEnum]
+
+
+export const CommissionEntryScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  affiliateNetwork: 'affiliateNetwork',
+  productId: 'productId',
+  automationId: 'automationId',
+  externalOrderId: 'externalOrderId',
+  amount: 'amount',
+  currency: 'currency',
+  status: 'status',
+  earnedAt: 'earnedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type CommissionEntryScalarFieldEnum = (typeof CommissionEntryScalarFieldEnum)[keyof typeof CommissionEntryScalarFieldEnum]
 
 
 export const SortOrder = {

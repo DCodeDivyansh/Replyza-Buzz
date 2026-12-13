@@ -6,6 +6,7 @@ import {
   signFollowCheckPayload,
 } from "@replyza/shared";
 import type { FollowCheckJobData } from "../queues/follow-check.queue";
+import { scheduleUnclickedFollowup } from "../queues/unclicked-followup.queue";
 import { workerEnv } from "../config/env";
 import {
   checkUserFollowsBusiness,
@@ -427,6 +428,29 @@ export async function processFollowCheckJob(
           errorMessage: "User is not following the account yet",
         },
       });
+
+      const now = new Date();
+      await prisma.pendingFollowUnlock
+        .upsert({
+          where: { executionId },
+          create: {
+            automationId: automation.id,
+            executionId,
+            instagramAccountId: instagramAccount.id,
+            recipientIgId: igsid,
+            requestedProductIndex: execution.requestedProductIndex,
+            status: "PENDING",
+            attempts: 0,
+            nextCheckAt: new Date(now.getTime() + 2 * 60_000),
+            expiresAt: new Date(now.getTime() + 24 * 60 * 60_000),
+          },
+          update: {
+            status: "PENDING",
+            nextCheckAt: new Date(now.getTime() + 2 * 60_000),
+          },
+        })
+        .catch(() => {});
+
       await markMessagingEventDone(instagramAccount.id, providerEventId, "PROCESSED");
     } catch (dmErr) {
       await handleDmSendFailure(
@@ -497,11 +521,27 @@ async function deliverLinkDm(params: {
 }): Promise<void> {
   const claimedLink = await claimDeliveryAction(params.executionId, "LINK_DM");
   if (!claimedLink) {
-    await markMessagingEventDone(
+      await markMessagingEventDone(
       params.instagramAccountId,
       params.providerEventId,
       "PROCESSED"
     );
+
+    if (params.automationId) {
+      const autoSettings = await prisma.automation.findUnique({
+        where: { id: params.automationId },
+        select: {
+          similarSuggestionsEnabled: true,
+          unclickedFollowupDelayMinutes: true,
+        },
+      });
+      if (autoSettings?.similarSuggestionsEnabled) {
+        await scheduleUnclickedFollowup(
+          params.executionId,
+          autoSettings.unclickedFollowupDelayMinutes
+        ).catch(() => {});
+      }
+    }
     return;
   }
 
@@ -548,11 +588,27 @@ async function deliverLinkDm(params: {
         errorMessage: null,
       },
     });
-    await markMessagingEventDone(
+      await markMessagingEventDone(
       params.instagramAccountId,
       params.providerEventId,
       "PROCESSED"
     );
+
+    if (params.automationId) {
+      const autoSettings = await prisma.automation.findUnique({
+        where: { id: params.automationId },
+        select: {
+          similarSuggestionsEnabled: true,
+          unclickedFollowupDelayMinutes: true,
+        },
+      });
+      if (autoSettings?.similarSuggestionsEnabled) {
+        await scheduleUnclickedFollowup(
+          params.executionId,
+          autoSettings.unclickedFollowupDelayMinutes
+        ).catch(() => {});
+      }
+    }
   } catch (dmErr) {
     await handleDmSendFailure(
       params.executionId,

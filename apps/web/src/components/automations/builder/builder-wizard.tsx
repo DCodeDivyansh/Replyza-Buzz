@@ -236,6 +236,12 @@ export function BuilderWizard({
   const [dmMeFallbackKeyword, setDmMeFallbackKeyword] = useState<string>(
     keywords[0] || "LINK"
   );
+  const [faqAutoReplyEnabled, setFaqAutoReplyEnabled] = useState<boolean>(
+    initialData?.faqAutoReplyEnabled ?? false
+  );
+  const [similarSuggestionsEnabled, setSimilarSuggestionsEnabled] = useState<boolean>(
+    initialData?.similarSuggestionsEnabled ?? false
+  );
 
   // UI state
   const [mobilePreviewOpen, setMobilePreviewOpen] = useState(false);
@@ -404,6 +410,8 @@ export function BuilderWizard({
           : null,
       cooldownSeconds,
       dmMeFallbackEnabled,
+      faqAutoReplyEnabled,
+      similarSuggestionsEnabled,
       followRequired,
       followInstructionText: followRequired
         ? followInstructionText.trim()
@@ -657,6 +665,10 @@ export function BuilderWizard({
                   onChangeDmMeFallbackEnabled={setDmMeFallbackEnabled}
                   dmMeFallbackKeyword={dmMeFallbackKeyword}
                   onChangeDmMeFallbackKeyword={setDmMeFallbackKeyword}
+                  faqAutoReplyEnabled={faqAutoReplyEnabled}
+                  onChangeFaqAutoReplyEnabled={setFaqAutoReplyEnabled}
+                  similarSuggestionsEnabled={similarSuggestionsEnabled}
+                  onChangeSimilarSuggestionsEnabled={setSimilarSuggestionsEnabled}
                   isEditMode={isEditMode}
                   automationId={initialData?.id}
                   instagramAccountId={accountId}

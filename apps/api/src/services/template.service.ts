@@ -1,5 +1,34 @@
 import { prisma } from "@replyza/database";
 
+export interface AutomationBlueprint {
+  triggerType: "ANY_COMMENT" | "KEYWORD";
+  keywordMatchMode: string;
+  keywordMatchLogic: string;
+  keywords: string[];
+  intentDetectionEnabled: boolean;
+  customIntentPhrases: string[];
+  excludedPhrases: string[];
+  publicReplyEnabled: boolean;
+  publicReplyText: string;
+  publicReplyVariations: string[];
+  dmMessageText: string;
+  dmLink?: string | null;
+  productDeliveryMode: string;
+  carouselChoiceMode: string;
+  deliveryMode: string;
+  buttonLabel?: string | null;
+  cooldownSeconds: number;
+  dmMeFallbackEnabled: boolean;
+  followRequired: boolean;
+  followInstructionText?: string | null;
+  followSuccessText?: string | null;
+  followFallbackText?: string | null;
+  faqAutoReplyEnabled: boolean;
+  faqHoldingReply?: string;
+  similarSuggestionsEnabled: boolean;
+  unclickedFollowupDelayMinutes: number;
+}
+
 export interface TemplateData {
   id: string;
   name: string;
@@ -14,6 +43,7 @@ export interface TemplateData {
   followInstructionText?: string | null;
   followSuccessText?: string | null;
   followFallbackText?: string | null;
+  blueprint?: AutomationBlueprint | null;
   isSystem: boolean;
   createdAt?: Date;
   updatedAt?: Date;
@@ -173,6 +203,7 @@ function mapTemplateRow(t: {
     followInstructionText: t.followInstructionText,
     followSuccessText: t.followSuccessText,
     followFallbackText: t.followFallbackText,
+    blueprint: (t as { blueprint?: AutomationBlueprint | null }).blueprint ?? null,
     isSystem: false,
     createdAt: t.createdAt,
     updatedAt: t.updatedAt,
@@ -301,4 +332,143 @@ export async function deleteCustomTemplate(
   });
 
   return true;
+}
+
+export async function saveAutomationAsTemplate(
+  userId: string,
+  automationId: string,
+  meta?: { name?: string; category?: string; description?: string }
+): Promise<TemplateData | null> {
+  const automation = await prisma.automation.findFirst({
+    where: {
+      id: automationId,
+      instagramAccount: { userId },
+    },
+  });
+
+  if (!automation) return null;
+
+  const blueprint: AutomationBlueprint = {
+    triggerType: automation.triggerType,
+    keywordMatchMode: automation.keywordMatchMode,
+    keywordMatchLogic: automation.keywordMatchLogic,
+    keywords: automation.keywords,
+    intentDetectionEnabled: automation.intentDetectionEnabled,
+    customIntentPhrases: automation.customIntentPhrases,
+    excludedPhrases: automation.excludedPhrases,
+    publicReplyEnabled: automation.publicReplyEnabled,
+    publicReplyText: automation.publicReplyText,
+    publicReplyVariations: automation.publicReplyVariations,
+    dmMessageText: automation.dmMessageText,
+    dmLink: automation.dmLink,
+    productDeliveryMode: automation.productDeliveryMode,
+    carouselChoiceMode: automation.carouselChoiceMode,
+    deliveryMode: automation.deliveryMode,
+    buttonLabel: automation.buttonLabel,
+    cooldownSeconds: automation.cooldownSeconds,
+    dmMeFallbackEnabled: automation.dmMeFallbackEnabled,
+    followRequired: automation.followRequired,
+    followInstructionText: automation.followInstructionText,
+    followSuccessText: automation.followSuccessText,
+    followFallbackText: automation.followFallbackText,
+    faqAutoReplyEnabled: automation.faqAutoReplyEnabled,
+    faqHoldingReply: automation.faqHoldingReply,
+    similarSuggestionsEnabled: automation.similarSuggestionsEnabled,
+    unclickedFollowupDelayMinutes: automation.unclickedFollowupDelayMinutes,
+  };
+
+  const created = await prisma.automationTemplate.create({
+    data: {
+      userId,
+      name: (meta?.name || `${automation.name} Template`).slice(0, 100),
+      category: meta?.category || "Custom",
+      description: meta?.description || `Cloned from automation "${automation.name}"`,
+      triggerType: automation.triggerType,
+      keywords: automation.keywords,
+      publicReplyText: automation.publicReplyText,
+      dmMessageText: automation.dmMessageText,
+      dmLink: automation.dmLink,
+      followRequired: automation.followRequired,
+      followInstructionText: automation.followInstructionText,
+      followSuccessText: automation.followSuccessText,
+      followFallbackText: automation.followFallbackText,
+      blueprint: blueprint as object,
+      isSystem: false,
+    },
+  });
+
+  return mapTemplateRow(created);
+}
+
+export async function cloneTemplateToAutomation(
+  userId: string,
+  templateId: string,
+  options?: { instagramAccountId?: string; name?: string }
+) {
+  const template = await getTemplateById(userId, templateId);
+  if (!template) return null;
+
+  const account = options?.instagramAccountId
+    ? await prisma.instagramAccount.findFirst({
+        where: { id: options.instagramAccountId, userId },
+        select: { id: true },
+      })
+    : await prisma.instagramAccount.findFirst({
+        where: { userId },
+        orderBy: { createdAt: "asc" },
+        select: { id: true },
+      });
+
+  if (!account) {
+    throw new Error("Connect an Instagram account before cloning a template");
+  }
+
+  const bp = template.blueprint;
+
+  return prisma.automation.create({
+    data: {
+      instagramAccountId: account.id,
+      name: (options?.name || `${template.name} Draft`).slice(0, 120),
+      targetMode: "SPECIFIC_POST",
+      mediaId: null,
+      triggerType: bp?.triggerType ?? template.triggerType,
+      keywordMatchMode: (bp?.keywordMatchMode as "CONTAINS" | "EXACT" | "ANY") ?? "CONTAINS",
+      keywordMatchLogic: (bp?.keywordMatchLogic as "ANY_KEYWORD" | "ALL_KEYWORDS") ?? "ANY_KEYWORD",
+      keywords: bp?.keywords ?? template.keywords,
+      intentDetectionEnabled: bp?.intentDetectionEnabled ?? true,
+      customIntentPhrases: bp?.customIntentPhrases ?? [],
+      excludedPhrases: bp?.excludedPhrases ?? [],
+      publicReplyEnabled: bp?.publicReplyEnabled ?? true,
+      publicReplyText: bp?.publicReplyText ?? template.publicReplyText,
+      publicReplyVariations: bp?.publicReplyVariations ?? [],
+      dmMessageText: bp?.dmMessageText ?? template.dmMessageText,
+      dmLink: bp?.dmLink ?? template.dmLink ?? null,
+      productDeliveryMode:
+        (bp?.productDeliveryMode as
+          | "SINGLE_MESSAGE"
+          | "SEPARATE_MESSAGES"
+          | "GENERIC_CARDS"
+          | "SELECTION_PROMPT") ?? "SINGLE_MESSAGE",
+      carouselChoiceMode:
+        (bp?.carouselChoiceMode as "SEND_ALL" | "ASK_IN_DM" | "COMMENT_NUMBER_OR_ASK") ??
+        "SEND_ALL",
+      deliveryMode: (bp?.deliveryMode as "DIRECT" | "BUTTON") ?? "DIRECT",
+      buttonLabel: bp?.buttonLabel ?? null,
+      cooldownSeconds: bp?.cooldownSeconds ?? 0,
+      dmMeFallbackEnabled: bp?.dmMeFallbackEnabled ?? false,
+      followRequired: bp?.followRequired ?? template.followRequired,
+      followInstructionText:
+        bp?.followInstructionText ?? template.followInstructionText ?? null,
+      followSuccessText: bp?.followSuccessText ?? template.followSuccessText ?? null,
+      followFallbackText: bp?.followFallbackText ?? template.followFallbackText ?? null,
+      faqAutoReplyEnabled: bp?.faqAutoReplyEnabled ?? false,
+      faqHoldingReply:
+        bp?.faqHoldingReply ??
+        "Thanks for asking! Checking this for you and will reply shortly.",
+      similarSuggestionsEnabled: bp?.similarSuggestionsEnabled ?? false,
+      unclickedFollowupDelayMinutes: bp?.unclickedFollowupDelayMinutes ?? 120,
+      templateId: template.isSystem ? null : template.id,
+      status: "DRAFT",
+    },
+  });
 }

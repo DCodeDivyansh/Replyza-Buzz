@@ -56,6 +56,26 @@ export const createProductSchema = z.object({
     .enum(["PAUSE", "SHOW_UNAVAILABLE", "SWAP_ALTERNATIVE"])
     .default("SHOW_UNAVAILABLE"),
   priceChangeThresholdPct: z.number().int().min(1).max(100).default(10),
+  faqData: z
+    .object({
+      codAvailable: z.boolean().nullable().optional(),
+      deliveryDays: z.string().trim().max(120).nullable().optional(),
+      returnPolicy: z.string().trim().max(240).nullable().optional(),
+      sizesAvailable: z.string().trim().max(120).nullable().optional(),
+      customFaqs: z
+        .array(
+          z.object({
+            question: z.string().trim().min(1).max(200),
+            answer: z.string().trim().min(1).max(500),
+          })
+        )
+        .max(15)
+        .optional(),
+    })
+    .nullable()
+    .optional(),
+  styleTags: z.array(z.string().trim().min(1).max(40)).max(15).default([]),
+  alternativeProductIds: z.array(z.string().uuid()).max(5).default([]),
 });
 
 export const updateProductSchema = createProductSchema.partial().strict();

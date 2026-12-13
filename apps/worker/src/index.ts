@@ -8,6 +8,8 @@ import { processFollowCheckJob } from "./processors/follow-check.processor";
 import { processScheduleBindingJob } from "./processors/schedule-binding.processor";
 import { runLinkHealthScan } from "./processors/link-health.processor";
 import { runProductSyncScan } from "./processors/product-sync.processor";
+import { runFollowUnlockPoll } from "./processors/follow-unlock-poller.processor";
+import { processUnclickedFollowupJob } from "./processors/unclicked-followup.processor";
 import {
   dispatchPendingOutboxEvents,
   recoverOrphanedRecords,
@@ -199,6 +201,55 @@ async function initProductSyncSchedule() {
 
 initProductSyncSchedule();
 
+// Follow-gate auto-unlock poller (every 2 minutes)
+const followUnlockPollerQueue = new Queue("follow-unlock-poller", {
+  connection: redisConnection,
+});
+
+const followUnlockPollerWorker = new Worker(
+  "follow-unlock-poller",
+  async () => {
+    const stats = await runFollowUnlockPoll();
+    if (stats.unlocked > 0 || stats.expired > 0) {
+      console.log("[FollowUnlockPoller] Cycle complete:", stats);
+    }
+  },
+  {
+    connection: redisConnection,
+    concurrency: 1,
+  }
+);
+
+async function initFollowUnlockPoller() {
+  try {
+    await followUnlockPollerQueue.add(
+      "poll-pending-follow-unlocks",
+      {},
+      {
+        repeat: {
+          every: 2 * 60 * 1000,
+        },
+        removeOnComplete: true,
+        removeOnFail: 10,
+      }
+    );
+  } catch (err) {
+    console.warn("[Worker] Could not register follow unlock poller:", err);
+  }
+}
+
+initFollowUnlockPoller();
+
+// Unclicked product follow-up worker
+const unclickedFollowupWorker = new Worker(
+  "unclicked-followup",
+  processUnclickedFollowupJob,
+  {
+    connection: redisConnection,
+    concurrency: 5,
+  }
+);
+
 worker.on("ready", () => {
   console.log("[Worker] Ready and waiting for jobs");
 });
@@ -308,6 +359,9 @@ async function shutdown(signal: string) {
   await linkHealthQueue.close();
   await productSyncWorker.close();
   await productSyncQueue.close();
+  await followUnlockPollerWorker.close();
+  await followUnlockPollerQueue.close();
+  await unclickedFollowupWorker.close();
   await redisConnection.quit();
   await prisma.$disconnect();
 

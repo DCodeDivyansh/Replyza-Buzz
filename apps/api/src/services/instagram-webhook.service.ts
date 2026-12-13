@@ -11,6 +11,9 @@ import { redisConnection } from "../queues/automation.queue";
 import { enqueueFollowCheck } from "../queues/follow-check.queue";
 import { logger } from "../utils/logger";
 import { isValidUuid } from "../utils/uuid";
+import { decryptToken } from "../utils/token-encryption";
+import { metaGraphService } from "./meta-graph.service";
+import { matchProductFaq, type ProductFaqData } from "./faq-matcher.service";
 
 type UnknownRecord = Record<string, unknown>;
 
@@ -395,6 +398,91 @@ export async function persistInstagramCommentEvents(
                 executionId = synthetic;
                 validExecution = true;
                 break;
+              }
+            }
+          }
+
+          // Feature 10: FAQ Auto-Reply & Human Handoff for incoming DM questions
+          if (!validExecution && inboundText) {
+            const recentExec = await prisma.automationExecution.findFirst({
+              where: {
+                commenterIgsid: senderId,
+                automation: {
+                  instagramAccountId: instagramAccount.id,
+                  faqAutoReplyEnabled: true,
+                },
+              },
+              orderBy: { createdAt: "desc" },
+              include: {
+                webhookEvent: { select: { commenterUsername: true } },
+                automation: {
+                  include: {
+                    instagramAccount: {
+                      select: {
+                        instagramUserId: true,
+                        encryptedAccessToken: true,
+                      },
+                    },
+                    products: {
+                      orderBy: { sortOrder: "asc" },
+                      take: 1,
+                      include: {
+                        affiliateProduct: {
+                          select: { id: true, price: true, faqData: true },
+                        },
+                      },
+                    },
+                  },
+                },
+              },
+            });
+
+            if (recentExec) {
+              const firstProd = recentExec.automation.products[0];
+              const faqResult = matchProductFaq(
+                inboundText,
+                (firstProd?.affiliateProduct?.faqData as ProductFaqData | null) ?? null,
+                firstProd?.affiliateProduct?.price ?? firstProd?.price ?? null
+              );
+
+              if (faqResult.type === "ANSWERED" || faqResult.type === "HANDOFF") {
+                const replyText =
+                  faqResult.type === "ANSWERED"
+                    ? faqResult.answer
+                    : recentExec.automation.faqHoldingReply;
+
+                if (faqResult.type === "HANDOFF") {
+                  await prisma.faqHandoff
+                    .create({
+                      data: {
+                        automationId: recentExec.automationId,
+                        productId: firstProd?.affiliateProduct?.id ?? null,
+                        instagramAccountId: instagramAccount.id,
+                        senderIgId: senderId,
+                        senderHandle: recentExec.webhookEvent.commenterUsername ?? null,
+                        channel: "DM",
+                        questionText: inboundText.slice(0, 1000),
+                        status: "OPEN",
+                      },
+                    })
+                    .catch(() => {});
+                }
+
+                try {
+                  const token = decryptToken(
+                    recentExec.automation.instagramAccount.encryptedAccessToken
+                  );
+                  await metaGraphService.sendDirectMessage(
+                    recentExec.automation.instagramAccount.instagramUserId,
+                    senderId,
+                    replyText,
+                    token
+                  );
+                } catch {
+                  // Best-effort DM reply
+                }
+
+                continue;
               }
             }
           }

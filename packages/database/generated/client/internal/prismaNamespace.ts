@@ -413,7 +413,10 @@ export const ModelName = {
   AutomationProduct: 'AutomationProduct',
   FlaggedComment: 'FlaggedComment',
   TrackedLink: 'TrackedLink',
-  LinkClick: 'LinkClick'
+  LinkClick: 'LinkClick',
+  PendingFollowUnlock: 'PendingFollowUnlock',
+  FaqHandoff: 'FaqHandoff',
+  CommissionEntry: 'CommissionEntry'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -429,7 +432,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "affiliateIntegration" | "instagramAccount" | "refreshToken" | "automation" | "webhookEvent" | "automationExecution" | "deliveryAction" | "outboxEvent" | "messagingWebhookEvent" | "automationTemplate" | "affiliateProduct" | "ownerAlert" | "automationProduct" | "flaggedComment" | "trackedLink" | "linkClick"
+    modelProps: "user" | "affiliateIntegration" | "instagramAccount" | "refreshToken" | "automation" | "webhookEvent" | "automationExecution" | "deliveryAction" | "outboxEvent" | "messagingWebhookEvent" | "automationTemplate" | "affiliateProduct" | "ownerAlert" | "automationProduct" | "flaggedComment" | "trackedLink" | "linkClick" | "pendingFollowUnlock" | "faqHandoff" | "commissionEntry"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1691,6 +1694,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    PendingFollowUnlock: {
+      payload: Prisma.$PendingFollowUnlockPayload<ExtArgs>
+      fields: Prisma.PendingFollowUnlockFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PendingFollowUnlockFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PendingFollowUnlockPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PendingFollowUnlockFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PendingFollowUnlockPayload>
+        }
+        findFirst: {
+          args: Prisma.PendingFollowUnlockFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PendingFollowUnlockPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PendingFollowUnlockFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PendingFollowUnlockPayload>
+        }
+        findMany: {
+          args: Prisma.PendingFollowUnlockFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PendingFollowUnlockPayload>[]
+        }
+        create: {
+          args: Prisma.PendingFollowUnlockCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PendingFollowUnlockPayload>
+        }
+        createMany: {
+          args: Prisma.PendingFollowUnlockCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PendingFollowUnlockCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PendingFollowUnlockPayload>[]
+        }
+        delete: {
+          args: Prisma.PendingFollowUnlockDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PendingFollowUnlockPayload>
+        }
+        update: {
+          args: Prisma.PendingFollowUnlockUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PendingFollowUnlockPayload>
+        }
+        deleteMany: {
+          args: Prisma.PendingFollowUnlockDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PendingFollowUnlockUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PendingFollowUnlockUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PendingFollowUnlockPayload>[]
+        }
+        upsert: {
+          args: Prisma.PendingFollowUnlockUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PendingFollowUnlockPayload>
+        }
+        aggregate: {
+          args: Prisma.PendingFollowUnlockAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePendingFollowUnlock>
+        }
+        groupBy: {
+          args: Prisma.PendingFollowUnlockGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PendingFollowUnlockGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PendingFollowUnlockCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PendingFollowUnlockCountAggregateOutputType> | number
+        }
+      }
+    }
+    FaqHandoff: {
+      payload: Prisma.$FaqHandoffPayload<ExtArgs>
+      fields: Prisma.FaqHandoffFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FaqHandoffFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FaqHandoffPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FaqHandoffFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FaqHandoffPayload>
+        }
+        findFirst: {
+          args: Prisma.FaqHandoffFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FaqHandoffPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FaqHandoffFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FaqHandoffPayload>
+        }
+        findMany: {
+          args: Prisma.FaqHandoffFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FaqHandoffPayload>[]
+        }
+        create: {
+          args: Prisma.FaqHandoffCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FaqHandoffPayload>
+        }
+        createMany: {
+          args: Prisma.FaqHandoffCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FaqHandoffCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FaqHandoffPayload>[]
+        }
+        delete: {
+          args: Prisma.FaqHandoffDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FaqHandoffPayload>
+        }
+        update: {
+          args: Prisma.FaqHandoffUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FaqHandoffPayload>
+        }
+        deleteMany: {
+          args: Prisma.FaqHandoffDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FaqHandoffUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FaqHandoffUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FaqHandoffPayload>[]
+        }
+        upsert: {
+          args: Prisma.FaqHandoffUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FaqHandoffPayload>
+        }
+        aggregate: {
+          args: Prisma.FaqHandoffAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFaqHandoff>
+        }
+        groupBy: {
+          args: Prisma.FaqHandoffGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FaqHandoffGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FaqHandoffCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FaqHandoffCountAggregateOutputType> | number
+        }
+      }
+    }
+    CommissionEntry: {
+      payload: Prisma.$CommissionEntryPayload<ExtArgs>
+      fields: Prisma.CommissionEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CommissionEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CommissionEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.CommissionEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CommissionEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionEntryPayload>
+        }
+        findMany: {
+          args: Prisma.CommissionEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionEntryPayload>[]
+        }
+        create: {
+          args: Prisma.CommissionEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionEntryPayload>
+        }
+        createMany: {
+          args: Prisma.CommissionEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CommissionEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.CommissionEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionEntryPayload>
+        }
+        update: {
+          args: Prisma.CommissionEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.CommissionEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CommissionEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CommissionEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.CommissionEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.CommissionEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCommissionEntry>
+        }
+        groupBy: {
+          args: Prisma.CommissionEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CommissionEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CommissionEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CommissionEntryCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1830,6 +2055,10 @@ export const AutomationScalarFieldEnum = {
   followFallbackText: 'followFallbackText',
   followUpEnabled: 'followUpEnabled',
   followUpText: 'followUpText',
+  faqAutoReplyEnabled: 'faqAutoReplyEnabled',
+  faqHoldingReply: 'faqHoldingReply',
+  similarSuggestionsEnabled: 'similarSuggestionsEnabled',
+  unclickedFollowupDelayMinutes: 'unclickedFollowupDelayMinutes',
   templateId: 'templateId',
   status: 'status',
   createdAt: 'createdAt',
@@ -1887,7 +2116,8 @@ export const AutomationExecutionScalarFieldEnum = {
   commentReceivedAt: 'commentReceivedAt',
   dmSentAt: 'dmSentAt',
   dmDeliveredAt: 'dmDeliveredAt',
-  dmReadAt: 'dmReadAt'
+  dmReadAt: 'dmReadAt',
+  unclickedFollowupSentAt: 'unclickedFollowupSentAt'
 } as const
 
 export type AutomationExecutionScalarFieldEnum = (typeof AutomationExecutionScalarFieldEnum)[keyof typeof AutomationExecutionScalarFieldEnum]
@@ -1959,6 +2189,7 @@ export const AutomationTemplateScalarFieldEnum = {
   followInstructionText: 'followInstructionText',
   followSuccessText: 'followSuccessText',
   followFallbackText: 'followFallbackText',
+  blueprint: 'blueprint',
   isSystem: 'isSystem',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1995,6 +2226,9 @@ export const AffiliateProductScalarFieldEnum = {
   lastSyncedAt: 'lastSyncedAt',
   outOfStockBehavior: 'outOfStockBehavior',
   priceChangeThresholdPct: 'priceChangeThresholdPct',
+  faqData: 'faqData',
+  styleTags: 'styleTags',
+  alternativeProductIds: 'alternativeProductIds',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2082,6 +2316,58 @@ export const LinkClickScalarFieldEnum = {
 } as const
 
 export type LinkClickScalarFieldEnum = (typeof LinkClickScalarFieldEnum)[keyof typeof LinkClickScalarFieldEnum]
+
+
+export const PendingFollowUnlockScalarFieldEnum = {
+  id: 'id',
+  automationId: 'automationId',
+  executionId: 'executionId',
+  instagramAccountId: 'instagramAccountId',
+  recipientIgId: 'recipientIgId',
+  requestedProductIndex: 'requestedProductIndex',
+  status: 'status',
+  attempts: 'attempts',
+  nextCheckAt: 'nextCheckAt',
+  unlockedAt: 'unlockedAt',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PendingFollowUnlockScalarFieldEnum = (typeof PendingFollowUnlockScalarFieldEnum)[keyof typeof PendingFollowUnlockScalarFieldEnum]
+
+
+export const FaqHandoffScalarFieldEnum = {
+  id: 'id',
+  automationId: 'automationId',
+  productId: 'productId',
+  instagramAccountId: 'instagramAccountId',
+  senderIgId: 'senderIgId',
+  senderHandle: 'senderHandle',
+  channel: 'channel',
+  questionText: 'questionText',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FaqHandoffScalarFieldEnum = (typeof FaqHandoffScalarFieldEnum)[keyof typeof FaqHandoffScalarFieldEnum]
+
+
+export const CommissionEntryScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  affiliateNetwork: 'affiliateNetwork',
+  productId: 'productId',
+  automationId: 'automationId',
+  externalOrderId: 'externalOrderId',
+  amount: 'amount',
+  currency: 'currency',
+  status: 'status',
+  earnedAt: 'earnedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type CommissionEntryScalarFieldEnum = (typeof CommissionEntryScalarFieldEnum)[keyof typeof CommissionEntryScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2566,6 +2852,48 @@ export type ListEnumFlaggedCommentStatusFieldRefInput<$PrismaModel> = FieldRefIn
 
 
 /**
+ * Reference to a field of type 'PendingFollowUnlockStatus'
+ */
+export type EnumPendingFollowUnlockStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PendingFollowUnlockStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'PendingFollowUnlockStatus[]'
+ */
+export type ListEnumPendingFollowUnlockStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PendingFollowUnlockStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'FaqChannel'
+ */
+export type EnumFaqChannelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FaqChannel'>
+    
+
+
+/**
+ * Reference to a field of type 'FaqChannel[]'
+ */
+export type ListEnumFaqChannelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FaqChannel[]'>
+    
+
+
+/**
+ * Reference to a field of type 'FaqHandoffStatus'
+ */
+export type EnumFaqHandoffStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FaqHandoffStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'FaqHandoffStatus[]'
+ */
+export type ListEnumFaqHandoffStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FaqHandoffStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -2576,6 +2904,20 @@ export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, '
  * Reference to a field of type 'Float[]'
  */
 export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CommissionStatus'
+ */
+export type EnumCommissionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommissionStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'CommissionStatus[]'
+ */
+export type ListEnumCommissionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommissionStatus[]'>
     
 
 /**
@@ -2746,6 +3088,9 @@ export type GlobalOmitConfig = {
   flaggedComment?: Prisma.FlaggedCommentOmit
   trackedLink?: Prisma.TrackedLinkOmit
   linkClick?: Prisma.LinkClickOmit
+  pendingFollowUnlock?: Prisma.PendingFollowUnlockOmit
+  faqHandoff?: Prisma.FaqHandoffOmit
+  commissionEntry?: Prisma.CommissionEntryOmit
 }
 
 /* Types for Logging */

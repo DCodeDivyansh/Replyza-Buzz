@@ -28,10 +28,12 @@ export type AggregateAutomation = {
 
 export type AutomationAvgAggregateOutputType = {
   cooldownSeconds: number | null
+  unclickedFollowupDelayMinutes: number | null
 }
 
 export type AutomationSumAggregateOutputType = {
   cooldownSeconds: number | null
+  unclickedFollowupDelayMinutes: number | null
 }
 
 export type AutomationMinAggregateOutputType = {
@@ -74,6 +76,10 @@ export type AutomationMinAggregateOutputType = {
   followFallbackText: string | null
   followUpEnabled: boolean | null
   followUpText: string | null
+  faqAutoReplyEnabled: boolean | null
+  faqHoldingReply: string | null
+  similarSuggestionsEnabled: boolean | null
+  unclickedFollowupDelayMinutes: number | null
   templateId: string | null
   status: $Enums.AutomationStatus | null
   createdAt: Date | null
@@ -120,6 +126,10 @@ export type AutomationMaxAggregateOutputType = {
   followFallbackText: string | null
   followUpEnabled: boolean | null
   followUpText: string | null
+  faqAutoReplyEnabled: boolean | null
+  faqHoldingReply: string | null
+  similarSuggestionsEnabled: boolean | null
+  unclickedFollowupDelayMinutes: number | null
   templateId: string | null
   status: $Enums.AutomationStatus | null
   createdAt: Date | null
@@ -170,6 +180,10 @@ export type AutomationCountAggregateOutputType = {
   followFallbackText: number
   followUpEnabled: number
   followUpText: number
+  faqAutoReplyEnabled: number
+  faqHoldingReply: number
+  similarSuggestionsEnabled: number
+  unclickedFollowupDelayMinutes: number
   templateId: number
   status: number
   createdAt: number
@@ -180,10 +194,12 @@ export type AutomationCountAggregateOutputType = {
 
 export type AutomationAvgAggregateInputType = {
   cooldownSeconds?: true
+  unclickedFollowupDelayMinutes?: true
 }
 
 export type AutomationSumAggregateInputType = {
   cooldownSeconds?: true
+  unclickedFollowupDelayMinutes?: true
 }
 
 export type AutomationMinAggregateInputType = {
@@ -226,6 +242,10 @@ export type AutomationMinAggregateInputType = {
   followFallbackText?: true
   followUpEnabled?: true
   followUpText?: true
+  faqAutoReplyEnabled?: true
+  faqHoldingReply?: true
+  similarSuggestionsEnabled?: true
+  unclickedFollowupDelayMinutes?: true
   templateId?: true
   status?: true
   createdAt?: true
@@ -272,6 +292,10 @@ export type AutomationMaxAggregateInputType = {
   followFallbackText?: true
   followUpEnabled?: true
   followUpText?: true
+  faqAutoReplyEnabled?: true
+  faqHoldingReply?: true
+  similarSuggestionsEnabled?: true
+  unclickedFollowupDelayMinutes?: true
   templateId?: true
   status?: true
   createdAt?: true
@@ -322,6 +346,10 @@ export type AutomationCountAggregateInputType = {
   followFallbackText?: true
   followUpEnabled?: true
   followUpText?: true
+  faqAutoReplyEnabled?: true
+  faqHoldingReply?: true
+  similarSuggestionsEnabled?: true
+  unclickedFollowupDelayMinutes?: true
   templateId?: true
   status?: true
   createdAt?: true
@@ -459,6 +487,10 @@ export type AutomationGroupByOutputType = {
   followFallbackText: string | null
   followUpEnabled: boolean
   followUpText: string | null
+  faqAutoReplyEnabled: boolean
+  faqHoldingReply: string
+  similarSuggestionsEnabled: boolean
+  unclickedFollowupDelayMinutes: number
   templateId: string | null
   status: $Enums.AutomationStatus
   createdAt: Date
@@ -532,6 +564,10 @@ export type AutomationWhereInput = {
   followFallbackText?: Prisma.StringNullableFilter<"Automation"> | string | null
   followUpEnabled?: Prisma.BoolFilter<"Automation"> | boolean
   followUpText?: Prisma.StringNullableFilter<"Automation"> | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFilter<"Automation"> | boolean
+  faqHoldingReply?: Prisma.StringFilter<"Automation"> | string
+  similarSuggestionsEnabled?: Prisma.BoolFilter<"Automation"> | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFilter<"Automation"> | number
   templateId?: Prisma.UuidNullableFilter<"Automation"> | string | null
   status?: Prisma.EnumAutomationStatusFilter<"Automation"> | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFilter<"Automation"> | Date | string
@@ -543,6 +579,9 @@ export type AutomationWhereInput = {
   alerts?: Prisma.OwnerAlertListRelationFilter
   flaggedComments?: Prisma.FlaggedCommentListRelationFilter
   trackedLinks?: Prisma.TrackedLinkListRelationFilter
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockListRelationFilter
+  faqHandoffs?: Prisma.FaqHandoffListRelationFilter
+  commissionEntries?: Prisma.CommissionEntryListRelationFilter
 }
 
 export type AutomationOrderByWithRelationInput = {
@@ -589,6 +628,10 @@ export type AutomationOrderByWithRelationInput = {
   followFallbackText?: Prisma.SortOrderInput | Prisma.SortOrder
   followUpEnabled?: Prisma.SortOrder
   followUpText?: Prisma.SortOrderInput | Prisma.SortOrder
+  faqAutoReplyEnabled?: Prisma.SortOrder
+  faqHoldingReply?: Prisma.SortOrder
+  similarSuggestionsEnabled?: Prisma.SortOrder
+  unclickedFollowupDelayMinutes?: Prisma.SortOrder
   templateId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -600,6 +643,9 @@ export type AutomationOrderByWithRelationInput = {
   alerts?: Prisma.OwnerAlertOrderByRelationAggregateInput
   flaggedComments?: Prisma.FlaggedCommentOrderByRelationAggregateInput
   trackedLinks?: Prisma.TrackedLinkOrderByRelationAggregateInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockOrderByRelationAggregateInput
+  faqHandoffs?: Prisma.FaqHandoffOrderByRelationAggregateInput
+  commissionEntries?: Prisma.CommissionEntryOrderByRelationAggregateInput
 }
 
 export type AutomationWhereUniqueInput = Prisma.AtLeast<{
@@ -649,6 +695,10 @@ export type AutomationWhereUniqueInput = Prisma.AtLeast<{
   followFallbackText?: Prisma.StringNullableFilter<"Automation"> | string | null
   followUpEnabled?: Prisma.BoolFilter<"Automation"> | boolean
   followUpText?: Prisma.StringNullableFilter<"Automation"> | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFilter<"Automation"> | boolean
+  faqHoldingReply?: Prisma.StringFilter<"Automation"> | string
+  similarSuggestionsEnabled?: Prisma.BoolFilter<"Automation"> | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFilter<"Automation"> | number
   templateId?: Prisma.UuidNullableFilter<"Automation"> | string | null
   status?: Prisma.EnumAutomationStatusFilter<"Automation"> | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFilter<"Automation"> | Date | string
@@ -660,6 +710,9 @@ export type AutomationWhereUniqueInput = Prisma.AtLeast<{
   alerts?: Prisma.OwnerAlertListRelationFilter
   flaggedComments?: Prisma.FlaggedCommentListRelationFilter
   trackedLinks?: Prisma.TrackedLinkListRelationFilter
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockListRelationFilter
+  faqHandoffs?: Prisma.FaqHandoffListRelationFilter
+  commissionEntries?: Prisma.CommissionEntryListRelationFilter
 }, "id">
 
 export type AutomationOrderByWithAggregationInput = {
@@ -706,6 +759,10 @@ export type AutomationOrderByWithAggregationInput = {
   followFallbackText?: Prisma.SortOrderInput | Prisma.SortOrder
   followUpEnabled?: Prisma.SortOrder
   followUpText?: Prisma.SortOrderInput | Prisma.SortOrder
+  faqAutoReplyEnabled?: Prisma.SortOrder
+  faqHoldingReply?: Prisma.SortOrder
+  similarSuggestionsEnabled?: Prisma.SortOrder
+  unclickedFollowupDelayMinutes?: Prisma.SortOrder
   templateId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -764,6 +821,10 @@ export type AutomationScalarWhereWithAggregatesInput = {
   followFallbackText?: Prisma.StringNullableWithAggregatesFilter<"Automation"> | string | null
   followUpEnabled?: Prisma.BoolWithAggregatesFilter<"Automation"> | boolean
   followUpText?: Prisma.StringNullableWithAggregatesFilter<"Automation"> | string | null
+  faqAutoReplyEnabled?: Prisma.BoolWithAggregatesFilter<"Automation"> | boolean
+  faqHoldingReply?: Prisma.StringWithAggregatesFilter<"Automation"> | string
+  similarSuggestionsEnabled?: Prisma.BoolWithAggregatesFilter<"Automation"> | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntWithAggregatesFilter<"Automation"> | number
   templateId?: Prisma.UuidNullableWithAggregatesFilter<"Automation"> | string | null
   status?: Prisma.EnumAutomationStatusWithAggregatesFilter<"Automation"> | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Automation"> | Date | string
@@ -813,6 +874,10 @@ export type AutomationCreateInput = {
   followFallbackText?: string | null
   followUpEnabled?: boolean
   followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -823,6 +888,9 @@ export type AutomationCreateInput = {
   alerts?: Prisma.OwnerAlertCreateNestedManyWithoutAutomationInput
   flaggedComments?: Prisma.FlaggedCommentCreateNestedManyWithoutAutomationInput
   trackedLinks?: Prisma.TrackedLinkCreateNestedManyWithoutAutomationInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockCreateNestedManyWithoutAutomationInput
+  faqHandoffs?: Prisma.FaqHandoffCreateNestedManyWithoutAutomationInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationUncheckedCreateInput = {
@@ -869,6 +937,10 @@ export type AutomationUncheckedCreateInput = {
   followFallbackText?: string | null
   followUpEnabled?: boolean
   followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
   templateId?: string | null
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
@@ -878,6 +950,9 @@ export type AutomationUncheckedCreateInput = {
   alerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutAutomationInput
   flaggedComments?: Prisma.FlaggedCommentUncheckedCreateNestedManyWithoutAutomationInput
   trackedLinks?: Prisma.TrackedLinkUncheckedCreateNestedManyWithoutAutomationInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUncheckedCreateNestedManyWithoutAutomationInput
+  faqHandoffs?: Prisma.FaqHandoffUncheckedCreateNestedManyWithoutAutomationInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationUpdateInput = {
@@ -923,6 +998,10 @@ export type AutomationUpdateInput = {
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -933,6 +1012,9 @@ export type AutomationUpdateInput = {
   alerts?: Prisma.OwnerAlertUpdateManyWithoutAutomationNestedInput
   flaggedComments?: Prisma.FlaggedCommentUpdateManyWithoutAutomationNestedInput
   trackedLinks?: Prisma.TrackedLinkUpdateManyWithoutAutomationNestedInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUpdateManyWithoutAutomationNestedInput
+  faqHandoffs?: Prisma.FaqHandoffUpdateManyWithoutAutomationNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationUncheckedUpdateInput = {
@@ -979,6 +1061,10 @@ export type AutomationUncheckedUpdateInput = {
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -988,6 +1074,9 @@ export type AutomationUncheckedUpdateInput = {
   alerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutAutomationNestedInput
   flaggedComments?: Prisma.FlaggedCommentUncheckedUpdateManyWithoutAutomationNestedInput
   trackedLinks?: Prisma.TrackedLinkUncheckedUpdateManyWithoutAutomationNestedInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUncheckedUpdateManyWithoutAutomationNestedInput
+  faqHandoffs?: Prisma.FaqHandoffUncheckedUpdateManyWithoutAutomationNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationCreateManyInput = {
@@ -1034,6 +1123,10 @@ export type AutomationCreateManyInput = {
   followFallbackText?: string | null
   followUpEnabled?: boolean
   followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
   templateId?: string | null
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
@@ -1083,6 +1176,10 @@ export type AutomationUpdateManyMutationInput = {
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1132,6 +1229,10 @@ export type AutomationUncheckedUpdateManyInput = {
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1200,6 +1301,10 @@ export type AutomationCountOrderByAggregateInput = {
   followFallbackText?: Prisma.SortOrder
   followUpEnabled?: Prisma.SortOrder
   followUpText?: Prisma.SortOrder
+  faqAutoReplyEnabled?: Prisma.SortOrder
+  faqHoldingReply?: Prisma.SortOrder
+  similarSuggestionsEnabled?: Prisma.SortOrder
+  unclickedFollowupDelayMinutes?: Prisma.SortOrder
   templateId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -1208,6 +1313,7 @@ export type AutomationCountOrderByAggregateInput = {
 
 export type AutomationAvgOrderByAggregateInput = {
   cooldownSeconds?: Prisma.SortOrder
+  unclickedFollowupDelayMinutes?: Prisma.SortOrder
 }
 
 export type AutomationMaxOrderByAggregateInput = {
@@ -1250,6 +1356,10 @@ export type AutomationMaxOrderByAggregateInput = {
   followFallbackText?: Prisma.SortOrder
   followUpEnabled?: Prisma.SortOrder
   followUpText?: Prisma.SortOrder
+  faqAutoReplyEnabled?: Prisma.SortOrder
+  faqHoldingReply?: Prisma.SortOrder
+  similarSuggestionsEnabled?: Prisma.SortOrder
+  unclickedFollowupDelayMinutes?: Prisma.SortOrder
   templateId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -1296,6 +1406,10 @@ export type AutomationMinOrderByAggregateInput = {
   followFallbackText?: Prisma.SortOrder
   followUpEnabled?: Prisma.SortOrder
   followUpText?: Prisma.SortOrder
+  faqAutoReplyEnabled?: Prisma.SortOrder
+  faqHoldingReply?: Prisma.SortOrder
+  similarSuggestionsEnabled?: Prisma.SortOrder
+  unclickedFollowupDelayMinutes?: Prisma.SortOrder
   templateId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -1304,6 +1418,7 @@ export type AutomationMinOrderByAggregateInput = {
 
 export type AutomationSumOrderByAggregateInput = {
   cooldownSeconds?: Prisma.SortOrder
+  unclickedFollowupDelayMinutes?: Prisma.SortOrder
 }
 
 export type AutomationScalarRelationFilter = {
@@ -1556,6 +1671,50 @@ export type AutomationUpdateOneRequiredWithoutTrackedLinksNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AutomationUpdateToOneWithWhereWithoutTrackedLinksInput, Prisma.AutomationUpdateWithoutTrackedLinksInput>, Prisma.AutomationUncheckedUpdateWithoutTrackedLinksInput>
 }
 
+export type AutomationCreateNestedOneWithoutPendingFollowUnlocksInput = {
+  create?: Prisma.XOR<Prisma.AutomationCreateWithoutPendingFollowUnlocksInput, Prisma.AutomationUncheckedCreateWithoutPendingFollowUnlocksInput>
+  connectOrCreate?: Prisma.AutomationCreateOrConnectWithoutPendingFollowUnlocksInput
+  connect?: Prisma.AutomationWhereUniqueInput
+}
+
+export type AutomationUpdateOneRequiredWithoutPendingFollowUnlocksNestedInput = {
+  create?: Prisma.XOR<Prisma.AutomationCreateWithoutPendingFollowUnlocksInput, Prisma.AutomationUncheckedCreateWithoutPendingFollowUnlocksInput>
+  connectOrCreate?: Prisma.AutomationCreateOrConnectWithoutPendingFollowUnlocksInput
+  upsert?: Prisma.AutomationUpsertWithoutPendingFollowUnlocksInput
+  connect?: Prisma.AutomationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AutomationUpdateToOneWithWhereWithoutPendingFollowUnlocksInput, Prisma.AutomationUpdateWithoutPendingFollowUnlocksInput>, Prisma.AutomationUncheckedUpdateWithoutPendingFollowUnlocksInput>
+}
+
+export type AutomationCreateNestedOneWithoutFaqHandoffsInput = {
+  create?: Prisma.XOR<Prisma.AutomationCreateWithoutFaqHandoffsInput, Prisma.AutomationUncheckedCreateWithoutFaqHandoffsInput>
+  connectOrCreate?: Prisma.AutomationCreateOrConnectWithoutFaqHandoffsInput
+  connect?: Prisma.AutomationWhereUniqueInput
+}
+
+export type AutomationUpdateOneRequiredWithoutFaqHandoffsNestedInput = {
+  create?: Prisma.XOR<Prisma.AutomationCreateWithoutFaqHandoffsInput, Prisma.AutomationUncheckedCreateWithoutFaqHandoffsInput>
+  connectOrCreate?: Prisma.AutomationCreateOrConnectWithoutFaqHandoffsInput
+  upsert?: Prisma.AutomationUpsertWithoutFaqHandoffsInput
+  connect?: Prisma.AutomationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AutomationUpdateToOneWithWhereWithoutFaqHandoffsInput, Prisma.AutomationUpdateWithoutFaqHandoffsInput>, Prisma.AutomationUncheckedUpdateWithoutFaqHandoffsInput>
+}
+
+export type AutomationCreateNestedOneWithoutCommissionEntriesInput = {
+  create?: Prisma.XOR<Prisma.AutomationCreateWithoutCommissionEntriesInput, Prisma.AutomationUncheckedCreateWithoutCommissionEntriesInput>
+  connectOrCreate?: Prisma.AutomationCreateOrConnectWithoutCommissionEntriesInput
+  connect?: Prisma.AutomationWhereUniqueInput
+}
+
+export type AutomationUpdateOneWithoutCommissionEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.AutomationCreateWithoutCommissionEntriesInput, Prisma.AutomationUncheckedCreateWithoutCommissionEntriesInput>
+  connectOrCreate?: Prisma.AutomationCreateOrConnectWithoutCommissionEntriesInput
+  upsert?: Prisma.AutomationUpsertWithoutCommissionEntriesInput
+  disconnect?: Prisma.AutomationWhereInput | boolean
+  delete?: Prisma.AutomationWhereInput | boolean
+  connect?: Prisma.AutomationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AutomationUpdateToOneWithWhereWithoutCommissionEntriesInput, Prisma.AutomationUpdateWithoutCommissionEntriesInput>, Prisma.AutomationUncheckedUpdateWithoutCommissionEntriesInput>
+}
+
 export type AutomationCreateWithoutInstagramAccountInput = {
   id?: string
   name: string
@@ -1599,6 +1758,10 @@ export type AutomationCreateWithoutInstagramAccountInput = {
   followFallbackText?: string | null
   followUpEnabled?: boolean
   followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1608,6 +1771,9 @@ export type AutomationCreateWithoutInstagramAccountInput = {
   alerts?: Prisma.OwnerAlertCreateNestedManyWithoutAutomationInput
   flaggedComments?: Prisma.FlaggedCommentCreateNestedManyWithoutAutomationInput
   trackedLinks?: Prisma.TrackedLinkCreateNestedManyWithoutAutomationInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockCreateNestedManyWithoutAutomationInput
+  faqHandoffs?: Prisma.FaqHandoffCreateNestedManyWithoutAutomationInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationUncheckedCreateWithoutInstagramAccountInput = {
@@ -1653,6 +1819,10 @@ export type AutomationUncheckedCreateWithoutInstagramAccountInput = {
   followFallbackText?: string | null
   followUpEnabled?: boolean
   followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
   templateId?: string | null
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
@@ -1662,6 +1832,9 @@ export type AutomationUncheckedCreateWithoutInstagramAccountInput = {
   alerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutAutomationInput
   flaggedComments?: Prisma.FlaggedCommentUncheckedCreateNestedManyWithoutAutomationInput
   trackedLinks?: Prisma.TrackedLinkUncheckedCreateNestedManyWithoutAutomationInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUncheckedCreateNestedManyWithoutAutomationInput
+  faqHandoffs?: Prisma.FaqHandoffUncheckedCreateNestedManyWithoutAutomationInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationCreateOrConnectWithoutInstagramAccountInput = {
@@ -1737,6 +1910,10 @@ export type AutomationScalarWhereInput = {
   followFallbackText?: Prisma.StringNullableFilter<"Automation"> | string | null
   followUpEnabled?: Prisma.BoolFilter<"Automation"> | boolean
   followUpText?: Prisma.StringNullableFilter<"Automation"> | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFilter<"Automation"> | boolean
+  faqHoldingReply?: Prisma.StringFilter<"Automation"> | string
+  similarSuggestionsEnabled?: Prisma.BoolFilter<"Automation"> | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFilter<"Automation"> | number
   templateId?: Prisma.UuidNullableFilter<"Automation"> | string | null
   status?: Prisma.EnumAutomationStatusFilter<"Automation"> | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFilter<"Automation"> | Date | string
@@ -1786,6 +1963,10 @@ export type AutomationCreateWithoutExecutionsInput = {
   followFallbackText?: string | null
   followUpEnabled?: boolean
   followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1795,6 +1976,9 @@ export type AutomationCreateWithoutExecutionsInput = {
   alerts?: Prisma.OwnerAlertCreateNestedManyWithoutAutomationInput
   flaggedComments?: Prisma.FlaggedCommentCreateNestedManyWithoutAutomationInput
   trackedLinks?: Prisma.TrackedLinkCreateNestedManyWithoutAutomationInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockCreateNestedManyWithoutAutomationInput
+  faqHandoffs?: Prisma.FaqHandoffCreateNestedManyWithoutAutomationInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationUncheckedCreateWithoutExecutionsInput = {
@@ -1841,6 +2025,10 @@ export type AutomationUncheckedCreateWithoutExecutionsInput = {
   followFallbackText?: string | null
   followUpEnabled?: boolean
   followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
   templateId?: string | null
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
@@ -1849,6 +2037,9 @@ export type AutomationUncheckedCreateWithoutExecutionsInput = {
   alerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutAutomationInput
   flaggedComments?: Prisma.FlaggedCommentUncheckedCreateNestedManyWithoutAutomationInput
   trackedLinks?: Prisma.TrackedLinkUncheckedCreateNestedManyWithoutAutomationInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUncheckedCreateNestedManyWithoutAutomationInput
+  faqHandoffs?: Prisma.FaqHandoffUncheckedCreateNestedManyWithoutAutomationInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationCreateOrConnectWithoutExecutionsInput = {
@@ -1910,6 +2101,10 @@ export type AutomationUpdateWithoutExecutionsInput = {
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1919,6 +2114,9 @@ export type AutomationUpdateWithoutExecutionsInput = {
   alerts?: Prisma.OwnerAlertUpdateManyWithoutAutomationNestedInput
   flaggedComments?: Prisma.FlaggedCommentUpdateManyWithoutAutomationNestedInput
   trackedLinks?: Prisma.TrackedLinkUpdateManyWithoutAutomationNestedInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUpdateManyWithoutAutomationNestedInput
+  faqHandoffs?: Prisma.FaqHandoffUpdateManyWithoutAutomationNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationUncheckedUpdateWithoutExecutionsInput = {
@@ -1965,6 +2163,10 @@ export type AutomationUncheckedUpdateWithoutExecutionsInput = {
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1973,6 +2175,9 @@ export type AutomationUncheckedUpdateWithoutExecutionsInput = {
   alerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutAutomationNestedInput
   flaggedComments?: Prisma.FlaggedCommentUncheckedUpdateManyWithoutAutomationNestedInput
   trackedLinks?: Prisma.TrackedLinkUncheckedUpdateManyWithoutAutomationNestedInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUncheckedUpdateManyWithoutAutomationNestedInput
+  faqHandoffs?: Prisma.FaqHandoffUncheckedUpdateManyWithoutAutomationNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationCreateWithoutTemplateInput = {
@@ -2018,6 +2223,10 @@ export type AutomationCreateWithoutTemplateInput = {
   followFallbackText?: string | null
   followUpEnabled?: boolean
   followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2027,6 +2236,9 @@ export type AutomationCreateWithoutTemplateInput = {
   alerts?: Prisma.OwnerAlertCreateNestedManyWithoutAutomationInput
   flaggedComments?: Prisma.FlaggedCommentCreateNestedManyWithoutAutomationInput
   trackedLinks?: Prisma.TrackedLinkCreateNestedManyWithoutAutomationInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockCreateNestedManyWithoutAutomationInput
+  faqHandoffs?: Prisma.FaqHandoffCreateNestedManyWithoutAutomationInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationUncheckedCreateWithoutTemplateInput = {
@@ -2073,6 +2285,10 @@ export type AutomationUncheckedCreateWithoutTemplateInput = {
   followFallbackText?: string | null
   followUpEnabled?: boolean
   followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2081,6 +2297,9 @@ export type AutomationUncheckedCreateWithoutTemplateInput = {
   alerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutAutomationInput
   flaggedComments?: Prisma.FlaggedCommentUncheckedCreateNestedManyWithoutAutomationInput
   trackedLinks?: Prisma.TrackedLinkUncheckedCreateNestedManyWithoutAutomationInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUncheckedCreateNestedManyWithoutAutomationInput
+  faqHandoffs?: Prisma.FaqHandoffUncheckedCreateNestedManyWithoutAutomationInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationCreateOrConnectWithoutTemplateInput = {
@@ -2152,6 +2371,10 @@ export type AutomationCreateWithoutAlertsInput = {
   followFallbackText?: string | null
   followUpEnabled?: boolean
   followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2161,6 +2384,9 @@ export type AutomationCreateWithoutAlertsInput = {
   products?: Prisma.AutomationProductCreateNestedManyWithoutAutomationInput
   flaggedComments?: Prisma.FlaggedCommentCreateNestedManyWithoutAutomationInput
   trackedLinks?: Prisma.TrackedLinkCreateNestedManyWithoutAutomationInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockCreateNestedManyWithoutAutomationInput
+  faqHandoffs?: Prisma.FaqHandoffCreateNestedManyWithoutAutomationInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationUncheckedCreateWithoutAlertsInput = {
@@ -2207,6 +2433,10 @@ export type AutomationUncheckedCreateWithoutAlertsInput = {
   followFallbackText?: string | null
   followUpEnabled?: boolean
   followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
   templateId?: string | null
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
@@ -2215,6 +2445,9 @@ export type AutomationUncheckedCreateWithoutAlertsInput = {
   products?: Prisma.AutomationProductUncheckedCreateNestedManyWithoutAutomationInput
   flaggedComments?: Prisma.FlaggedCommentUncheckedCreateNestedManyWithoutAutomationInput
   trackedLinks?: Prisma.TrackedLinkUncheckedCreateNestedManyWithoutAutomationInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUncheckedCreateNestedManyWithoutAutomationInput
+  faqHandoffs?: Prisma.FaqHandoffUncheckedCreateNestedManyWithoutAutomationInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationCreateOrConnectWithoutAlertsInput = {
@@ -2276,6 +2509,10 @@ export type AutomationUpdateWithoutAlertsInput = {
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2285,6 +2522,9 @@ export type AutomationUpdateWithoutAlertsInput = {
   products?: Prisma.AutomationProductUpdateManyWithoutAutomationNestedInput
   flaggedComments?: Prisma.FlaggedCommentUpdateManyWithoutAutomationNestedInput
   trackedLinks?: Prisma.TrackedLinkUpdateManyWithoutAutomationNestedInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUpdateManyWithoutAutomationNestedInput
+  faqHandoffs?: Prisma.FaqHandoffUpdateManyWithoutAutomationNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationUncheckedUpdateWithoutAlertsInput = {
@@ -2331,6 +2571,10 @@ export type AutomationUncheckedUpdateWithoutAlertsInput = {
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2339,6 +2583,9 @@ export type AutomationUncheckedUpdateWithoutAlertsInput = {
   products?: Prisma.AutomationProductUncheckedUpdateManyWithoutAutomationNestedInput
   flaggedComments?: Prisma.FlaggedCommentUncheckedUpdateManyWithoutAutomationNestedInput
   trackedLinks?: Prisma.TrackedLinkUncheckedUpdateManyWithoutAutomationNestedInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUncheckedUpdateManyWithoutAutomationNestedInput
+  faqHandoffs?: Prisma.FaqHandoffUncheckedUpdateManyWithoutAutomationNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationCreateWithoutProductsInput = {
@@ -2384,6 +2631,10 @@ export type AutomationCreateWithoutProductsInput = {
   followFallbackText?: string | null
   followUpEnabled?: boolean
   followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2393,6 +2644,9 @@ export type AutomationCreateWithoutProductsInput = {
   alerts?: Prisma.OwnerAlertCreateNestedManyWithoutAutomationInput
   flaggedComments?: Prisma.FlaggedCommentCreateNestedManyWithoutAutomationInput
   trackedLinks?: Prisma.TrackedLinkCreateNestedManyWithoutAutomationInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockCreateNestedManyWithoutAutomationInput
+  faqHandoffs?: Prisma.FaqHandoffCreateNestedManyWithoutAutomationInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationUncheckedCreateWithoutProductsInput = {
@@ -2439,6 +2693,10 @@ export type AutomationUncheckedCreateWithoutProductsInput = {
   followFallbackText?: string | null
   followUpEnabled?: boolean
   followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
   templateId?: string | null
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
@@ -2447,6 +2705,9 @@ export type AutomationUncheckedCreateWithoutProductsInput = {
   alerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutAutomationInput
   flaggedComments?: Prisma.FlaggedCommentUncheckedCreateNestedManyWithoutAutomationInput
   trackedLinks?: Prisma.TrackedLinkUncheckedCreateNestedManyWithoutAutomationInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUncheckedCreateNestedManyWithoutAutomationInput
+  faqHandoffs?: Prisma.FaqHandoffUncheckedCreateNestedManyWithoutAutomationInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationCreateOrConnectWithoutProductsInput = {
@@ -2508,6 +2769,10 @@ export type AutomationUpdateWithoutProductsInput = {
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2517,6 +2782,9 @@ export type AutomationUpdateWithoutProductsInput = {
   alerts?: Prisma.OwnerAlertUpdateManyWithoutAutomationNestedInput
   flaggedComments?: Prisma.FlaggedCommentUpdateManyWithoutAutomationNestedInput
   trackedLinks?: Prisma.TrackedLinkUpdateManyWithoutAutomationNestedInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUpdateManyWithoutAutomationNestedInput
+  faqHandoffs?: Prisma.FaqHandoffUpdateManyWithoutAutomationNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationUncheckedUpdateWithoutProductsInput = {
@@ -2563,6 +2831,10 @@ export type AutomationUncheckedUpdateWithoutProductsInput = {
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2571,6 +2843,9 @@ export type AutomationUncheckedUpdateWithoutProductsInput = {
   alerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutAutomationNestedInput
   flaggedComments?: Prisma.FlaggedCommentUncheckedUpdateManyWithoutAutomationNestedInput
   trackedLinks?: Prisma.TrackedLinkUncheckedUpdateManyWithoutAutomationNestedInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUncheckedUpdateManyWithoutAutomationNestedInput
+  faqHandoffs?: Prisma.FaqHandoffUncheckedUpdateManyWithoutAutomationNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationCreateWithoutFlaggedCommentsInput = {
@@ -2616,6 +2891,10 @@ export type AutomationCreateWithoutFlaggedCommentsInput = {
   followFallbackText?: string | null
   followUpEnabled?: boolean
   followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2625,6 +2904,9 @@ export type AutomationCreateWithoutFlaggedCommentsInput = {
   products?: Prisma.AutomationProductCreateNestedManyWithoutAutomationInput
   alerts?: Prisma.OwnerAlertCreateNestedManyWithoutAutomationInput
   trackedLinks?: Prisma.TrackedLinkCreateNestedManyWithoutAutomationInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockCreateNestedManyWithoutAutomationInput
+  faqHandoffs?: Prisma.FaqHandoffCreateNestedManyWithoutAutomationInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationUncheckedCreateWithoutFlaggedCommentsInput = {
@@ -2671,6 +2953,10 @@ export type AutomationUncheckedCreateWithoutFlaggedCommentsInput = {
   followFallbackText?: string | null
   followUpEnabled?: boolean
   followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
   templateId?: string | null
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
@@ -2679,6 +2965,9 @@ export type AutomationUncheckedCreateWithoutFlaggedCommentsInput = {
   products?: Prisma.AutomationProductUncheckedCreateNestedManyWithoutAutomationInput
   alerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutAutomationInput
   trackedLinks?: Prisma.TrackedLinkUncheckedCreateNestedManyWithoutAutomationInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUncheckedCreateNestedManyWithoutAutomationInput
+  faqHandoffs?: Prisma.FaqHandoffUncheckedCreateNestedManyWithoutAutomationInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationCreateOrConnectWithoutFlaggedCommentsInput = {
@@ -2740,6 +3029,10 @@ export type AutomationUpdateWithoutFlaggedCommentsInput = {
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2749,6 +3042,9 @@ export type AutomationUpdateWithoutFlaggedCommentsInput = {
   products?: Prisma.AutomationProductUpdateManyWithoutAutomationNestedInput
   alerts?: Prisma.OwnerAlertUpdateManyWithoutAutomationNestedInput
   trackedLinks?: Prisma.TrackedLinkUpdateManyWithoutAutomationNestedInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUpdateManyWithoutAutomationNestedInput
+  faqHandoffs?: Prisma.FaqHandoffUpdateManyWithoutAutomationNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationUncheckedUpdateWithoutFlaggedCommentsInput = {
@@ -2795,6 +3091,10 @@ export type AutomationUncheckedUpdateWithoutFlaggedCommentsInput = {
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2803,6 +3103,9 @@ export type AutomationUncheckedUpdateWithoutFlaggedCommentsInput = {
   products?: Prisma.AutomationProductUncheckedUpdateManyWithoutAutomationNestedInput
   alerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutAutomationNestedInput
   trackedLinks?: Prisma.TrackedLinkUncheckedUpdateManyWithoutAutomationNestedInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUncheckedUpdateManyWithoutAutomationNestedInput
+  faqHandoffs?: Prisma.FaqHandoffUncheckedUpdateManyWithoutAutomationNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationCreateWithoutTrackedLinksInput = {
@@ -2848,6 +3151,10 @@ export type AutomationCreateWithoutTrackedLinksInput = {
   followFallbackText?: string | null
   followUpEnabled?: boolean
   followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2857,6 +3164,9 @@ export type AutomationCreateWithoutTrackedLinksInput = {
   products?: Prisma.AutomationProductCreateNestedManyWithoutAutomationInput
   alerts?: Prisma.OwnerAlertCreateNestedManyWithoutAutomationInput
   flaggedComments?: Prisma.FlaggedCommentCreateNestedManyWithoutAutomationInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockCreateNestedManyWithoutAutomationInput
+  faqHandoffs?: Prisma.FaqHandoffCreateNestedManyWithoutAutomationInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationUncheckedCreateWithoutTrackedLinksInput = {
@@ -2903,6 +3213,10 @@ export type AutomationUncheckedCreateWithoutTrackedLinksInput = {
   followFallbackText?: string | null
   followUpEnabled?: boolean
   followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
   templateId?: string | null
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
@@ -2911,6 +3225,9 @@ export type AutomationUncheckedCreateWithoutTrackedLinksInput = {
   products?: Prisma.AutomationProductUncheckedCreateNestedManyWithoutAutomationInput
   alerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutAutomationInput
   flaggedComments?: Prisma.FlaggedCommentUncheckedCreateNestedManyWithoutAutomationInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUncheckedCreateNestedManyWithoutAutomationInput
+  faqHandoffs?: Prisma.FaqHandoffUncheckedCreateNestedManyWithoutAutomationInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationCreateOrConnectWithoutTrackedLinksInput = {
@@ -2972,6 +3289,10 @@ export type AutomationUpdateWithoutTrackedLinksInput = {
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2981,6 +3302,9 @@ export type AutomationUpdateWithoutTrackedLinksInput = {
   products?: Prisma.AutomationProductUpdateManyWithoutAutomationNestedInput
   alerts?: Prisma.OwnerAlertUpdateManyWithoutAutomationNestedInput
   flaggedComments?: Prisma.FlaggedCommentUpdateManyWithoutAutomationNestedInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUpdateManyWithoutAutomationNestedInput
+  faqHandoffs?: Prisma.FaqHandoffUpdateManyWithoutAutomationNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationUncheckedUpdateWithoutTrackedLinksInput = {
@@ -3027,6 +3351,10 @@ export type AutomationUncheckedUpdateWithoutTrackedLinksInput = {
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3035,6 +3363,789 @@ export type AutomationUncheckedUpdateWithoutTrackedLinksInput = {
   products?: Prisma.AutomationProductUncheckedUpdateManyWithoutAutomationNestedInput
   alerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutAutomationNestedInput
   flaggedComments?: Prisma.FlaggedCommentUncheckedUpdateManyWithoutAutomationNestedInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUncheckedUpdateManyWithoutAutomationNestedInput
+  faqHandoffs?: Prisma.FaqHandoffUncheckedUpdateManyWithoutAutomationNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutAutomationNestedInput
+}
+
+export type AutomationCreateWithoutPendingFollowUnlocksInput = {
+  id?: string
+  name: string
+  targetMode?: $Enums.TargetMode
+  mediaId?: string | null
+  mediaPermalink?: string | null
+  mediaType?: string | null
+  scheduledActivateAt?: Date | string | null
+  bindingWindowEndAt?: Date | string | null
+  mediaTypeFilter?: $Enums.MediaTypeFilter
+  captionKeywordFilter?: string | null
+  boundMediaId?: string | null
+  boundMediaUrl?: string | null
+  boundThumbnailUrl?: string | null
+  boundAt?: Date | string | null
+  bindingStatus?: $Enums.BindingStatus | null
+  bindingError?: string | null
+  triggerType: $Enums.AutomationTrigger
+  keywordMatchMode?: $Enums.KeywordMatchMode
+  keywordMatchLogic?: $Enums.KeywordMatchLogic
+  keywords?: Prisma.AutomationCreatekeywordsInput | string[]
+  intentDetectionEnabled?: boolean
+  customIntentPhrases?: Prisma.AutomationCreatecustomIntentPhrasesInput | string[]
+  excludedPhrases?: Prisma.AutomationCreateexcludedPhrasesInput | string[]
+  publicReplyEnabled?: boolean
+  publicReplyText: string
+  publicReplyVariations?: Prisma.AutomationCreatepublicReplyVariationsInput | string[]
+  dmMessageText: string
+  dmLink?: string | null
+  productDeliveryMode?: $Enums.ProductDeliveryMode
+  carouselChoiceMode?: $Enums.CarouselChoiceMode
+  productIntroText?: string | null
+  productClosingText?: string | null
+  deliveryMode?: $Enums.DeliveryMode
+  buttonLabel?: string | null
+  cooldownSeconds?: number
+  dmMeFallbackEnabled?: boolean
+  followRequired?: boolean
+  followInstructionText?: string | null
+  followSuccessText?: string | null
+  followFallbackText?: string | null
+  followUpEnabled?: boolean
+  followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
+  status?: $Enums.AutomationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  template?: Prisma.AutomationTemplateCreateNestedOneWithoutAutomationsInput
+  executions?: Prisma.AutomationExecutionCreateNestedManyWithoutAutomationInput
+  products?: Prisma.AutomationProductCreateNestedManyWithoutAutomationInput
+  alerts?: Prisma.OwnerAlertCreateNestedManyWithoutAutomationInput
+  flaggedComments?: Prisma.FlaggedCommentCreateNestedManyWithoutAutomationInput
+  trackedLinks?: Prisma.TrackedLinkCreateNestedManyWithoutAutomationInput
+  faqHandoffs?: Prisma.FaqHandoffCreateNestedManyWithoutAutomationInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutAutomationInput
+}
+
+export type AutomationUncheckedCreateWithoutPendingFollowUnlocksInput = {
+  id?: string
+  instagramAccountId: string
+  name: string
+  targetMode?: $Enums.TargetMode
+  mediaId?: string | null
+  mediaPermalink?: string | null
+  mediaType?: string | null
+  scheduledActivateAt?: Date | string | null
+  bindingWindowEndAt?: Date | string | null
+  mediaTypeFilter?: $Enums.MediaTypeFilter
+  captionKeywordFilter?: string | null
+  boundMediaId?: string | null
+  boundMediaUrl?: string | null
+  boundThumbnailUrl?: string | null
+  boundAt?: Date | string | null
+  bindingStatus?: $Enums.BindingStatus | null
+  bindingError?: string | null
+  triggerType: $Enums.AutomationTrigger
+  keywordMatchMode?: $Enums.KeywordMatchMode
+  keywordMatchLogic?: $Enums.KeywordMatchLogic
+  keywords?: Prisma.AutomationCreatekeywordsInput | string[]
+  intentDetectionEnabled?: boolean
+  customIntentPhrases?: Prisma.AutomationCreatecustomIntentPhrasesInput | string[]
+  excludedPhrases?: Prisma.AutomationCreateexcludedPhrasesInput | string[]
+  publicReplyEnabled?: boolean
+  publicReplyText: string
+  publicReplyVariations?: Prisma.AutomationCreatepublicReplyVariationsInput | string[]
+  dmMessageText: string
+  dmLink?: string | null
+  productDeliveryMode?: $Enums.ProductDeliveryMode
+  carouselChoiceMode?: $Enums.CarouselChoiceMode
+  productIntroText?: string | null
+  productClosingText?: string | null
+  deliveryMode?: $Enums.DeliveryMode
+  buttonLabel?: string | null
+  cooldownSeconds?: number
+  dmMeFallbackEnabled?: boolean
+  followRequired?: boolean
+  followInstructionText?: string | null
+  followSuccessText?: string | null
+  followFallbackText?: string | null
+  followUpEnabled?: boolean
+  followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
+  templateId?: string | null
+  status?: $Enums.AutomationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  executions?: Prisma.AutomationExecutionUncheckedCreateNestedManyWithoutAutomationInput
+  products?: Prisma.AutomationProductUncheckedCreateNestedManyWithoutAutomationInput
+  alerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutAutomationInput
+  flaggedComments?: Prisma.FlaggedCommentUncheckedCreateNestedManyWithoutAutomationInput
+  trackedLinks?: Prisma.TrackedLinkUncheckedCreateNestedManyWithoutAutomationInput
+  faqHandoffs?: Prisma.FaqHandoffUncheckedCreateNestedManyWithoutAutomationInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutAutomationInput
+}
+
+export type AutomationCreateOrConnectWithoutPendingFollowUnlocksInput = {
+  where: Prisma.AutomationWhereUniqueInput
+  create: Prisma.XOR<Prisma.AutomationCreateWithoutPendingFollowUnlocksInput, Prisma.AutomationUncheckedCreateWithoutPendingFollowUnlocksInput>
+}
+
+export type AutomationUpsertWithoutPendingFollowUnlocksInput = {
+  update: Prisma.XOR<Prisma.AutomationUpdateWithoutPendingFollowUnlocksInput, Prisma.AutomationUncheckedUpdateWithoutPendingFollowUnlocksInput>
+  create: Prisma.XOR<Prisma.AutomationCreateWithoutPendingFollowUnlocksInput, Prisma.AutomationUncheckedCreateWithoutPendingFollowUnlocksInput>
+  where?: Prisma.AutomationWhereInput
+}
+
+export type AutomationUpdateToOneWithWhereWithoutPendingFollowUnlocksInput = {
+  where?: Prisma.AutomationWhereInput
+  data: Prisma.XOR<Prisma.AutomationUpdateWithoutPendingFollowUnlocksInput, Prisma.AutomationUncheckedUpdateWithoutPendingFollowUnlocksInput>
+}
+
+export type AutomationUpdateWithoutPendingFollowUnlocksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
+  mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaPermalink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledActivateAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
+  captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
+  keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
+  keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
+  keywords?: Prisma.AutomationUpdatekeywordsInput | string[]
+  intentDetectionEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customIntentPhrases?: Prisma.AutomationUpdatecustomIntentPhrasesInput | string[]
+  excludedPhrases?: Prisma.AutomationUpdateexcludedPhrasesInput | string[]
+  publicReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publicReplyText?: Prisma.StringFieldUpdateOperationsInput | string
+  publicReplyVariations?: Prisma.AutomationUpdatepublicReplyVariationsInput | string[]
+  dmMessageText?: Prisma.StringFieldUpdateOperationsInput | string
+  dmLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productDeliveryMode?: Prisma.EnumProductDeliveryModeFieldUpdateOperationsInput | $Enums.ProductDeliveryMode
+  carouselChoiceMode?: Prisma.EnumCarouselChoiceModeFieldUpdateOperationsInput | $Enums.CarouselChoiceMode
+  productIntroText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productClosingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryMode?: Prisma.EnumDeliveryModeFieldUpdateOperationsInput | $Enums.DeliveryMode
+  buttonLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cooldownSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  dmMeFallbackEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followInstructionText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followSuccessText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutAutomationsNestedInput
+  template?: Prisma.AutomationTemplateUpdateOneWithoutAutomationsNestedInput
+  executions?: Prisma.AutomationExecutionUpdateManyWithoutAutomationNestedInput
+  products?: Prisma.AutomationProductUpdateManyWithoutAutomationNestedInput
+  alerts?: Prisma.OwnerAlertUpdateManyWithoutAutomationNestedInput
+  flaggedComments?: Prisma.FlaggedCommentUpdateManyWithoutAutomationNestedInput
+  trackedLinks?: Prisma.TrackedLinkUpdateManyWithoutAutomationNestedInput
+  faqHandoffs?: Prisma.FaqHandoffUpdateManyWithoutAutomationNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutAutomationNestedInput
+}
+
+export type AutomationUncheckedUpdateWithoutPendingFollowUnlocksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
+  mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaPermalink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledActivateAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
+  captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
+  keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
+  keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
+  keywords?: Prisma.AutomationUpdatekeywordsInput | string[]
+  intentDetectionEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customIntentPhrases?: Prisma.AutomationUpdatecustomIntentPhrasesInput | string[]
+  excludedPhrases?: Prisma.AutomationUpdateexcludedPhrasesInput | string[]
+  publicReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publicReplyText?: Prisma.StringFieldUpdateOperationsInput | string
+  publicReplyVariations?: Prisma.AutomationUpdatepublicReplyVariationsInput | string[]
+  dmMessageText?: Prisma.StringFieldUpdateOperationsInput | string
+  dmLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productDeliveryMode?: Prisma.EnumProductDeliveryModeFieldUpdateOperationsInput | $Enums.ProductDeliveryMode
+  carouselChoiceMode?: Prisma.EnumCarouselChoiceModeFieldUpdateOperationsInput | $Enums.CarouselChoiceMode
+  productIntroText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productClosingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryMode?: Prisma.EnumDeliveryModeFieldUpdateOperationsInput | $Enums.DeliveryMode
+  buttonLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cooldownSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  dmMeFallbackEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followInstructionText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followSuccessText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  executions?: Prisma.AutomationExecutionUncheckedUpdateManyWithoutAutomationNestedInput
+  products?: Prisma.AutomationProductUncheckedUpdateManyWithoutAutomationNestedInput
+  alerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutAutomationNestedInput
+  flaggedComments?: Prisma.FlaggedCommentUncheckedUpdateManyWithoutAutomationNestedInput
+  trackedLinks?: Prisma.TrackedLinkUncheckedUpdateManyWithoutAutomationNestedInput
+  faqHandoffs?: Prisma.FaqHandoffUncheckedUpdateManyWithoutAutomationNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutAutomationNestedInput
+}
+
+export type AutomationCreateWithoutFaqHandoffsInput = {
+  id?: string
+  name: string
+  targetMode?: $Enums.TargetMode
+  mediaId?: string | null
+  mediaPermalink?: string | null
+  mediaType?: string | null
+  scheduledActivateAt?: Date | string | null
+  bindingWindowEndAt?: Date | string | null
+  mediaTypeFilter?: $Enums.MediaTypeFilter
+  captionKeywordFilter?: string | null
+  boundMediaId?: string | null
+  boundMediaUrl?: string | null
+  boundThumbnailUrl?: string | null
+  boundAt?: Date | string | null
+  bindingStatus?: $Enums.BindingStatus | null
+  bindingError?: string | null
+  triggerType: $Enums.AutomationTrigger
+  keywordMatchMode?: $Enums.KeywordMatchMode
+  keywordMatchLogic?: $Enums.KeywordMatchLogic
+  keywords?: Prisma.AutomationCreatekeywordsInput | string[]
+  intentDetectionEnabled?: boolean
+  customIntentPhrases?: Prisma.AutomationCreatecustomIntentPhrasesInput | string[]
+  excludedPhrases?: Prisma.AutomationCreateexcludedPhrasesInput | string[]
+  publicReplyEnabled?: boolean
+  publicReplyText: string
+  publicReplyVariations?: Prisma.AutomationCreatepublicReplyVariationsInput | string[]
+  dmMessageText: string
+  dmLink?: string | null
+  productDeliveryMode?: $Enums.ProductDeliveryMode
+  carouselChoiceMode?: $Enums.CarouselChoiceMode
+  productIntroText?: string | null
+  productClosingText?: string | null
+  deliveryMode?: $Enums.DeliveryMode
+  buttonLabel?: string | null
+  cooldownSeconds?: number
+  dmMeFallbackEnabled?: boolean
+  followRequired?: boolean
+  followInstructionText?: string | null
+  followSuccessText?: string | null
+  followFallbackText?: string | null
+  followUpEnabled?: boolean
+  followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
+  status?: $Enums.AutomationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  template?: Prisma.AutomationTemplateCreateNestedOneWithoutAutomationsInput
+  executions?: Prisma.AutomationExecutionCreateNestedManyWithoutAutomationInput
+  products?: Prisma.AutomationProductCreateNestedManyWithoutAutomationInput
+  alerts?: Prisma.OwnerAlertCreateNestedManyWithoutAutomationInput
+  flaggedComments?: Prisma.FlaggedCommentCreateNestedManyWithoutAutomationInput
+  trackedLinks?: Prisma.TrackedLinkCreateNestedManyWithoutAutomationInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockCreateNestedManyWithoutAutomationInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutAutomationInput
+}
+
+export type AutomationUncheckedCreateWithoutFaqHandoffsInput = {
+  id?: string
+  instagramAccountId: string
+  name: string
+  targetMode?: $Enums.TargetMode
+  mediaId?: string | null
+  mediaPermalink?: string | null
+  mediaType?: string | null
+  scheduledActivateAt?: Date | string | null
+  bindingWindowEndAt?: Date | string | null
+  mediaTypeFilter?: $Enums.MediaTypeFilter
+  captionKeywordFilter?: string | null
+  boundMediaId?: string | null
+  boundMediaUrl?: string | null
+  boundThumbnailUrl?: string | null
+  boundAt?: Date | string | null
+  bindingStatus?: $Enums.BindingStatus | null
+  bindingError?: string | null
+  triggerType: $Enums.AutomationTrigger
+  keywordMatchMode?: $Enums.KeywordMatchMode
+  keywordMatchLogic?: $Enums.KeywordMatchLogic
+  keywords?: Prisma.AutomationCreatekeywordsInput | string[]
+  intentDetectionEnabled?: boolean
+  customIntentPhrases?: Prisma.AutomationCreatecustomIntentPhrasesInput | string[]
+  excludedPhrases?: Prisma.AutomationCreateexcludedPhrasesInput | string[]
+  publicReplyEnabled?: boolean
+  publicReplyText: string
+  publicReplyVariations?: Prisma.AutomationCreatepublicReplyVariationsInput | string[]
+  dmMessageText: string
+  dmLink?: string | null
+  productDeliveryMode?: $Enums.ProductDeliveryMode
+  carouselChoiceMode?: $Enums.CarouselChoiceMode
+  productIntroText?: string | null
+  productClosingText?: string | null
+  deliveryMode?: $Enums.DeliveryMode
+  buttonLabel?: string | null
+  cooldownSeconds?: number
+  dmMeFallbackEnabled?: boolean
+  followRequired?: boolean
+  followInstructionText?: string | null
+  followSuccessText?: string | null
+  followFallbackText?: string | null
+  followUpEnabled?: boolean
+  followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
+  templateId?: string | null
+  status?: $Enums.AutomationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  executions?: Prisma.AutomationExecutionUncheckedCreateNestedManyWithoutAutomationInput
+  products?: Prisma.AutomationProductUncheckedCreateNestedManyWithoutAutomationInput
+  alerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutAutomationInput
+  flaggedComments?: Prisma.FlaggedCommentUncheckedCreateNestedManyWithoutAutomationInput
+  trackedLinks?: Prisma.TrackedLinkUncheckedCreateNestedManyWithoutAutomationInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUncheckedCreateNestedManyWithoutAutomationInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutAutomationInput
+}
+
+export type AutomationCreateOrConnectWithoutFaqHandoffsInput = {
+  where: Prisma.AutomationWhereUniqueInput
+  create: Prisma.XOR<Prisma.AutomationCreateWithoutFaqHandoffsInput, Prisma.AutomationUncheckedCreateWithoutFaqHandoffsInput>
+}
+
+export type AutomationUpsertWithoutFaqHandoffsInput = {
+  update: Prisma.XOR<Prisma.AutomationUpdateWithoutFaqHandoffsInput, Prisma.AutomationUncheckedUpdateWithoutFaqHandoffsInput>
+  create: Prisma.XOR<Prisma.AutomationCreateWithoutFaqHandoffsInput, Prisma.AutomationUncheckedCreateWithoutFaqHandoffsInput>
+  where?: Prisma.AutomationWhereInput
+}
+
+export type AutomationUpdateToOneWithWhereWithoutFaqHandoffsInput = {
+  where?: Prisma.AutomationWhereInput
+  data: Prisma.XOR<Prisma.AutomationUpdateWithoutFaqHandoffsInput, Prisma.AutomationUncheckedUpdateWithoutFaqHandoffsInput>
+}
+
+export type AutomationUpdateWithoutFaqHandoffsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
+  mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaPermalink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledActivateAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
+  captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
+  keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
+  keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
+  keywords?: Prisma.AutomationUpdatekeywordsInput | string[]
+  intentDetectionEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customIntentPhrases?: Prisma.AutomationUpdatecustomIntentPhrasesInput | string[]
+  excludedPhrases?: Prisma.AutomationUpdateexcludedPhrasesInput | string[]
+  publicReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publicReplyText?: Prisma.StringFieldUpdateOperationsInput | string
+  publicReplyVariations?: Prisma.AutomationUpdatepublicReplyVariationsInput | string[]
+  dmMessageText?: Prisma.StringFieldUpdateOperationsInput | string
+  dmLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productDeliveryMode?: Prisma.EnumProductDeliveryModeFieldUpdateOperationsInput | $Enums.ProductDeliveryMode
+  carouselChoiceMode?: Prisma.EnumCarouselChoiceModeFieldUpdateOperationsInput | $Enums.CarouselChoiceMode
+  productIntroText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productClosingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryMode?: Prisma.EnumDeliveryModeFieldUpdateOperationsInput | $Enums.DeliveryMode
+  buttonLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cooldownSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  dmMeFallbackEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followInstructionText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followSuccessText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutAutomationsNestedInput
+  template?: Prisma.AutomationTemplateUpdateOneWithoutAutomationsNestedInput
+  executions?: Prisma.AutomationExecutionUpdateManyWithoutAutomationNestedInput
+  products?: Prisma.AutomationProductUpdateManyWithoutAutomationNestedInput
+  alerts?: Prisma.OwnerAlertUpdateManyWithoutAutomationNestedInput
+  flaggedComments?: Prisma.FlaggedCommentUpdateManyWithoutAutomationNestedInput
+  trackedLinks?: Prisma.TrackedLinkUpdateManyWithoutAutomationNestedInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUpdateManyWithoutAutomationNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutAutomationNestedInput
+}
+
+export type AutomationUncheckedUpdateWithoutFaqHandoffsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
+  mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaPermalink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledActivateAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
+  captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
+  keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
+  keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
+  keywords?: Prisma.AutomationUpdatekeywordsInput | string[]
+  intentDetectionEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customIntentPhrases?: Prisma.AutomationUpdatecustomIntentPhrasesInput | string[]
+  excludedPhrases?: Prisma.AutomationUpdateexcludedPhrasesInput | string[]
+  publicReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publicReplyText?: Prisma.StringFieldUpdateOperationsInput | string
+  publicReplyVariations?: Prisma.AutomationUpdatepublicReplyVariationsInput | string[]
+  dmMessageText?: Prisma.StringFieldUpdateOperationsInput | string
+  dmLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productDeliveryMode?: Prisma.EnumProductDeliveryModeFieldUpdateOperationsInput | $Enums.ProductDeliveryMode
+  carouselChoiceMode?: Prisma.EnumCarouselChoiceModeFieldUpdateOperationsInput | $Enums.CarouselChoiceMode
+  productIntroText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productClosingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryMode?: Prisma.EnumDeliveryModeFieldUpdateOperationsInput | $Enums.DeliveryMode
+  buttonLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cooldownSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  dmMeFallbackEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followInstructionText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followSuccessText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  executions?: Prisma.AutomationExecutionUncheckedUpdateManyWithoutAutomationNestedInput
+  products?: Prisma.AutomationProductUncheckedUpdateManyWithoutAutomationNestedInput
+  alerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutAutomationNestedInput
+  flaggedComments?: Prisma.FlaggedCommentUncheckedUpdateManyWithoutAutomationNestedInput
+  trackedLinks?: Prisma.TrackedLinkUncheckedUpdateManyWithoutAutomationNestedInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUncheckedUpdateManyWithoutAutomationNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutAutomationNestedInput
+}
+
+export type AutomationCreateWithoutCommissionEntriesInput = {
+  id?: string
+  name: string
+  targetMode?: $Enums.TargetMode
+  mediaId?: string | null
+  mediaPermalink?: string | null
+  mediaType?: string | null
+  scheduledActivateAt?: Date | string | null
+  bindingWindowEndAt?: Date | string | null
+  mediaTypeFilter?: $Enums.MediaTypeFilter
+  captionKeywordFilter?: string | null
+  boundMediaId?: string | null
+  boundMediaUrl?: string | null
+  boundThumbnailUrl?: string | null
+  boundAt?: Date | string | null
+  bindingStatus?: $Enums.BindingStatus | null
+  bindingError?: string | null
+  triggerType: $Enums.AutomationTrigger
+  keywordMatchMode?: $Enums.KeywordMatchMode
+  keywordMatchLogic?: $Enums.KeywordMatchLogic
+  keywords?: Prisma.AutomationCreatekeywordsInput | string[]
+  intentDetectionEnabled?: boolean
+  customIntentPhrases?: Prisma.AutomationCreatecustomIntentPhrasesInput | string[]
+  excludedPhrases?: Prisma.AutomationCreateexcludedPhrasesInput | string[]
+  publicReplyEnabled?: boolean
+  publicReplyText: string
+  publicReplyVariations?: Prisma.AutomationCreatepublicReplyVariationsInput | string[]
+  dmMessageText: string
+  dmLink?: string | null
+  productDeliveryMode?: $Enums.ProductDeliveryMode
+  carouselChoiceMode?: $Enums.CarouselChoiceMode
+  productIntroText?: string | null
+  productClosingText?: string | null
+  deliveryMode?: $Enums.DeliveryMode
+  buttonLabel?: string | null
+  cooldownSeconds?: number
+  dmMeFallbackEnabled?: boolean
+  followRequired?: boolean
+  followInstructionText?: string | null
+  followSuccessText?: string | null
+  followFallbackText?: string | null
+  followUpEnabled?: boolean
+  followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
+  status?: $Enums.AutomationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  template?: Prisma.AutomationTemplateCreateNestedOneWithoutAutomationsInput
+  executions?: Prisma.AutomationExecutionCreateNestedManyWithoutAutomationInput
+  products?: Prisma.AutomationProductCreateNestedManyWithoutAutomationInput
+  alerts?: Prisma.OwnerAlertCreateNestedManyWithoutAutomationInput
+  flaggedComments?: Prisma.FlaggedCommentCreateNestedManyWithoutAutomationInput
+  trackedLinks?: Prisma.TrackedLinkCreateNestedManyWithoutAutomationInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockCreateNestedManyWithoutAutomationInput
+  faqHandoffs?: Prisma.FaqHandoffCreateNestedManyWithoutAutomationInput
+}
+
+export type AutomationUncheckedCreateWithoutCommissionEntriesInput = {
+  id?: string
+  instagramAccountId: string
+  name: string
+  targetMode?: $Enums.TargetMode
+  mediaId?: string | null
+  mediaPermalink?: string | null
+  mediaType?: string | null
+  scheduledActivateAt?: Date | string | null
+  bindingWindowEndAt?: Date | string | null
+  mediaTypeFilter?: $Enums.MediaTypeFilter
+  captionKeywordFilter?: string | null
+  boundMediaId?: string | null
+  boundMediaUrl?: string | null
+  boundThumbnailUrl?: string | null
+  boundAt?: Date | string | null
+  bindingStatus?: $Enums.BindingStatus | null
+  bindingError?: string | null
+  triggerType: $Enums.AutomationTrigger
+  keywordMatchMode?: $Enums.KeywordMatchMode
+  keywordMatchLogic?: $Enums.KeywordMatchLogic
+  keywords?: Prisma.AutomationCreatekeywordsInput | string[]
+  intentDetectionEnabled?: boolean
+  customIntentPhrases?: Prisma.AutomationCreatecustomIntentPhrasesInput | string[]
+  excludedPhrases?: Prisma.AutomationCreateexcludedPhrasesInput | string[]
+  publicReplyEnabled?: boolean
+  publicReplyText: string
+  publicReplyVariations?: Prisma.AutomationCreatepublicReplyVariationsInput | string[]
+  dmMessageText: string
+  dmLink?: string | null
+  productDeliveryMode?: $Enums.ProductDeliveryMode
+  carouselChoiceMode?: $Enums.CarouselChoiceMode
+  productIntroText?: string | null
+  productClosingText?: string | null
+  deliveryMode?: $Enums.DeliveryMode
+  buttonLabel?: string | null
+  cooldownSeconds?: number
+  dmMeFallbackEnabled?: boolean
+  followRequired?: boolean
+  followInstructionText?: string | null
+  followSuccessText?: string | null
+  followFallbackText?: string | null
+  followUpEnabled?: boolean
+  followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
+  templateId?: string | null
+  status?: $Enums.AutomationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  executions?: Prisma.AutomationExecutionUncheckedCreateNestedManyWithoutAutomationInput
+  products?: Prisma.AutomationProductUncheckedCreateNestedManyWithoutAutomationInput
+  alerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutAutomationInput
+  flaggedComments?: Prisma.FlaggedCommentUncheckedCreateNestedManyWithoutAutomationInput
+  trackedLinks?: Prisma.TrackedLinkUncheckedCreateNestedManyWithoutAutomationInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUncheckedCreateNestedManyWithoutAutomationInput
+  faqHandoffs?: Prisma.FaqHandoffUncheckedCreateNestedManyWithoutAutomationInput
+}
+
+export type AutomationCreateOrConnectWithoutCommissionEntriesInput = {
+  where: Prisma.AutomationWhereUniqueInput
+  create: Prisma.XOR<Prisma.AutomationCreateWithoutCommissionEntriesInput, Prisma.AutomationUncheckedCreateWithoutCommissionEntriesInput>
+}
+
+export type AutomationUpsertWithoutCommissionEntriesInput = {
+  update: Prisma.XOR<Prisma.AutomationUpdateWithoutCommissionEntriesInput, Prisma.AutomationUncheckedUpdateWithoutCommissionEntriesInput>
+  create: Prisma.XOR<Prisma.AutomationCreateWithoutCommissionEntriesInput, Prisma.AutomationUncheckedCreateWithoutCommissionEntriesInput>
+  where?: Prisma.AutomationWhereInput
+}
+
+export type AutomationUpdateToOneWithWhereWithoutCommissionEntriesInput = {
+  where?: Prisma.AutomationWhereInput
+  data: Prisma.XOR<Prisma.AutomationUpdateWithoutCommissionEntriesInput, Prisma.AutomationUncheckedUpdateWithoutCommissionEntriesInput>
+}
+
+export type AutomationUpdateWithoutCommissionEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
+  mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaPermalink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledActivateAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
+  captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
+  keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
+  keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
+  keywords?: Prisma.AutomationUpdatekeywordsInput | string[]
+  intentDetectionEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customIntentPhrases?: Prisma.AutomationUpdatecustomIntentPhrasesInput | string[]
+  excludedPhrases?: Prisma.AutomationUpdateexcludedPhrasesInput | string[]
+  publicReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publicReplyText?: Prisma.StringFieldUpdateOperationsInput | string
+  publicReplyVariations?: Prisma.AutomationUpdatepublicReplyVariationsInput | string[]
+  dmMessageText?: Prisma.StringFieldUpdateOperationsInput | string
+  dmLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productDeliveryMode?: Prisma.EnumProductDeliveryModeFieldUpdateOperationsInput | $Enums.ProductDeliveryMode
+  carouselChoiceMode?: Prisma.EnumCarouselChoiceModeFieldUpdateOperationsInput | $Enums.CarouselChoiceMode
+  productIntroText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productClosingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryMode?: Prisma.EnumDeliveryModeFieldUpdateOperationsInput | $Enums.DeliveryMode
+  buttonLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cooldownSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  dmMeFallbackEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followInstructionText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followSuccessText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutAutomationsNestedInput
+  template?: Prisma.AutomationTemplateUpdateOneWithoutAutomationsNestedInput
+  executions?: Prisma.AutomationExecutionUpdateManyWithoutAutomationNestedInput
+  products?: Prisma.AutomationProductUpdateManyWithoutAutomationNestedInput
+  alerts?: Prisma.OwnerAlertUpdateManyWithoutAutomationNestedInput
+  flaggedComments?: Prisma.FlaggedCommentUpdateManyWithoutAutomationNestedInput
+  trackedLinks?: Prisma.TrackedLinkUpdateManyWithoutAutomationNestedInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUpdateManyWithoutAutomationNestedInput
+  faqHandoffs?: Prisma.FaqHandoffUpdateManyWithoutAutomationNestedInput
+}
+
+export type AutomationUncheckedUpdateWithoutCommissionEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
+  mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaPermalink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledActivateAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
+  captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
+  keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
+  keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
+  keywords?: Prisma.AutomationUpdatekeywordsInput | string[]
+  intentDetectionEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customIntentPhrases?: Prisma.AutomationUpdatecustomIntentPhrasesInput | string[]
+  excludedPhrases?: Prisma.AutomationUpdateexcludedPhrasesInput | string[]
+  publicReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publicReplyText?: Prisma.StringFieldUpdateOperationsInput | string
+  publicReplyVariations?: Prisma.AutomationUpdatepublicReplyVariationsInput | string[]
+  dmMessageText?: Prisma.StringFieldUpdateOperationsInput | string
+  dmLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productDeliveryMode?: Prisma.EnumProductDeliveryModeFieldUpdateOperationsInput | $Enums.ProductDeliveryMode
+  carouselChoiceMode?: Prisma.EnumCarouselChoiceModeFieldUpdateOperationsInput | $Enums.CarouselChoiceMode
+  productIntroText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productClosingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryMode?: Prisma.EnumDeliveryModeFieldUpdateOperationsInput | $Enums.DeliveryMode
+  buttonLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cooldownSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  dmMeFallbackEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followInstructionText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followSuccessText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  executions?: Prisma.AutomationExecutionUncheckedUpdateManyWithoutAutomationNestedInput
+  products?: Prisma.AutomationProductUncheckedUpdateManyWithoutAutomationNestedInput
+  alerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutAutomationNestedInput
+  flaggedComments?: Prisma.FlaggedCommentUncheckedUpdateManyWithoutAutomationNestedInput
+  trackedLinks?: Prisma.TrackedLinkUncheckedUpdateManyWithoutAutomationNestedInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUncheckedUpdateManyWithoutAutomationNestedInput
+  faqHandoffs?: Prisma.FaqHandoffUncheckedUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationCreateManyInstagramAccountInput = {
@@ -3080,6 +4191,10 @@ export type AutomationCreateManyInstagramAccountInput = {
   followFallbackText?: string | null
   followUpEnabled?: boolean
   followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
   templateId?: string | null
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
@@ -3129,6 +4244,10 @@ export type AutomationUpdateWithoutInstagramAccountInput = {
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3138,6 +4257,9 @@ export type AutomationUpdateWithoutInstagramAccountInput = {
   alerts?: Prisma.OwnerAlertUpdateManyWithoutAutomationNestedInput
   flaggedComments?: Prisma.FlaggedCommentUpdateManyWithoutAutomationNestedInput
   trackedLinks?: Prisma.TrackedLinkUpdateManyWithoutAutomationNestedInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUpdateManyWithoutAutomationNestedInput
+  faqHandoffs?: Prisma.FaqHandoffUpdateManyWithoutAutomationNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationUncheckedUpdateWithoutInstagramAccountInput = {
@@ -3183,6 +4305,10 @@ export type AutomationUncheckedUpdateWithoutInstagramAccountInput = {
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3192,6 +4318,9 @@ export type AutomationUncheckedUpdateWithoutInstagramAccountInput = {
   alerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutAutomationNestedInput
   flaggedComments?: Prisma.FlaggedCommentUncheckedUpdateManyWithoutAutomationNestedInput
   trackedLinks?: Prisma.TrackedLinkUncheckedUpdateManyWithoutAutomationNestedInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUncheckedUpdateManyWithoutAutomationNestedInput
+  faqHandoffs?: Prisma.FaqHandoffUncheckedUpdateManyWithoutAutomationNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationUncheckedUpdateManyWithoutInstagramAccountInput = {
@@ -3237,6 +4366,10 @@ export type AutomationUncheckedUpdateManyWithoutInstagramAccountInput = {
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3287,6 +4420,10 @@ export type AutomationCreateManyTemplateInput = {
   followFallbackText?: string | null
   followUpEnabled?: boolean
   followUpText?: string | null
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: string
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: number
   status?: $Enums.AutomationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3335,6 +4472,10 @@ export type AutomationUpdateWithoutTemplateInput = {
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3344,6 +4485,9 @@ export type AutomationUpdateWithoutTemplateInput = {
   alerts?: Prisma.OwnerAlertUpdateManyWithoutAutomationNestedInput
   flaggedComments?: Prisma.FlaggedCommentUpdateManyWithoutAutomationNestedInput
   trackedLinks?: Prisma.TrackedLinkUpdateManyWithoutAutomationNestedInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUpdateManyWithoutAutomationNestedInput
+  faqHandoffs?: Prisma.FaqHandoffUpdateManyWithoutAutomationNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationUncheckedUpdateWithoutTemplateInput = {
@@ -3390,6 +4534,10 @@ export type AutomationUncheckedUpdateWithoutTemplateInput = {
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3398,6 +4546,9 @@ export type AutomationUncheckedUpdateWithoutTemplateInput = {
   alerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutAutomationNestedInput
   flaggedComments?: Prisma.FlaggedCommentUncheckedUpdateManyWithoutAutomationNestedInput
   trackedLinks?: Prisma.TrackedLinkUncheckedUpdateManyWithoutAutomationNestedInput
+  pendingFollowUnlocks?: Prisma.PendingFollowUnlockUncheckedUpdateManyWithoutAutomationNestedInput
+  faqHandoffs?: Prisma.FaqHandoffUncheckedUpdateManyWithoutAutomationNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationUncheckedUpdateManyWithoutTemplateInput = {
@@ -3444,6 +4595,10 @@ export type AutomationUncheckedUpdateManyWithoutTemplateInput = {
   followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  faqAutoReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  faqHoldingReply?: Prisma.StringFieldUpdateOperationsInput | string
+  similarSuggestionsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unclickedFollowupDelayMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3460,6 +4615,9 @@ export type AutomationCountOutputType = {
   alerts: number
   flaggedComments: number
   trackedLinks: number
+  pendingFollowUnlocks: number
+  faqHandoffs: number
+  commissionEntries: number
 }
 
 export type AutomationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3468,6 +4626,9 @@ export type AutomationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extens
   alerts?: boolean | AutomationCountOutputTypeCountAlertsArgs
   flaggedComments?: boolean | AutomationCountOutputTypeCountFlaggedCommentsArgs
   trackedLinks?: boolean | AutomationCountOutputTypeCountTrackedLinksArgs
+  pendingFollowUnlocks?: boolean | AutomationCountOutputTypeCountPendingFollowUnlocksArgs
+  faqHandoffs?: boolean | AutomationCountOutputTypeCountFaqHandoffsArgs
+  commissionEntries?: boolean | AutomationCountOutputTypeCountCommissionEntriesArgs
 }
 
 /**
@@ -3515,6 +4676,27 @@ export type AutomationCountOutputTypeCountTrackedLinksArgs<ExtArgs extends runti
   where?: Prisma.TrackedLinkWhereInput
 }
 
+/**
+ * AutomationCountOutputType without action
+ */
+export type AutomationCountOutputTypeCountPendingFollowUnlocksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PendingFollowUnlockWhereInput
+}
+
+/**
+ * AutomationCountOutputType without action
+ */
+export type AutomationCountOutputTypeCountFaqHandoffsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FaqHandoffWhereInput
+}
+
+/**
+ * AutomationCountOutputType without action
+ */
+export type AutomationCountOutputTypeCountCommissionEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommissionEntryWhereInput
+}
+
 
 export type AutomationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -3560,6 +4742,10 @@ export type AutomationSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   followFallbackText?: boolean
   followUpEnabled?: boolean
   followUpText?: boolean
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: boolean
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: boolean
   templateId?: boolean
   status?: boolean
   createdAt?: boolean
@@ -3571,6 +4757,9 @@ export type AutomationSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   alerts?: boolean | Prisma.Automation$alertsArgs<ExtArgs>
   flaggedComments?: boolean | Prisma.Automation$flaggedCommentsArgs<ExtArgs>
   trackedLinks?: boolean | Prisma.Automation$trackedLinksArgs<ExtArgs>
+  pendingFollowUnlocks?: boolean | Prisma.Automation$pendingFollowUnlocksArgs<ExtArgs>
+  faqHandoffs?: boolean | Prisma.Automation$faqHandoffsArgs<ExtArgs>
+  commissionEntries?: boolean | Prisma.Automation$commissionEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.AutomationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["automation"]>
 
@@ -3618,6 +4807,10 @@ export type AutomationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   followFallbackText?: boolean
   followUpEnabled?: boolean
   followUpText?: boolean
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: boolean
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: boolean
   templateId?: boolean
   status?: boolean
   createdAt?: boolean
@@ -3670,6 +4863,10 @@ export type AutomationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   followFallbackText?: boolean
   followUpEnabled?: boolean
   followUpText?: boolean
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: boolean
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: boolean
   templateId?: boolean
   status?: boolean
   createdAt?: boolean
@@ -3722,13 +4919,17 @@ export type AutomationSelectScalar = {
   followFallbackText?: boolean
   followUpEnabled?: boolean
   followUpText?: boolean
+  faqAutoReplyEnabled?: boolean
+  faqHoldingReply?: boolean
+  similarSuggestionsEnabled?: boolean
+  unclickedFollowupDelayMinutes?: boolean
   templateId?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AutomationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "instagramAccountId" | "name" | "targetMode" | "mediaId" | "mediaPermalink" | "mediaType" | "scheduledActivateAt" | "bindingWindowEndAt" | "mediaTypeFilter" | "captionKeywordFilter" | "boundMediaId" | "boundMediaUrl" | "boundThumbnailUrl" | "boundAt" | "bindingStatus" | "bindingError" | "triggerType" | "keywordMatchMode" | "keywordMatchLogic" | "keywords" | "intentDetectionEnabled" | "customIntentPhrases" | "excludedPhrases" | "publicReplyEnabled" | "publicReplyText" | "publicReplyVariations" | "dmMessageText" | "dmLink" | "productDeliveryMode" | "carouselChoiceMode" | "productIntroText" | "productClosingText" | "deliveryMode" | "buttonLabel" | "cooldownSeconds" | "dmMeFallbackEnabled" | "followRequired" | "followInstructionText" | "followSuccessText" | "followFallbackText" | "followUpEnabled" | "followUpText" | "templateId" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["automation"]>
+export type AutomationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "instagramAccountId" | "name" | "targetMode" | "mediaId" | "mediaPermalink" | "mediaType" | "scheduledActivateAt" | "bindingWindowEndAt" | "mediaTypeFilter" | "captionKeywordFilter" | "boundMediaId" | "boundMediaUrl" | "boundThumbnailUrl" | "boundAt" | "bindingStatus" | "bindingError" | "triggerType" | "keywordMatchMode" | "keywordMatchLogic" | "keywords" | "intentDetectionEnabled" | "customIntentPhrases" | "excludedPhrases" | "publicReplyEnabled" | "publicReplyText" | "publicReplyVariations" | "dmMessageText" | "dmLink" | "productDeliveryMode" | "carouselChoiceMode" | "productIntroText" | "productClosingText" | "deliveryMode" | "buttonLabel" | "cooldownSeconds" | "dmMeFallbackEnabled" | "followRequired" | "followInstructionText" | "followSuccessText" | "followFallbackText" | "followUpEnabled" | "followUpText" | "faqAutoReplyEnabled" | "faqHoldingReply" | "similarSuggestionsEnabled" | "unclickedFollowupDelayMinutes" | "templateId" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["automation"]>
 export type AutomationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
   template?: boolean | Prisma.Automation$templateArgs<ExtArgs>
@@ -3737,6 +4938,9 @@ export type AutomationInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   alerts?: boolean | Prisma.Automation$alertsArgs<ExtArgs>
   flaggedComments?: boolean | Prisma.Automation$flaggedCommentsArgs<ExtArgs>
   trackedLinks?: boolean | Prisma.Automation$trackedLinksArgs<ExtArgs>
+  pendingFollowUnlocks?: boolean | Prisma.Automation$pendingFollowUnlocksArgs<ExtArgs>
+  faqHandoffs?: boolean | Prisma.Automation$faqHandoffsArgs<ExtArgs>
+  commissionEntries?: boolean | Prisma.Automation$commissionEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.AutomationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AutomationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3758,6 +4962,9 @@ export type $AutomationPayload<ExtArgs extends runtime.Types.Extensions.Internal
     alerts: Prisma.$OwnerAlertPayload<ExtArgs>[]
     flaggedComments: Prisma.$FlaggedCommentPayload<ExtArgs>[]
     trackedLinks: Prisma.$TrackedLinkPayload<ExtArgs>[]
+    pendingFollowUnlocks: Prisma.$PendingFollowUnlockPayload<ExtArgs>[]
+    faqHandoffs: Prisma.$FaqHandoffPayload<ExtArgs>[]
+    commissionEntries: Prisma.$CommissionEntryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3803,6 +5010,10 @@ export type $AutomationPayload<ExtArgs extends runtime.Types.Extensions.Internal
     followFallbackText: string | null
     followUpEnabled: boolean
     followUpText: string | null
+    faqAutoReplyEnabled: boolean
+    faqHoldingReply: string
+    similarSuggestionsEnabled: boolean
+    unclickedFollowupDelayMinutes: number
     templateId: string | null
     status: $Enums.AutomationStatus
     createdAt: Date
@@ -4208,6 +5419,9 @@ export interface Prisma__AutomationClient<T, Null = never, ExtArgs extends runti
   alerts<T extends Prisma.Automation$alertsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Automation$alertsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OwnerAlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   flaggedComments<T extends Prisma.Automation$flaggedCommentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Automation$flaggedCommentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FlaggedCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   trackedLinks<T extends Prisma.Automation$trackedLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Automation$trackedLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TrackedLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pendingFollowUnlocks<T extends Prisma.Automation$pendingFollowUnlocksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Automation$pendingFollowUnlocksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PendingFollowUnlockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  faqHandoffs<T extends Prisma.Automation$faqHandoffsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Automation$faqHandoffsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FaqHandoffPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  commissionEntries<T extends Prisma.Automation$commissionEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Automation$commissionEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4280,6 +5494,10 @@ export interface AutomationFieldRefs {
   readonly followFallbackText: Prisma.FieldRef<"Automation", 'String'>
   readonly followUpEnabled: Prisma.FieldRef<"Automation", 'Boolean'>
   readonly followUpText: Prisma.FieldRef<"Automation", 'String'>
+  readonly faqAutoReplyEnabled: Prisma.FieldRef<"Automation", 'Boolean'>
+  readonly faqHoldingReply: Prisma.FieldRef<"Automation", 'String'>
+  readonly similarSuggestionsEnabled: Prisma.FieldRef<"Automation", 'Boolean'>
+  readonly unclickedFollowupDelayMinutes: Prisma.FieldRef<"Automation", 'Int'>
   readonly templateId: Prisma.FieldRef<"Automation", 'String'>
   readonly status: Prisma.FieldRef<"Automation", 'AutomationStatus'>
   readonly createdAt: Prisma.FieldRef<"Automation", 'DateTime'>
@@ -4821,6 +6039,78 @@ export type Automation$trackedLinksArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.TrackedLinkScalarFieldEnum | Prisma.TrackedLinkScalarFieldEnum[]
+}
+
+/**
+ * Automation.pendingFollowUnlocks
+ */
+export type Automation$pendingFollowUnlocksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PendingFollowUnlock
+   */
+  select?: Prisma.PendingFollowUnlockSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PendingFollowUnlock
+   */
+  omit?: Prisma.PendingFollowUnlockOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PendingFollowUnlockInclude<ExtArgs> | null
+  where?: Prisma.PendingFollowUnlockWhereInput
+  orderBy?: Prisma.PendingFollowUnlockOrderByWithRelationInput | Prisma.PendingFollowUnlockOrderByWithRelationInput[]
+  cursor?: Prisma.PendingFollowUnlockWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PendingFollowUnlockScalarFieldEnum | Prisma.PendingFollowUnlockScalarFieldEnum[]
+}
+
+/**
+ * Automation.faqHandoffs
+ */
+export type Automation$faqHandoffsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FaqHandoff
+   */
+  select?: Prisma.FaqHandoffSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FaqHandoff
+   */
+  omit?: Prisma.FaqHandoffOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FaqHandoffInclude<ExtArgs> | null
+  where?: Prisma.FaqHandoffWhereInput
+  orderBy?: Prisma.FaqHandoffOrderByWithRelationInput | Prisma.FaqHandoffOrderByWithRelationInput[]
+  cursor?: Prisma.FaqHandoffWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FaqHandoffScalarFieldEnum | Prisma.FaqHandoffScalarFieldEnum[]
+}
+
+/**
+ * Automation.commissionEntries
+ */
+export type Automation$commissionEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommissionEntry
+   */
+  select?: Prisma.CommissionEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommissionEntry
+   */
+  omit?: Prisma.CommissionEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommissionEntryInclude<ExtArgs> | null
+  where?: Prisma.CommissionEntryWhereInput
+  orderBy?: Prisma.CommissionEntryOrderByWithRelationInput | Prisma.CommissionEntryOrderByWithRelationInput[]
+  cursor?: Prisma.CommissionEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommissionEntryScalarFieldEnum | Prisma.CommissionEntryScalarFieldEnum[]
 }
 
 /**

@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { prisma } from "@replyza/database";
 import { interpolateVariables, type InterpolationContext } from "@replyza/shared";
 import { workerEnv } from "../config/env";
+import { getSimilarProducts } from "./similar-products.service";
 import {
   sendDirectMessage,
   sendGenericTemplateMessage,
@@ -161,15 +162,35 @@ async function getOrCreateTrackedUrl(
   }
 }
 
-function applyOutOfStockPolicy(
+async function applyOutOfStockPolicy(
   products: DeliverableProduct[]
-): { products: DeliverableProduct[]; skippedAll: boolean } {
+): Promise<{ products: DeliverableProduct[]; skippedAll: boolean }> {
   if (products.length === 0) return { products, skippedAll: false };
 
   const processed: DeliverableProduct[] = [];
   for (const p of products) {
     if (p.stockStatus === "OUT_OF_STOCK") {
       if (p.outOfStockBehavior === "PAUSE") {
+        continue;
+      }
+      if (p.outOfStockBehavior === "SWAP_ALTERNATIVE" && p.affiliateProductId) {
+        processed.push({ ...p, unavailable: true });
+        const alts = await getSimilarProducts(p.affiliateProductId, 3).catch(() => []);
+        for (const alt of alts) {
+          processed.push({
+            affiliateProductId: alt.id,
+            name: alt.name,
+            imageUrl: alt.imageUrl,
+            description: alt.description,
+            affiliateUrl: alt.affiliateUrl,
+            price: alt.price,
+            discountPrice: alt.discountPrice,
+            ctaLabel: alt.ctaLabel,
+            couponCode: alt.couponCode,
+            brand: alt.brand,
+            stockStatus: alt.stockStatus,
+          });
+        }
         continue;
       }
       processed.push({ ...p, unavailable: true });
@@ -201,8 +222,8 @@ export async function deliverProducts(rawParams: DeliverProductsParams): Promise
     effectiveProducts = [effectiveProducts[rawParams.requestedProductIndex - 1]];
   }
 
-  // Feature 4: Respect outOfStockBehavior
-  const stockResult = applyOutOfStockPolicy(effectiveProducts);
+  // Feature 4 & 11: Respect outOfStockBehavior (including SWAP_ALTERNATIVE)
+  const stockResult = await applyOutOfStockPolicy(effectiveProducts);
   if (stockResult.skippedAll) {
     return "SKIPPED_OUT_OF_STOCK";
   }

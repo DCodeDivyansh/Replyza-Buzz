@@ -262,3 +262,37 @@ export const FlaggedCommentStatus = {
 } as const
 
 export type FlaggedCommentStatus = (typeof FlaggedCommentStatus)[keyof typeof FlaggedCommentStatus]
+
+
+export const PendingFollowUnlockStatus = {
+  PENDING: 'PENDING',
+  UNLOCKED: 'UNLOCKED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type PendingFollowUnlockStatus = (typeof PendingFollowUnlockStatus)[keyof typeof PendingFollowUnlockStatus]
+
+
+export const FaqChannel = {
+  COMMENT: 'COMMENT',
+  DM: 'DM'
+} as const
+
+export type FaqChannel = (typeof FaqChannel)[keyof typeof FaqChannel]
+
+
+export const FaqHandoffStatus = {
+  OPEN: 'OPEN',
+  RESOLVED: 'RESOLVED'
+} as const
+
+export type FaqHandoffStatus = (typeof FaqHandoffStatus)[keyof typeof FaqHandoffStatus]
+
+
+export const CommissionStatus = {
+  PENDING: 'PENDING',
+  CONFIRMED: 'CONFIRMED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type CommissionStatus = (typeof CommissionStatus)[keyof typeof CommissionStatus]

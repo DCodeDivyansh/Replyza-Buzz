@@ -64,6 +64,25 @@ function ProductFormContent({
   const [ctaLabel, setCtaLabel] = useState(initialProduct?.ctaLabel || "Shop Now");
   const [description, setDescription] = useState(initialProduct?.description || "");
   const [notes] = useState(initialProduct?.notes || "");
+  const [styleTagsText, setStyleTagsText] = useState(
+    (initialProduct?.styleTags || []).join(", ")
+  );
+  const [codAvailable, setCodAvailable] = useState<string>(
+    initialProduct?.faqData?.codAvailable === true
+      ? "yes"
+      : initialProduct?.faqData?.codAvailable === false
+        ? "no"
+        : "unset"
+  );
+  const [deliveryDays, setDeliveryDays] = useState(
+    initialProduct?.faqData?.deliveryDays || ""
+  );
+  const [returnPolicy, setReturnPolicy] = useState(
+    initialProduct?.faqData?.returnPolicy || ""
+  );
+  const [sizesAvailable, setSizesAvailable] = useState(
+    initialProduct?.faqData?.sizesAvailable || ""
+  );
 
   const [isExtracting, setIsExtracting] = useState(false);
   const [importWarnings, setImportWarnings] = useState<string[]>([]);
@@ -187,6 +206,17 @@ function ProductFormContent({
         ctaLabel: ctaLabel.trim() || "Shop Now",
         description: description.trim() || null,
         notes: notes.trim() || null,
+        styleTags: styleTagsText
+          .split(",")
+          .map((t) => t.trim())
+          .filter(Boolean),
+        faqData: {
+          codAvailable:
+            codAvailable === "yes" ? true : codAvailable === "no" ? false : null,
+          deliveryDays: deliveryDays.trim() || null,
+          returnPolicy: returnPolicy.trim() || null,
+          sizesAvailable: sizesAvailable.trim() || null,
+        },
       };
 
       const res = isEdit
@@ -364,6 +394,53 @@ function ProductFormContent({
             value={discountInfo}
             onChange={(e) => setDiscountInfo(e.target.value)}
             placeholder="e.g. 30% OFF"
+          />
+        </div>
+
+        {/* Phase 3: Style Tags & FAQ Facts */}
+        <div className="rounded-xl border border-[#E6DFD8] bg-[#FAF8F5] p-3.5 space-y-3">
+          <p className="text-xs font-semibold text-[#17131D]">
+            FAQ Facts &amp; Style Tags (for Auto-Replies &amp; Similar Picks)
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="space-y-1">
+              <label className="block text-xs font-medium text-[#17131D]">
+                COD Available?
+              </label>
+              <select
+                value={codAvailable}
+                onChange={(e) => setCodAvailable(e.target.value)}
+                className="w-full rounded-xl border border-[#17131D]/12 bg-white px-3 py-2 text-xs text-[#17131D]"
+              >
+                <option value="unset">Not specified</option>
+                <option value="yes">Yes — COD available</option>
+                <option value="no">No — Prepaid only</option>
+              </select>
+            </div>
+            <Input
+              label="Delivery Time"
+              value={deliveryDays}
+              onChange={(e) => setDeliveryDays(e.target.value)}
+              placeholder="e.g. 3-5 business days"
+            />
+            <Input
+              label="Return / Exchange Policy"
+              value={returnPolicy}
+              onChange={(e) => setReturnPolicy(e.target.value)}
+              placeholder="e.g. 7-day easy return"
+            />
+            <Input
+              label="Sizes Available"
+              value={sizesAvailable}
+              onChange={(e) => setSizesAvailable(e.target.value)}
+              placeholder="e.g. XS, S, M, L, XL"
+            />
+          </div>
+          <Input
+            label="Style Tags (comma separated)"
+            value={styleTagsText}
+            onChange={(e) => setStyleTagsText(e.target.value)}
+            placeholder="e.g. festive, cotton, ethnic"
           />
         </div>
 

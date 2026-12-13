@@ -40,6 +40,10 @@ export interface StepReviewProps {
   onChangeDmMeFallbackEnabled: (val: boolean) => void;
   dmMeFallbackKeyword: string;
   onChangeDmMeFallbackKeyword: (val: string) => void;
+  faqAutoReplyEnabled?: boolean;
+  onChangeFaqAutoReplyEnabled?: (val: boolean) => void;
+  similarSuggestionsEnabled?: boolean;
+  onChangeSimilarSuggestionsEnabled?: (val: boolean) => void;
   isEditMode: boolean;
   automationId?: string;
   instagramAccountId?: string;
@@ -69,6 +73,10 @@ export function StepReview({
   onChangeDmMeFallbackEnabled,
   dmMeFallbackKeyword,
   onChangeDmMeFallbackKeyword,
+  faqAutoReplyEnabled = false,
+  onChangeFaqAutoReplyEnabled,
+  similarSuggestionsEnabled = false,
+  onChangeSimilarSuggestionsEnabled,
   isEditMode,
   automationId,
   instagramAccountId,
@@ -305,6 +313,48 @@ export function StepReview({
             )}
           </div>
         </div>
+
+        {(onChangeFaqAutoReplyEnabled || onChangeSimilarSuggestionsEnabled) && (
+          <div className="grid gap-4 sm:grid-cols-2">
+            {onChangeFaqAutoReplyEnabled && (
+              <label className="flex items-start justify-between gap-3 rounded-xl border border-[#E6DFD8] bg-[#F7F1EC]/50 p-4 cursor-pointer">
+                <div>
+                  <p className="text-xs font-semibold text-[#161413]">
+                    FAQ Auto-Replies
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-[#6E655F]">
+                    Answer COD, delivery, and sizing questions from product facts; hand off unknowns to Activity.
+                  </p>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={faqAutoReplyEnabled}
+                  onChange={(e) => onChangeFaqAutoReplyEnabled(e.target.checked)}
+                  className="h-4 w-4 rounded border-[#E6DFD8] text-[#E1306C] mt-0.5"
+                />
+              </label>
+            )}
+
+            {onChangeSimilarSuggestionsEnabled && (
+              <label className="flex items-start justify-between gap-3 rounded-xl border border-[#E6DFD8] bg-[#F7F1EC]/50 p-4 cursor-pointer">
+                <div>
+                  <p className="text-xs font-semibold text-[#161413]">
+                    Similar Product Follow-ups
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-[#6E655F]">
+                    Send 2–3 similar alternatives if a follower hasn&apos;t clicked after 2 hours.
+                  </p>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={similarSuggestionsEnabled}
+                  onChange={(e) => onChangeSimilarSuggestionsEnabled(e.target.checked)}
+                  className="h-4 w-4 rounded border-[#E6DFD8] text-[#E1306C] mt-0.5"
+                />
+              </label>
+            )}
+          </div>
+        )}
 
         <div className="flex items-start gap-2.5 rounded-xl border border-[#E6DFD8] bg-[#FCE8EC]/40 px-3.5 py-2.5 text-xs text-[#6E655F]">
           <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#E1306C]" />

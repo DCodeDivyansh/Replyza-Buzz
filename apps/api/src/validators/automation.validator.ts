@@ -175,6 +175,19 @@ export const createAutomationSchema = z
 
     followUpText: z.string().trim().max(1000).nullable().optional(),
 
+    faqAutoReplyEnabled: z.boolean().default(false),
+
+    faqHoldingReply: z
+      .string()
+      .trim()
+      .min(1)
+      .max(500)
+      .default("Thanks for asking! Checking this for you and will reply shortly."),
+
+    similarSuggestionsEnabled: z.boolean().default(false),
+
+    unclickedFollowupDelayMinutes: z.number().int().min(5).max(1440).default(120),
+
     templateId: z.string().regex(uuidRegex, "Invalid template ID UUID").nullable().optional()
   })
   .superRefine((data, ctx) => {
@@ -327,6 +340,14 @@ export const updateAutomationSchema = z
     followUpEnabled: z.boolean().optional(),
 
     followUpText: z.string().trim().max(1000).nullable().optional(),
+
+    faqAutoReplyEnabled: z.boolean().optional(),
+
+    faqHoldingReply: z.string().trim().min(1).max(500).optional(),
+
+    similarSuggestionsEnabled: z.boolean().optional(),
+
+    unclickedFollowupDelayMinutes: z.number().int().min(5).max(1440).optional(),
 
     templateId: z.string().regex(uuidRegex, "Invalid template ID UUID").nullable().optional()
   })
