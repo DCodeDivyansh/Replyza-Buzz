@@ -89,6 +89,16 @@ export const createProductController: RequestHandler = async (req, res, next) =>
       return;
     }
     const product = await createProduct(req.user!.id, parsed.data);
+    recordAuditLog({
+      workspaceOwnerId: getWorkspaceOwnerId(req),
+      actorUserId: req.user!.id,
+      actorRole: getWorkspaceRole(req),
+      action: "PRODUCT_CREATED",
+      entityType: "AffiliateProduct",
+      entityId: product.id,
+      metadata: { name: product.name },
+      ipAddress: req.ip,
+    });
     res.status(201).json({ success: true, data: product });
   } catch (err) {
     handleProductError(res, err, next);
@@ -112,6 +122,16 @@ export const updateProductController: RequestHandler = async (req, res, next) =>
       return;
     }
     const product = await updateProduct(req.user!.id, id, parsed.data);
+    recordAuditLog({
+      workspaceOwnerId: getWorkspaceOwnerId(req),
+      actorUserId: req.user!.id,
+      actorRole: getWorkspaceRole(req),
+      action: "PRODUCT_UPDATED",
+      entityType: "AffiliateProduct",
+      entityId: product.id,
+      metadata: { name: product.name },
+      ipAddress: req.ip,
+    });
     res.status(200).json({ success: true, data: product });
   } catch (err) {
     handleProductError(res, err, next);
@@ -126,6 +146,16 @@ export const duplicateProductController: RequestHandler = async (req, res, next)
       return;
     }
     const product = await duplicateProduct(req.user!.id, id);
+    recordAuditLog({
+      workspaceOwnerId: getWorkspaceOwnerId(req),
+      actorUserId: req.user!.id,
+      actorRole: getWorkspaceRole(req),
+      action: "PRODUCT_DUPLICATED",
+      entityType: "AffiliateProduct",
+      entityId: product.id,
+      metadata: { name: product.name },
+      ipAddress: req.ip,
+    });
     res.status(201).json({ success: true, data: product });
   } catch (err) {
     handleProductError(res, err, next);
@@ -140,6 +170,15 @@ export const deleteProductController: RequestHandler = async (req, res, next) =>
       return;
     }
     await deleteProduct(req.user!.id, id);
+    recordAuditLog({
+      workspaceOwnerId: getWorkspaceOwnerId(req),
+      actorUserId: req.user!.id,
+      actorRole: getWorkspaceRole(req),
+      action: "PRODUCT_DELETED",
+      entityType: "AffiliateProduct",
+      entityId: id,
+      ipAddress: req.ip,
+    });
     res.status(200).json({ success: true, message: "Product deleted" });
   } catch (err) {
     handleProductError(res, err, next);
@@ -175,6 +214,15 @@ export const bulkImportProductsController: RequestHandler = async (req, res, nex
       return;
     }
     const created = await bulkImportProducts(req.user!.id, parsed.data);
+    recordAuditLog({
+      workspaceOwnerId: getWorkspaceOwnerId(req),
+      actorUserId: req.user!.id,
+      actorRole: getWorkspaceRole(req),
+      action: "PRODUCT_BULK_IMPORTED",
+      entityType: "AffiliateProduct",
+      metadata: { count: created.length },
+      ipAddress: req.ip,
+    });
     res.status(201).json({ success: true, data: created });
   } catch (err) {
     handleProductError(res, err, next);
@@ -210,6 +258,18 @@ export const bulkImportOrderedController: RequestHandler = async (req, res, next
       return;
     }
     const result = await bulkImportOrdered(req.user!.id, parsed.data.items);
+    recordAuditLog({
+      workspaceOwnerId: getWorkspaceOwnerId(req),
+      actorUserId: req.user!.id,
+      actorRole: getWorkspaceRole(req),
+      action: "PRODUCT_BULK_IMPORTED",
+      entityType: "AffiliateProduct",
+      metadata: {
+        createdCount: result.created.length,
+        failedCount: result.failed.length,
+      },
+      ipAddress: req.ip,
+    });
     res.status(201).json({ success: true, data: result });
   } catch (err) {
     handleProductError(res, err, next);

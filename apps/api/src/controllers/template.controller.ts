@@ -11,6 +11,8 @@ import {
   cloneTemplateToAutomation,
 } from "../services/template.service";
 import { isValidUuid } from "../utils/uuid";
+import { recordAuditLog } from "../services/audit.service";
+import { getWorkspaceOwnerId, getWorkspaceRole } from "../middleware/rbac.middleware";
 
 const baseTemplateSchema = z.object({
   name: z.string().trim().min(1).max(100),
@@ -123,6 +125,17 @@ export const createTemplateController: RequestHandler = async (req, res, next) =
 
     const template = await createCustomTemplate(userId, parsed.data);
 
+    recordAuditLog({
+      workspaceOwnerId: getWorkspaceOwnerId(req),
+      actorUserId: req.user!.id,
+      actorRole: getWorkspaceRole(req),
+      action: "TEMPLATE_CREATED",
+      entityType: "AutomationTemplate",
+      entityId: template.id,
+      metadata: { name: template.name },
+      ipAddress: req.ip,
+    });
+
     res.status(201).json({
       success: true,
       data: template,
@@ -156,6 +169,17 @@ export const updateTemplateController: RequestHandler = async (req, res, next) =
       return;
     }
 
+    recordAuditLog({
+      workspaceOwnerId: getWorkspaceOwnerId(req),
+      actorUserId: req.user!.id,
+      actorRole: getWorkspaceRole(req),
+      action: "TEMPLATE_UPDATED",
+      entityType: "AutomationTemplate",
+      entityId: updated.id,
+      metadata: { name: updated.name },
+      ipAddress: req.ip,
+    });
+
     res.status(200).json({
       success: true,
       data: updated,
@@ -178,6 +202,17 @@ export const duplicateTemplateController: RequestHandler = async (req, res, next
       });
       return;
     }
+
+    recordAuditLog({
+      workspaceOwnerId: getWorkspaceOwnerId(req),
+      actorUserId: req.user!.id,
+      actorRole: getWorkspaceRole(req),
+      action: "TEMPLATE_DUPLICATED",
+      entityType: "AutomationTemplate",
+      entityId: duplicated.id,
+      metadata: { name: duplicated.name },
+      ipAddress: req.ip,
+    });
 
     res.status(201).json({
       success: true,
@@ -211,6 +246,16 @@ export const deleteTemplateController: RequestHandler = async (req, res, next) =
       return;
     }
 
+    recordAuditLog({
+      workspaceOwnerId: getWorkspaceOwnerId(req),
+      actorUserId: req.user!.id,
+      actorRole: getWorkspaceRole(req),
+      action: "TEMPLATE_DELETED",
+      entityType: "AutomationTemplate",
+      entityId: templateId,
+      ipAddress: req.ip,
+    });
+
     res.status(200).json({
       success: true,
       message: "Template deleted successfully",
@@ -243,6 +288,17 @@ export const cloneTemplateController: RequestHandler = async (req, res, next) =>
       res.status(404).json({ success: false, message: "Template not found" });
       return;
     }
+
+    recordAuditLog({
+      workspaceOwnerId: getWorkspaceOwnerId(req),
+      actorUserId: req.user!.id,
+      actorRole: getWorkspaceRole(req),
+      action: "TEMPLATE_APPLIED",
+      entityType: "Automation",
+      entityId: created.id,
+      metadata: { templateId: req.params.id },
+      ipAddress: req.ip,
+    });
 
     res.status(201).json({ success: true, data: created });
   } catch (err) {

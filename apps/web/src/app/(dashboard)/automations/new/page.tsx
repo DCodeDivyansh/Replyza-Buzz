@@ -28,6 +28,7 @@ const BuilderWizard = dynamic(
   }
 );
 import { ErrorAlert } from "@/components/feedback/error-alert";
+import { toast } from "sonner";
 import { ArrowLeft, Sparkles } from "lucide-react";
 
 function NewAutomationContent() {
@@ -72,12 +73,14 @@ function NewAutomationContent() {
       }
 
       router.push("/automations");
+      toast.success(activateNow ? "Automation activated!" : "Draft saved!");
     } catch (err) {
-      if (err instanceof ApiClientError) {
-        setPageError(err.message);
-      } else {
-        setPageError("Failed to create automation. Please try again.");
-      }
+      const msg =
+        err instanceof ApiClientError
+          ? err.message
+          : "Failed to create automation. Please try again.";
+      setPageError(msg);
+      toast.error(msg);
       throw err;
     } finally {
       setIsLoading(false);

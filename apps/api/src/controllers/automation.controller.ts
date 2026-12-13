@@ -176,6 +176,17 @@ export const updateAutomationController: RequestHandler = async (
       parsed.data
     );
 
+    recordAuditLog({
+      workspaceOwnerId: getWorkspaceOwnerId(req),
+      actorUserId: req.user!.id,
+      actorRole: getWorkspaceRole(req),
+      action: "AUTOMATION_UPDATED",
+      entityType: "Automation",
+      entityId: automation.id,
+      metadata: { name: automation.name },
+      ipAddress: req.ip,
+    });
+
     res.status(200).json({
       success: true,
       message: "Automation updated successfully",
@@ -277,6 +288,16 @@ export const deleteAutomationController: RequestHandler = async (
       req.user!.id,
       req.params.id as string
     );
+
+    recordAuditLog({
+      workspaceOwnerId: getWorkspaceOwnerId(req),
+      actorUserId: req.user!.id,
+      actorRole: getWorkspaceRole(req),
+      action: "AUTOMATION_DELETED",
+      entityType: "Automation",
+      entityId: req.params.id as string,
+      ipAddress: req.ip,
+    });
 
     res.status(200).json({
       success: true,

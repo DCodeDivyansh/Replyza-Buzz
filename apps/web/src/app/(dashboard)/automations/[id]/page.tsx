@@ -347,7 +347,9 @@ export default function AutomationDetailsPage({
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0">
                 <CardTitle>Scheduled Binding Proof</CardTitle>
-                {automation.bindingStatus === "BOUND" || (automation.boundMediaId && automation.status === "ACTIVE") ? (
+                {automation.bindingStatus === "BOUND" ||
+                ((automation.boundMediaId || automation.mediaId) &&
+                  automation.status === "ACTIVE") ? (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-xs font-semibold text-emerald-700">
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     Active &amp; Bound

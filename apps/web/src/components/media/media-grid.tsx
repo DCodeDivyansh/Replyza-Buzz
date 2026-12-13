@@ -72,8 +72,35 @@ export function MediaGrid({
           `/instagram/accounts/${selectedAccountId}/media`
         );
         if (!ignore && res.success && res.data) {
-          setMediaList(res.data);
-          setNextCursor(res.paging?.cursors?.after || null);
+          let items = res.data;
+          let afterCursor = res.paging?.cursors?.after || null;
+
+          // If deep-linked via ?mediaId=..., search subsequent pages so older posts are preselected
+          if (selectedMediaId && !items.some((m) => m.id === selectedMediaId)) {
+            let hops = 0;
+            while (afterCursor && hops < 4) {
+              hops++;
+              const nextRes = await apiRequest<InstagramMedia[]>(
+                `/instagram/accounts/${selectedAccountId}/media?after=${encodeURIComponent(afterCursor)}`
+              );
+              if (ignore || !nextRes.success || !nextRes.data) break;
+              const match = nextRes.data.find((m) => m.id === selectedMediaId);
+              afterCursor = nextRes.paging?.cursors?.after || null;
+              if (match) {
+                items = [match, ...items];
+                break;
+              }
+            }
+          } else if (selectedMediaId) {
+            const idx = items.findIndex((m) => m.id === selectedMediaId);
+            if (idx > 0) {
+              const [found] = items.splice(idx, 1);
+              items = [found, ...items];
+            }
+          }
+
+          setMediaList(items);
+          setNextCursor(afterCursor);
         }
       } catch (err: unknown) {
         if (!ignore) {

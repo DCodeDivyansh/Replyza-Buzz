@@ -146,13 +146,27 @@ export function BuilderWizard({
   const [targetMode, setTargetMode] = useState<TargetMode>(() => {
     if (searchParams.get("mediaId")) return "SPECIFIC_POST";
     if (initialData?.targetMode) return initialData.targetMode;
+    if (initialData?.scheduledActivateAt) return "SCHEDULED_TIME";
     if (initialData?.mediaId === null) return "ALL_POSTS";
     return "SPECIFIC_POST";
   });
   const [scheduledActivateAtLocal, setScheduledActivateAtLocal] = useState<string>(
     () => utcIsoToLocalDateTimeInput(initialData?.scheduledActivateAt)
   );
-  const [bindingWindowMinutes, setBindingWindowMinutes] = useState<number>(30);
+  const [bindingWindowMinutes, setBindingWindowMinutes] = useState<number>(() => {
+    if (initialData?.bindingWindowMinutes) return initialData.bindingWindowMinutes;
+    if (initialData?.scheduledActivateAt && initialData?.bindingWindowEndAt) {
+      const diffMins = Math.round(
+        (new Date(initialData.bindingWindowEndAt).getTime() -
+          new Date(initialData.scheduledActivateAt).getTime()) /
+          60_000
+      );
+      if (Number.isFinite(diffMins) && diffMins >= 5 && diffMins <= 120) {
+        return diffMins;
+      }
+    }
+    return 30;
+  });
   const [mediaTypeFilter, setMediaTypeFilter] = useState<MediaTypeFilter>(
     initialData?.mediaTypeFilter || "ANY"
   );
@@ -499,14 +513,20 @@ export function BuilderWizard({
 
   const handleSave = async (activateNow: boolean) => {
     const payload = buildPayload();
-    if (!payload) return;
+    if (!payload) {
+      toast.error("Please complete all required fields before saving.");
+      return;
+    }
     try {
       await onSubmit(payload, activateNow);
       if (typeof window !== "undefined") {
         localStorage.removeItem(DRAFT_KEY);
       }
-    } catch {
-      // handled by parent page
+    } catch (err) {
+      const msg =
+        err instanceof Error ? err.message : "Failed to save automation.";
+      setValidationError(msg);
+      toast.error(msg);
     }
   };
 
@@ -642,7 +662,15 @@ export function BuilderWizard({
                   discoveredAccounts={discoveredAccounts}
                   isEditMode={isEditMode}
                   targetMode={targetMode}
-                  onChangeTargetMode={setTargetMode}
+                  onChangeTargetMode={(nextMode) => {
+                    setTargetMode(nextMode);
+                    if (nextMode !== "SPECIFIC_POST") {
+                      setMediaId("");
+                      setMediaPermalink("");
+                      setSelectedMediaPreview(null);
+                      setFacebookMediaType(null);
+                    }
+                  }}
                   scheduledActivateAtLocal={scheduledActivateAtLocal}
                   onChangeScheduledActivateAtLocal={setScheduledActivateAtLocal}
                   bindingWindowMinutes={bindingWindowMinutes}
@@ -776,7 +804,7 @@ export function BuilderWizard({
                   automationId={initialData?.id}
                   instagramAccountId={accountId}
                   targetMode={targetMode}
-                  mediaId={mediaId}
+                  mediaId={targetMode === "SPECIFIC_POST" ? mediaId : null}
                   productDeliveryMode={productDeliveryMode}
                   products={products}
                   saving={isSubmitting}

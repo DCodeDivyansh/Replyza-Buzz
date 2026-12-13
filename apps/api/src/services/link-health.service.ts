@@ -108,9 +108,16 @@ export async function verifyProductLink(rawUrl: string): Promise<LinkVerificatio
   }
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 5000);
+  const timeout = setTimeout(() => controller.abort(), 8000);
   let currentUrl = rawUrl;
   let lastStatus: number | null = null;
+  const requestHeaders = {
+    "User-Agent":
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    Accept:
+      "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
+  };
 
   try {
     for (let hop = 0; hop < 5; hop++) {
@@ -118,22 +125,17 @@ export async function verifyProductLink(rawUrl: string): Promise<LinkVerificatio
         method: "HEAD",
         redirect: "manual",
         signal: controller.signal,
-        headers: {
-          "User-Agent": "ReplyzaLinkChecker/1.0 (+https://replyza.in)",
-          Accept: "text/html,application/xhtml+xml,*/*;q=0.8",
-        },
+        headers: requestHeaders,
       });
 
-      // Some e-commerce servers reject HEAD with 405 or 403; retry with GET.
-      if (res.status === 405 || res.status === 501) {
+      // Some e-commerce servers reject HEAD with 403, 405, or 501; retry with GET.
+      if (res.status === 403 || res.status === 405 || res.status === 501) {
+        await res.body?.cancel().catch(() => {});
         res = await fetch(currentUrl, {
           method: "GET",
           redirect: "manual",
           signal: controller.signal,
-          headers: {
-            "User-Agent": "ReplyzaLinkChecker/1.0 (+https://replyza.in)",
-            Accept: "text/html,application/xhtml+xml,*/*;q=0.8",
-          },
+          headers: requestHeaders,
         });
         await res.body?.cancel().catch(() => {});
       }
@@ -154,6 +156,18 @@ export async function verifyProductLink(rawUrl: string): Promise<LinkVerificatio
     }
 
     const networkInfo = detectAffiliateNetwork(visitedUrls);
+
+    if (lastStatus === 403) {
+      return {
+        linkStatus: networkInfo.isAffiliateLink ? "HEALTHY" : "DIRECT_NO_COMMISSION",
+        isAffiliateLink: networkInfo.isAffiliateLink,
+        affiliateNetwork: networkInfo.affiliateNetwork,
+        finalUrl: currentUrl,
+        httpStatus: 403,
+        lastCheckedAt: now,
+        lastCheckError: "Site blocked automated check — HTTP 403",
+      };
+    }
 
     if (lastStatus === null || lastStatus >= 400) {
       return {

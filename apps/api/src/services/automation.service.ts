@@ -130,25 +130,8 @@ export async function createAutomation(
           )
       : null;
 
-  // Prevent duplicate automation for the same specific post.
-  if (normalizedMediaId) {
-    const existingAutomation = await prisma.automation.findFirst({
-      where: {
-        ...(platform === "FACEBOOK"
-          ? { facebookPageId: input.facebookPageId }
-          : { instagramAccountId: input.instagramAccountId }),
-        mediaId: normalizedMediaId,
-      },
-      select: { id: true },
-    });
-
-    if (existingAutomation) {
-      throw new AutomationError(
-        "An automation already exists for this post",
-        409
-      );
-    }
-  }
+  // Drafts are allowed even when another automation exists on the same post;
+  // duplicate active-post exclusivity is enforced on activation in updateAutomationStatus.
 
   const effectiveDeliveryMode = input.followRequired
     ? "BUTTON"
@@ -345,6 +328,83 @@ export async function getAutomationById(
   return automation;
 }
 
+export function resolveScheduleUpdateFields(
+  existing: {
+    status: string;
+    targetMode: "SPECIFIC_POST" | "ALL_POSTS" | "NEXT_POST" | "SCHEDULED_TIME";
+    scheduledActivateAt: Date | null;
+    bindingWindowEndAt: Date | null;
+    mediaTypeFilter: "ANY" | "REELS" | "FEED";
+    captionKeywordFilter: string | null;
+  },
+  scalarInput: {
+    targetMode?: "SPECIFIC_POST" | "ALL_POSTS" | "NEXT_POST" | "SCHEDULED_TIME";
+    scheduledActivateAt?: string | null;
+    bindingWindowEndAt?: string | null;
+    mediaTypeFilter?: "ANY" | "REELS" | "FEED";
+    captionKeywordFilter?: string | null;
+  },
+  bindingWindowMinutes?: number
+) {
+  const nextTargetMode = scalarInput.targetMode ?? existing.targetMode;
+  const explicitlySwitchedAwayFromScheduled =
+    existing.targetMode === "SCHEDULED_TIME" &&
+    scalarInput.targetMode !== undefined &&
+    scalarInput.targetMode !== "SCHEDULED_TIME";
+
+  if (nextTargetMode === "SCHEDULED_TIME") {
+    const nextScheduledAt = scalarInput.scheduledActivateAt
+      ? new Date(scalarInput.scheduledActivateAt)
+      : existing.scheduledActivateAt;
+
+    const nextWindowEnd =
+      scalarInput.bindingWindowEndAt !== undefined
+        ? scalarInput.bindingWindowEndAt
+          ? new Date(scalarInput.bindingWindowEndAt)
+          : existing.bindingWindowEndAt
+        : bindingWindowMinutes !== undefined && nextScheduledAt
+          ? new Date(nextScheduledAt.getTime() + bindingWindowMinutes * 60 * 1000)
+          : scalarInput.scheduledActivateAt && nextScheduledAt
+            ? new Date(nextScheduledAt.getTime() + 30 * 60 * 1000)
+            : existing.bindingWindowEndAt;
+
+    return {
+      targetMode: nextTargetMode,
+      scheduledActivateAt: nextScheduledAt,
+      bindingWindowEndAt: nextWindowEnd,
+      mediaTypeFilter: scalarInput.mediaTypeFilter ?? existing.mediaTypeFilter,
+      captionKeywordFilter:
+        scalarInput.captionKeywordFilter !== undefined
+          ? scalarInput.captionKeywordFilter
+          : existing.captionKeywordFilter,
+    };
+  }
+
+  if (explicitlySwitchedAwayFromScheduled) {
+    return {
+      targetMode: nextTargetMode,
+      scheduledActivateAt: null,
+      bindingWindowEndAt: null,
+      mediaTypeFilter: scalarInput.mediaTypeFilter ?? existing.mediaTypeFilter,
+      captionKeywordFilter:
+        scalarInput.captionKeywordFilter !== undefined
+          ? scalarInput.captionKeywordFilter
+          : existing.captionKeywordFilter,
+    };
+  }
+
+  return {
+    targetMode: nextTargetMode,
+    scheduledActivateAt: existing.scheduledActivateAt,
+    bindingWindowEndAt: existing.bindingWindowEndAt,
+    mediaTypeFilter: scalarInput.mediaTypeFilter ?? existing.mediaTypeFilter,
+    captionKeywordFilter:
+      scalarInput.captionKeywordFilter !== undefined
+        ? scalarInput.captionKeywordFilter
+        : existing.captionKeywordFilter,
+  };
+}
+
 // Update automation settings.
 export async function updateAutomation(
   userId: string,
@@ -379,23 +439,11 @@ export async function updateAutomation(
     await validateProductOwnership(userId, products);
   }
 
-  const nextTargetMode = scalarInput.targetMode ?? existing.targetMode;
-  const nextScheduledAt =
-    scalarInput.scheduledActivateAt !== undefined
-      ? scalarInput.scheduledActivateAt
-        ? new Date(scalarInput.scheduledActivateAt)
-        : null
-      : existing.scheduledActivateAt;
-  const nextWindowEnd =
-    scalarInput.bindingWindowEndAt !== undefined
-      ? scalarInput.bindingWindowEndAt
-        ? new Date(scalarInput.bindingWindowEndAt)
-        : null
-      : bindingWindowMinutes !== undefined && nextScheduledAt
-        ? new Date(nextScheduledAt.getTime() + bindingWindowMinutes * 60 * 1000)
-        : scalarInput.scheduledActivateAt && nextScheduledAt
-          ? new Date(nextScheduledAt.getTime() + 30 * 60 * 1000)
-          : existing.bindingWindowEndAt;
+  const resolvedSchedule = resolveScheduleUpdateFields(
+    existing,
+    scalarInput,
+    bindingWindowMinutes
+  );
 
   const updated = await prisma.$transaction(async (tx) => {
     if (products !== undefined) {
@@ -412,18 +460,30 @@ export async function updateAutomation(
       }
     }
 
-    const { variantBConfig, localizedTemplates, ...restScalar } = scalarInput;
+    const {
+      variantBConfig,
+      localizedTemplates,
+      targetMode: _tm,
+      scheduledActivateAt: _sa,
+      bindingWindowEndAt: _bw,
+      mediaTypeFilter: _mtf,
+      captionKeywordFilter: _ckf,
+      ...restScalar
+    } = scalarInput;
     return tx.automation.update({
       where: {
         id: automationId
       },
       data: {
         ...restScalar,
+        targetMode: resolvedSchedule.targetMode,
+        scheduledActivateAt: resolvedSchedule.scheduledActivateAt,
+        bindingWindowEndAt: resolvedSchedule.bindingWindowEndAt,
+        mediaTypeFilter: resolvedSchedule.mediaTypeFilter,
+        captionKeywordFilter: resolvedSchedule.captionKeywordFilter,
         ...(variantBConfig !== undefined && variantBConfig !== null ? { variantBConfig } : {}),
         ...(localizedTemplates !== undefined && localizedTemplates !== null ? { localizedTemplates } : {}),
-        ...(scalarInput.scheduledActivateAt !== undefined ? { scheduledActivateAt: nextScheduledAt } : {}),
-        ...(nextWindowEnd !== existing.bindingWindowEndAt ? { bindingWindowEndAt: nextWindowEnd } : {}),
-        ...(nextTargetMode === "SCHEDULED_TIME" && existing.status === "EXPIRED" && nextWindowEnd && nextWindowEnd.getTime() > Date.now()
+        ...(resolvedSchedule.targetMode === "SCHEDULED_TIME" && existing.status === "EXPIRED" && resolvedSchedule.bindingWindowEndAt && resolvedSchedule.bindingWindowEndAt.getTime() > Date.now()
           ? { status: "SCHEDULED" }
           : {}),
         ...(products !== undefined && scalarInput.dmLink === undefined
@@ -473,6 +533,27 @@ export async function updateAutomationStatus(
       throw new AutomationError("Scheduled binding window has already expired", 400);
     }
     targetStatus = "SCHEDULED";
+  }
+
+  if (targetStatus === "ACTIVE" && existing.mediaId !== null) {
+    const activeSameMedia = await prisma.automation.findFirst({
+      where: {
+        ...(existing.platform === "FACEBOOK"
+          ? { facebookPageId: existing.facebookPageId }
+          : { instagramAccountId: existing.instagramAccountId }),
+        mediaId: existing.mediaId,
+        status: "ACTIVE",
+        id: { not: automationId },
+      },
+      select: { id: true },
+    });
+
+    if (activeSameMedia) {
+      throw new AutomationError(
+        "An active automation already exists for this post",
+        409
+      );
+    }
   }
 
   if (targetStatus === "ACTIVE" && existing.targetMode === "ALL_POSTS" && existing.mediaId === null) {
@@ -977,6 +1058,7 @@ export async function runAutomationPreflight(
             imageUrl: true,
             affiliateUrl: true,
             linkStatus: true,
+            lastCheckError: true,
           },
         })
       : [];
@@ -1003,13 +1085,21 @@ export async function runAutomationPreflight(
     }
 
     if (catalog) {
-      if (catalog.linkStatus === "BROKEN") {
+      if (catalog.linkStatus === "BROKEN" && catalog.lastCheckError?.includes("403")) {
+        linkWarned = true;
+        checks.push({
+          key: `product_link_${catalog.id}`,
+          label: `Link check (${prodName})`,
+          status: "warn",
+          message: `Site blocked automated check — HTTP 403 (${prodName}). Verify manually if needed.`,
+        });
+      } else if (catalog.linkStatus === "BROKEN") {
         linkFailed = true;
         checks.push({
           key: `product_link_${catalog.id}`,
           label: `Link health (${prodName})`,
           status: "fail",
-          message: `"${prodName}" has a broken destination link. Swap the link before launching.`,
+          message: `"${prodName}" has a broken destination link${catalog.lastCheckError ? ` (${catalog.lastCheckError})` : ""}. Swap the link before launching.`,
         });
       } else if (catalog.linkStatus === "DIRECT_NO_COMMISSION") {
         linkWarned = true;
@@ -1017,12 +1107,23 @@ export async function runAutomationPreflight(
           key: `product_link_${catalog.id}`,
           label: `Affiliate monetization (${prodName})`,
           status: "warn",
-          message: `"${prodName}" points to a direct marketplace URL (no affiliate commission detected).`,
+          message:
+            catalog.lastCheckError?.includes("403")
+              ? `Site blocked automated check — HTTP 403 (${prodName}); no affiliate tag detected.`
+              : `"${prodName}" points to a direct marketplace URL (no affiliate commission detected).`,
         });
       }
     } else if (effectiveUrl) {
       const check = await verifyProductLink(effectiveUrl);
-      if (check.linkStatus === "BROKEN") {
+      if (check.httpStatus === 403) {
+        linkWarned = true;
+        checks.push({
+          key: `product_link_${prodName}`,
+          label: `Link check (${prodName})`,
+          status: "warn",
+          message: `Site blocked automated check — HTTP 403 (${prodName}).`,
+        });
+      } else if (check.linkStatus === "BROKEN") {
         linkFailed = true;
         checks.push({
           key: `product_link_${prodName}`,
@@ -1045,7 +1146,14 @@ export async function runAutomationPreflight(
   if (!linkFailed && !linkWarned && !imageWarned) {
     if (dmLink && products.length === 0) {
       const linkCheck = await verifyProductLink(dmLink);
-      if (linkCheck.linkStatus === "BROKEN") {
+      if (linkCheck.httpStatus === 403) {
+        checks.push({
+          key: "product_links",
+          label: "DM link health",
+          status: "warn",
+          message: "Site blocked automated check — HTTP 403. Verify destination manually if needed.",
+        });
+      } else if (linkCheck.linkStatus === "BROKEN") {
         checks.push({
           key: "product_links",
           label: "DM link health",
