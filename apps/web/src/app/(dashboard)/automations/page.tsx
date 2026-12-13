@@ -295,16 +295,28 @@ export default function AutomationsPage() {
                           </span>
                         </td>
                         <td className="py-3.5 px-4">
-                          <Badge status={auto.status}>
-                            {auto.status === "SCHEDULED" && auto.scheduledActivateAt
-                              ? `Scheduled for ${new Date(auto.scheduledActivateAt).toLocaleString(undefined, {
-                                  month: "short",
-                                  day: "numeric",
-                                  hour: "numeric",
-                                  minute: "2-digit",
-                                })}`
-                              : auto.status}
-                          </Badge>
+                          <div className="flex flex-col items-start gap-1">
+                            <Badge status={auto.status}>
+                              {auto.status === "SCHEDULED" && auto.scheduledActivateAt
+                                ? `Scheduled for ${new Date(auto.scheduledActivateAt).toLocaleString(undefined, {
+                                    month: "short",
+                                    day: "numeric",
+                                    hour: "numeric",
+                                    minute: "2-digit",
+                                  })}`
+                                : auto.status}
+                            </Badge>
+                            {auto.bindingStatus === "BOUND" && (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+                                Active &amp; Bound
+                              </span>
+                            )}
+                            {auto.bindingStatus === "FAILED" && (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 border border-rose-200 px-2 py-0.5 text-[10px] font-semibold text-rose-700">
+                                Binding Failed
+                              </span>
+                            )}
+                          </div>
                         </td>
                         <td className="py-3.5 px-4 font-mono-num text-[11px] text-[#6E655F]">
                           {formatDate(auto.updatedAt)}

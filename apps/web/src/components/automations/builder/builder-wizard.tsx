@@ -637,6 +637,12 @@ export function BuilderWizard({
                   dmMeFallbackKeyword={dmMeFallbackKeyword}
                   onChangeDmMeFallbackKeyword={setDmMeFallbackKeyword}
                   isEditMode={isEditMode}
+                  automationId={initialData?.id}
+                  instagramAccountId={accountId}
+                  targetMode={targetMode}
+                  mediaId={mediaId}
+                  productDeliveryMode={productDeliveryMode}
+                  products={products}
                   saving={isSubmitting}
                   onSaveDraft={() => handleSave(false)}
                   onActivate={() => handleSave(true)}

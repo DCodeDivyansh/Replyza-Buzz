@@ -184,6 +184,12 @@ async function tryLazyBindForMedia(
         mediaId,
         mediaPermalink: mediaItem.permalink ?? null,
         mediaType: resolvedMediaType,
+        boundMediaId: mediaId,
+        boundMediaUrl: mediaItem.permalink ?? null,
+        boundThumbnailUrl: mediaItem.thumbnail_url ?? mediaItem.media_url ?? null,
+        boundAt: now,
+        bindingStatus: "BOUND",
+        bindingError: null,
         status: "ACTIVE",
       },
     });
@@ -193,6 +199,17 @@ async function tryLazyBindForMedia(
         { automationId: candidate.id, mediaId, targetMode: candidate.targetMode },
         "Lazily bound scheduled/next-post automation from incoming comment webhook"
       );
+      await prisma.ownerAlert.updateMany({
+        where: {
+          automationId: candidate.id,
+          type: "BINDING_FAILED",
+          resolvedAt: null,
+        },
+        data: {
+          resolvedAt: now,
+          isRead: true,
+        },
+      }).catch(() => {});
       await cancelBindingPollJob(candidate.id).catch(() => {});
       break;
     }

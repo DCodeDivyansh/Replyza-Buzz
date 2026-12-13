@@ -1,21 +1,32 @@
 import type { RequestHandler } from "express";
+import { isValidUuid } from "../utils/uuid";
 import {
+  bulkImportOrderedSchema,
   bulkImportProductsSchema,
   createProductSchema,
   importMetadataSchema,
+  importUrlSchema,
+  swapProductLinkSchema,
   updateProductSchema,
 } from "../validators/product.validator";
 import {
+  bulkImportOrdered,
   bulkImportProducts,
   createProduct,
   deleteProduct,
   duplicateProduct,
   extractUrlMetadata,
   getProductById,
+  importProductFromUrl,
   listProducts,
   ProductError,
   updateProduct,
 } from "../services/product.service";
+import {
+  getLinkHealthAlerts,
+  swapProductLink,
+  verifyAndPersistProductLink,
+} from "../services/link-health.service";
 
 const uuidRegex = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
 
@@ -162,6 +173,91 @@ export const bulkImportProductsController: RequestHandler = async (req, res, nex
     }
     const created = await bulkImportProducts(req.user!.id, parsed.data);
     res.status(201).json({ success: true, data: created });
+  } catch (err) {
+    handleProductError(res, err, next);
+  }
+};
+
+export const importProductUrlController: RequestHandler = async (req, res, next) => {
+  try {
+    const parsed = importUrlSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({
+        success: false,
+        message: parsed.error.issues[0]?.message || "Invalid URL",
+      });
+      return;
+    }
+    const result = await importProductFromUrl(parsed.data.url);
+    res.status(200).json({ success: true, data: result });
+  } catch (err) {
+    handleProductError(res, err, next);
+  }
+};
+
+export const bulkImportOrderedController: RequestHandler = async (req, res, next) => {
+  try {
+    const parsed = bulkImportOrderedSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({
+        success: false,
+        message: parsed.error.issues[0]?.message || "Invalid bulk import payload",
+        errors: parsed.error.issues,
+      });
+      return;
+    }
+    const result = await bulkImportOrdered(req.user!.id, parsed.data.items);
+    res.status(201).json({ success: true, data: result });
+  } catch (err) {
+    handleProductError(res, err, next);
+  }
+};
+
+export const swapProductLinkController: RequestHandler = async (req, res, next) => {
+  try {
+    if (!isValidUuid(req.params.id)) {
+      res.status(400).json({ success: false, message: "Invalid product ID" });
+      return;
+    }
+    const parsed = swapProductLinkSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({
+        success: false,
+        message: parsed.error.issues[0]?.message || "Invalid affiliate URL",
+      });
+      return;
+    }
+    const updated = await swapProductLink(
+      req.user!.id,
+      req.params.id as string,
+      parsed.data.affiliateUrl
+    );
+    res.status(200).json({ success: true, data: updated });
+  } catch (err) {
+    handleProductError(res, err, next);
+  }
+};
+
+export const checkProductLinkController: RequestHandler = async (req, res, next) => {
+  try {
+    if (!isValidUuid(req.params.id)) {
+      res.status(400).json({ success: false, message: "Invalid product ID" });
+      return;
+    }
+    const updated = await verifyAndPersistProductLink(
+      req.params.id as string,
+      req.user!.id
+    );
+    res.status(200).json({ success: true, data: updated });
+  } catch (err) {
+    handleProductError(res, err, next);
+  }
+};
+
+export const getLinkHealthAlertsController: RequestHandler = async (req, res, next) => {
+  try {
+    const alerts = await getLinkHealthAlerts(req.user!.id);
+    res.status(200).json({ success: true, data: alerts });
   } catch (err) {
     handleProductError(res, err, next);
   }

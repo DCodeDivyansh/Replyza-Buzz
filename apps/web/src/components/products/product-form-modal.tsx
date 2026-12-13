@@ -66,6 +66,7 @@ function ProductFormContent({
   const [notes] = useState(initialProduct?.notes || "");
 
   const [isExtracting, setIsExtracting] = useState(false);
+  const [importWarnings, setImportWarnings] = useState<string[]>([]);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -84,15 +85,19 @@ function ProductFormContent({
 
     setIsExtracting(true);
     setError(null);
+    setImportWarnings([]);
     try {
       const res = await apiRequest<{
         title: string | null;
         imageUrl: string | null;
         description: string | null;
         price: string | null;
+        brand: string | null;
+        rating: string | null;
+        availability: string | null;
         extracted: boolean;
-        warning?: string;
-      }>("/products/import-metadata", {
+        warnings?: string[];
+      }>("/products/import-url", {
         method: "POST",
         body: JSON.stringify({ url: target }),
       });
@@ -102,12 +107,16 @@ function ProductFormContent({
         if (res.data.imageUrl && !imageUrl) setImageUrl(res.data.imageUrl);
         if (res.data.description && !description) setDescription(res.data.description);
         if (res.data.price && !price) setPrice(res.data.price);
+        if (res.data.brand && !brand) setBrand(res.data.brand);
+        if (res.data.warnings && res.data.warnings.length > 0) {
+          setImportWarnings(res.data.warnings);
+        }
 
         if (res.data.extracted) {
           toast.success("Product details prefilled! Review and save.");
         } else {
           toast.info(
-            res.data.warning || "Could not extract metadata; please enter details manually."
+            res.data.warnings?.[0] || "Could not extract metadata; please enter details manually."
           );
         }
       }
@@ -214,17 +223,17 @@ function ProductFormContent({
         )}
 
         {/* Affiliate URL + Auto-Extract */}
-        <div className="space-y-1.5">
+        <div className="space-y-1.5 rounded-xl border border-[#E6DFD8] bg-[#FAF8F5] p-3">
           <label className="text-xs font-semibold text-[#17131D] flex items-center gap-1.5">
-            <Link2 className="h-3.5 w-3.5 text-[#827D87]" />
-            Affiliate / Product URL *
+            <Link2 className="h-3.5 w-3.5 text-[#E1306C]" />
+            Paste Product URL to Auto-Fill *
           </label>
           <div className="flex gap-2">
             <Input
               value={affiliateUrl}
               onChange={(e) => setAffiliateUrl(e.target.value)}
               placeholder="https://example.com/product?tag=creator-20"
-              className="flex-1"
+              className="flex-1 bg-white"
             />
             <Button
               type="button"
@@ -238,6 +247,13 @@ function ProductFormContent({
               Auto-fill
             </Button>
           </div>
+          {importWarnings.length > 0 && (
+            <div className="rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-2 text-[11px] text-amber-800 space-y-0.5">
+              {importWarnings.map((w, i) => (
+                <p key={i}>• {w}</p>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">

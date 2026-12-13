@@ -186,3 +186,41 @@ export const ConversationState = {
 } as const
 
 export type ConversationState = (typeof ConversationState)[keyof typeof ConversationState]
+
+
+export const BindingStatus = {
+  PENDING: 'PENDING',
+  BOUND: 'BOUND',
+  FAILED: 'FAILED'
+} as const
+
+export type BindingStatus = (typeof BindingStatus)[keyof typeof BindingStatus]
+
+
+export const LinkStatus = {
+  HEALTHY: 'HEALTHY',
+  BROKEN: 'BROKEN',
+  DIRECT_NO_COMMISSION: 'DIRECT_NO_COMMISSION',
+  UNCHECKED: 'UNCHECKED'
+} as const
+
+export type LinkStatus = (typeof LinkStatus)[keyof typeof LinkStatus]
+
+
+export const AffiliateNetwork = {
+  EARNKARO: 'EARNKARO',
+  MEESHO: 'MEESHO',
+  CUELINKS: 'CUELINKS',
+  OTHER: 'OTHER',
+  NONE: 'NONE'
+} as const
+
+export type AffiliateNetwork = (typeof AffiliateNetwork)[keyof typeof AffiliateNetwork]
+
+
+export const OwnerAlertType = {
+  BINDING_FAILED: 'BINDING_FAILED',
+  LINK_BROKEN: 'LINK_BROKEN'
+} as const
+
+export type OwnerAlertType = (typeof OwnerAlertType)[keyof typeof OwnerAlertType]

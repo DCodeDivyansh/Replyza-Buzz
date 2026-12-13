@@ -12,10 +12,54 @@ import {
   type ScheduleBindingJobData,
 } from "../queues/schedule-binding.queue";
 
-const POLL_INTERVAL_MS = 30_000;
+const BASE_POLL_INTERVAL_MS = 30_000;
+const MAX_POLL_INTERVAL_MS = 60_000;
 
 interface RecentMediaItem extends BindableMediaCandidate {
   permalink?: string;
+  thumbnail_url?: string;
+  media_url?: string;
+}
+
+async function recordBindingFailureAlert(
+  userId: string,
+  automationId: string,
+  automationName: string,
+  reason: string
+) {
+  await prisma.automation.updateMany({
+    where: {
+      id: automationId,
+      mediaId: null,
+    },
+    data: {
+      status: "EXPIRED",
+      bindingStatus: "FAILED",
+      bindingError: reason,
+    },
+  });
+
+  const existing = await prisma.ownerAlert.findFirst({
+    where: {
+      userId,
+      automationId,
+      type: "BINDING_FAILED",
+      resolvedAt: null,
+    },
+    select: { id: true },
+  });
+
+  if (!existing) {
+    await prisma.ownerAlert.create({
+      data: {
+        userId,
+        automationId,
+        type: "BINDING_FAILED",
+        title: `Auto-binding failed — ${automationName}`,
+        message: reason,
+      },
+    });
+  }
 }
 
 export async function processScheduleBindingJob(
@@ -30,6 +74,7 @@ export async function processScheduleBindingJob(
       instagramAccount: {
         select: {
           id: true,
+          userId: true,
           instagramUserId: true,
           encryptedAccessToken: true,
           status: true,
@@ -56,23 +101,25 @@ export async function processScheduleBindingJob(
     automation.bindingWindowEndAt ??
     new Date(activateAt.getTime() + 30 * 60 * 1000);
 
-  // If binding window has elapsed, mark EXPIRED so it never binds to an unrelated future post.
+  // If binding window has elapsed, mark EXPIRED + FAILED and notify owner.
   if (now.getTime() > windowEnd.getTime()) {
-    await prisma.automation.updateMany({
-      where: {
-        id: automation.id,
-        status: "SCHEDULED",
-        mediaId: null,
-      },
-      data: {
-        status: "EXPIRED",
-      },
-    });
+    await recordBindingFailureAlert(
+      automation.instagramAccount.userId,
+      automation.id,
+      automation.name,
+      "No matching Instagram post was published before the scheduled binding window ended."
+    );
     return "EXPIRED";
   }
 
   const account = automation.instagramAccount;
   if (account.status === "NEEDS_RECONNECT") {
+    await recordBindingFailureAlert(
+      account.userId,
+      automation.id,
+      automation.name,
+      "Instagram account needs reconnection before scheduled auto-binding can run."
+    );
     return "SKIPPED";
   }
 
@@ -83,13 +130,19 @@ export async function processScheduleBindingJob(
       workerEnv.metaTokenEncryptionKey
     );
   } catch {
+    await recordBindingFailureAlert(
+      account.userId,
+      automation.id,
+      automation.name,
+      "Unable to decrypt Instagram access token during scheduled binding."
+    );
     return "SKIPPED";
   }
 
   const res = await defaultMetaGraphClient.get<{ data?: RecentMediaItem[] }>(
     `${encodeURIComponent(account.instagramUserId)}/media`,
     {
-      fields: "id,media_product_type,media_type,permalink,timestamp,caption",
+      fields: "id,media_product_type,media_type,thumbnail_url,media_url,permalink,timestamp,caption",
       limit: 5,
     },
     accessToken
@@ -116,31 +169,51 @@ export async function processScheduleBindingJob(
         mediaId: matched.id,
         mediaPermalink: matched.permalink ?? null,
         mediaType: resolvedMediaType,
+        boundMediaId: matched.id,
+        boundMediaUrl: matched.permalink ?? null,
+        boundThumbnailUrl: matched.thumbnail_url ?? matched.media_url ?? null,
+        boundAt: now,
+        bindingStatus: "BOUND",
+        bindingError: null,
         status: "ACTIVE",
       },
     });
 
+    if (bound.count === 1) {
+      await prisma.ownerAlert.updateMany({
+        where: {
+          automationId: automation.id,
+          type: "BINDING_FAILED",
+          resolvedAt: null,
+        },
+        data: {
+          resolvedAt: now,
+          isRead: true,
+        },
+      }).catch(() => {});
+    }
+
     return bound.count === 1 ? "BOUND" : "SKIPPED";
   }
 
-  // Not published yet — schedule next short-window poll if time remains.
+  // Not published yet — schedule next short-window poll with gentle backoff if time remains.
   const remainingMs = windowEnd.getTime() - now.getTime();
   if (remainingMs <= 1_000) {
-    await prisma.automation.updateMany({
-      where: {
-        id: automation.id,
-        status: "SCHEDULED",
-        mediaId: null,
-      },
-      data: {
-        status: "EXPIRED",
-      },
-    });
+    await recordBindingFailureAlert(
+      account.userId,
+      automation.id,
+      automation.name,
+      "No matching Instagram post was published before the scheduled binding window ended."
+    );
     return "EXPIRED";
   }
 
   const nextPollCount = (job.data.pollCount ?? 0) + 1;
-  const nextDelay = Math.min(POLL_INTERVAL_MS, remainingMs);
+  const backoffDelay = Math.min(
+    Math.round(BASE_POLL_INTERVAL_MS * Math.pow(1.15, Math.min(nextPollCount - 1, 5))),
+    MAX_POLL_INTERVAL_MS
+  );
+  const nextDelay = Math.min(backoffDelay, remainingMs);
 
   await scheduleBindingQueue.add(
     "poll-scheduled-binding",

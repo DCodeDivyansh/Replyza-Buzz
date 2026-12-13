@@ -24,6 +24,9 @@ import {
   Link as LinkIcon,
   Clock,
   UserCheck,
+  CheckCircle2,
+  AlertTriangle,
+  RefreshCw,
 } from "lucide-react";
 import { InstagramIcon } from "@/components/ui/icons";
 import { WorkflowDiagram } from "@/components/automations/workflow-diagram";
@@ -109,6 +112,23 @@ export default function AutomationDetailsPage({
       }
       setIsDeleting(false);
       setShowDeleteModal(false);
+    }
+  };
+
+  const handleRebind = async () => {
+    setIsUpdatingStatus(true);
+    try {
+      const res = await apiRequest<Automation>(`/automations/${id}/rebind`, {
+        method: "POST",
+        body: JSON.stringify({ bindingWindowMinutes: 30 }),
+      });
+      if (res.data) {
+        setAutomation(res.data);
+      }
+    } catch (err) {
+      alert(err instanceof ApiClientError ? err.message : "Failed to retry binding.");
+    } finally {
+      setIsUpdatingStatus(false);
     }
   };
 
@@ -205,6 +225,96 @@ export default function AutomationDetailsPage({
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Left 2 cols: Main details */}
         <div className="md:col-span-2 space-y-6">
+          {/* Scheduled Auto-Binding Proof Card */}
+          {(automation.targetMode === "SCHEDULED_TIME" ||
+            automation.targetMode === "NEXT_POST" ||
+            automation.bindingStatus) && (
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0">
+                <CardTitle>Scheduled Binding Proof</CardTitle>
+                {automation.bindingStatus === "BOUND" || (automation.boundMediaId && automation.status === "ACTIVE") ? (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-xs font-semibold text-emerald-700">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    Active &amp; Bound
+                  </span>
+                ) : automation.bindingStatus === "FAILED" || automation.status === "EXPIRED" ? (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 border border-rose-200 px-2.5 py-1 text-xs font-semibold text-rose-700">
+                    <AlertTriangle className="h-3.5 w-3.5" />
+                    Binding Failed
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-2.5 py-1 text-xs font-semibold text-amber-700">
+                    <Clock className="h-3.5 w-3.5" />
+                    Waiting for Post
+                  </span>
+                )}
+              </CardHeader>
+              <CardContent className="space-y-3">
+                {automation.bindingStatus === "FAILED" || automation.status === "EXPIRED" ? (
+                  <div className="rounded-lg border border-rose-200 bg-rose-50 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="text-xs text-rose-800">
+                      <p className="font-semibold">Auto-binding did not match a live post</p>
+                      <p className="mt-0.5 text-rose-700">
+                        {automation.bindingError ||
+                          "No matching post was detected before the binding window ended."}
+                      </p>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      isLoading={isUpdatingStatus}
+                      onClick={handleRebind}
+                      className="gap-1.5 shrink-0 border-rose-300 text-rose-800 hover:bg-rose-100"
+                    >
+                      <RefreshCw className="h-3.5 w-3.5" />
+                      <span>Retry / Rebind</span>
+                    </Button>
+                  </div>
+                ) : automation.boundMediaId || automation.mediaId ? (
+                  <div className="flex items-center gap-3.5 rounded-lg border border-emerald-200 bg-emerald-50/40 p-3">
+                    {automation.boundThumbnailUrl && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={automation.boundThumbnailUrl}
+                        alt="Bound Instagram post"
+                        className="h-14 w-14 rounded-lg object-cover border border-emerald-200 shrink-0"
+                      />
+                    )}
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <p className="text-xs font-semibold text-zinc-900">
+                        Bound Media ID: <span className="font-mono">{automation.boundMediaId || automation.mediaId}</span>
+                      </p>
+                      {automation.boundAt && (
+                        <p className="text-[11px] text-zinc-600">
+                          Bound at {formatDateTime(automation.boundAt)}
+                        </p>
+                      )}
+                      {(automation.boundMediaUrl || automation.mediaPermalink) && (
+                        <a
+                          href={automation.boundMediaUrl || automation.mediaPermalink || "#"}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-[#E1306C] hover:underline"
+                        >
+                          <ExternalLink className="h-3 w-3" />
+                          <span>View Live Post on Instagram</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  <p className="text-xs text-zinc-600">
+                    Monitoring @{automation.instagramAccount?.username || "instagram"} for your next matching post
+                    {automation.scheduledActivateAt
+                      ? ` starting ${formatDateTime(automation.scheduledActivateAt)}`
+                      : ""}
+                    .
+                  </p>
+                )}
+              </CardContent>
+            </Card>
+          )}
+
           {/* Triggers & Keywords */}
           <Card>
             <CardHeader>

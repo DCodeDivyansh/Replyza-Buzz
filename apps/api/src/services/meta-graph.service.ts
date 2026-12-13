@@ -123,7 +123,26 @@ export class MetaGraphService {
     return this.client.get<InstagramMediaItem>(
       encodeURIComponent(mediaId),
       {
-        fields: "id,caption,media_type,media_product_type,permalink,timestamp",
+        fields: "id,caption,media_type,media_product_type,thumbnail_url,media_url,permalink,timestamp",
+      },
+      accessToken
+    );
+  }
+
+  /**
+   * Send a direct message to an Instagram-scoped recipient ID (used for Test DM).
+   */
+  public async sendDirectMessage(
+    instagramUserId: string,
+    recipientId: string,
+    text: string,
+    accessToken: string
+  ): Promise<{ message_id?: string }> {
+    return this.client.post<{ message_id?: string }>(
+      `${encodeURIComponent(instagramUserId)}/messages`,
+      {
+        recipient: { id: recipientId },
+        message: { text },
       },
       accessToken
     );

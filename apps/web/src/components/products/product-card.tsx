@@ -10,6 +10,9 @@ import {
   Tag,
   Trash2,
   Check,
+  ShieldCheck,
+  AlertTriangle,
+  Link2Off,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -126,6 +129,33 @@ export function ProductCard({
           <p className="mt-2 text-xs text-[#827D87] line-clamp-2 leading-relaxed">
             {product.description}
           </p>
+        )}
+
+        {/* Link Health Badge */}
+        {product.linkStatus && product.linkStatus !== "UNCHECKED" && (
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+            {product.linkStatus === "HEALTHY" && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+                <ShieldCheck className="h-3 w-3" />
+                Affiliate Verified{product.affiliateNetwork && product.affiliateNetwork !== "NONE" ? ` (${product.affiliateNetwork})` : ""}
+              </span>
+            )}
+            {product.linkStatus === "DIRECT_NO_COMMISSION" && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-2 py-0.5 text-[10px] font-semibold text-amber-800">
+                <AlertTriangle className="h-3 w-3" />
+                No Commission / Direct Link
+              </span>
+            )}
+            {product.linkStatus === "BROKEN" && (
+              <span
+                className="inline-flex items-center gap-1 rounded-full bg-rose-50 border border-rose-200 px-2 py-0.5 text-[10px] font-semibold text-rose-700"
+                title={product.lastCheckError || undefined}
+              >
+                <Link2Off className="h-3 w-3" />
+                Link Broken
+              </span>
+            )}
+          </div>
         )}
 
         {/* Link preview + One-click Copy */}

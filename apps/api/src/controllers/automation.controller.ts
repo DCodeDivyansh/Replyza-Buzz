@@ -10,12 +10,19 @@ import {
   deleteAutomation,
   listUserExecutions,
   getUserExecutionById,
+  rebindScheduledAutomation,
+  runAutomationPreflight,
+  runAutomationPreflightById,
+  sendTestDm,
 } from "../services/automation.service";
 
 import {
   createAutomationSchema,
   updateAutomationSchema,
-  automationStatusSchema
+  automationStatusSchema,
+  rebindAutomationSchema,
+  preflightDraftSchema,
+  testDmSchema,
 } from "../validators/automation.validator";
 import { isValidUuid } from "../utils/uuid";
 
@@ -315,6 +322,161 @@ export const getExecutionController: RequestHandler = async (
     res.status(200).json({
       success: true,
       data: execution,
+    });
+  } catch (error) {
+    if (error instanceof AutomationError) {
+      res.status(error.statusCode).json({
+        success: false,
+        message: error.message,
+      });
+      return;
+    }
+    next(error);
+  }
+};
+
+export const rebindAutomationController: RequestHandler = async (
+  req,
+  res,
+  next
+) => {
+  try {
+    if (!isValidUuid(req.params.id)) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid automation ID format",
+      });
+      return;
+    }
+
+    const parsed = rebindAutomationSchema.safeParse(req.body ?? {});
+    if (!parsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid rebind options",
+        errors: parsed.error.flatten(),
+      });
+      return;
+    }
+
+    const updated = await rebindScheduledAutomation(
+      req.user!.id,
+      req.params.id as string,
+      parsed.data.bindingWindowMinutes
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Scheduled binding retry started",
+      data: updated,
+    });
+  } catch (error) {
+    if (error instanceof AutomationError) {
+      res.status(error.statusCode).json({
+        success: false,
+        message: error.message,
+      });
+      return;
+    }
+    next(error);
+  }
+};
+
+export const preflightDraftController: RequestHandler = async (
+  req,
+  res,
+  next
+) => {
+  try {
+    const parsed = preflightDraftSchema.safeParse(req.body ?? {});
+    if (!parsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid preflight payload",
+        errors: parsed.error.flatten(),
+      });
+      return;
+    }
+
+    const result = await runAutomationPreflight(req.user!.id, parsed.data);
+    res.status(200).json({
+      success: true,
+      data: result,
+    });
+  } catch (error) {
+    if (error instanceof AutomationError) {
+      res.status(error.statusCode).json({
+        success: false,
+        message: error.message,
+      });
+      return;
+    }
+    next(error);
+  }
+};
+
+export const preflightAutomationController: RequestHandler = async (
+  req,
+  res,
+  next
+) => {
+  try {
+    if (!isValidUuid(req.params.id)) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid automation ID format",
+      });
+      return;
+    }
+
+    const result = await runAutomationPreflightById(
+      req.user!.id,
+      req.params.id as string
+    );
+    res.status(200).json({
+      success: true,
+      data: result,
+    });
+  } catch (error) {
+    if (error instanceof AutomationError) {
+      res.status(error.statusCode).json({
+        success: false,
+        message: error.message,
+      });
+      return;
+    }
+    next(error);
+  }
+};
+
+export const testDmController: RequestHandler = async (req, res, next) => {
+  try {
+    if (!isValidUuid(req.params.id)) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid automation ID format",
+      });
+      return;
+    }
+
+    const parsed = testDmSchema.safeParse(req.body ?? {});
+    if (!parsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid test DM payload",
+        errors: parsed.error.flatten(),
+      });
+      return;
+    }
+
+    const result = await sendTestDm(
+      req.user!.id,
+      req.params.id as string,
+      parsed.data.recipientIgId
+    );
+    res.status(200).json({
+      success: true,
+      data: result,
     });
   } catch (error) {
     if (error instanceof AutomationError) {

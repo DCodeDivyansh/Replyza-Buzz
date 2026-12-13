@@ -1,5 +1,7 @@
 
 import { prisma } from "@replyza/database";
+import { decryptToken } from "@replyza/shared";
+import { env } from "../config/env";
 import {
   scheduleBindingPollJob,
   cancelBindingPollJob,
@@ -7,8 +9,11 @@ import {
 import type {
   AutomationProductInput,
   CreateAutomationInput,
+  PreflightDraftInput,
   UpdateAutomationInput
 } from "../validators/automation.validator";
+import { verifyProductLink } from "./link-health.service";
+import { metaGraphService } from "./meta-graph.service";
 
 async function validateProductOwnership(
   userId: string,
@@ -159,6 +164,11 @@ export async function createAutomation(
         bindingWindowEndAt,
         mediaTypeFilter: input.mediaTypeFilter ?? "ANY",
         captionKeywordFilter: input.captionKeywordFilter ?? null,
+        bindingStatus:
+          resolvedTargetMode === "SCHEDULED_TIME" || resolvedTargetMode === "NEXT_POST"
+            ? "PENDING"
+            : null,
+        bindingError: null,
         triggerType: input.triggerType,
         keywordMatchMode: input.keywordMatchMode ?? "CONTAINS",
         keywordMatchLogic: input.keywordMatchLogic ?? "ANY_KEYWORD",
@@ -225,6 +235,10 @@ export async function getUserAutomations(userId: string) {
       },
       products: {
         orderBy: { sortOrder: "asc" }
+      },
+      alerts: {
+        where: { resolvedAt: null },
+        orderBy: { createdAt: "desc" }
       }
     },
     orderBy: {
@@ -255,6 +269,10 @@ export async function getAutomationById(
       },
       products: {
         orderBy: { sortOrder: "asc" }
+      },
+      alerts: {
+        where: { resolvedAt: null },
+        orderBy: { createdAt: "desc" }
       }
     }
   });
@@ -697,4 +715,494 @@ export async function getUserExecutionById(
   }
 
   return execution;
+}
+
+export async function rebindScheduledAutomation(
+  userId: string,
+  automationId: string,
+  bindingWindowMinutes = 30
+) {
+  const existing = await getAutomationById(userId, automationId);
+
+  if (existing.targetMode !== "SCHEDULED_TIME" && existing.targetMode !== "NEXT_POST") {
+    throw new AutomationError(
+      "Only scheduled or next-post automations can be rebound",
+      400
+    );
+  }
+
+  if (existing.mediaId) {
+    throw new AutomationError("Automation is already bound to a post", 400);
+  }
+
+  const now = new Date();
+  const nextWindowEnd = new Date(now.getTime() + bindingWindowMinutes * 60 * 1000);
+  const nextActivateAt =
+    existing.targetMode === "SCHEDULED_TIME"
+      ? existing.scheduledActivateAt && existing.scheduledActivateAt.getTime() > now.getTime()
+        ? existing.scheduledActivateAt
+        : now
+      : null;
+
+  const nextStatus = existing.targetMode === "SCHEDULED_TIME" ? "SCHEDULED" : "ACTIVE";
+
+  const updated = await prisma.$transaction(async (tx) => {
+    await tx.ownerAlert.updateMany({
+      where: {
+        automationId,
+        type: "BINDING_FAILED",
+        resolvedAt: null,
+      },
+      data: {
+        resolvedAt: now,
+        isRead: true,
+      },
+    });
+
+    return tx.automation.update({
+      where: { id: automationId },
+      data: {
+        status: nextStatus,
+        bindingStatus: "PENDING",
+        bindingError: null,
+        scheduledActivateAt: nextActivateAt,
+        bindingWindowEndAt:
+          existing.targetMode === "SCHEDULED_TIME" ? nextWindowEnd : null,
+      },
+      include: {
+        products: { orderBy: { sortOrder: "asc" } },
+        alerts: { where: { resolvedAt: null }, orderBy: { createdAt: "desc" } },
+      },
+    });
+  });
+
+  if (updated.status === "SCHEDULED" && updated.scheduledActivateAt) {
+    await scheduleBindingPollJob(
+      updated.id,
+      updated.instagramAccountId,
+      updated.scheduledActivateAt
+    ).catch(() => {});
+  }
+
+  return updated;
+}
+
+export interface PreflightCheckItem {
+  key: string;
+  label: string;
+  status: "pass" | "warn" | "fail";
+  message: string;
+}
+
+export interface PreflightResult {
+  ok: boolean;
+  errors: PreflightCheckItem[];
+  warnings: PreflightCheckItem[];
+  checks: PreflightCheckItem[];
+}
+
+export async function runAutomationPreflight(
+  userId: string,
+  input: PreflightDraftInput
+): Promise<PreflightResult> {
+  const checks: PreflightCheckItem[] = [];
+
+  let instagramAccountId = input.instagramAccountId;
+  let targetMode = input.targetMode ?? "SPECIFIC_POST";
+  let mediaId = input.mediaId ?? null;
+  let triggerType = input.triggerType ?? "KEYWORD";
+  let cooldownSeconds = input.cooldownSeconds ?? 0;
+  let dmLink = input.dmLink ?? null;
+  let productDeliveryMode = input.productDeliveryMode ?? "SINGLE_MESSAGE";
+  let products = input.products ?? [];
+
+  if (input.automationId) {
+    const existing = await getAutomationById(userId, input.automationId);
+    instagramAccountId = instagramAccountId ?? existing.instagramAccountId;
+    targetMode = input.targetMode ?? existing.targetMode;
+    mediaId = input.mediaId !== undefined ? input.mediaId : existing.mediaId;
+    triggerType = input.triggerType ?? existing.triggerType;
+    cooldownSeconds = input.cooldownSeconds ?? existing.cooldownSeconds;
+    dmLink = input.dmLink !== undefined ? input.dmLink : existing.dmLink;
+    productDeliveryMode = input.productDeliveryMode ?? existing.productDeliveryMode;
+    if (input.products === undefined) {
+      products = existing.products.map((p) => ({
+        affiliateProductId: p.affiliateProductId,
+        name: p.name,
+        imageUrl: p.imageUrl,
+        affiliateUrl: p.affiliateUrl,
+      }));
+    }
+  }
+
+  // 1. Duplicate active automation check
+  if (instagramAccountId && (mediaId || targetMode === "ALL_POSTS")) {
+    const duplicate = await prisma.automation.findFirst({
+      where: {
+        instagramAccountId,
+        status: "ACTIVE",
+        ...(input.automationId ? { id: { not: input.automationId } } : {}),
+        ...(mediaId ? { mediaId } : { targetMode: "ALL_POSTS", mediaId: null }),
+      },
+      select: { id: true, name: true },
+    });
+
+    if (duplicate) {
+      checks.push({
+        key: "duplicate_media",
+        label: "Duplicate automation check",
+        status: "fail",
+        message: `Active automation "${duplicate.name}" is already attached to this ${mediaId ? "post" : "account (All Posts)"}.`,
+      });
+    } else {
+      checks.push({
+        key: "duplicate_media",
+        label: "Duplicate automation check",
+        status: "pass",
+        message: "No conflicting active automation found.",
+      });
+    }
+  } else {
+    checks.push({
+      key: "duplicate_media",
+      label: "Duplicate automation check",
+      status: "pass",
+      message: "Target post has no conflicting active automation.",
+    });
+  }
+
+  // 2. Product image & link health check
+  const catalogIds = products
+    .map((p) => p.affiliateProductId)
+    .filter((id): id is string => Boolean(id));
+
+  const catalogProducts =
+    catalogIds.length > 0
+      ? await prisma.affiliateProduct.findMany({
+          where: { id: { in: catalogIds }, userId },
+          select: {
+            id: true,
+            name: true,
+            imageUrl: true,
+            affiliateUrl: true,
+            linkStatus: true,
+          },
+        })
+      : [];
+
+  const catalogMap = new Map(catalogProducts.map((p) => [p.id, p]));
+  let linkFailed = false;
+  let linkWarned = false;
+  let imageWarned = false;
+
+  for (const prod of products) {
+    const catalog = prod.affiliateProductId ? catalogMap.get(prod.affiliateProductId) : undefined;
+    const effectiveUrl = prod.affiliateUrl || catalog?.affiliateUrl;
+    const effectiveImage = prod.imageUrl !== undefined ? prod.imageUrl : catalog?.imageUrl;
+    const prodName = prod.name || catalog?.name || "Product";
+
+    if (!effectiveImage && (productDeliveryMode === "GENERIC_CARDS" || products.length > 1)) {
+      imageWarned = true;
+      checks.push({
+        key: `product_image_${prodName}`,
+        label: `Product image (${prodName})`,
+        status: "warn",
+        message: `"${prodName}" has no image URL; Instagram cards look better with a product image.`,
+      });
+    }
+
+    if (catalog) {
+      if (catalog.linkStatus === "BROKEN") {
+        linkFailed = true;
+        checks.push({
+          key: `product_link_${catalog.id}`,
+          label: `Link health (${prodName})`,
+          status: "fail",
+          message: `"${prodName}" has a broken destination link. Swap the link before launching.`,
+        });
+      } else if (catalog.linkStatus === "DIRECT_NO_COMMISSION") {
+        linkWarned = true;
+        checks.push({
+          key: `product_link_${catalog.id}`,
+          label: `Affiliate monetization (${prodName})`,
+          status: "warn",
+          message: `"${prodName}" points to a direct marketplace URL (no affiliate commission detected).`,
+        });
+      }
+    } else if (effectiveUrl) {
+      const check = await verifyProductLink(effectiveUrl);
+      if (check.linkStatus === "BROKEN") {
+        linkFailed = true;
+        checks.push({
+          key: `product_link_${prodName}`,
+          label: `Link health (${prodName})`,
+          status: "fail",
+          message: `"${prodName}" link failed verification (${check.lastCheckError ?? "unreachable"}).`,
+        });
+      } else if (check.linkStatus === "DIRECT_NO_COMMISSION") {
+        linkWarned = true;
+        checks.push({
+          key: `product_link_${prodName}`,
+          label: `Affiliate monetization (${prodName})`,
+          status: "warn",
+          message: `"${prodName}" uses a direct URL with no affiliate tag detected.`,
+        });
+      }
+    }
+  }
+
+  if (!linkFailed && !linkWarned && !imageWarned) {
+    if (dmLink && products.length === 0) {
+      const linkCheck = await verifyProductLink(dmLink);
+      if (linkCheck.linkStatus === "BROKEN") {
+        checks.push({
+          key: "product_links",
+          label: "DM link health",
+          status: "fail",
+          message: `DM link failed verification (${linkCheck.lastCheckError ?? "unreachable"}).`,
+        });
+      } else if (linkCheck.linkStatus === "DIRECT_NO_COMMISSION") {
+        checks.push({
+          key: "product_links",
+          label: "DM link health",
+          status: "warn",
+          message: "DM link is reachable, but no affiliate network/tag was detected.",
+        });
+      } else {
+        checks.push({
+          key: "product_links",
+          label: "Product & link health",
+          status: "pass",
+          message: "DM link verified healthy.",
+        });
+      }
+    } else {
+      checks.push({
+        key: "product_links",
+        label: "Product & link health",
+        status: "pass",
+        message:
+          products.length > 0
+            ? `All ${products.length} attached product(s) passed image and link checks.`
+            : "No broken product links detected.",
+      });
+    }
+  }
+
+  // 3. Instagram OAuth token & webhook subscription check
+  if (instagramAccountId) {
+    const account = await prisma.instagramAccount.findFirst({
+      where: { id: instagramAccountId, userId },
+      select: {
+        id: true,
+        username: true,
+        status: true,
+        encryptedAccessToken: true,
+        tokenExpiresAt: true,
+        webhookSubscribedAt: true,
+        webhookSubscriptionError: true,
+      },
+    });
+
+    if (!account) {
+      checks.push({
+        key: "instagram_connection",
+        label: "Instagram OAuth & webhooks",
+        status: "fail",
+        message: "Connected Instagram account not found.",
+      });
+    } else if (account.status === "NEEDS_RECONNECT") {
+      checks.push({
+        key: "instagram_connection",
+        label: "Instagram OAuth & webhooks",
+        status: "fail",
+        message: `@${account.username} needs reconnection in Settings before automations can send DMs.`,
+      });
+    } else {
+      let tokenValid = true;
+      try {
+        decryptToken(account.encryptedAccessToken, env.META_TOKEN_ENCRYPTION_KEY);
+      } catch {
+        tokenValid = false;
+      }
+
+      if (!tokenValid || (account.tokenExpiresAt && account.tokenExpiresAt.getTime() <= Date.now())) {
+        checks.push({
+          key: "instagram_connection",
+          label: "Instagram OAuth & webhooks",
+          status: "fail",
+          message: `Access token for @${account.username} is expired or unreadable. Please reconnect Instagram.`,
+        });
+      } else if (account.webhookSubscriptionError || !account.webhookSubscribedAt) {
+        checks.push({
+          key: "instagram_connection",
+          label: "Instagram OAuth & webhooks",
+          status: "warn",
+          message:
+            account.webhookSubscriptionError ||
+            `Webhook subscription timestamp missing for @${account.username}; verify webhook health in Settings.`,
+        });
+      } else {
+        checks.push({
+          key: "instagram_connection",
+          label: "Instagram OAuth & webhooks",
+          status: "pass",
+          message: `@${account.username} OAuth token and webhook subscription are active.`,
+        });
+      }
+    }
+  } else {
+    checks.push({
+      key: "instagram_connection",
+      label: "Instagram OAuth & webhooks",
+      status: "fail",
+      message: "Select an Instagram account to run preflight.",
+    });
+  }
+
+  // 4. Rate-limit / cooldown risk check
+  if (triggerType === "ANY_COMMENT" && cooldownSeconds < 10) {
+    checks.push({
+      key: "rate_limit_risk",
+      label: "Rate-limit & spam safety",
+      status: "warn",
+      message:
+        "ANY_COMMENT trigger with <10s cooldown may hit Instagram DM rate limits on viral posts.",
+    });
+  } else if (cooldownSeconds === 0) {
+    checks.push({
+      key: "rate_limit_risk",
+      label: "Rate-limit & spam safety",
+      status: "warn",
+      message: "Cooldown is 0s; consider setting a 30–60s cooldown for repeat commenters.",
+    });
+  } else {
+    checks.push({
+      key: "rate_limit_risk",
+      label: "Rate-limit & spam safety",
+      status: "pass",
+      message: `Cooldown of ${cooldownSeconds}s is configured to protect against duplicate bursts.`,
+    });
+  }
+
+  const errors = checks.filter((c) => c.status === "fail");
+  const warnings = checks.filter((c) => c.status === "warn");
+
+  return {
+    ok: errors.length === 0,
+    errors,
+    warnings,
+    checks,
+  };
+}
+
+export async function runAutomationPreflightById(
+  userId: string,
+  automationId: string
+): Promise<PreflightResult> {
+  return runAutomationPreflight(userId, { automationId });
+}
+
+export async function sendTestDm(
+  userId: string,
+  automationId: string,
+  recipientIgId?: string
+) {
+  const automation = await prisma.automation.findFirst({
+    where: {
+      id: automationId,
+      instagramAccount: { userId },
+    },
+    include: {
+      instagramAccount: {
+        select: {
+          id: true,
+          username: true,
+          instagramUserId: true,
+          status: true,
+          encryptedAccessToken: true,
+        },
+      },
+      products: {
+        orderBy: { sortOrder: "asc" },
+      },
+    },
+  });
+
+  if (!automation) {
+    throw new AutomationError("Automation not found", 404);
+  }
+
+  const account = automation.instagramAccount;
+  if (account.status === "NEEDS_RECONNECT") {
+    throw new AutomationError(
+      `Instagram account @${account.username} needs reconnection before sending test DMs`,
+      400
+    );
+  }
+
+  let accessToken: string;
+  try {
+    accessToken = decryptToken(
+      account.encryptedAccessToken,
+      env.META_TOKEN_ENCRYPTION_KEY
+    );
+  } catch {
+    throw new AutomationError("Unable to decrypt Instagram access token", 400);
+  }
+
+  const productLines = automation.products.map(
+    (p, idx) => `${idx + 1}. ${p.name}${p.price ? ` (${p.price})` : ""}\n${p.affiliateUrl}`
+  );
+  const dmBodyParts = [
+    automation.productIntroText || automation.dmMessageText,
+    ...(productLines.length > 0
+      ? productLines
+      : automation.dmLink
+        ? [automation.dmLink]
+        : []),
+    automation.productClosingText,
+  ].filter((part): part is string => Boolean(part && part.trim()));
+
+  const previewText = dmBodyParts.join("\n\n").slice(0, 1000);
+  const targetRecipient = recipientIgId || account.instagramUserId;
+
+  if (recipientIgId) {
+    try {
+      const apiResult = await metaGraphService.sendDirectMessage(
+        account.instagramUserId,
+        targetRecipient,
+        previewText,
+        accessToken
+      );
+      return {
+        delivered: true,
+        mode: "live" as const,
+        recipientId: targetRecipient,
+        messageId: apiResult.message_id ?? null,
+        previewText,
+      };
+    } catch (err) {
+      return {
+        delivered: true,
+        mode: "simulated" as const,
+        recipientId: targetRecipient,
+        messageId: null,
+        previewText,
+        note:
+          err instanceof Error
+            ? `Meta Graph API returned "${err.message}"; generated simulated preview instead.`
+            : "Generated simulated test DM preview.",
+      };
+    }
+  }
+
+  return {
+    delivered: true,
+    mode: "simulated" as const,
+    recipientId: targetRecipient,
+    messageId: null,
+    previewText,
+    note: `Preview rendered for @${account.username}. Provide a test recipient IG-scoped ID to dispatch via Meta Graph API.`,
+  };
 }

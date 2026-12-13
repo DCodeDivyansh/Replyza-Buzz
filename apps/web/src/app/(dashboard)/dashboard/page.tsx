@@ -10,8 +10,12 @@ import type {
   ExecutionListResponse,
   ExecutionRecord,
   InstagramAccountInfo,
+  OwnerAlert,
 } from "@/types/automation";
 import { Badge } from "@/components/ui/badge";
+import { Modal } from "@/components/ui/modal";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/feedback/empty-state";
 import { formatDate } from "@/lib/utils";
 import { toast } from "sonner";
@@ -27,7 +31,23 @@ import {
   ShoppingBag,
   UserCheck,
   MessageSquare,
+  Link2Off,
+  RefreshCw,
 } from "lucide-react";
+
+interface BrokenProductAlert {
+  id: string;
+  name: string;
+  affiliateUrl: string;
+  lastCheckError: string | null;
+  automations: Array<{ id: string; name: string; status: string }>;
+}
+
+interface LinkAlertsResponse {
+  brokenProducts: BrokenProductAlert[];
+  directProductsCount: number;
+  ownerAlerts: OwnerAlert[];
+}
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -38,16 +58,21 @@ export default function DashboardPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [togglingId, setTogglingId] = useState<string | null>(null);
+  const [linkAlerts, setLinkAlerts] = useState<LinkAlertsResponse | null>(null);
+  const [swapTarget, setSwapTarget] = useState<BrokenProductAlert | null>(null);
+  const [swapUrl, setSwapUrl] = useState("");
+  const [isSwapping, setIsSwapping] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
 
     async function fetchDashboardData() {
       try {
-        const [autoRes, accRes, execRes] = await Promise.all([
+        const [autoRes, accRes, execRes, alertsRes] = await Promise.all([
           apiRequest<Automation[]>("/automations"),
           apiRequest<InstagramAccountInfo[]>("/instagram/accounts").catch(() => null),
           apiRequest<ExecutionListResponse>("/automations/executions?limit=12").catch(() => null),
+          apiRequest<LinkAlertsResponse>("/products/link-alerts").catch(() => null),
         ]);
 
         if (!cancelled) {
@@ -56,6 +81,9 @@ export default function DashboardPage() {
           if (execRes?.data) {
             setExecutions(execRes.data.items);
             setTotalExecutions(execRes.data.pagination.total);
+          }
+          if (alertsRes?.data) {
+            setLinkAlerts(alertsRes.data);
           }
         }
       } catch {
@@ -89,6 +117,27 @@ export default function DashboardPage() {
       toast.error(err instanceof ApiClientError ? err.message : "Failed to toggle status");
     } finally {
       setTogglingId(null);
+    }
+  };
+
+  const handleSwapLink = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!swapTarget || !swapUrl.trim()) return;
+    setIsSwapping(true);
+    try {
+      await apiRequest(`/products/${swapTarget.id}/swap-link`, {
+        method: "PATCH",
+        body: JSON.stringify({ affiliateUrl: swapUrl.trim() }),
+      });
+      toast.success("Product link updated and verified across active automations");
+      setSwapTarget(null);
+      setSwapUrl("");
+      const refreshed = await apiRequest<LinkAlertsResponse>("/products/link-alerts").catch(() => null);
+      if (refreshed?.data) setLinkAlerts(refreshed.data);
+    } catch (err) {
+      toast.error(err instanceof ApiClientError ? err.message : "Failed to swap link");
+    } finally {
+      setIsSwapping(false);
     }
   };
 
@@ -177,6 +226,77 @@ export default function DashboardPage() {
           </Link>
         </div>
       )}
+
+      {linkAlerts && linkAlerts.brokenProducts.length > 0 && (
+        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3.5 space-y-2.5">
+          <div className="flex items-center gap-2 text-xs font-semibold text-rose-800">
+            <Link2Off className="h-4 w-4 shrink-0" />
+            <span>
+              Link Health Alert: {linkAlerts.brokenProducts.length} broken product link
+              {linkAlerts.brokenProducts.length === 1 ? "" : "s"} detected
+            </span>
+          </div>
+          <div className="space-y-2">
+            {linkAlerts.brokenProducts.map((bp) => {
+              const autoNames = bp.automations.map((a) => a.name).join(", ");
+              return (
+                <div
+                  key={bp.id}
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-white px-3 py-2 text-xs"
+                >
+                  <div className="min-w-0">
+                    <p className="font-semibold text-[#161413] truncate">
+                      Link broken — {autoNames || bp.name}
+                    </p>
+                    <p className="text-[11px] text-[#6E655F] truncate">
+                      Product: {bp.name} ({bp.lastCheckError || "unreachable"})
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSwapTarget(bp);
+                      setSwapUrl(bp.affiliateUrl);
+                    }}
+                    className="inline-flex items-center gap-1 rounded-full bg-[#161413] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#E1306C] transition-colors cursor-pointer"
+                  >
+                    <RefreshCw className="h-3 w-3" />
+                    Swap Link
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      <Modal
+        isOpen={Boolean(swapTarget)}
+        onClose={() => setSwapTarget(null)}
+        title="Swap Broken Affiliate Link"
+        description={
+          swapTarget
+            ? `Replace the broken link for "${swapTarget.name}" across all active automations and re-verify immediately.`
+            : undefined
+        }
+      >
+        <form onSubmit={handleSwapLink} className="space-y-4">
+          <Input
+            label="New Affiliate URL *"
+            value={swapUrl}
+            onChange={(e) => setSwapUrl(e.target.value)}
+            placeholder="https://linksredirect.com/?pub_id=...&url=..."
+          />
+          <div className="flex justify-end gap-2">
+            <Button type="button" variant="secondary" onClick={() => setSwapTarget(null)}>
+              Cancel
+            </Button>
+            <Button type="submit" isLoading={isSwapping}>
+              Save &amp; Verify Link
+            </Button>
+          </div>
+        </form>
+      </Modal>
 
       {/* 4-Column KPI Stat Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

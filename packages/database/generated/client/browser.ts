@@ -78,6 +78,11 @@ export type AutomationTemplate = Prisma.AutomationTemplateModel
  */
 export type AffiliateProduct = Prisma.AffiliateProductModel
 /**
+ * Model OwnerAlert
+ * 
+ */
+export type OwnerAlert = Prisma.OwnerAlertModel
+/**
  * Model AutomationProduct
  * 
  */

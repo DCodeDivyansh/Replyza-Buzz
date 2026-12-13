@@ -46,6 +46,12 @@ export type AutomationMinAggregateOutputType = {
   bindingWindowEndAt: Date | null
   mediaTypeFilter: $Enums.MediaTypeFilter | null
   captionKeywordFilter: string | null
+  boundMediaId: string | null
+  boundMediaUrl: string | null
+  boundThumbnailUrl: string | null
+  boundAt: Date | null
+  bindingStatus: $Enums.BindingStatus | null
+  bindingError: string | null
   triggerType: $Enums.AutomationTrigger | null
   keywordMatchMode: $Enums.KeywordMatchMode | null
   keywordMatchLogic: $Enums.KeywordMatchLogic | null
@@ -84,6 +90,12 @@ export type AutomationMaxAggregateOutputType = {
   bindingWindowEndAt: Date | null
   mediaTypeFilter: $Enums.MediaTypeFilter | null
   captionKeywordFilter: string | null
+  boundMediaId: string | null
+  boundMediaUrl: string | null
+  boundThumbnailUrl: string | null
+  boundAt: Date | null
+  bindingStatus: $Enums.BindingStatus | null
+  bindingError: string | null
   triggerType: $Enums.AutomationTrigger | null
   keywordMatchMode: $Enums.KeywordMatchMode | null
   keywordMatchLogic: $Enums.KeywordMatchLogic | null
@@ -122,6 +134,12 @@ export type AutomationCountAggregateOutputType = {
   bindingWindowEndAt: number
   mediaTypeFilter: number
   captionKeywordFilter: number
+  boundMediaId: number
+  boundMediaUrl: number
+  boundThumbnailUrl: number
+  boundAt: number
+  bindingStatus: number
+  bindingError: number
   triggerType: number
   keywordMatchMode: number
   keywordMatchLogic: number
@@ -172,6 +190,12 @@ export type AutomationMinAggregateInputType = {
   bindingWindowEndAt?: true
   mediaTypeFilter?: true
   captionKeywordFilter?: true
+  boundMediaId?: true
+  boundMediaUrl?: true
+  boundThumbnailUrl?: true
+  boundAt?: true
+  bindingStatus?: true
+  bindingError?: true
   triggerType?: true
   keywordMatchMode?: true
   keywordMatchLogic?: true
@@ -210,6 +234,12 @@ export type AutomationMaxAggregateInputType = {
   bindingWindowEndAt?: true
   mediaTypeFilter?: true
   captionKeywordFilter?: true
+  boundMediaId?: true
+  boundMediaUrl?: true
+  boundThumbnailUrl?: true
+  boundAt?: true
+  bindingStatus?: true
+  bindingError?: true
   triggerType?: true
   keywordMatchMode?: true
   keywordMatchLogic?: true
@@ -248,6 +278,12 @@ export type AutomationCountAggregateInputType = {
   bindingWindowEndAt?: true
   mediaTypeFilter?: true
   captionKeywordFilter?: true
+  boundMediaId?: true
+  boundMediaUrl?: true
+  boundThumbnailUrl?: true
+  boundAt?: true
+  bindingStatus?: true
+  bindingError?: true
   triggerType?: true
   keywordMatchMode?: true
   keywordMatchLogic?: true
@@ -375,6 +411,12 @@ export type AutomationGroupByOutputType = {
   bindingWindowEndAt: Date | null
   mediaTypeFilter: $Enums.MediaTypeFilter
   captionKeywordFilter: string | null
+  boundMediaId: string | null
+  boundMediaUrl: string | null
+  boundThumbnailUrl: string | null
+  boundAt: Date | null
+  bindingStatus: $Enums.BindingStatus | null
+  bindingError: string | null
   triggerType: $Enums.AutomationTrigger
   keywordMatchMode: $Enums.KeywordMatchMode
   keywordMatchLogic: $Enums.KeywordMatchLogic
@@ -438,6 +480,12 @@ export type AutomationWhereInput = {
   bindingWindowEndAt?: Prisma.DateTimeNullableFilter<"Automation"> | Date | string | null
   mediaTypeFilter?: Prisma.EnumMediaTypeFilterFilter<"Automation"> | $Enums.MediaTypeFilter
   captionKeywordFilter?: Prisma.StringNullableFilter<"Automation"> | string | null
+  boundMediaId?: Prisma.StringNullableFilter<"Automation"> | string | null
+  boundMediaUrl?: Prisma.StringNullableFilter<"Automation"> | string | null
+  boundThumbnailUrl?: Prisma.StringNullableFilter<"Automation"> | string | null
+  boundAt?: Prisma.DateTimeNullableFilter<"Automation"> | Date | string | null
+  bindingStatus?: Prisma.EnumBindingStatusNullableFilter<"Automation"> | $Enums.BindingStatus | null
+  bindingError?: Prisma.StringNullableFilter<"Automation"> | string | null
   triggerType?: Prisma.EnumAutomationTriggerFilter<"Automation"> | $Enums.AutomationTrigger
   keywordMatchMode?: Prisma.EnumKeywordMatchModeFilter<"Automation"> | $Enums.KeywordMatchMode
   keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFilter<"Automation"> | $Enums.KeywordMatchLogic
@@ -468,6 +516,7 @@ export type AutomationWhereInput = {
   template?: Prisma.XOR<Prisma.AutomationTemplateNullableScalarRelationFilter, Prisma.AutomationTemplateWhereInput> | null
   executions?: Prisma.AutomationExecutionListRelationFilter
   products?: Prisma.AutomationProductListRelationFilter
+  alerts?: Prisma.OwnerAlertListRelationFilter
 }
 
 export type AutomationOrderByWithRelationInput = {
@@ -482,6 +531,12 @@ export type AutomationOrderByWithRelationInput = {
   bindingWindowEndAt?: Prisma.SortOrderInput | Prisma.SortOrder
   mediaTypeFilter?: Prisma.SortOrder
   captionKeywordFilter?: Prisma.SortOrderInput | Prisma.SortOrder
+  boundMediaId?: Prisma.SortOrderInput | Prisma.SortOrder
+  boundMediaUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  boundThumbnailUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  boundAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  bindingStatus?: Prisma.SortOrderInput | Prisma.SortOrder
+  bindingError?: Prisma.SortOrderInput | Prisma.SortOrder
   triggerType?: Prisma.SortOrder
   keywordMatchMode?: Prisma.SortOrder
   keywordMatchLogic?: Prisma.SortOrder
@@ -512,6 +567,7 @@ export type AutomationOrderByWithRelationInput = {
   template?: Prisma.AutomationTemplateOrderByWithRelationInput
   executions?: Prisma.AutomationExecutionOrderByRelationAggregateInput
   products?: Prisma.AutomationProductOrderByRelationAggregateInput
+  alerts?: Prisma.OwnerAlertOrderByRelationAggregateInput
 }
 
 export type AutomationWhereUniqueInput = Prisma.AtLeast<{
@@ -529,6 +585,12 @@ export type AutomationWhereUniqueInput = Prisma.AtLeast<{
   bindingWindowEndAt?: Prisma.DateTimeNullableFilter<"Automation"> | Date | string | null
   mediaTypeFilter?: Prisma.EnumMediaTypeFilterFilter<"Automation"> | $Enums.MediaTypeFilter
   captionKeywordFilter?: Prisma.StringNullableFilter<"Automation"> | string | null
+  boundMediaId?: Prisma.StringNullableFilter<"Automation"> | string | null
+  boundMediaUrl?: Prisma.StringNullableFilter<"Automation"> | string | null
+  boundThumbnailUrl?: Prisma.StringNullableFilter<"Automation"> | string | null
+  boundAt?: Prisma.DateTimeNullableFilter<"Automation"> | Date | string | null
+  bindingStatus?: Prisma.EnumBindingStatusNullableFilter<"Automation"> | $Enums.BindingStatus | null
+  bindingError?: Prisma.StringNullableFilter<"Automation"> | string | null
   triggerType?: Prisma.EnumAutomationTriggerFilter<"Automation"> | $Enums.AutomationTrigger
   keywordMatchMode?: Prisma.EnumKeywordMatchModeFilter<"Automation"> | $Enums.KeywordMatchMode
   keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFilter<"Automation"> | $Enums.KeywordMatchLogic
@@ -559,6 +621,7 @@ export type AutomationWhereUniqueInput = Prisma.AtLeast<{
   template?: Prisma.XOR<Prisma.AutomationTemplateNullableScalarRelationFilter, Prisma.AutomationTemplateWhereInput> | null
   executions?: Prisma.AutomationExecutionListRelationFilter
   products?: Prisma.AutomationProductListRelationFilter
+  alerts?: Prisma.OwnerAlertListRelationFilter
 }, "id">
 
 export type AutomationOrderByWithAggregationInput = {
@@ -573,6 +636,12 @@ export type AutomationOrderByWithAggregationInput = {
   bindingWindowEndAt?: Prisma.SortOrderInput | Prisma.SortOrder
   mediaTypeFilter?: Prisma.SortOrder
   captionKeywordFilter?: Prisma.SortOrderInput | Prisma.SortOrder
+  boundMediaId?: Prisma.SortOrderInput | Prisma.SortOrder
+  boundMediaUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  boundThumbnailUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  boundAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  bindingStatus?: Prisma.SortOrderInput | Prisma.SortOrder
+  bindingError?: Prisma.SortOrderInput | Prisma.SortOrder
   triggerType?: Prisma.SortOrder
   keywordMatchMode?: Prisma.SortOrder
   keywordMatchLogic?: Prisma.SortOrder
@@ -621,6 +690,12 @@ export type AutomationScalarWhereWithAggregatesInput = {
   bindingWindowEndAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Automation"> | Date | string | null
   mediaTypeFilter?: Prisma.EnumMediaTypeFilterWithAggregatesFilter<"Automation"> | $Enums.MediaTypeFilter
   captionKeywordFilter?: Prisma.StringNullableWithAggregatesFilter<"Automation"> | string | null
+  boundMediaId?: Prisma.StringNullableWithAggregatesFilter<"Automation"> | string | null
+  boundMediaUrl?: Prisma.StringNullableWithAggregatesFilter<"Automation"> | string | null
+  boundThumbnailUrl?: Prisma.StringNullableWithAggregatesFilter<"Automation"> | string | null
+  boundAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Automation"> | Date | string | null
+  bindingStatus?: Prisma.EnumBindingStatusNullableWithAggregatesFilter<"Automation"> | $Enums.BindingStatus | null
+  bindingError?: Prisma.StringNullableWithAggregatesFilter<"Automation"> | string | null
   triggerType?: Prisma.EnumAutomationTriggerWithAggregatesFilter<"Automation"> | $Enums.AutomationTrigger
   keywordMatchMode?: Prisma.EnumKeywordMatchModeWithAggregatesFilter<"Automation"> | $Enums.KeywordMatchMode
   keywordMatchLogic?: Prisma.EnumKeywordMatchLogicWithAggregatesFilter<"Automation"> | $Enums.KeywordMatchLogic
@@ -660,6 +735,12 @@ export type AutomationCreateInput = {
   bindingWindowEndAt?: Date | string | null
   mediaTypeFilter?: $Enums.MediaTypeFilter
   captionKeywordFilter?: string | null
+  boundMediaId?: string | null
+  boundMediaUrl?: string | null
+  boundThumbnailUrl?: string | null
+  boundAt?: Date | string | null
+  bindingStatus?: $Enums.BindingStatus | null
+  bindingError?: string | null
   triggerType: $Enums.AutomationTrigger
   keywordMatchMode?: $Enums.KeywordMatchMode
   keywordMatchLogic?: $Enums.KeywordMatchLogic
@@ -689,6 +770,7 @@ export type AutomationCreateInput = {
   template?: Prisma.AutomationTemplateCreateNestedOneWithoutAutomationsInput
   executions?: Prisma.AutomationExecutionCreateNestedManyWithoutAutomationInput
   products?: Prisma.AutomationProductCreateNestedManyWithoutAutomationInput
+  alerts?: Prisma.OwnerAlertCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationUncheckedCreateInput = {
@@ -703,6 +785,12 @@ export type AutomationUncheckedCreateInput = {
   bindingWindowEndAt?: Date | string | null
   mediaTypeFilter?: $Enums.MediaTypeFilter
   captionKeywordFilter?: string | null
+  boundMediaId?: string | null
+  boundMediaUrl?: string | null
+  boundThumbnailUrl?: string | null
+  boundAt?: Date | string | null
+  bindingStatus?: $Enums.BindingStatus | null
+  bindingError?: string | null
   triggerType: $Enums.AutomationTrigger
   keywordMatchMode?: $Enums.KeywordMatchMode
   keywordMatchLogic?: $Enums.KeywordMatchLogic
@@ -731,6 +819,7 @@ export type AutomationUncheckedCreateInput = {
   updatedAt?: Date | string
   executions?: Prisma.AutomationExecutionUncheckedCreateNestedManyWithoutAutomationInput
   products?: Prisma.AutomationProductUncheckedCreateNestedManyWithoutAutomationInput
+  alerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationUpdateInput = {
@@ -744,6 +833,12 @@ export type AutomationUpdateInput = {
   bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
   captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
   keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
   keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
@@ -773,6 +868,7 @@ export type AutomationUpdateInput = {
   template?: Prisma.AutomationTemplateUpdateOneWithoutAutomationsNestedInput
   executions?: Prisma.AutomationExecutionUpdateManyWithoutAutomationNestedInput
   products?: Prisma.AutomationProductUpdateManyWithoutAutomationNestedInput
+  alerts?: Prisma.OwnerAlertUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationUncheckedUpdateInput = {
@@ -787,6 +883,12 @@ export type AutomationUncheckedUpdateInput = {
   bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
   captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
   keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
   keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
@@ -815,6 +917,7 @@ export type AutomationUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   executions?: Prisma.AutomationExecutionUncheckedUpdateManyWithoutAutomationNestedInput
   products?: Prisma.AutomationProductUncheckedUpdateManyWithoutAutomationNestedInput
+  alerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationCreateManyInput = {
@@ -829,6 +932,12 @@ export type AutomationCreateManyInput = {
   bindingWindowEndAt?: Date | string | null
   mediaTypeFilter?: $Enums.MediaTypeFilter
   captionKeywordFilter?: string | null
+  boundMediaId?: string | null
+  boundMediaUrl?: string | null
+  boundThumbnailUrl?: string | null
+  boundAt?: Date | string | null
+  bindingStatus?: $Enums.BindingStatus | null
+  bindingError?: string | null
   triggerType: $Enums.AutomationTrigger
   keywordMatchMode?: $Enums.KeywordMatchMode
   keywordMatchLogic?: $Enums.KeywordMatchLogic
@@ -868,6 +977,12 @@ export type AutomationUpdateManyMutationInput = {
   bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
   captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
   keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
   keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
@@ -907,6 +1022,12 @@ export type AutomationUncheckedUpdateManyInput = {
   bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
   captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
   keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
   keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
@@ -965,6 +1086,12 @@ export type AutomationCountOrderByAggregateInput = {
   bindingWindowEndAt?: Prisma.SortOrder
   mediaTypeFilter?: Prisma.SortOrder
   captionKeywordFilter?: Prisma.SortOrder
+  boundMediaId?: Prisma.SortOrder
+  boundMediaUrl?: Prisma.SortOrder
+  boundThumbnailUrl?: Prisma.SortOrder
+  boundAt?: Prisma.SortOrder
+  bindingStatus?: Prisma.SortOrder
+  bindingError?: Prisma.SortOrder
   triggerType?: Prisma.SortOrder
   keywordMatchMode?: Prisma.SortOrder
   keywordMatchLogic?: Prisma.SortOrder
@@ -1009,6 +1136,12 @@ export type AutomationMaxOrderByAggregateInput = {
   bindingWindowEndAt?: Prisma.SortOrder
   mediaTypeFilter?: Prisma.SortOrder
   captionKeywordFilter?: Prisma.SortOrder
+  boundMediaId?: Prisma.SortOrder
+  boundMediaUrl?: Prisma.SortOrder
+  boundThumbnailUrl?: Prisma.SortOrder
+  boundAt?: Prisma.SortOrder
+  bindingStatus?: Prisma.SortOrder
+  bindingError?: Prisma.SortOrder
   triggerType?: Prisma.SortOrder
   keywordMatchMode?: Prisma.SortOrder
   keywordMatchLogic?: Prisma.SortOrder
@@ -1047,6 +1180,12 @@ export type AutomationMinOrderByAggregateInput = {
   bindingWindowEndAt?: Prisma.SortOrder
   mediaTypeFilter?: Prisma.SortOrder
   captionKeywordFilter?: Prisma.SortOrder
+  boundMediaId?: Prisma.SortOrder
+  boundMediaUrl?: Prisma.SortOrder
+  boundThumbnailUrl?: Prisma.SortOrder
+  boundAt?: Prisma.SortOrder
+  bindingStatus?: Prisma.SortOrder
+  bindingError?: Prisma.SortOrder
   triggerType?: Prisma.SortOrder
   keywordMatchMode?: Prisma.SortOrder
   keywordMatchLogic?: Prisma.SortOrder
@@ -1080,6 +1219,11 @@ export type AutomationSumOrderByAggregateInput = {
 export type AutomationScalarRelationFilter = {
   is?: Prisma.AutomationWhereInput
   isNot?: Prisma.AutomationWhereInput
+}
+
+export type AutomationNullableScalarRelationFilter = {
+  is?: Prisma.AutomationWhereInput | null
+  isNot?: Prisma.AutomationWhereInput | null
 }
 
 export type AutomationCreateNestedManyWithoutInstagramAccountInput = {
@@ -1138,6 +1282,10 @@ export type EnumTargetModeFieldUpdateOperationsInput = {
 
 export type EnumMediaTypeFilterFieldUpdateOperationsInput = {
   set?: $Enums.MediaTypeFilter
+}
+
+export type NullableEnumBindingStatusFieldUpdateOperationsInput = {
+  set?: $Enums.BindingStatus | null
 }
 
 export type EnumAutomationTriggerFieldUpdateOperationsInput = {
@@ -1238,6 +1386,22 @@ export type AutomationUncheckedUpdateManyWithoutTemplateNestedInput = {
   deleteMany?: Prisma.AutomationScalarWhereInput | Prisma.AutomationScalarWhereInput[]
 }
 
+export type AutomationCreateNestedOneWithoutAlertsInput = {
+  create?: Prisma.XOR<Prisma.AutomationCreateWithoutAlertsInput, Prisma.AutomationUncheckedCreateWithoutAlertsInput>
+  connectOrCreate?: Prisma.AutomationCreateOrConnectWithoutAlertsInput
+  connect?: Prisma.AutomationWhereUniqueInput
+}
+
+export type AutomationUpdateOneWithoutAlertsNestedInput = {
+  create?: Prisma.XOR<Prisma.AutomationCreateWithoutAlertsInput, Prisma.AutomationUncheckedCreateWithoutAlertsInput>
+  connectOrCreate?: Prisma.AutomationCreateOrConnectWithoutAlertsInput
+  upsert?: Prisma.AutomationUpsertWithoutAlertsInput
+  disconnect?: Prisma.AutomationWhereInput | boolean
+  delete?: Prisma.AutomationWhereInput | boolean
+  connect?: Prisma.AutomationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AutomationUpdateToOneWithWhereWithoutAlertsInput, Prisma.AutomationUpdateWithoutAlertsInput>, Prisma.AutomationUncheckedUpdateWithoutAlertsInput>
+}
+
 export type AutomationCreateNestedOneWithoutProductsInput = {
   create?: Prisma.XOR<Prisma.AutomationCreateWithoutProductsInput, Prisma.AutomationUncheckedCreateWithoutProductsInput>
   connectOrCreate?: Prisma.AutomationCreateOrConnectWithoutProductsInput
@@ -1263,6 +1427,12 @@ export type AutomationCreateWithoutInstagramAccountInput = {
   bindingWindowEndAt?: Date | string | null
   mediaTypeFilter?: $Enums.MediaTypeFilter
   captionKeywordFilter?: string | null
+  boundMediaId?: string | null
+  boundMediaUrl?: string | null
+  boundThumbnailUrl?: string | null
+  boundAt?: Date | string | null
+  bindingStatus?: $Enums.BindingStatus | null
+  bindingError?: string | null
   triggerType: $Enums.AutomationTrigger
   keywordMatchMode?: $Enums.KeywordMatchMode
   keywordMatchLogic?: $Enums.KeywordMatchLogic
@@ -1291,6 +1461,7 @@ export type AutomationCreateWithoutInstagramAccountInput = {
   template?: Prisma.AutomationTemplateCreateNestedOneWithoutAutomationsInput
   executions?: Prisma.AutomationExecutionCreateNestedManyWithoutAutomationInput
   products?: Prisma.AutomationProductCreateNestedManyWithoutAutomationInput
+  alerts?: Prisma.OwnerAlertCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationUncheckedCreateWithoutInstagramAccountInput = {
@@ -1304,6 +1475,12 @@ export type AutomationUncheckedCreateWithoutInstagramAccountInput = {
   bindingWindowEndAt?: Date | string | null
   mediaTypeFilter?: $Enums.MediaTypeFilter
   captionKeywordFilter?: string | null
+  boundMediaId?: string | null
+  boundMediaUrl?: string | null
+  boundThumbnailUrl?: string | null
+  boundAt?: Date | string | null
+  bindingStatus?: $Enums.BindingStatus | null
+  bindingError?: string | null
   triggerType: $Enums.AutomationTrigger
   keywordMatchMode?: $Enums.KeywordMatchMode
   keywordMatchLogic?: $Enums.KeywordMatchLogic
@@ -1332,6 +1509,7 @@ export type AutomationUncheckedCreateWithoutInstagramAccountInput = {
   updatedAt?: Date | string
   executions?: Prisma.AutomationExecutionUncheckedCreateNestedManyWithoutAutomationInput
   products?: Prisma.AutomationProductUncheckedCreateNestedManyWithoutAutomationInput
+  alerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationCreateOrConnectWithoutInstagramAccountInput = {
@@ -1375,6 +1553,12 @@ export type AutomationScalarWhereInput = {
   bindingWindowEndAt?: Prisma.DateTimeNullableFilter<"Automation"> | Date | string | null
   mediaTypeFilter?: Prisma.EnumMediaTypeFilterFilter<"Automation"> | $Enums.MediaTypeFilter
   captionKeywordFilter?: Prisma.StringNullableFilter<"Automation"> | string | null
+  boundMediaId?: Prisma.StringNullableFilter<"Automation"> | string | null
+  boundMediaUrl?: Prisma.StringNullableFilter<"Automation"> | string | null
+  boundThumbnailUrl?: Prisma.StringNullableFilter<"Automation"> | string | null
+  boundAt?: Prisma.DateTimeNullableFilter<"Automation"> | Date | string | null
+  bindingStatus?: Prisma.EnumBindingStatusNullableFilter<"Automation"> | $Enums.BindingStatus | null
+  bindingError?: Prisma.StringNullableFilter<"Automation"> | string | null
   triggerType?: Prisma.EnumAutomationTriggerFilter<"Automation"> | $Enums.AutomationTrigger
   keywordMatchMode?: Prisma.EnumKeywordMatchModeFilter<"Automation"> | $Enums.KeywordMatchMode
   keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFilter<"Automation"> | $Enums.KeywordMatchLogic
@@ -1414,6 +1598,12 @@ export type AutomationCreateWithoutExecutionsInput = {
   bindingWindowEndAt?: Date | string | null
   mediaTypeFilter?: $Enums.MediaTypeFilter
   captionKeywordFilter?: string | null
+  boundMediaId?: string | null
+  boundMediaUrl?: string | null
+  boundThumbnailUrl?: string | null
+  boundAt?: Date | string | null
+  bindingStatus?: $Enums.BindingStatus | null
+  bindingError?: string | null
   triggerType: $Enums.AutomationTrigger
   keywordMatchMode?: $Enums.KeywordMatchMode
   keywordMatchLogic?: $Enums.KeywordMatchLogic
@@ -1442,6 +1632,7 @@ export type AutomationCreateWithoutExecutionsInput = {
   instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
   template?: Prisma.AutomationTemplateCreateNestedOneWithoutAutomationsInput
   products?: Prisma.AutomationProductCreateNestedManyWithoutAutomationInput
+  alerts?: Prisma.OwnerAlertCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationUncheckedCreateWithoutExecutionsInput = {
@@ -1456,6 +1647,12 @@ export type AutomationUncheckedCreateWithoutExecutionsInput = {
   bindingWindowEndAt?: Date | string | null
   mediaTypeFilter?: $Enums.MediaTypeFilter
   captionKeywordFilter?: string | null
+  boundMediaId?: string | null
+  boundMediaUrl?: string | null
+  boundThumbnailUrl?: string | null
+  boundAt?: Date | string | null
+  bindingStatus?: $Enums.BindingStatus | null
+  bindingError?: string | null
   triggerType: $Enums.AutomationTrigger
   keywordMatchMode?: $Enums.KeywordMatchMode
   keywordMatchLogic?: $Enums.KeywordMatchLogic
@@ -1483,6 +1680,7 @@ export type AutomationUncheckedCreateWithoutExecutionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   products?: Prisma.AutomationProductUncheckedCreateNestedManyWithoutAutomationInput
+  alerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationCreateOrConnectWithoutExecutionsInput = {
@@ -1512,6 +1710,12 @@ export type AutomationUpdateWithoutExecutionsInput = {
   bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
   captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
   keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
   keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
@@ -1540,6 +1744,7 @@ export type AutomationUpdateWithoutExecutionsInput = {
   instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutAutomationsNestedInput
   template?: Prisma.AutomationTemplateUpdateOneWithoutAutomationsNestedInput
   products?: Prisma.AutomationProductUpdateManyWithoutAutomationNestedInput
+  alerts?: Prisma.OwnerAlertUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationUncheckedUpdateWithoutExecutionsInput = {
@@ -1554,6 +1759,12 @@ export type AutomationUncheckedUpdateWithoutExecutionsInput = {
   bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
   captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
   keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
   keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
@@ -1581,6 +1792,7 @@ export type AutomationUncheckedUpdateWithoutExecutionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   products?: Prisma.AutomationProductUncheckedUpdateManyWithoutAutomationNestedInput
+  alerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationCreateWithoutTemplateInput = {
@@ -1594,6 +1806,12 @@ export type AutomationCreateWithoutTemplateInput = {
   bindingWindowEndAt?: Date | string | null
   mediaTypeFilter?: $Enums.MediaTypeFilter
   captionKeywordFilter?: string | null
+  boundMediaId?: string | null
+  boundMediaUrl?: string | null
+  boundThumbnailUrl?: string | null
+  boundAt?: Date | string | null
+  bindingStatus?: $Enums.BindingStatus | null
+  bindingError?: string | null
   triggerType: $Enums.AutomationTrigger
   keywordMatchMode?: $Enums.KeywordMatchMode
   keywordMatchLogic?: $Enums.KeywordMatchLogic
@@ -1622,6 +1840,7 @@ export type AutomationCreateWithoutTemplateInput = {
   instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
   executions?: Prisma.AutomationExecutionCreateNestedManyWithoutAutomationInput
   products?: Prisma.AutomationProductCreateNestedManyWithoutAutomationInput
+  alerts?: Prisma.OwnerAlertCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationUncheckedCreateWithoutTemplateInput = {
@@ -1636,6 +1855,12 @@ export type AutomationUncheckedCreateWithoutTemplateInput = {
   bindingWindowEndAt?: Date | string | null
   mediaTypeFilter?: $Enums.MediaTypeFilter
   captionKeywordFilter?: string | null
+  boundMediaId?: string | null
+  boundMediaUrl?: string | null
+  boundThumbnailUrl?: string | null
+  boundAt?: Date | string | null
+  bindingStatus?: $Enums.BindingStatus | null
+  bindingError?: string | null
   triggerType: $Enums.AutomationTrigger
   keywordMatchMode?: $Enums.KeywordMatchMode
   keywordMatchLogic?: $Enums.KeywordMatchLogic
@@ -1663,6 +1888,7 @@ export type AutomationUncheckedCreateWithoutTemplateInput = {
   updatedAt?: Date | string
   executions?: Prisma.AutomationExecutionUncheckedCreateNestedManyWithoutAutomationInput
   products?: Prisma.AutomationProductUncheckedCreateNestedManyWithoutAutomationInput
+  alerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationCreateOrConnectWithoutTemplateInput = {
@@ -1691,7 +1917,7 @@ export type AutomationUpdateManyWithWhereWithoutTemplateInput = {
   data: Prisma.XOR<Prisma.AutomationUpdateManyMutationInput, Prisma.AutomationUncheckedUpdateManyWithoutTemplateInput>
 }
 
-export type AutomationCreateWithoutProductsInput = {
+export type AutomationCreateWithoutAlertsInput = {
   id?: string
   name: string
   targetMode?: $Enums.TargetMode
@@ -1702,6 +1928,12 @@ export type AutomationCreateWithoutProductsInput = {
   bindingWindowEndAt?: Date | string | null
   mediaTypeFilter?: $Enums.MediaTypeFilter
   captionKeywordFilter?: string | null
+  boundMediaId?: string | null
+  boundMediaUrl?: string | null
+  boundThumbnailUrl?: string | null
+  boundAt?: Date | string | null
+  bindingStatus?: $Enums.BindingStatus | null
+  bindingError?: string | null
   triggerType: $Enums.AutomationTrigger
   keywordMatchMode?: $Enums.KeywordMatchMode
   keywordMatchLogic?: $Enums.KeywordMatchLogic
@@ -1730,9 +1962,10 @@ export type AutomationCreateWithoutProductsInput = {
   instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
   template?: Prisma.AutomationTemplateCreateNestedOneWithoutAutomationsInput
   executions?: Prisma.AutomationExecutionCreateNestedManyWithoutAutomationInput
+  products?: Prisma.AutomationProductCreateNestedManyWithoutAutomationInput
 }
 
-export type AutomationUncheckedCreateWithoutProductsInput = {
+export type AutomationUncheckedCreateWithoutAlertsInput = {
   id?: string
   instagramAccountId: string
   name: string
@@ -1744,6 +1977,12 @@ export type AutomationUncheckedCreateWithoutProductsInput = {
   bindingWindowEndAt?: Date | string | null
   mediaTypeFilter?: $Enums.MediaTypeFilter
   captionKeywordFilter?: string | null
+  boundMediaId?: string | null
+  boundMediaUrl?: string | null
+  boundThumbnailUrl?: string | null
+  boundAt?: Date | string | null
+  bindingStatus?: $Enums.BindingStatus | null
+  bindingError?: string | null
   triggerType: $Enums.AutomationTrigger
   keywordMatchMode?: $Enums.KeywordMatchMode
   keywordMatchLogic?: $Enums.KeywordMatchLogic
@@ -1771,6 +2010,215 @@ export type AutomationUncheckedCreateWithoutProductsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   executions?: Prisma.AutomationExecutionUncheckedCreateNestedManyWithoutAutomationInput
+  products?: Prisma.AutomationProductUncheckedCreateNestedManyWithoutAutomationInput
+}
+
+export type AutomationCreateOrConnectWithoutAlertsInput = {
+  where: Prisma.AutomationWhereUniqueInput
+  create: Prisma.XOR<Prisma.AutomationCreateWithoutAlertsInput, Prisma.AutomationUncheckedCreateWithoutAlertsInput>
+}
+
+export type AutomationUpsertWithoutAlertsInput = {
+  update: Prisma.XOR<Prisma.AutomationUpdateWithoutAlertsInput, Prisma.AutomationUncheckedUpdateWithoutAlertsInput>
+  create: Prisma.XOR<Prisma.AutomationCreateWithoutAlertsInput, Prisma.AutomationUncheckedCreateWithoutAlertsInput>
+  where?: Prisma.AutomationWhereInput
+}
+
+export type AutomationUpdateToOneWithWhereWithoutAlertsInput = {
+  where?: Prisma.AutomationWhereInput
+  data: Prisma.XOR<Prisma.AutomationUpdateWithoutAlertsInput, Prisma.AutomationUncheckedUpdateWithoutAlertsInput>
+}
+
+export type AutomationUpdateWithoutAlertsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
+  mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaPermalink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledActivateAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
+  captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
+  keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
+  keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
+  keywords?: Prisma.AutomationUpdatekeywordsInput | string[]
+  publicReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publicReplyText?: Prisma.StringFieldUpdateOperationsInput | string
+  publicReplyVariations?: Prisma.AutomationUpdatepublicReplyVariationsInput | string[]
+  dmMessageText?: Prisma.StringFieldUpdateOperationsInput | string
+  dmLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productDeliveryMode?: Prisma.EnumProductDeliveryModeFieldUpdateOperationsInput | $Enums.ProductDeliveryMode
+  productIntroText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productClosingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryMode?: Prisma.EnumDeliveryModeFieldUpdateOperationsInput | $Enums.DeliveryMode
+  buttonLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cooldownSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  dmMeFallbackEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followInstructionText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followSuccessText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutAutomationsNestedInput
+  template?: Prisma.AutomationTemplateUpdateOneWithoutAutomationsNestedInput
+  executions?: Prisma.AutomationExecutionUpdateManyWithoutAutomationNestedInput
+  products?: Prisma.AutomationProductUpdateManyWithoutAutomationNestedInput
+}
+
+export type AutomationUncheckedUpdateWithoutAlertsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  instagramAccountId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  targetMode?: Prisma.EnumTargetModeFieldUpdateOperationsInput | $Enums.TargetMode
+  mediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaPermalink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mediaType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledActivateAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
+  captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
+  keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
+  keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
+  keywords?: Prisma.AutomationUpdatekeywordsInput | string[]
+  publicReplyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  publicReplyText?: Prisma.StringFieldUpdateOperationsInput | string
+  publicReplyVariations?: Prisma.AutomationUpdatepublicReplyVariationsInput | string[]
+  dmMessageText?: Prisma.StringFieldUpdateOperationsInput | string
+  dmLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productDeliveryMode?: Prisma.EnumProductDeliveryModeFieldUpdateOperationsInput | $Enums.ProductDeliveryMode
+  productIntroText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  productClosingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryMode?: Prisma.EnumDeliveryModeFieldUpdateOperationsInput | $Enums.DeliveryMode
+  buttonLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cooldownSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  dmMeFallbackEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followInstructionText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followSuccessText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followFallbackText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  followUpText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAutomationStatusFieldUpdateOperationsInput | $Enums.AutomationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  executions?: Prisma.AutomationExecutionUncheckedUpdateManyWithoutAutomationNestedInput
+  products?: Prisma.AutomationProductUncheckedUpdateManyWithoutAutomationNestedInput
+}
+
+export type AutomationCreateWithoutProductsInput = {
+  id?: string
+  name: string
+  targetMode?: $Enums.TargetMode
+  mediaId?: string | null
+  mediaPermalink?: string | null
+  mediaType?: string | null
+  scheduledActivateAt?: Date | string | null
+  bindingWindowEndAt?: Date | string | null
+  mediaTypeFilter?: $Enums.MediaTypeFilter
+  captionKeywordFilter?: string | null
+  boundMediaId?: string | null
+  boundMediaUrl?: string | null
+  boundThumbnailUrl?: string | null
+  boundAt?: Date | string | null
+  bindingStatus?: $Enums.BindingStatus | null
+  bindingError?: string | null
+  triggerType: $Enums.AutomationTrigger
+  keywordMatchMode?: $Enums.KeywordMatchMode
+  keywordMatchLogic?: $Enums.KeywordMatchLogic
+  keywords?: Prisma.AutomationCreatekeywordsInput | string[]
+  publicReplyEnabled?: boolean
+  publicReplyText: string
+  publicReplyVariations?: Prisma.AutomationCreatepublicReplyVariationsInput | string[]
+  dmMessageText: string
+  dmLink?: string | null
+  productDeliveryMode?: $Enums.ProductDeliveryMode
+  productIntroText?: string | null
+  productClosingText?: string | null
+  deliveryMode?: $Enums.DeliveryMode
+  buttonLabel?: string | null
+  cooldownSeconds?: number
+  dmMeFallbackEnabled?: boolean
+  followRequired?: boolean
+  followInstructionText?: string | null
+  followSuccessText?: string | null
+  followFallbackText?: string | null
+  followUpEnabled?: boolean
+  followUpText?: string | null
+  status?: $Enums.AutomationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccount: Prisma.InstagramAccountCreateNestedOneWithoutAutomationsInput
+  template?: Prisma.AutomationTemplateCreateNestedOneWithoutAutomationsInput
+  executions?: Prisma.AutomationExecutionCreateNestedManyWithoutAutomationInput
+  alerts?: Prisma.OwnerAlertCreateNestedManyWithoutAutomationInput
+}
+
+export type AutomationUncheckedCreateWithoutProductsInput = {
+  id?: string
+  instagramAccountId: string
+  name: string
+  targetMode?: $Enums.TargetMode
+  mediaId?: string | null
+  mediaPermalink?: string | null
+  mediaType?: string | null
+  scheduledActivateAt?: Date | string | null
+  bindingWindowEndAt?: Date | string | null
+  mediaTypeFilter?: $Enums.MediaTypeFilter
+  captionKeywordFilter?: string | null
+  boundMediaId?: string | null
+  boundMediaUrl?: string | null
+  boundThumbnailUrl?: string | null
+  boundAt?: Date | string | null
+  bindingStatus?: $Enums.BindingStatus | null
+  bindingError?: string | null
+  triggerType: $Enums.AutomationTrigger
+  keywordMatchMode?: $Enums.KeywordMatchMode
+  keywordMatchLogic?: $Enums.KeywordMatchLogic
+  keywords?: Prisma.AutomationCreatekeywordsInput | string[]
+  publicReplyEnabled?: boolean
+  publicReplyText: string
+  publicReplyVariations?: Prisma.AutomationCreatepublicReplyVariationsInput | string[]
+  dmMessageText: string
+  dmLink?: string | null
+  productDeliveryMode?: $Enums.ProductDeliveryMode
+  productIntroText?: string | null
+  productClosingText?: string | null
+  deliveryMode?: $Enums.DeliveryMode
+  buttonLabel?: string | null
+  cooldownSeconds?: number
+  dmMeFallbackEnabled?: boolean
+  followRequired?: boolean
+  followInstructionText?: string | null
+  followSuccessText?: string | null
+  followFallbackText?: string | null
+  followUpEnabled?: boolean
+  followUpText?: string | null
+  templateId?: string | null
+  status?: $Enums.AutomationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  executions?: Prisma.AutomationExecutionUncheckedCreateNestedManyWithoutAutomationInput
+  alerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutAutomationInput
 }
 
 export type AutomationCreateOrConnectWithoutProductsInput = {
@@ -1800,6 +2248,12 @@ export type AutomationUpdateWithoutProductsInput = {
   bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
   captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
   keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
   keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
@@ -1828,6 +2282,7 @@ export type AutomationUpdateWithoutProductsInput = {
   instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutAutomationsNestedInput
   template?: Prisma.AutomationTemplateUpdateOneWithoutAutomationsNestedInput
   executions?: Prisma.AutomationExecutionUpdateManyWithoutAutomationNestedInput
+  alerts?: Prisma.OwnerAlertUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationUncheckedUpdateWithoutProductsInput = {
@@ -1842,6 +2297,12 @@ export type AutomationUncheckedUpdateWithoutProductsInput = {
   bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
   captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
   keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
   keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
@@ -1869,6 +2330,7 @@ export type AutomationUncheckedUpdateWithoutProductsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   executions?: Prisma.AutomationExecutionUncheckedUpdateManyWithoutAutomationNestedInput
+  alerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationCreateManyInstagramAccountInput = {
@@ -1882,6 +2344,12 @@ export type AutomationCreateManyInstagramAccountInput = {
   bindingWindowEndAt?: Date | string | null
   mediaTypeFilter?: $Enums.MediaTypeFilter
   captionKeywordFilter?: string | null
+  boundMediaId?: string | null
+  boundMediaUrl?: string | null
+  boundThumbnailUrl?: string | null
+  boundAt?: Date | string | null
+  bindingStatus?: $Enums.BindingStatus | null
+  bindingError?: string | null
   triggerType: $Enums.AutomationTrigger
   keywordMatchMode?: $Enums.KeywordMatchMode
   keywordMatchLogic?: $Enums.KeywordMatchLogic
@@ -1921,6 +2389,12 @@ export type AutomationUpdateWithoutInstagramAccountInput = {
   bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
   captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
   keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
   keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
@@ -1949,6 +2423,7 @@ export type AutomationUpdateWithoutInstagramAccountInput = {
   template?: Prisma.AutomationTemplateUpdateOneWithoutAutomationsNestedInput
   executions?: Prisma.AutomationExecutionUpdateManyWithoutAutomationNestedInput
   products?: Prisma.AutomationProductUpdateManyWithoutAutomationNestedInput
+  alerts?: Prisma.OwnerAlertUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationUncheckedUpdateWithoutInstagramAccountInput = {
@@ -1962,6 +2437,12 @@ export type AutomationUncheckedUpdateWithoutInstagramAccountInput = {
   bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
   captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
   keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
   keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
@@ -1990,6 +2471,7 @@ export type AutomationUncheckedUpdateWithoutInstagramAccountInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   executions?: Prisma.AutomationExecutionUncheckedUpdateManyWithoutAutomationNestedInput
   products?: Prisma.AutomationProductUncheckedUpdateManyWithoutAutomationNestedInput
+  alerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationUncheckedUpdateManyWithoutInstagramAccountInput = {
@@ -2003,6 +2485,12 @@ export type AutomationUncheckedUpdateManyWithoutInstagramAccountInput = {
   bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
   captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
   keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
   keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
@@ -2043,6 +2531,12 @@ export type AutomationCreateManyTemplateInput = {
   bindingWindowEndAt?: Date | string | null
   mediaTypeFilter?: $Enums.MediaTypeFilter
   captionKeywordFilter?: string | null
+  boundMediaId?: string | null
+  boundMediaUrl?: string | null
+  boundThumbnailUrl?: string | null
+  boundAt?: Date | string | null
+  bindingStatus?: $Enums.BindingStatus | null
+  bindingError?: string | null
   triggerType: $Enums.AutomationTrigger
   keywordMatchMode?: $Enums.KeywordMatchMode
   keywordMatchLogic?: $Enums.KeywordMatchLogic
@@ -2081,6 +2575,12 @@ export type AutomationUpdateWithoutTemplateInput = {
   bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
   captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
   keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
   keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
@@ -2109,6 +2609,7 @@ export type AutomationUpdateWithoutTemplateInput = {
   instagramAccount?: Prisma.InstagramAccountUpdateOneRequiredWithoutAutomationsNestedInput
   executions?: Prisma.AutomationExecutionUpdateManyWithoutAutomationNestedInput
   products?: Prisma.AutomationProductUpdateManyWithoutAutomationNestedInput
+  alerts?: Prisma.OwnerAlertUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationUncheckedUpdateWithoutTemplateInput = {
@@ -2123,6 +2624,12 @@ export type AutomationUncheckedUpdateWithoutTemplateInput = {
   bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
   captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
   keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
   keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
@@ -2150,6 +2657,7 @@ export type AutomationUncheckedUpdateWithoutTemplateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   executions?: Prisma.AutomationExecutionUncheckedUpdateManyWithoutAutomationNestedInput
   products?: Prisma.AutomationProductUncheckedUpdateManyWithoutAutomationNestedInput
+  alerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutAutomationNestedInput
 }
 
 export type AutomationUncheckedUpdateManyWithoutTemplateInput = {
@@ -2164,6 +2672,12 @@ export type AutomationUncheckedUpdateManyWithoutTemplateInput = {
   bindingWindowEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mediaTypeFilter?: Prisma.EnumMediaTypeFilterFieldUpdateOperationsInput | $Enums.MediaTypeFilter
   captionKeywordFilter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundMediaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundThumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boundAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bindingStatus?: Prisma.NullableEnumBindingStatusFieldUpdateOperationsInput | $Enums.BindingStatus | null
+  bindingError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   triggerType?: Prisma.EnumAutomationTriggerFieldUpdateOperationsInput | $Enums.AutomationTrigger
   keywordMatchMode?: Prisma.EnumKeywordMatchModeFieldUpdateOperationsInput | $Enums.KeywordMatchMode
   keywordMatchLogic?: Prisma.EnumKeywordMatchLogicFieldUpdateOperationsInput | $Enums.KeywordMatchLogic
@@ -2199,11 +2713,13 @@ export type AutomationUncheckedUpdateManyWithoutTemplateInput = {
 export type AutomationCountOutputType = {
   executions: number
   products: number
+  alerts: number
 }
 
 export type AutomationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   executions?: boolean | AutomationCountOutputTypeCountExecutionsArgs
   products?: boolean | AutomationCountOutputTypeCountProductsArgs
+  alerts?: boolean | AutomationCountOutputTypeCountAlertsArgs
 }
 
 /**
@@ -2230,6 +2746,13 @@ export type AutomationCountOutputTypeCountProductsArgs<ExtArgs extends runtime.T
   where?: Prisma.AutomationProductWhereInput
 }
 
+/**
+ * AutomationCountOutputType without action
+ */
+export type AutomationCountOutputTypeCountAlertsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OwnerAlertWhereInput
+}
+
 
 export type AutomationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2243,6 +2766,12 @@ export type AutomationSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   bindingWindowEndAt?: boolean
   mediaTypeFilter?: boolean
   captionKeywordFilter?: boolean
+  boundMediaId?: boolean
+  boundMediaUrl?: boolean
+  boundThumbnailUrl?: boolean
+  boundAt?: boolean
+  bindingStatus?: boolean
+  bindingError?: boolean
   triggerType?: boolean
   keywordMatchMode?: boolean
   keywordMatchLogic?: boolean
@@ -2273,6 +2802,7 @@ export type AutomationSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   template?: boolean | Prisma.Automation$templateArgs<ExtArgs>
   executions?: boolean | Prisma.Automation$executionsArgs<ExtArgs>
   products?: boolean | Prisma.Automation$productsArgs<ExtArgs>
+  alerts?: boolean | Prisma.Automation$alertsArgs<ExtArgs>
   _count?: boolean | Prisma.AutomationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["automation"]>
 
@@ -2288,6 +2818,12 @@ export type AutomationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   bindingWindowEndAt?: boolean
   mediaTypeFilter?: boolean
   captionKeywordFilter?: boolean
+  boundMediaId?: boolean
+  boundMediaUrl?: boolean
+  boundThumbnailUrl?: boolean
+  boundAt?: boolean
+  bindingStatus?: boolean
+  bindingError?: boolean
   triggerType?: boolean
   keywordMatchMode?: boolean
   keywordMatchLogic?: boolean
@@ -2330,6 +2866,12 @@ export type AutomationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   bindingWindowEndAt?: boolean
   mediaTypeFilter?: boolean
   captionKeywordFilter?: boolean
+  boundMediaId?: boolean
+  boundMediaUrl?: boolean
+  boundThumbnailUrl?: boolean
+  boundAt?: boolean
+  bindingStatus?: boolean
+  bindingError?: boolean
   triggerType?: boolean
   keywordMatchMode?: boolean
   keywordMatchLogic?: boolean
@@ -2372,6 +2914,12 @@ export type AutomationSelectScalar = {
   bindingWindowEndAt?: boolean
   mediaTypeFilter?: boolean
   captionKeywordFilter?: boolean
+  boundMediaId?: boolean
+  boundMediaUrl?: boolean
+  boundThumbnailUrl?: boolean
+  boundAt?: boolean
+  bindingStatus?: boolean
+  bindingError?: boolean
   triggerType?: boolean
   keywordMatchMode?: boolean
   keywordMatchLogic?: boolean
@@ -2400,12 +2948,13 @@ export type AutomationSelectScalar = {
   updatedAt?: boolean
 }
 
-export type AutomationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "instagramAccountId" | "name" | "targetMode" | "mediaId" | "mediaPermalink" | "mediaType" | "scheduledActivateAt" | "bindingWindowEndAt" | "mediaTypeFilter" | "captionKeywordFilter" | "triggerType" | "keywordMatchMode" | "keywordMatchLogic" | "keywords" | "publicReplyEnabled" | "publicReplyText" | "publicReplyVariations" | "dmMessageText" | "dmLink" | "productDeliveryMode" | "productIntroText" | "productClosingText" | "deliveryMode" | "buttonLabel" | "cooldownSeconds" | "dmMeFallbackEnabled" | "followRequired" | "followInstructionText" | "followSuccessText" | "followFallbackText" | "followUpEnabled" | "followUpText" | "templateId" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["automation"]>
+export type AutomationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "instagramAccountId" | "name" | "targetMode" | "mediaId" | "mediaPermalink" | "mediaType" | "scheduledActivateAt" | "bindingWindowEndAt" | "mediaTypeFilter" | "captionKeywordFilter" | "boundMediaId" | "boundMediaUrl" | "boundThumbnailUrl" | "boundAt" | "bindingStatus" | "bindingError" | "triggerType" | "keywordMatchMode" | "keywordMatchLogic" | "keywords" | "publicReplyEnabled" | "publicReplyText" | "publicReplyVariations" | "dmMessageText" | "dmLink" | "productDeliveryMode" | "productIntroText" | "productClosingText" | "deliveryMode" | "buttonLabel" | "cooldownSeconds" | "dmMeFallbackEnabled" | "followRequired" | "followInstructionText" | "followSuccessText" | "followFallbackText" | "followUpEnabled" | "followUpText" | "templateId" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["automation"]>
 export type AutomationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   instagramAccount?: boolean | Prisma.InstagramAccountDefaultArgs<ExtArgs>
   template?: boolean | Prisma.Automation$templateArgs<ExtArgs>
   executions?: boolean | Prisma.Automation$executionsArgs<ExtArgs>
   products?: boolean | Prisma.Automation$productsArgs<ExtArgs>
+  alerts?: boolean | Prisma.Automation$alertsArgs<ExtArgs>
   _count?: boolean | Prisma.AutomationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AutomationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2424,6 +2973,7 @@ export type $AutomationPayload<ExtArgs extends runtime.Types.Extensions.Internal
     template: Prisma.$AutomationTemplatePayload<ExtArgs> | null
     executions: Prisma.$AutomationExecutionPayload<ExtArgs>[]
     products: Prisma.$AutomationProductPayload<ExtArgs>[]
+    alerts: Prisma.$OwnerAlertPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2437,6 +2987,12 @@ export type $AutomationPayload<ExtArgs extends runtime.Types.Extensions.Internal
     bindingWindowEndAt: Date | null
     mediaTypeFilter: $Enums.MediaTypeFilter
     captionKeywordFilter: string | null
+    boundMediaId: string | null
+    boundMediaUrl: string | null
+    boundThumbnailUrl: string | null
+    boundAt: Date | null
+    bindingStatus: $Enums.BindingStatus | null
+    bindingError: string | null
     triggerType: $Enums.AutomationTrigger
     keywordMatchMode: $Enums.KeywordMatchMode
     keywordMatchLogic: $Enums.KeywordMatchLogic
@@ -2861,6 +3417,7 @@ export interface Prisma__AutomationClient<T, Null = never, ExtArgs extends runti
   template<T extends Prisma.Automation$templateArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Automation$templateArgs<ExtArgs>>): Prisma.Prisma__AutomationTemplateClient<runtime.Types.Result.GetResult<Prisma.$AutomationTemplatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   executions<T extends Prisma.Automation$executionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Automation$executionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AutomationExecutionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   products<T extends Prisma.Automation$productsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Automation$productsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AutomationProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  alerts<T extends Prisma.Automation$alertsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Automation$alertsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OwnerAlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2901,6 +3458,12 @@ export interface AutomationFieldRefs {
   readonly bindingWindowEndAt: Prisma.FieldRef<"Automation", 'DateTime'>
   readonly mediaTypeFilter: Prisma.FieldRef<"Automation", 'MediaTypeFilter'>
   readonly captionKeywordFilter: Prisma.FieldRef<"Automation", 'String'>
+  readonly boundMediaId: Prisma.FieldRef<"Automation", 'String'>
+  readonly boundMediaUrl: Prisma.FieldRef<"Automation", 'String'>
+  readonly boundThumbnailUrl: Prisma.FieldRef<"Automation", 'String'>
+  readonly boundAt: Prisma.FieldRef<"Automation", 'DateTime'>
+  readonly bindingStatus: Prisma.FieldRef<"Automation", 'BindingStatus'>
+  readonly bindingError: Prisma.FieldRef<"Automation", 'String'>
   readonly triggerType: Prisma.FieldRef<"Automation", 'AutomationTrigger'>
   readonly keywordMatchMode: Prisma.FieldRef<"Automation", 'KeywordMatchMode'>
   readonly keywordMatchLogic: Prisma.FieldRef<"Automation", 'KeywordMatchLogic'>
@@ -3392,6 +3955,30 @@ export type Automation$productsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.AutomationProductScalarFieldEnum | Prisma.AutomationProductScalarFieldEnum[]
+}
+
+/**
+ * Automation.alerts
+ */
+export type Automation$alertsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OwnerAlert
+   */
+  select?: Prisma.OwnerAlertSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OwnerAlert
+   */
+  omit?: Prisma.OwnerAlertOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OwnerAlertInclude<ExtArgs> | null
+  where?: Prisma.OwnerAlertWhereInput
+  orderBy?: Prisma.OwnerAlertOrderByWithRelationInput | Prisma.OwnerAlertOrderByWithRelationInput[]
+  cursor?: Prisma.OwnerAlertWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OwnerAlertScalarFieldEnum | Prisma.OwnerAlertScalarFieldEnum[]
 }
 
 /**

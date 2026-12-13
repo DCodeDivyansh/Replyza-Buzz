@@ -6,6 +6,7 @@ import { processAutomationJob } from "./processors/automation.processor";
 import { checkTokenExpirations } from "./processors/token-expiry.processor";
 import { processFollowCheckJob } from "./processors/follow-check.processor";
 import { processScheduleBindingJob } from "./processors/schedule-binding.processor";
+import { runLinkHealthScan } from "./processors/link-health.processor";
 import {
   dispatchPendingOutboxEvents,
   recoverOrphanedRecords,
@@ -121,6 +122,44 @@ async function initTokenExpirySchedule() {
 
 initTokenExpirySchedule();
 
+// Link health checker queue & repeatable job (every 6 hours)
+const linkHealthQueue = new Queue("link-health-checker", {
+  connection: redisConnection,
+});
+
+const linkHealthWorker = new Worker(
+  "link-health-checker",
+  async () => {
+    console.log("[LinkHealthChecker] Scanning active automation product links...");
+    const stats = await runLinkHealthScan();
+    console.log("[LinkHealthChecker] Scan complete:", stats);
+  },
+  {
+    connection: redisConnection,
+    concurrency: 1,
+  }
+);
+
+async function initLinkHealthSchedule() {
+  try {
+    await linkHealthQueue.add(
+      "periodic-link-health-check",
+      {},
+      {
+        repeat: {
+          every: 6 * 60 * 60 * 1000,
+        },
+        removeOnComplete: true,
+        removeOnFail: 10,
+      }
+    );
+  } catch (err) {
+    console.warn("[Worker] Could not register link health repeatable job:", err);
+  }
+}
+
+initLinkHealthSchedule();
+
 worker.on("ready", () => {
   console.log("[Worker] Ready and waiting for jobs");
 });
@@ -226,6 +265,8 @@ async function shutdown(signal: string) {
   await scheduleBindingWorker.close();
   await tokenExpiryWorker.close();
   await tokenExpiryQueue.close();
+  await linkHealthWorker.close();
+  await linkHealthQueue.close();
   await redisConnection.quit();
   await prisma.$disconnect();
 

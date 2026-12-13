@@ -20,6 +20,7 @@ model User {
   automationTemplates AutomationTemplate[]
   affiliateProducts AffiliateProduct[]
   affiliateIntegrations AffiliateIntegration[]
+  ownerAlerts       OwnerAlert[]
 
   @@map("users")
 }
@@ -207,6 +208,32 @@ enum ConversationState {
   NEEDS_RECONNECT
 }
 
+enum BindingStatus {
+  PENDING
+  BOUND
+  FAILED
+}
+
+enum LinkStatus {
+  HEALTHY
+  BROKEN
+  DIRECT_NO_COMMISSION
+  UNCHECKED
+}
+
+enum AffiliateNetwork {
+  EARNKARO
+  MEESHO
+  CUELINKS
+  OTHER
+  NONE
+}
+
+enum OwnerAlertType {
+  BINDING_FAILED
+  LINK_BROKEN
+}
+
 model Automation {
   id                 String            @id @default(uuid()) @db.Uuid
   instagramAccountId String            @db.Uuid
@@ -220,6 +247,12 @@ model Automation {
   bindingWindowEndAt  DateTime?
   mediaTypeFilter    MediaTypeFilter   @default(ANY)
   captionKeywordFilter String?
+  boundMediaId       String?
+  boundMediaUrl      String?
+  boundThumbnailUrl  String?
+  boundAt            DateTime?
+  bindingStatus      BindingStatus?
+  bindingError       String?
 
   triggerType        AutomationTrigger
   keywordMatchMode   KeywordMatchMode  @default(CONTAINS)
@@ -258,6 +291,7 @@ model Automation {
   template           AutomationTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)
   executions         AutomationExecution[]
   products           AutomationProduct[]
+  alerts             OwnerAlert[]
 
   @@index([instagramAccountId, mediaId])
   @@index([instagramAccountId, status])
@@ -441,17 +475,42 @@ model AffiliateProduct {
   category         String?
   ctaLabel         String        @default("Shop Now")
   notes            String?
-  status           ProductStatus @default(ACTIVE)
-  createdAt        DateTime      @default(now())
-  updatedAt        DateTime      @updatedAt
+  status           ProductStatus    @default(ACTIVE)
+  linkStatus       LinkStatus       @default(UNCHECKED)
+  isAffiliateLink  Boolean          @default(false)
+  affiliateNetwork AffiliateNetwork @default(NONE)
+  lastCheckedAt    DateTime?
+  lastCheckError   String?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
 
   user               User                @relation(fields: [userId], references: [id], onDelete: Cascade)
   automationProducts AutomationProduct[]
 
   @@index([userId, status])
+  @@index([userId, linkStatus])
   @@index([userId, category])
   @@index([userId, brand])
   @@map("affiliate_products")
+}
+
+model OwnerAlert {
+  id           String         @id @default(uuid()) @db.Uuid
+  userId       String         @db.Uuid
+  automationId String?        @db.Uuid
+  type         OwnerAlertType
+  title        String
+  message      String
+  isRead       Boolean        @default(false)
+  resolvedAt   DateTime?
+  createdAt    DateTime       @default(now())
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  automation Automation? @relation(fields: [automationId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead, createdAt])
+  @@index([automationId])
+  @@map("owner_alerts")
 }
 
 model AutomationProduct {

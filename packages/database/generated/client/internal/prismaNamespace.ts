@@ -409,6 +409,7 @@ export const ModelName = {
   MessagingWebhookEvent: 'MessagingWebhookEvent',
   AutomationTemplate: 'AutomationTemplate',
   AffiliateProduct: 'AffiliateProduct',
+  OwnerAlert: 'OwnerAlert',
   AutomationProduct: 'AutomationProduct'
 } as const
 
@@ -425,7 +426,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "affiliateIntegration" | "instagramAccount" | "refreshToken" | "automation" | "webhookEvent" | "automationExecution" | "deliveryAction" | "outboxEvent" | "messagingWebhookEvent" | "automationTemplate" | "affiliateProduct" | "automationProduct"
+    modelProps: "user" | "affiliateIntegration" | "instagramAccount" | "refreshToken" | "automation" | "webhookEvent" | "automationExecution" | "deliveryAction" | "outboxEvent" | "messagingWebhookEvent" | "automationTemplate" | "affiliateProduct" | "ownerAlert" | "automationProduct"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1317,6 +1318,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    OwnerAlert: {
+      payload: Prisma.$OwnerAlertPayload<ExtArgs>
+      fields: Prisma.OwnerAlertFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OwnerAlertFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerAlertPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OwnerAlertFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerAlertPayload>
+        }
+        findFirst: {
+          args: Prisma.OwnerAlertFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerAlertPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OwnerAlertFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerAlertPayload>
+        }
+        findMany: {
+          args: Prisma.OwnerAlertFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerAlertPayload>[]
+        }
+        create: {
+          args: Prisma.OwnerAlertCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerAlertPayload>
+        }
+        createMany: {
+          args: Prisma.OwnerAlertCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OwnerAlertCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerAlertPayload>[]
+        }
+        delete: {
+          args: Prisma.OwnerAlertDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerAlertPayload>
+        }
+        update: {
+          args: Prisma.OwnerAlertUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerAlertPayload>
+        }
+        deleteMany: {
+          args: Prisma.OwnerAlertDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OwnerAlertUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OwnerAlertUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerAlertPayload>[]
+        }
+        upsert: {
+          args: Prisma.OwnerAlertUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OwnerAlertPayload>
+        }
+        aggregate: {
+          args: Prisma.OwnerAlertAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOwnerAlert>
+        }
+        groupBy: {
+          args: Prisma.OwnerAlertGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OwnerAlertGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OwnerAlertCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OwnerAlertCountAggregateOutputType> | number
+        }
+      }
+    }
     AutomationProduct: {
       payload: Prisma.$AutomationProductPayload<ExtArgs>
       fields: Prisma.AutomationProductFieldRefs
@@ -1498,6 +1573,12 @@ export const AutomationScalarFieldEnum = {
   bindingWindowEndAt: 'bindingWindowEndAt',
   mediaTypeFilter: 'mediaTypeFilter',
   captionKeywordFilter: 'captionKeywordFilter',
+  boundMediaId: 'boundMediaId',
+  boundMediaUrl: 'boundMediaUrl',
+  boundThumbnailUrl: 'boundThumbnailUrl',
+  boundAt: 'boundAt',
+  bindingStatus: 'bindingStatus',
+  bindingError: 'bindingError',
   triggerType: 'triggerType',
   keywordMatchMode: 'keywordMatchMode',
   keywordMatchLogic: 'keywordMatchLogic',
@@ -1670,11 +1751,31 @@ export const AffiliateProductScalarFieldEnum = {
   ctaLabel: 'ctaLabel',
   notes: 'notes',
   status: 'status',
+  linkStatus: 'linkStatus',
+  isAffiliateLink: 'isAffiliateLink',
+  affiliateNetwork: 'affiliateNetwork',
+  lastCheckedAt: 'lastCheckedAt',
+  lastCheckError: 'lastCheckError',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type AffiliateProductScalarFieldEnum = (typeof AffiliateProductScalarFieldEnum)[keyof typeof AffiliateProductScalarFieldEnum]
+
+
+export const OwnerAlertScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  automationId: 'automationId',
+  type: 'type',
+  title: 'title',
+  message: 'message',
+  isRead: 'isRead',
+  resolvedAt: 'resolvedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type OwnerAlertScalarFieldEnum = (typeof OwnerAlertScalarFieldEnum)[keyof typeof OwnerAlertScalarFieldEnum]
 
 
 export const AutomationProductScalarFieldEnum = {
@@ -1844,6 +1945,20 @@ export type EnumMediaTypeFilterFieldRefInput<$PrismaModel> = FieldRefInputType<$
  * Reference to a field of type 'MediaTypeFilter[]'
  */
 export type ListEnumMediaTypeFilterFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MediaTypeFilter[]'>
+    
+
+
+/**
+ * Reference to a field of type 'BindingStatus'
+ */
+export type EnumBindingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BindingStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'BindingStatus[]'
+ */
+export type ListEnumBindingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BindingStatus[]'>
     
 
 
@@ -2072,6 +2187,48 @@ export type ListEnumProductStatusFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
+ * Reference to a field of type 'LinkStatus'
+ */
+export type EnumLinkStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LinkStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'LinkStatus[]'
+ */
+export type ListEnumLinkStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LinkStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'AffiliateNetwork'
+ */
+export type EnumAffiliateNetworkFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AffiliateNetwork'>
+    
+
+
+/**
+ * Reference to a field of type 'AffiliateNetwork[]'
+ */
+export type ListEnumAffiliateNetworkFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AffiliateNetwork[]'>
+    
+
+
+/**
+ * Reference to a field of type 'OwnerAlertType'
+ */
+export type EnumOwnerAlertTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OwnerAlertType'>
+    
+
+
+/**
+ * Reference to a field of type 'OwnerAlertType[]'
+ */
+export type ListEnumOwnerAlertTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OwnerAlertType[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -2247,6 +2404,7 @@ export type GlobalOmitConfig = {
   messagingWebhookEvent?: Prisma.MessagingWebhookEventOmit
   automationTemplate?: Prisma.AutomationTemplateOmit
   affiliateProduct?: Prisma.AffiliateProductOmit
+  ownerAlert?: Prisma.OwnerAlertOmit
   automationProduct?: Prisma.AutomationProductOmit
 }
 

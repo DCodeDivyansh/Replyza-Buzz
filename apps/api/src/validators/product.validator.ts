@@ -60,6 +60,33 @@ export const importMetadataSchema = z.object({
   url: httpUrlSchema,
 });
 
+export const importUrlSchema = importMetadataSchema;
+
+export const swapProductLinkSchema = z.object({
+  affiliateUrl: httpUrlSchema,
+});
+
+export const bulkImportOrderedSchema = z.object({
+  items: z
+    .array(
+      z.object({
+        name: z.string().trim().max(160).optional(),
+        url: z.string().trim().optional(),
+        affiliateUrl: z.string().trim().optional(),
+        originalUrl: z.string().trim().nullable().optional(),
+        imageUrl: z.string().trim().nullable().optional(),
+        description: z.string().trim().max(1000).nullable().optional(),
+        price: z.string().trim().max(40).nullable().optional(),
+        discountPrice: z.string().trim().max(40).nullable().optional(),
+        brand: z.string().trim().max(100).nullable().optional(),
+        category: z.string().trim().max(80).nullable().optional(),
+        ctaLabel: z.string().trim().max(30).optional(),
+      })
+    )
+    .min(1, "At least one product row is required")
+    .max(100),
+});
+
 export const bulkImportProductsSchema = z.object({
   rawText: z.string().trim().min(1).max(20000).optional(),
   items: z

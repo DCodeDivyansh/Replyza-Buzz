@@ -63,6 +63,7 @@ export const ModelName = {
   MessagingWebhookEvent: 'MessagingWebhookEvent',
   AutomationTemplate: 'AutomationTemplate',
   AffiliateProduct: 'AffiliateProduct',
+  OwnerAlert: 'OwnerAlert',
   AutomationProduct: 'AutomationProduct'
 } as const
 
@@ -150,6 +151,12 @@ export const AutomationScalarFieldEnum = {
   bindingWindowEndAt: 'bindingWindowEndAt',
   mediaTypeFilter: 'mediaTypeFilter',
   captionKeywordFilter: 'captionKeywordFilter',
+  boundMediaId: 'boundMediaId',
+  boundMediaUrl: 'boundMediaUrl',
+  boundThumbnailUrl: 'boundThumbnailUrl',
+  boundAt: 'boundAt',
+  bindingStatus: 'bindingStatus',
+  bindingError: 'bindingError',
   triggerType: 'triggerType',
   keywordMatchMode: 'keywordMatchMode',
   keywordMatchLogic: 'keywordMatchLogic',
@@ -322,11 +329,31 @@ export const AffiliateProductScalarFieldEnum = {
   ctaLabel: 'ctaLabel',
   notes: 'notes',
   status: 'status',
+  linkStatus: 'linkStatus',
+  isAffiliateLink: 'isAffiliateLink',
+  affiliateNetwork: 'affiliateNetwork',
+  lastCheckedAt: 'lastCheckedAt',
+  lastCheckError: 'lastCheckError',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type AffiliateProductScalarFieldEnum = (typeof AffiliateProductScalarFieldEnum)[keyof typeof AffiliateProductScalarFieldEnum]
+
+
+export const OwnerAlertScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  automationId: 'automationId',
+  type: 'type',
+  title: 'title',
+  message: 'message',
+  isRead: 'isRead',
+  resolvedAt: 'resolvedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type OwnerAlertScalarFieldEnum = (typeof OwnerAlertScalarFieldEnum)[keyof typeof OwnerAlertScalarFieldEnum]
 
 
 export const AutomationProductScalarFieldEnum = {

@@ -24,6 +24,35 @@ export type ProductDeliveryMode =
   | "GENERIC_CARDS"
   | "SELECTION_PROMPT";
 export type ProductStatus = "ACTIVE" | "ARCHIVED";
+export type BindingStatus = "PENDING" | "BOUND" | "FAILED";
+export type LinkStatus = "HEALTHY" | "BROKEN" | "DIRECT_NO_COMMISSION" | "UNCHECKED";
+export type AffiliateNetwork = "EARNKARO" | "MEESHO" | "CUELINKS" | "OTHER" | "NONE";
+
+export interface OwnerAlert {
+  id: string;
+  userId: string;
+  automationId: string | null;
+  type: "BINDING_FAILED" | "LINK_BROKEN";
+  title: string;
+  message: string;
+  isRead: boolean;
+  resolvedAt: string | null;
+  createdAt: string;
+}
+
+export interface PreflightCheckItem {
+  key: string;
+  label: string;
+  status: "pass" | "warn" | "fail";
+  message: string;
+}
+
+export interface PreflightResult {
+  ok: boolean;
+  errors: PreflightCheckItem[];
+  warnings: PreflightCheckItem[];
+  checks: PreflightCheckItem[];
+}
 
 export interface AffiliateProduct {
   id: string;
@@ -43,6 +72,11 @@ export interface AffiliateProduct {
   ctaLabel: string;
   notes: string | null;
   status: ProductStatus;
+  linkStatus?: LinkStatus;
+  isAffiliateLink?: boolean;
+  affiliateNetwork?: AffiliateNetwork;
+  lastCheckedAt?: string | null;
+  lastCheckError?: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -78,6 +112,13 @@ export interface Automation {
   bindingWindowEndAt?: string | null;
   mediaTypeFilter?: MediaTypeFilter;
   captionKeywordFilter?: string | null;
+  boundMediaId?: string | null;
+  boundMediaUrl?: string | null;
+  boundThumbnailUrl?: string | null;
+  boundAt?: string | null;
+  bindingStatus?: BindingStatus | null;
+  bindingError?: string | null;
+  alerts?: OwnerAlert[];
   triggerType: AutomationTrigger;
   keywordMatchMode?: KeywordMatchMode;
   keywordMatchLogic?: KeywordMatchLogic;
@@ -120,6 +161,13 @@ export interface CreateAutomationPayload {
   bindingWindowMinutes?: number;
   mediaTypeFilter?: MediaTypeFilter;
   captionKeywordFilter?: string | null;
+  boundMediaId?: string | null;
+  boundMediaUrl?: string | null;
+  boundThumbnailUrl?: string | null;
+  boundAt?: string | null;
+  bindingStatus?: BindingStatus | null;
+  bindingError?: string | null;
+  alerts?: OwnerAlert[];
   triggerType: AutomationTrigger;
   keywordMatchMode?: KeywordMatchMode;
   keywordMatchLogic?: KeywordMatchLogic;
@@ -155,6 +203,13 @@ export interface UpdateAutomationPayload {
   bindingWindowMinutes?: number;
   mediaTypeFilter?: MediaTypeFilter;
   captionKeywordFilter?: string | null;
+  boundMediaId?: string | null;
+  boundMediaUrl?: string | null;
+  boundThumbnailUrl?: string | null;
+  boundAt?: string | null;
+  bindingStatus?: BindingStatus | null;
+  bindingError?: string | null;
+  alerts?: OwnerAlert[];
   triggerType?: AutomationTrigger;
   keywordMatchMode?: KeywordMatchMode;
   keywordMatchLogic?: KeywordMatchLogic;

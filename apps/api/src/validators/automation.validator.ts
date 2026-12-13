@@ -336,6 +336,39 @@ export const automationStatusSchema = z.object({
   status: z.enum(["ACTIVE", "PAUSED", "SCHEDULED"])
 });
 
+export const rebindAutomationSchema = z.object({
+  bindingWindowMinutes: z.number().int().min(5).max(120).optional(),
+});
+
+export const testDmSchema = z.object({
+  recipientIgId: z.string().trim().min(1).max(100).optional(),
+});
+
+export const preflightDraftSchema = z.object({
+  automationId: z.string().regex(uuidRegex, "Invalid automation ID UUID").optional(),
+  instagramAccountId: z.string().regex(uuidRegex, "Invalid Instagram account ID UUID").optional(),
+  targetMode: z.enum(["SPECIFIC_POST", "ALL_POSTS", "NEXT_POST", "SCHEDULED_TIME"]).optional(),
+  mediaId: z.string().trim().nullable().optional(),
+  triggerType: z.enum(["KEYWORD", "ANY_COMMENT"]).optional(),
+  cooldownSeconds: z.number().int().min(0).max(86400).optional(),
+  dmLink: z.string().trim().nullable().optional(),
+  productDeliveryMode: z
+    .enum(["SINGLE_MESSAGE", "SEPARATE_MESSAGES", "GENERIC_CARDS", "SELECTION_PROMPT"])
+    .optional(),
+  products: z
+    .array(
+      z.object({
+        affiliateProductId: z.string().regex(uuidRegex).nullable().optional(),
+        name: z.string().trim().optional(),
+        imageUrl: z.string().trim().nullable().optional(),
+        affiliateUrl: z.string().trim().optional(),
+      })
+    )
+    .optional(),
+});
+
+export type PreflightDraftInput = z.infer<typeof preflightDraftSchema>;
+
 export type CreateAutomationInput = z.infer<
   typeof createAutomationSchema
 >;
