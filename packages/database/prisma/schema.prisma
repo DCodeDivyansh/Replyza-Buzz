@@ -27,6 +27,12 @@ model User {
   affiliateIntegrations AffiliateIntegration[]
   ownerAlerts       OwnerAlert[]
   commissionEntries CommissionEntry[]
+  ownedTeamMembers  TeamMember[] @relation("TeamOwner")
+  teamMemberships   TeamMember[] @relation("TeamMemberUser")
+  teamInvites       TeamInvite[]
+  auditLogs         AuditLog[]
+  apiKeys           ApiKey[]
+  outboundWebhooks  OutboundWebhook[]
 
   @@map("users")
 }
@@ -818,4 +824,130 @@ model ProductWatchSubscription {
   @@index([productId, status])
   @@index([instagramAccountId, status])
   @@map("product_watch_subscriptions")
+}
+
+enum TeamRole {
+  OWNER
+  ADMIN
+  HELPER
+  VIEWER
+}
+
+enum TeamInviteStatus {
+  PENDING
+  ACCEPTED
+  REVOKED
+  EXPIRED
+}
+
+enum WebhookDeliveryStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
+
+model TeamMember {
+  id           String   @id @default(uuid()) @db.Uuid
+  ownerUserId  String   @db.Uuid
+  memberUserId String   @db.Uuid
+  role         TeamRole
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  owner      User @relation("TeamOwner", fields: [ownerUserId], references: [id], onDelete: Cascade)
+  memberUser User @relation("TeamMemberUser", fields: [memberUserId], references: [id], onDelete: Cascade)
+
+  @@unique([ownerUserId, memberUserId])
+  @@index([memberUserId])
+  @@map("team_members")
+}
+
+model TeamInvite {
+  id          String           @id @default(uuid()) @db.Uuid
+  ownerUserId String           @db.Uuid
+  email       String
+  role        TeamRole
+  tokenHash   String           @unique
+  status      TeamInviteStatus @default(PENDING)
+  expiresAt   DateTime
+  createdAt   DateTime         @default(now())
+
+  owner User @relation(fields: [ownerUserId], references: [id], onDelete: Cascade)
+
+  @@index([ownerUserId, status])
+  @@index([email])
+  @@map("team_invites")
+}
+
+model AuditLog {
+  id               String   @id @default(uuid()) @db.Uuid
+  workspaceOwnerId String   @db.Uuid
+  actorUserId      String   @db.Uuid
+  actorRole        TeamRole
+  action           String
+  entityType       String
+  entityId         String?
+  metadata         Json?
+  ipAddress        String?
+  createdAt        DateTime @default(now())
+
+  workspaceOwner User @relation(fields: [workspaceOwnerId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceOwnerId, createdAt])
+  @@index([workspaceOwnerId, entityType, action])
+  @@map("audit_logs")
+}
+
+model ApiKey {
+  id               String    @id @default(uuid()) @db.Uuid
+  workspaceOwnerId String    @db.Uuid
+  name             String
+  keyPrefix        String
+  keyHash          String    @unique
+  scopes           String[]  @default([])
+  lastUsedAt       DateTime?
+  revokedAt        DateTime?
+  createdAt        DateTime  @default(now())
+
+  workspaceOwner User @relation(fields: [workspaceOwnerId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceOwnerId, revokedAt])
+  @@map("api_keys")
+}
+
+model OutboundWebhook {
+  id               String   @id @default(uuid()) @db.Uuid
+  workspaceOwnerId String   @db.Uuid
+  name             String
+  url              String
+  signingSecret    String
+  events           String[] @default([])
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  workspaceOwner User              @relation(fields: [workspaceOwnerId], references: [id], onDelete: Cascade)
+  deliveries     WebhookDelivery[]
+
+  @@index([workspaceOwnerId, isActive])
+  @@map("outbound_webhooks")
+}
+
+model WebhookDelivery {
+  id              String                @id @default(uuid()) @db.Uuid
+  webhookId       String                @db.Uuid
+  event           String
+  payload         Json
+  status          WebhookDeliveryStatus @default(PENDING)
+  httpStatus      Int?
+  responseSnippet String?
+  attempts        Int                   @default(0)
+  lastAttemptAt   DateTime?
+  createdAt       DateTime              @default(now())
+
+  webhook OutboundWebhook @relation(fields: [webhookId], references: [id], onDelete: Cascade)
+
+  @@index([webhookId, createdAt])
+  @@index([status, createdAt])
+  @@map("webhook_deliveries")
 }

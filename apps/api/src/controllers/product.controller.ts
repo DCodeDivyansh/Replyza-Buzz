@@ -1,5 +1,7 @@
 import type { RequestHandler } from "express";
 import { isValidUuid } from "../utils/uuid";
+import { getWorkspaceOwnerId, getWorkspaceRole } from "../middleware/rbac.middleware";
+import { recordAuditLog } from "../services/audit.service";
 import {
   bulkImportOrderedSchema,
   bulkImportProductsSchema,
@@ -229,10 +231,20 @@ export const swapProductLinkController: RequestHandler = async (req, res, next) 
       return;
     }
     const updated = await swapProductLink(
-      req.user!.id,
+      getWorkspaceOwnerId(req),
       req.params.id as string,
       parsed.data.affiliateUrl
     );
+    recordAuditLog({
+      workspaceOwnerId: getWorkspaceOwnerId(req),
+      actorUserId: req.user!.id,
+      actorRole: getWorkspaceRole(req),
+      action: "PRODUCT_LINK_SWAPPED",
+      entityType: "AffiliateProduct",
+      entityId: updated.id,
+      metadata: { name: updated.name, affiliateUrl: updated.affiliateUrl },
+      ipAddress: req.ip,
+    });
     res.status(200).json({ success: true, data: updated });
   } catch (err) {
     handleProductError(res, err, next);

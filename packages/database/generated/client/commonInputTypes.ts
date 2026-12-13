@@ -1007,6 +1007,57 @@ export type EnumWatchSubscriptionStatusWithAggregatesFilter<$PrismaModel = never
   _max?: Prisma.NestedEnumWatchSubscriptionStatusFilter<$PrismaModel>
 }
 
+export type EnumTeamRoleFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeamRole | Prisma.EnumTeamRoleFieldRefInput<$PrismaModel>
+  in?: $Enums.TeamRole[] | Prisma.ListEnumTeamRoleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TeamRole[] | Prisma.ListEnumTeamRoleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTeamRoleFilter<$PrismaModel> | $Enums.TeamRole
+}
+
+export type EnumTeamRoleWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeamRole | Prisma.EnumTeamRoleFieldRefInput<$PrismaModel>
+  in?: $Enums.TeamRole[] | Prisma.ListEnumTeamRoleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TeamRole[] | Prisma.ListEnumTeamRoleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTeamRoleWithAggregatesFilter<$PrismaModel> | $Enums.TeamRole
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTeamRoleFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTeamRoleFilter<$PrismaModel>
+}
+
+export type EnumTeamInviteStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeamInviteStatus | Prisma.EnumTeamInviteStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TeamInviteStatus[] | Prisma.ListEnumTeamInviteStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TeamInviteStatus[] | Prisma.ListEnumTeamInviteStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTeamInviteStatusFilter<$PrismaModel> | $Enums.TeamInviteStatus
+}
+
+export type EnumTeamInviteStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeamInviteStatus | Prisma.EnumTeamInviteStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TeamInviteStatus[] | Prisma.ListEnumTeamInviteStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TeamInviteStatus[] | Prisma.ListEnumTeamInviteStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTeamInviteStatusWithAggregatesFilter<$PrismaModel> | $Enums.TeamInviteStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTeamInviteStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTeamInviteStatusFilter<$PrismaModel>
+}
+
+export type EnumWebhookDeliveryStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.WebhookDeliveryStatus | Prisma.EnumWebhookDeliveryStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.WebhookDeliveryStatus[] | Prisma.ListEnumWebhookDeliveryStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.WebhookDeliveryStatus[] | Prisma.ListEnumWebhookDeliveryStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumWebhookDeliveryStatusFilter<$PrismaModel> | $Enums.WebhookDeliveryStatus
+}
+
+export type EnumWebhookDeliveryStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.WebhookDeliveryStatus | Prisma.EnumWebhookDeliveryStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.WebhookDeliveryStatus[] | Prisma.ListEnumWebhookDeliveryStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.WebhookDeliveryStatus[] | Prisma.ListEnumWebhookDeliveryStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumWebhookDeliveryStatusWithAggregatesFilter<$PrismaModel> | $Enums.WebhookDeliveryStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumWebhookDeliveryStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumWebhookDeliveryStatusFilter<$PrismaModel>
+}
+
 export type NestedUuidFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -1931,6 +1982,57 @@ export type NestedEnumWatchSubscriptionStatusWithAggregatesFilter<$PrismaModel =
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumWatchSubscriptionStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumWatchSubscriptionStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumTeamRoleFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeamRole | Prisma.EnumTeamRoleFieldRefInput<$PrismaModel>
+  in?: $Enums.TeamRole[] | Prisma.ListEnumTeamRoleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TeamRole[] | Prisma.ListEnumTeamRoleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTeamRoleFilter<$PrismaModel> | $Enums.TeamRole
+}
+
+export type NestedEnumTeamRoleWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeamRole | Prisma.EnumTeamRoleFieldRefInput<$PrismaModel>
+  in?: $Enums.TeamRole[] | Prisma.ListEnumTeamRoleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TeamRole[] | Prisma.ListEnumTeamRoleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTeamRoleWithAggregatesFilter<$PrismaModel> | $Enums.TeamRole
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTeamRoleFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTeamRoleFilter<$PrismaModel>
+}
+
+export type NestedEnumTeamInviteStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeamInviteStatus | Prisma.EnumTeamInviteStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TeamInviteStatus[] | Prisma.ListEnumTeamInviteStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TeamInviteStatus[] | Prisma.ListEnumTeamInviteStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTeamInviteStatusFilter<$PrismaModel> | $Enums.TeamInviteStatus
+}
+
+export type NestedEnumTeamInviteStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeamInviteStatus | Prisma.EnumTeamInviteStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TeamInviteStatus[] | Prisma.ListEnumTeamInviteStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TeamInviteStatus[] | Prisma.ListEnumTeamInviteStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTeamInviteStatusWithAggregatesFilter<$PrismaModel> | $Enums.TeamInviteStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTeamInviteStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTeamInviteStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumWebhookDeliveryStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.WebhookDeliveryStatus | Prisma.EnumWebhookDeliveryStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.WebhookDeliveryStatus[] | Prisma.ListEnumWebhookDeliveryStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.WebhookDeliveryStatus[] | Prisma.ListEnumWebhookDeliveryStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumWebhookDeliveryStatusFilter<$PrismaModel> | $Enums.WebhookDeliveryStatus
+}
+
+export type NestedEnumWebhookDeliveryStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.WebhookDeliveryStatus | Prisma.EnumWebhookDeliveryStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.WebhookDeliveryStatus[] | Prisma.ListEnumWebhookDeliveryStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.WebhookDeliveryStatus[] | Prisma.ListEnumWebhookDeliveryStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumWebhookDeliveryStatusWithAggregatesFilter<$PrismaModel> | $Enums.WebhookDeliveryStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumWebhookDeliveryStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumWebhookDeliveryStatusFilter<$PrismaModel>
 }
 
 

@@ -22,6 +22,11 @@ import {
   Store,
   Copy,
 } from "lucide-react";
+import {
+  ApiWebhooksTab,
+  AuditLogTab,
+  TeamRolesTab,
+} from "@/components/settings/workspace-governance-tabs";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -51,6 +56,9 @@ export default function SettingsPage() {
   const [shopEnabled, setShopEnabled] = useState(false);
   const [shopHideOutOfStock, setShopHideOutOfStock] = useState(false);
   const [isSavingShop, setIsSavingShop] = useState(false);
+  const [settingsTab, setSettingsTab] = useState<
+    "general" | "team" | "audit" | "integrations"
+  >("general");
 
   useEffect(() => {
     let cancelled = false;
@@ -243,9 +251,41 @@ export default function SettingsPage() {
           Account Settings
         </h2>
         <p className="text-xs text-zinc-500 mt-0.5">
-          View your session information, security credentials, and system status
+          View your session information, security credentials, team roles, audit logs, and external integrations
         </p>
       </div>
+
+      {/* Settings Tabs */}
+      <div className="flex flex-wrap items-center gap-2 border-b border-zinc-200 pb-2">
+        {(
+          [
+            { id: "general", label: "General & Shop" },
+            { id: "team", label: "Team & Roles" },
+            { id: "audit", label: "Audit Log" },
+            { id: "integrations", label: "API & Webhooks" },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setSettingsTab(tab.id)}
+            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+              settingsTab === tab.id
+                ? "bg-zinc-900 text-white"
+                : "text-zinc-600 hover:bg-zinc-100"
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {settingsTab === "team" && <TeamRolesTab />}
+      {settingsTab === "audit" && <AuditLogTab />}
+      {settingsTab === "integrations" && <ApiWebhooksTab />}
+
+      {settingsTab === "general" && (
+        <>
 
       {/* Account Info */}
       <Card>
@@ -589,6 +629,8 @@ export default function SettingsPage() {
           </div>
         </CardContent>
       </Card>
+        </>
+      )}
 
       {/* Legal & Compliance Footer Links */}
       <div className="flex items-center justify-center gap-6 pt-4 text-[11px] text-zinc-400">

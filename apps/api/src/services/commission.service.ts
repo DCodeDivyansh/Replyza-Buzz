@@ -1,5 +1,6 @@
 import { prisma, type AffiliateNetwork, type CommissionStatus } from "@replyza/database";
 import { parseAnalyticsRange } from "./analytics.service";
+import { dispatchOutboundWebhookEvent } from "./webhook-outbound.service";
 
 export interface ParsedCommissionRow {
   affiliateNetwork: AffiliateNetwork;
@@ -257,7 +258,7 @@ export async function createManualCommission(
     earnedAt?: string;
   }
 ) {
-  return prisma.commissionEntry.create({
+  const entry = await prisma.commissionEntry.create({
     data: {
       userId,
       affiliateNetwork: input.affiliateNetwork,
@@ -270,6 +271,16 @@ export async function createManualCommission(
       earnedAt: input.earnedAt ? new Date(input.earnedAt) : new Date(),
     },
   });
+
+  void dispatchOutboundWebhookEvent(userId, "commission.recorded", {
+    commissionId: entry.id,
+    affiliateNetwork: entry.affiliateNetwork,
+    amount: entry.amount,
+    currency: entry.currency,
+    status: entry.status,
+  }).catch(() => {});
+
+  return entry;
 }
 
 export function calculateEpc(earnings: number, clicks: number): number {

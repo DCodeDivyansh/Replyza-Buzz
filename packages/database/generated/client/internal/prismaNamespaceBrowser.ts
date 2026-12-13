@@ -71,7 +71,13 @@ export const ModelName = {
   PendingFollowUnlock: 'PendingFollowUnlock',
   FaqHandoff: 'FaqHandoff',
   CommissionEntry: 'CommissionEntry',
-  ProductWatchSubscription: 'ProductWatchSubscription'
+  ProductWatchSubscription: 'ProductWatchSubscription',
+  TeamMember: 'TeamMember',
+  TeamInvite: 'TeamInvite',
+  AuditLog: 'AuditLog',
+  ApiKey: 'ApiKey',
+  OutboundWebhook: 'OutboundWebhook',
+  WebhookDelivery: 'WebhookDelivery'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -539,6 +545,94 @@ export const ProductWatchSubscriptionScalarFieldEnum = {
 } as const
 
 export type ProductWatchSubscriptionScalarFieldEnum = (typeof ProductWatchSubscriptionScalarFieldEnum)[keyof typeof ProductWatchSubscriptionScalarFieldEnum]
+
+
+export const TeamMemberScalarFieldEnum = {
+  id: 'id',
+  ownerUserId: 'ownerUserId',
+  memberUserId: 'memberUserId',
+  role: 'role',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TeamMemberScalarFieldEnum = (typeof TeamMemberScalarFieldEnum)[keyof typeof TeamMemberScalarFieldEnum]
+
+
+export const TeamInviteScalarFieldEnum = {
+  id: 'id',
+  ownerUserId: 'ownerUserId',
+  email: 'email',
+  role: 'role',
+  tokenHash: 'tokenHash',
+  status: 'status',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type TeamInviteScalarFieldEnum = (typeof TeamInviteScalarFieldEnum)[keyof typeof TeamInviteScalarFieldEnum]
+
+
+export const AuditLogScalarFieldEnum = {
+  id: 'id',
+  workspaceOwnerId: 'workspaceOwnerId',
+  actorUserId: 'actorUserId',
+  actorRole: 'actorRole',
+  action: 'action',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  metadata: 'metadata',
+  ipAddress: 'ipAddress',
+  createdAt: 'createdAt'
+} as const
+
+export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const ApiKeyScalarFieldEnum = {
+  id: 'id',
+  workspaceOwnerId: 'workspaceOwnerId',
+  name: 'name',
+  keyPrefix: 'keyPrefix',
+  keyHash: 'keyHash',
+  scopes: 'scopes',
+  lastUsedAt: 'lastUsedAt',
+  revokedAt: 'revokedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ApiKeyScalarFieldEnum = (typeof ApiKeyScalarFieldEnum)[keyof typeof ApiKeyScalarFieldEnum]
+
+
+export const OutboundWebhookScalarFieldEnum = {
+  id: 'id',
+  workspaceOwnerId: 'workspaceOwnerId',
+  name: 'name',
+  url: 'url',
+  signingSecret: 'signingSecret',
+  events: 'events',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OutboundWebhookScalarFieldEnum = (typeof OutboundWebhookScalarFieldEnum)[keyof typeof OutboundWebhookScalarFieldEnum]
+
+
+export const WebhookDeliveryScalarFieldEnum = {
+  id: 'id',
+  webhookId: 'webhookId',
+  event: 'event',
+  payload: 'payload',
+  status: 'status',
+  httpStatus: 'httpStatus',
+  responseSnippet: 'responseSnippet',
+  attempts: 'attempts',
+  lastAttemptAt: 'lastAttemptAt',
+  createdAt: 'createdAt'
+} as const
+
+export type WebhookDeliveryScalarFieldEnum = (typeof WebhookDeliveryScalarFieldEnum)[keyof typeof WebhookDeliveryScalarFieldEnum]
 
 
 export const SortOrder = {

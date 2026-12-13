@@ -45,6 +45,22 @@ export function getAccessToken(): string | null {
   return currentAccessToken;
 }
 
+const WORKSPACE_STORAGE_KEY = "replyza_workspace_owner_id";
+
+export function getActiveWorkspaceOwnerId(): string | null {
+  if (typeof window === "undefined") return null;
+  return window.localStorage.getItem(WORKSPACE_STORAGE_KEY);
+}
+
+export function setActiveWorkspaceOwnerId(ownerId: string | null) {
+  if (typeof window === "undefined") return;
+  if (ownerId) {
+    window.localStorage.setItem(WORKSPACE_STORAGE_KEY, ownerId);
+  } else {
+    window.localStorage.removeItem(WORKSPACE_STORAGE_KEY);
+  }
+}
+
 export function setOnTokenExpired(callback: () => void) {
   onTokenExpiredCallback = callback;
 }
@@ -138,6 +154,10 @@ export async function apiRequest<T = unknown>(
     }
     if (currentAccessToken) {
       headers.set("Authorization", `Bearer ${currentAccessToken}`);
+    }
+    const workspaceOwnerId = getActiveWorkspaceOwnerId();
+    if (workspaceOwnerId && !headers.has("X-Workspace-Owner-Id")) {
+      headers.set("X-Workspace-Owner-Id", workspaceOwnerId);
     }
   }
 

@@ -146,3 +146,33 @@ export type CommissionEntry = Prisma.CommissionEntryModel
  * 
  */
 export type ProductWatchSubscription = Prisma.ProductWatchSubscriptionModel
+/**
+ * Model TeamMember
+ * 
+ */
+export type TeamMember = Prisma.TeamMemberModel
+/**
+ * Model TeamInvite
+ * 
+ */
+export type TeamInvite = Prisma.TeamInviteModel
+/**
+ * Model AuditLog
+ * 
+ */
+export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model ApiKey
+ * 
+ */
+export type ApiKey = Prisma.ApiKeyModel
+/**
+ * Model OutboundWebhook
+ * 
+ */
+export type OutboundWebhook = Prisma.OutboundWebhookModel
+/**
+ * Model WebhookDelivery
+ * 
+ */
+export type WebhookDelivery = Prisma.WebhookDeliveryModel

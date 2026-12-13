@@ -229,6 +229,12 @@ export type UserWhereInput = {
   affiliateIntegrations?: Prisma.AffiliateIntegrationListRelationFilter
   ownerAlerts?: Prisma.OwnerAlertListRelationFilter
   commissionEntries?: Prisma.CommissionEntryListRelationFilter
+  ownedTeamMembers?: Prisma.TeamMemberListRelationFilter
+  teamMemberships?: Prisma.TeamMemberListRelationFilter
+  teamInvites?: Prisma.TeamInviteListRelationFilter
+  auditLogs?: Prisma.AuditLogListRelationFilter
+  apiKeys?: Prisma.ApiKeyListRelationFilter
+  outboundWebhooks?: Prisma.OutboundWebhookListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -249,6 +255,12 @@ export type UserOrderByWithRelationInput = {
   affiliateIntegrations?: Prisma.AffiliateIntegrationOrderByRelationAggregateInput
   ownerAlerts?: Prisma.OwnerAlertOrderByRelationAggregateInput
   commissionEntries?: Prisma.CommissionEntryOrderByRelationAggregateInput
+  ownedTeamMembers?: Prisma.TeamMemberOrderByRelationAggregateInput
+  teamMemberships?: Prisma.TeamMemberOrderByRelationAggregateInput
+  teamInvites?: Prisma.TeamInviteOrderByRelationAggregateInput
+  auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
+  apiKeys?: Prisma.ApiKeyOrderByRelationAggregateInput
+  outboundWebhooks?: Prisma.OutboundWebhookOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -272,6 +284,12 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   affiliateIntegrations?: Prisma.AffiliateIntegrationListRelationFilter
   ownerAlerts?: Prisma.OwnerAlertListRelationFilter
   commissionEntries?: Prisma.CommissionEntryListRelationFilter
+  ownedTeamMembers?: Prisma.TeamMemberListRelationFilter
+  teamMemberships?: Prisma.TeamMemberListRelationFilter
+  teamInvites?: Prisma.TeamInviteListRelationFilter
+  auditLogs?: Prisma.AuditLogListRelationFilter
+  apiKeys?: Prisma.ApiKeyListRelationFilter
+  outboundWebhooks?: Prisma.OutboundWebhookListRelationFilter
 }, "id" | "email" | "shopSlug">
 
 export type UserOrderByWithAggregationInput = {
@@ -324,6 +342,12 @@ export type UserCreateInput = {
   affiliateIntegrations?: Prisma.AffiliateIntegrationCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertCreateNestedManyWithoutUserInput
   commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -344,6 +368,12 @@ export type UserUncheckedCreateInput = {
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutUserInput
   commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteUncheckedCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
 }
 
 export type UserUpdateInput = {
@@ -364,6 +394,12 @@ export type UserUpdateInput = {
   affiliateIntegrations?: Prisma.AffiliateIntegrationUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUpdateManyWithoutUserNestedInput
   commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -384,6 +420,12 @@ export type UserUncheckedUpdateInput = {
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutUserNestedInput
   commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUncheckedUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -590,6 +632,90 @@ export type UserUpdateOneRequiredWithoutCommissionEntriesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCommissionEntriesInput, Prisma.UserUpdateWithoutCommissionEntriesInput>, Prisma.UserUncheckedUpdateWithoutCommissionEntriesInput>
 }
 
+export type UserCreateNestedOneWithoutOwnedTeamMembersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOwnedTeamMembersInput, Prisma.UserUncheckedCreateWithoutOwnedTeamMembersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOwnedTeamMembersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutTeamMembershipsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTeamMembershipsInput, Prisma.UserUncheckedCreateWithoutTeamMembershipsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeamMembershipsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutOwnedTeamMembersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOwnedTeamMembersInput, Prisma.UserUncheckedCreateWithoutOwnedTeamMembersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOwnedTeamMembersInput
+  upsert?: Prisma.UserUpsertWithoutOwnedTeamMembersInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOwnedTeamMembersInput, Prisma.UserUpdateWithoutOwnedTeamMembersInput>, Prisma.UserUncheckedUpdateWithoutOwnedTeamMembersInput>
+}
+
+export type UserUpdateOneRequiredWithoutTeamMembershipsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTeamMembershipsInput, Prisma.UserUncheckedCreateWithoutTeamMembershipsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeamMembershipsInput
+  upsert?: Prisma.UserUpsertWithoutTeamMembershipsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTeamMembershipsInput, Prisma.UserUpdateWithoutTeamMembershipsInput>, Prisma.UserUncheckedUpdateWithoutTeamMembershipsInput>
+}
+
+export type UserCreateNestedOneWithoutTeamInvitesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTeamInvitesInput, Prisma.UserUncheckedCreateWithoutTeamInvitesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeamInvitesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTeamInvitesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTeamInvitesInput, Prisma.UserUncheckedCreateWithoutTeamInvitesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeamInvitesInput
+  upsert?: Prisma.UserUpsertWithoutTeamInvitesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTeamInvitesInput, Prisma.UserUpdateWithoutTeamInvitesInput>, Prisma.UserUncheckedUpdateWithoutTeamInvitesInput>
+}
+
+export type UserCreateNestedOneWithoutAuditLogsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsInput, Prisma.UserUncheckedCreateWithoutAuditLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditLogsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAuditLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsInput, Prisma.UserUncheckedCreateWithoutAuditLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditLogsInput
+  upsert?: Prisma.UserUpsertWithoutAuditLogsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuditLogsInput, Prisma.UserUpdateWithoutAuditLogsInput>, Prisma.UserUncheckedUpdateWithoutAuditLogsInput>
+}
+
+export type UserCreateNestedOneWithoutApiKeysInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApiKeysInput, Prisma.UserUncheckedCreateWithoutApiKeysInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApiKeysInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutApiKeysNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApiKeysInput, Prisma.UserUncheckedCreateWithoutApiKeysInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApiKeysInput
+  upsert?: Prisma.UserUpsertWithoutApiKeysInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutApiKeysInput, Prisma.UserUpdateWithoutApiKeysInput>, Prisma.UserUncheckedUpdateWithoutApiKeysInput>
+}
+
+export type UserCreateNestedOneWithoutOutboundWebhooksInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOutboundWebhooksInput, Prisma.UserUncheckedCreateWithoutOutboundWebhooksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOutboundWebhooksInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutOutboundWebhooksNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOutboundWebhooksInput, Prisma.UserUncheckedCreateWithoutOutboundWebhooksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOutboundWebhooksInput
+  upsert?: Prisma.UserUpsertWithoutOutboundWebhooksInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOutboundWebhooksInput, Prisma.UserUpdateWithoutOutboundWebhooksInput>, Prisma.UserUncheckedUpdateWithoutOutboundWebhooksInput>
+}
+
 export type UserCreateWithoutAffiliateIntegrationsInput = {
   id?: string
   email: string
@@ -607,6 +733,12 @@ export type UserCreateWithoutAffiliateIntegrationsInput = {
   affiliateProducts?: Prisma.AffiliateProductCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertCreateNestedManyWithoutUserInput
   commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
 }
 
 export type UserUncheckedCreateWithoutAffiliateIntegrationsInput = {
@@ -626,6 +758,12 @@ export type UserUncheckedCreateWithoutAffiliateIntegrationsInput = {
   affiliateProducts?: Prisma.AffiliateProductUncheckedCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutUserInput
   commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteUncheckedCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
 }
 
 export type UserCreateOrConnectWithoutAffiliateIntegrationsInput = {
@@ -661,6 +799,12 @@ export type UserUpdateWithoutAffiliateIntegrationsInput = {
   affiliateProducts?: Prisma.AffiliateProductUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUpdateManyWithoutUserNestedInput
   commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAffiliateIntegrationsInput = {
@@ -680,6 +824,12 @@ export type UserUncheckedUpdateWithoutAffiliateIntegrationsInput = {
   affiliateProducts?: Prisma.AffiliateProductUncheckedUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutUserNestedInput
   commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUncheckedUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
 }
 
 export type UserCreateWithoutInstagramAccountsInput = {
@@ -699,6 +849,12 @@ export type UserCreateWithoutInstagramAccountsInput = {
   affiliateIntegrations?: Prisma.AffiliateIntegrationCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertCreateNestedManyWithoutUserInput
   commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
 }
 
 export type UserUncheckedCreateWithoutInstagramAccountsInput = {
@@ -718,6 +874,12 @@ export type UserUncheckedCreateWithoutInstagramAccountsInput = {
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutUserInput
   commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteUncheckedCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
 }
 
 export type UserCreateOrConnectWithoutInstagramAccountsInput = {
@@ -753,6 +915,12 @@ export type UserUpdateWithoutInstagramAccountsInput = {
   affiliateIntegrations?: Prisma.AffiliateIntegrationUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUpdateManyWithoutUserNestedInput
   commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInstagramAccountsInput = {
@@ -772,6 +940,12 @@ export type UserUncheckedUpdateWithoutInstagramAccountsInput = {
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutUserNestedInput
   commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUncheckedUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
 }
 
 export type UserCreateWithoutRefreshTokensInput = {
@@ -791,6 +965,12 @@ export type UserCreateWithoutRefreshTokensInput = {
   affiliateIntegrations?: Prisma.AffiliateIntegrationCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertCreateNestedManyWithoutUserInput
   commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
 }
 
 export type UserUncheckedCreateWithoutRefreshTokensInput = {
@@ -810,6 +990,12 @@ export type UserUncheckedCreateWithoutRefreshTokensInput = {
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutUserInput
   commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteUncheckedCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
 }
 
 export type UserCreateOrConnectWithoutRefreshTokensInput = {
@@ -845,6 +1031,12 @@ export type UserUpdateWithoutRefreshTokensInput = {
   affiliateIntegrations?: Prisma.AffiliateIntegrationUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUpdateManyWithoutUserNestedInput
   commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRefreshTokensInput = {
@@ -864,6 +1056,12 @@ export type UserUncheckedUpdateWithoutRefreshTokensInput = {
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutUserNestedInput
   commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUncheckedUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
 }
 
 export type UserCreateWithoutAutomationTemplatesInput = {
@@ -883,6 +1081,12 @@ export type UserCreateWithoutAutomationTemplatesInput = {
   affiliateIntegrations?: Prisma.AffiliateIntegrationCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertCreateNestedManyWithoutUserInput
   commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
 }
 
 export type UserUncheckedCreateWithoutAutomationTemplatesInput = {
@@ -902,6 +1106,12 @@ export type UserUncheckedCreateWithoutAutomationTemplatesInput = {
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutUserInput
   commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteUncheckedCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
 }
 
 export type UserCreateOrConnectWithoutAutomationTemplatesInput = {
@@ -937,6 +1147,12 @@ export type UserUpdateWithoutAutomationTemplatesInput = {
   affiliateIntegrations?: Prisma.AffiliateIntegrationUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUpdateManyWithoutUserNestedInput
   commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAutomationTemplatesInput = {
@@ -956,6 +1172,12 @@ export type UserUncheckedUpdateWithoutAutomationTemplatesInput = {
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutUserNestedInput
   commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUncheckedUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
 }
 
 export type UserCreateWithoutAffiliateProductsInput = {
@@ -975,6 +1197,12 @@ export type UserCreateWithoutAffiliateProductsInput = {
   affiliateIntegrations?: Prisma.AffiliateIntegrationCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertCreateNestedManyWithoutUserInput
   commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
 }
 
 export type UserUncheckedCreateWithoutAffiliateProductsInput = {
@@ -994,6 +1222,12 @@ export type UserUncheckedCreateWithoutAffiliateProductsInput = {
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutUserInput
   commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteUncheckedCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
 }
 
 export type UserCreateOrConnectWithoutAffiliateProductsInput = {
@@ -1029,6 +1263,12 @@ export type UserUpdateWithoutAffiliateProductsInput = {
   affiliateIntegrations?: Prisma.AffiliateIntegrationUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUpdateManyWithoutUserNestedInput
   commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAffiliateProductsInput = {
@@ -1048,6 +1288,12 @@ export type UserUncheckedUpdateWithoutAffiliateProductsInput = {
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutUserNestedInput
   commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUncheckedUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
 }
 
 export type UserCreateWithoutOwnerAlertsInput = {
@@ -1067,6 +1313,12 @@ export type UserCreateWithoutOwnerAlertsInput = {
   affiliateProducts?: Prisma.AffiliateProductCreateNestedManyWithoutUserInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationCreateNestedManyWithoutUserInput
   commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
 }
 
 export type UserUncheckedCreateWithoutOwnerAlertsInput = {
@@ -1086,6 +1338,12 @@ export type UserUncheckedCreateWithoutOwnerAlertsInput = {
   affiliateProducts?: Prisma.AffiliateProductUncheckedCreateNestedManyWithoutUserInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedCreateNestedManyWithoutUserInput
   commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteUncheckedCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
 }
 
 export type UserCreateOrConnectWithoutOwnerAlertsInput = {
@@ -1121,6 +1379,12 @@ export type UserUpdateWithoutOwnerAlertsInput = {
   affiliateProducts?: Prisma.AffiliateProductUpdateManyWithoutUserNestedInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUpdateManyWithoutUserNestedInput
   commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOwnerAlertsInput = {
@@ -1140,6 +1404,12 @@ export type UserUncheckedUpdateWithoutOwnerAlertsInput = {
   affiliateProducts?: Prisma.AffiliateProductUncheckedUpdateManyWithoutUserNestedInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedUpdateManyWithoutUserNestedInput
   commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUncheckedUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
 }
 
 export type UserCreateWithoutCommissionEntriesInput = {
@@ -1159,6 +1429,12 @@ export type UserCreateWithoutCommissionEntriesInput = {
   affiliateProducts?: Prisma.AffiliateProductCreateNestedManyWithoutUserInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
 }
 
 export type UserUncheckedCreateWithoutCommissionEntriesInput = {
@@ -1178,6 +1454,12 @@ export type UserUncheckedCreateWithoutCommissionEntriesInput = {
   affiliateProducts?: Prisma.AffiliateProductUncheckedCreateNestedManyWithoutUserInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedCreateNestedManyWithoutUserInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteUncheckedCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
 }
 
 export type UserCreateOrConnectWithoutCommissionEntriesInput = {
@@ -1213,6 +1495,12 @@ export type UserUpdateWithoutCommissionEntriesInput = {
   affiliateProducts?: Prisma.AffiliateProductUpdateManyWithoutUserNestedInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommissionEntriesInput = {
@@ -1232,6 +1520,708 @@ export type UserUncheckedUpdateWithoutCommissionEntriesInput = {
   affiliateProducts?: Prisma.AffiliateProductUncheckedUpdateManyWithoutUserNestedInput
   affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedUpdateManyWithoutUserNestedInput
   ownerAlerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUncheckedUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+}
+
+export type UserCreateWithoutOwnedTeamMembersInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  shopSlug?: string | null
+  shopTitle?: string | null
+  shopBio?: string | null
+  shopEnabled?: boolean
+  shopHideOutOfStock?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccounts?: Prisma.InstagramAccountCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  automationTemplates?: Prisma.AutomationTemplateCreateNestedManyWithoutUserInput
+  affiliateProducts?: Prisma.AffiliateProductCreateNestedManyWithoutUserInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationCreateNestedManyWithoutUserInput
+  ownerAlerts?: Prisma.OwnerAlertCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
+}
+
+export type UserUncheckedCreateWithoutOwnedTeamMembersInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  shopSlug?: string | null
+  shopTitle?: string | null
+  shopBio?: string | null
+  shopEnabled?: boolean
+  shopHideOutOfStock?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccounts?: Prisma.InstagramAccountUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  automationTemplates?: Prisma.AutomationTemplateUncheckedCreateNestedManyWithoutUserInput
+  affiliateProducts?: Prisma.AffiliateProductUncheckedCreateNestedManyWithoutUserInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedCreateNestedManyWithoutUserInput
+  ownerAlerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutUserInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteUncheckedCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+}
+
+export type UserCreateOrConnectWithoutOwnedTeamMembersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutOwnedTeamMembersInput, Prisma.UserUncheckedCreateWithoutOwnedTeamMembersInput>
+}
+
+export type UserCreateWithoutTeamMembershipsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  shopSlug?: string | null
+  shopTitle?: string | null
+  shopBio?: string | null
+  shopEnabled?: boolean
+  shopHideOutOfStock?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccounts?: Prisma.InstagramAccountCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  automationTemplates?: Prisma.AutomationTemplateCreateNestedManyWithoutUserInput
+  affiliateProducts?: Prisma.AffiliateProductCreateNestedManyWithoutUserInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationCreateNestedManyWithoutUserInput
+  ownerAlerts?: Prisma.OwnerAlertCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberCreateNestedManyWithoutOwnerInput
+  teamInvites?: Prisma.TeamInviteCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
+}
+
+export type UserUncheckedCreateWithoutTeamMembershipsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  shopSlug?: string | null
+  shopTitle?: string | null
+  shopBio?: string | null
+  shopEnabled?: boolean
+  shopHideOutOfStock?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccounts?: Prisma.InstagramAccountUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  automationTemplates?: Prisma.AutomationTemplateUncheckedCreateNestedManyWithoutUserInput
+  affiliateProducts?: Prisma.AffiliateProductUncheckedCreateNestedManyWithoutUserInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedCreateNestedManyWithoutUserInput
+  ownerAlerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutOwnerInput
+  teamInvites?: Prisma.TeamInviteUncheckedCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+}
+
+export type UserCreateOrConnectWithoutTeamMembershipsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTeamMembershipsInput, Prisma.UserUncheckedCreateWithoutTeamMembershipsInput>
+}
+
+export type UserUpsertWithoutOwnedTeamMembersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutOwnedTeamMembersInput, Prisma.UserUncheckedUpdateWithoutOwnedTeamMembersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutOwnedTeamMembersInput, Prisma.UserUncheckedCreateWithoutOwnedTeamMembersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutOwnedTeamMembersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutOwnedTeamMembersInput, Prisma.UserUncheckedUpdateWithoutOwnedTeamMembersInput>
+}
+
+export type UserUpdateWithoutOwnedTeamMembersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  shopSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccounts?: Prisma.InstagramAccountUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  automationTemplates?: Prisma.AutomationTemplateUpdateManyWithoutUserNestedInput
+  affiliateProducts?: Prisma.AffiliateProductUpdateManyWithoutUserNestedInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUpdateManyWithoutUserNestedInput
+  ownerAlerts?: Prisma.OwnerAlertUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutOwnedTeamMembersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  shopSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  automationTemplates?: Prisma.AutomationTemplateUncheckedUpdateManyWithoutUserNestedInput
+  affiliateProducts?: Prisma.AffiliateProductUncheckedUpdateManyWithoutUserNestedInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedUpdateManyWithoutUserNestedInput
+  ownerAlerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutUserNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUncheckedUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+}
+
+export type UserUpsertWithoutTeamMembershipsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTeamMembershipsInput, Prisma.UserUncheckedUpdateWithoutTeamMembershipsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTeamMembershipsInput, Prisma.UserUncheckedCreateWithoutTeamMembershipsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTeamMembershipsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTeamMembershipsInput, Prisma.UserUncheckedUpdateWithoutTeamMembershipsInput>
+}
+
+export type UserUpdateWithoutTeamMembershipsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  shopSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccounts?: Prisma.InstagramAccountUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  automationTemplates?: Prisma.AutomationTemplateUpdateManyWithoutUserNestedInput
+  affiliateProducts?: Prisma.AffiliateProductUpdateManyWithoutUserNestedInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUpdateManyWithoutUserNestedInput
+  ownerAlerts?: Prisma.OwnerAlertUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUpdateManyWithoutOwnerNestedInput
+  teamInvites?: Prisma.TeamInviteUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTeamMembershipsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  shopSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  automationTemplates?: Prisma.AutomationTemplateUncheckedUpdateManyWithoutUserNestedInput
+  affiliateProducts?: Prisma.AffiliateProductUncheckedUpdateManyWithoutUserNestedInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedUpdateManyWithoutUserNestedInput
+  ownerAlerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedUpdateManyWithoutOwnerNestedInput
+  teamInvites?: Prisma.TeamInviteUncheckedUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+}
+
+export type UserCreateWithoutTeamInvitesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  shopSlug?: string | null
+  shopTitle?: string | null
+  shopBio?: string | null
+  shopEnabled?: boolean
+  shopHideOutOfStock?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccounts?: Prisma.InstagramAccountCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  automationTemplates?: Prisma.AutomationTemplateCreateNestedManyWithoutUserInput
+  affiliateProducts?: Prisma.AffiliateProductCreateNestedManyWithoutUserInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationCreateNestedManyWithoutUserInput
+  ownerAlerts?: Prisma.OwnerAlertCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutMemberUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
+}
+
+export type UserUncheckedCreateWithoutTeamInvitesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  shopSlug?: string | null
+  shopTitle?: string | null
+  shopBio?: string | null
+  shopEnabled?: boolean
+  shopHideOutOfStock?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccounts?: Prisma.InstagramAccountUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  automationTemplates?: Prisma.AutomationTemplateUncheckedCreateNestedManyWithoutUserInput
+  affiliateProducts?: Prisma.AffiliateProductUncheckedCreateNestedManyWithoutUserInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedCreateNestedManyWithoutUserInput
+  ownerAlerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutMemberUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+}
+
+export type UserCreateOrConnectWithoutTeamInvitesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTeamInvitesInput, Prisma.UserUncheckedCreateWithoutTeamInvitesInput>
+}
+
+export type UserUpsertWithoutTeamInvitesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTeamInvitesInput, Prisma.UserUncheckedUpdateWithoutTeamInvitesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTeamInvitesInput, Prisma.UserUncheckedCreateWithoutTeamInvitesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTeamInvitesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTeamInvitesInput, Prisma.UserUncheckedUpdateWithoutTeamInvitesInput>
+}
+
+export type UserUpdateWithoutTeamInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  shopSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccounts?: Prisma.InstagramAccountUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  automationTemplates?: Prisma.AutomationTemplateUpdateManyWithoutUserNestedInput
+  affiliateProducts?: Prisma.AffiliateProductUpdateManyWithoutUserNestedInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUpdateManyWithoutUserNestedInput
+  ownerAlerts?: Prisma.OwnerAlertUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutMemberUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTeamInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  shopSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  automationTemplates?: Prisma.AutomationTemplateUncheckedUpdateManyWithoutUserNestedInput
+  affiliateProducts?: Prisma.AffiliateProductUncheckedUpdateManyWithoutUserNestedInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedUpdateManyWithoutUserNestedInput
+  ownerAlerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutMemberUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+}
+
+export type UserCreateWithoutAuditLogsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  shopSlug?: string | null
+  shopTitle?: string | null
+  shopBio?: string | null
+  shopEnabled?: boolean
+  shopHideOutOfStock?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccounts?: Prisma.InstagramAccountCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  automationTemplates?: Prisma.AutomationTemplateCreateNestedManyWithoutUserInput
+  affiliateProducts?: Prisma.AffiliateProductCreateNestedManyWithoutUserInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationCreateNestedManyWithoutUserInput
+  ownerAlerts?: Prisma.OwnerAlertCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteCreateNestedManyWithoutOwnerInput
+  apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
+}
+
+export type UserUncheckedCreateWithoutAuditLogsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  shopSlug?: string | null
+  shopTitle?: string | null
+  shopBio?: string | null
+  shopEnabled?: boolean
+  shopHideOutOfStock?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccounts?: Prisma.InstagramAccountUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  automationTemplates?: Prisma.AutomationTemplateUncheckedCreateNestedManyWithoutUserInput
+  affiliateProducts?: Prisma.AffiliateProductUncheckedCreateNestedManyWithoutUserInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedCreateNestedManyWithoutUserInput
+  ownerAlerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteUncheckedCreateNestedManyWithoutOwnerInput
+  apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+}
+
+export type UserCreateOrConnectWithoutAuditLogsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsInput, Prisma.UserUncheckedCreateWithoutAuditLogsInput>
+}
+
+export type UserUpsertWithoutAuditLogsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAuditLogsInput, Prisma.UserUncheckedUpdateWithoutAuditLogsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsInput, Prisma.UserUncheckedCreateWithoutAuditLogsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAuditLogsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAuditLogsInput, Prisma.UserUncheckedUpdateWithoutAuditLogsInput>
+}
+
+export type UserUpdateWithoutAuditLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  shopSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccounts?: Prisma.InstagramAccountUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  automationTemplates?: Prisma.AutomationTemplateUpdateManyWithoutUserNestedInput
+  affiliateProducts?: Prisma.AffiliateProductUpdateManyWithoutUserNestedInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUpdateManyWithoutUserNestedInput
+  ownerAlerts?: Prisma.OwnerAlertUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUpdateManyWithoutOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAuditLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  shopSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  automationTemplates?: Prisma.AutomationTemplateUncheckedUpdateManyWithoutUserNestedInput
+  affiliateProducts?: Prisma.AffiliateProductUncheckedUpdateManyWithoutUserNestedInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedUpdateManyWithoutUserNestedInput
+  ownerAlerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUncheckedUpdateManyWithoutOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+}
+
+export type UserCreateWithoutApiKeysInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  shopSlug?: string | null
+  shopTitle?: string | null
+  shopBio?: string | null
+  shopEnabled?: boolean
+  shopHideOutOfStock?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccounts?: Prisma.InstagramAccountCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  automationTemplates?: Prisma.AutomationTemplateCreateNestedManyWithoutUserInput
+  affiliateProducts?: Prisma.AffiliateProductCreateNestedManyWithoutUserInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationCreateNestedManyWithoutUserInput
+  ownerAlerts?: Prisma.OwnerAlertCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookCreateNestedManyWithoutWorkspaceOwnerInput
+}
+
+export type UserUncheckedCreateWithoutApiKeysInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  shopSlug?: string | null
+  shopTitle?: string | null
+  shopBio?: string | null
+  shopEnabled?: boolean
+  shopHideOutOfStock?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccounts?: Prisma.InstagramAccountUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  automationTemplates?: Prisma.AutomationTemplateUncheckedCreateNestedManyWithoutUserInput
+  affiliateProducts?: Prisma.AffiliateProductUncheckedCreateNestedManyWithoutUserInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedCreateNestedManyWithoutUserInput
+  ownerAlerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteUncheckedCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+}
+
+export type UserCreateOrConnectWithoutApiKeysInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutApiKeysInput, Prisma.UserUncheckedCreateWithoutApiKeysInput>
+}
+
+export type UserUpsertWithoutApiKeysInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutApiKeysInput, Prisma.UserUncheckedUpdateWithoutApiKeysInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutApiKeysInput, Prisma.UserUncheckedCreateWithoutApiKeysInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutApiKeysInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutApiKeysInput, Prisma.UserUncheckedUpdateWithoutApiKeysInput>
+}
+
+export type UserUpdateWithoutApiKeysInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  shopSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccounts?: Prisma.InstagramAccountUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  automationTemplates?: Prisma.AutomationTemplateUpdateManyWithoutUserNestedInput
+  affiliateProducts?: Prisma.AffiliateProductUpdateManyWithoutUserNestedInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUpdateManyWithoutUserNestedInput
+  ownerAlerts?: Prisma.OwnerAlertUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUpdateManyWithoutWorkspaceOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutApiKeysInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  shopSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  automationTemplates?: Prisma.AutomationTemplateUncheckedUpdateManyWithoutUserNestedInput
+  affiliateProducts?: Prisma.AffiliateProductUncheckedUpdateManyWithoutUserNestedInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedUpdateManyWithoutUserNestedInput
+  ownerAlerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUncheckedUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  outboundWebhooks?: Prisma.OutboundWebhookUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+}
+
+export type UserCreateWithoutOutboundWebhooksInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  shopSlug?: string | null
+  shopTitle?: string | null
+  shopBio?: string | null
+  shopEnabled?: boolean
+  shopHideOutOfStock?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccounts?: Prisma.InstagramAccountCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutUserInput
+  automationTemplates?: Prisma.AutomationTemplateCreateNestedManyWithoutUserInput
+  affiliateProducts?: Prisma.AffiliateProductCreateNestedManyWithoutUserInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationCreateNestedManyWithoutUserInput
+  ownerAlerts?: Prisma.OwnerAlertCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutWorkspaceOwnerInput
+}
+
+export type UserUncheckedCreateWithoutOutboundWebhooksInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  shopSlug?: string | null
+  shopTitle?: string | null
+  shopBio?: string | null
+  shopEnabled?: boolean
+  shopHideOutOfStock?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  instagramAccounts?: Prisma.InstagramAccountUncheckedCreateNestedManyWithoutUserInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  automationTemplates?: Prisma.AutomationTemplateUncheckedCreateNestedManyWithoutUserInput
+  affiliateProducts?: Prisma.AffiliateProductUncheckedCreateNestedManyWithoutUserInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedCreateNestedManyWithoutUserInput
+  ownerAlerts?: Prisma.OwnerAlertUncheckedCreateNestedManyWithoutUserInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedCreateNestedManyWithoutUserInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutOwnerInput
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutMemberUserInput
+  teamInvites?: Prisma.TeamInviteUncheckedCreateNestedManyWithoutOwnerInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+  apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutWorkspaceOwnerInput
+}
+
+export type UserCreateOrConnectWithoutOutboundWebhooksInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutOutboundWebhooksInput, Prisma.UserUncheckedCreateWithoutOutboundWebhooksInput>
+}
+
+export type UserUpsertWithoutOutboundWebhooksInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutOutboundWebhooksInput, Prisma.UserUncheckedUpdateWithoutOutboundWebhooksInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutOutboundWebhooksInput, Prisma.UserUncheckedCreateWithoutOutboundWebhooksInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutOutboundWebhooksInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutOutboundWebhooksInput, Prisma.UserUncheckedUpdateWithoutOutboundWebhooksInput>
+}
+
+export type UserUpdateWithoutOutboundWebhooksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  shopSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccounts?: Prisma.InstagramAccountUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutUserNestedInput
+  automationTemplates?: Prisma.AutomationTemplateUpdateManyWithoutUserNestedInput
+  affiliateProducts?: Prisma.AffiliateProductUpdateManyWithoutUserNestedInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUpdateManyWithoutUserNestedInput
+  ownerAlerts?: Prisma.OwnerAlertUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUpdateManyWithoutWorkspaceOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutOutboundWebhooksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  shopSlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopBio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shopEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shopHideOutOfStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  instagramAccounts?: Prisma.InstagramAccountUncheckedUpdateManyWithoutUserNestedInput
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+  automationTemplates?: Prisma.AutomationTemplateUncheckedUpdateManyWithoutUserNestedInput
+  affiliateProducts?: Prisma.AffiliateProductUncheckedUpdateManyWithoutUserNestedInput
+  affiliateIntegrations?: Prisma.AffiliateIntegrationUncheckedUpdateManyWithoutUserNestedInput
+  ownerAlerts?: Prisma.OwnerAlertUncheckedUpdateManyWithoutUserNestedInput
+  commissionEntries?: Prisma.CommissionEntryUncheckedUpdateManyWithoutUserNestedInput
+  ownedTeamMembers?: Prisma.TeamMemberUncheckedUpdateManyWithoutOwnerNestedInput
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutMemberUserNestedInput
+  teamInvites?: Prisma.TeamInviteUncheckedUpdateManyWithoutOwnerNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
+  apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutWorkspaceOwnerNestedInput
 }
 
 
@@ -1247,6 +2237,12 @@ export type UserCountOutputType = {
   affiliateIntegrations: number
   ownerAlerts: number
   commissionEntries: number
+  ownedTeamMembers: number
+  teamMemberships: number
+  teamInvites: number
+  auditLogs: number
+  apiKeys: number
+  outboundWebhooks: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1257,6 +2253,12 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   affiliateIntegrations?: boolean | UserCountOutputTypeCountAffiliateIntegrationsArgs
   ownerAlerts?: boolean | UserCountOutputTypeCountOwnerAlertsArgs
   commissionEntries?: boolean | UserCountOutputTypeCountCommissionEntriesArgs
+  ownedTeamMembers?: boolean | UserCountOutputTypeCountOwnedTeamMembersArgs
+  teamMemberships?: boolean | UserCountOutputTypeCountTeamMembershipsArgs
+  teamInvites?: boolean | UserCountOutputTypeCountTeamInvitesArgs
+  auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
+  apiKeys?: boolean | UserCountOutputTypeCountApiKeysArgs
+  outboundWebhooks?: boolean | UserCountOutputTypeCountOutboundWebhooksArgs
 }
 
 /**
@@ -1318,6 +2320,48 @@ export type UserCountOutputTypeCountCommissionEntriesArgs<ExtArgs extends runtim
   where?: Prisma.CommissionEntryWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountOwnedTeamMembersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TeamMemberWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTeamMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TeamMemberWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTeamInvitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TeamInviteWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AuditLogWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountApiKeysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ApiKeyWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountOutboundWebhooksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OutboundWebhookWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1337,6 +2381,12 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   affiliateIntegrations?: boolean | Prisma.User$affiliateIntegrationsArgs<ExtArgs>
   ownerAlerts?: boolean | Prisma.User$ownerAlertsArgs<ExtArgs>
   commissionEntries?: boolean | Prisma.User$commissionEntriesArgs<ExtArgs>
+  ownedTeamMembers?: boolean | Prisma.User$ownedTeamMembersArgs<ExtArgs>
+  teamMemberships?: boolean | Prisma.User$teamMembershipsArgs<ExtArgs>
+  teamInvites?: boolean | Prisma.User$teamInvitesArgs<ExtArgs>
+  auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
+  apiKeys?: boolean | Prisma.User$apiKeysArgs<ExtArgs>
+  outboundWebhooks?: boolean | Prisma.User$outboundWebhooksArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1388,6 +2438,12 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   affiliateIntegrations?: boolean | Prisma.User$affiliateIntegrationsArgs<ExtArgs>
   ownerAlerts?: boolean | Prisma.User$ownerAlertsArgs<ExtArgs>
   commissionEntries?: boolean | Prisma.User$commissionEntriesArgs<ExtArgs>
+  ownedTeamMembers?: boolean | Prisma.User$ownedTeamMembersArgs<ExtArgs>
+  teamMemberships?: boolean | Prisma.User$teamMembershipsArgs<ExtArgs>
+  teamInvites?: boolean | Prisma.User$teamInvitesArgs<ExtArgs>
+  auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
+  apiKeys?: boolean | Prisma.User$apiKeysArgs<ExtArgs>
+  outboundWebhooks?: boolean | Prisma.User$outboundWebhooksArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1403,6 +2459,12 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     affiliateIntegrations: Prisma.$AffiliateIntegrationPayload<ExtArgs>[]
     ownerAlerts: Prisma.$OwnerAlertPayload<ExtArgs>[]
     commissionEntries: Prisma.$CommissionEntryPayload<ExtArgs>[]
+    ownedTeamMembers: Prisma.$TeamMemberPayload<ExtArgs>[]
+    teamMemberships: Prisma.$TeamMemberPayload<ExtArgs>[]
+    teamInvites: Prisma.$TeamInvitePayload<ExtArgs>[]
+    auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
+    apiKeys: Prisma.$ApiKeyPayload<ExtArgs>[]
+    outboundWebhooks: Prisma.$OutboundWebhookPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1816,6 +2878,12 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   affiliateIntegrations<T extends Prisma.User$affiliateIntegrationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$affiliateIntegrationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AffiliateIntegrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ownerAlerts<T extends Prisma.User$ownerAlertsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ownerAlertsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OwnerAlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   commissionEntries<T extends Prisma.User$commissionEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$commissionEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ownedTeamMembers<T extends Prisma.User$ownedTeamMembersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ownedTeamMembersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeamMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  teamMemberships<T extends Prisma.User$teamMembershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$teamMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeamMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  teamInvites<T extends Prisma.User$teamInvitesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$teamInvitesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeamInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  apiKeys<T extends Prisma.User$apiKeysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$apiKeysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApiKeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  outboundWebhooks<T extends Prisma.User$outboundWebhooksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$outboundWebhooksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OutboundWebhookPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2413,6 +3481,150 @@ export type User$commissionEntriesArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.CommissionEntryScalarFieldEnum | Prisma.CommissionEntryScalarFieldEnum[]
+}
+
+/**
+ * User.ownedTeamMembers
+ */
+export type User$ownedTeamMembersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeamMember
+   */
+  select?: Prisma.TeamMemberSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeamMember
+   */
+  omit?: Prisma.TeamMemberOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeamMemberInclude<ExtArgs> | null
+  where?: Prisma.TeamMemberWhereInput
+  orderBy?: Prisma.TeamMemberOrderByWithRelationInput | Prisma.TeamMemberOrderByWithRelationInput[]
+  cursor?: Prisma.TeamMemberWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TeamMemberScalarFieldEnum | Prisma.TeamMemberScalarFieldEnum[]
+}
+
+/**
+ * User.teamMemberships
+ */
+export type User$teamMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeamMember
+   */
+  select?: Prisma.TeamMemberSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeamMember
+   */
+  omit?: Prisma.TeamMemberOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeamMemberInclude<ExtArgs> | null
+  where?: Prisma.TeamMemberWhereInput
+  orderBy?: Prisma.TeamMemberOrderByWithRelationInput | Prisma.TeamMemberOrderByWithRelationInput[]
+  cursor?: Prisma.TeamMemberWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TeamMemberScalarFieldEnum | Prisma.TeamMemberScalarFieldEnum[]
+}
+
+/**
+ * User.teamInvites
+ */
+export type User$teamInvitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeamInvite
+   */
+  select?: Prisma.TeamInviteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeamInvite
+   */
+  omit?: Prisma.TeamInviteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeamInviteInclude<ExtArgs> | null
+  where?: Prisma.TeamInviteWhereInput
+  orderBy?: Prisma.TeamInviteOrderByWithRelationInput | Prisma.TeamInviteOrderByWithRelationInput[]
+  cursor?: Prisma.TeamInviteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TeamInviteScalarFieldEnum | Prisma.TeamInviteScalarFieldEnum[]
+}
+
+/**
+ * User.auditLogs
+ */
+export type User$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AuditLog
+   */
+  select?: Prisma.AuditLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AuditLog
+   */
+  omit?: Prisma.AuditLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AuditLogInclude<ExtArgs> | null
+  where?: Prisma.AuditLogWhereInput
+  orderBy?: Prisma.AuditLogOrderByWithRelationInput | Prisma.AuditLogOrderByWithRelationInput[]
+  cursor?: Prisma.AuditLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AuditLogScalarFieldEnum | Prisma.AuditLogScalarFieldEnum[]
+}
+
+/**
+ * User.apiKeys
+ */
+export type User$apiKeysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ApiKey
+   */
+  select?: Prisma.ApiKeySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ApiKey
+   */
+  omit?: Prisma.ApiKeyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApiKeyInclude<ExtArgs> | null
+  where?: Prisma.ApiKeyWhereInput
+  orderBy?: Prisma.ApiKeyOrderByWithRelationInput | Prisma.ApiKeyOrderByWithRelationInput[]
+  cursor?: Prisma.ApiKeyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ApiKeyScalarFieldEnum | Prisma.ApiKeyScalarFieldEnum[]
+}
+
+/**
+ * User.outboundWebhooks
+ */
+export type User$outboundWebhooksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OutboundWebhook
+   */
+  select?: Prisma.OutboundWebhookSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OutboundWebhook
+   */
+  omit?: Prisma.OutboundWebhookOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OutboundWebhookInclude<ExtArgs> | null
+  where?: Prisma.OutboundWebhookWhereInput
+  orderBy?: Prisma.OutboundWebhookOrderByWithRelationInput | Prisma.OutboundWebhookOrderByWithRelationInput[]
+  cursor?: Prisma.OutboundWebhookWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OutboundWebhookScalarFieldEnum | Prisma.OutboundWebhookScalarFieldEnum[]
 }
 
 /**

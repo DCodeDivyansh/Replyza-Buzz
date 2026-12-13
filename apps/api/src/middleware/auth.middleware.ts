@@ -67,11 +67,42 @@ export const authenticate: RequestHandler = async (
       return;
     }
 
-    // 6. Attach authenticated user information.
+    // 6. Attach authenticated user and workspace context.
     req.user = {
       id: payload.userId,
       familyId: payload.familyId
     };
+
+    const requestedOwnerId = req.header("x-workspace-owner-id")?.trim();
+    if (!requestedOwnerId || requestedOwnerId === payload.userId) {
+      req.workspace = {
+        ownerUserId: payload.userId,
+        role: "OWNER"
+      };
+    } else {
+      const membership = await prisma.teamMember.findUnique({
+        where: {
+          ownerUserId_memberUserId: {
+            ownerUserId: requestedOwnerId,
+            memberUserId: payload.userId
+          }
+        },
+        select: { role: true }
+      });
+
+      if (!membership) {
+        res.status(403).json({
+          success: false,
+          message: "You do not have access to this workspace"
+        });
+        return;
+      }
+
+      req.workspace = {
+        ownerUserId: requestedOwnerId,
+        role: membership.role
+      };
+    }
 
     next();
   } catch (error) {

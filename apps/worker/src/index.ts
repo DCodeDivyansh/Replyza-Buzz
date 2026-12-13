@@ -10,6 +10,7 @@ import { runLinkHealthScan } from "./processors/link-health.processor";
 import { runProductSyncScan } from "./processors/product-sync.processor";
 import { runFollowUnlockPoll } from "./processors/follow-unlock-poller.processor";
 import { processUnclickedFollowupJob } from "./processors/unclicked-followup.processor";
+import { processOutboundWebhookJob } from "./processors/outbound-webhook.processor";
 import {
   dispatchPendingOutboxEvents,
   recoverOrphanedRecords,
@@ -250,6 +251,16 @@ const unclickedFollowupWorker = new Worker(
   }
 );
 
+// Outbound webhook delivery worker
+const outboundWebhookWorker = new Worker(
+  "outbound-webhook",
+  processOutboundWebhookJob,
+  {
+    connection: redisConnection,
+    concurrency: 5,
+  }
+);
+
 worker.on("ready", () => {
   console.log("[Worker] Ready and waiting for jobs");
 });
@@ -362,6 +373,7 @@ async function shutdown(signal: string) {
   await followUnlockPollerWorker.close();
   await followUnlockPollerQueue.close();
   await unclickedFollowupWorker.close();
+  await outboundWebhookWorker.close();
   await redisConnection.quit();
   await prisma.$disconnect();
 

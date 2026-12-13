@@ -33,6 +33,8 @@ import {
   testDmSchema,
 } from "../validators/automation.validator";
 import { isValidUuid } from "../utils/uuid";
+import { getWorkspaceOwnerId, getWorkspaceRole } from "../middleware/rbac.middleware";
+import { recordAuditLog } from "../services/audit.service";
 
 // Create automation.
 export const createAutomationController: RequestHandler = async (
@@ -53,9 +55,20 @@ export const createAutomationController: RequestHandler = async (
     }
 
     const automation = await createAutomation(
-      req.user!.id,
+      getWorkspaceOwnerId(req),
       parsed.data
     );
+
+    recordAuditLog({
+      workspaceOwnerId: getWorkspaceOwnerId(req),
+      actorUserId: req.user!.id,
+      actorRole: getWorkspaceRole(req),
+      action: "AUTOMATION_CREATED",
+      entityType: "Automation",
+      entityId: automation.id,
+      metadata: { name: automation.name },
+      ipAddress: req.ip,
+    });
 
     res.status(201).json({
       success: true,
@@ -207,10 +220,24 @@ export const updateAutomationStatusController: RequestHandler = async (
     }
 
     const automation = await updateAutomationStatus(
-      req.user!.id,
+      getWorkspaceOwnerId(req),
       req.params.id as string,
       parsed.data.status
     );
+
+    recordAuditLog({
+      workspaceOwnerId: getWorkspaceOwnerId(req),
+      actorUserId: req.user!.id,
+      actorRole: getWorkspaceRole(req),
+      action:
+        parsed.data.status === "ACTIVE"
+          ? "AUTOMATION_ACTIVATED"
+          : "AUTOMATION_STATUS_CHANGED",
+      entityType: "Automation",
+      entityId: automation.id,
+      metadata: { status: parsed.data.status },
+      ipAddress: req.ip,
+    });
 
     res.status(200).json({
       success: true,

@@ -333,3 +333,32 @@ export const AbVariant = {
 } as const
 
 export type AbVariant = (typeof AbVariant)[keyof typeof AbVariant]
+
+
+export const TeamRole = {
+  OWNER: 'OWNER',
+  ADMIN: 'ADMIN',
+  HELPER: 'HELPER',
+  VIEWER: 'VIEWER'
+} as const
+
+export type TeamRole = (typeof TeamRole)[keyof typeof TeamRole]
+
+
+export const TeamInviteStatus = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  REVOKED: 'REVOKED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type TeamInviteStatus = (typeof TeamInviteStatus)[keyof typeof TeamInviteStatus]
+
+
+export const WebhookDeliveryStatus = {
+  PENDING: 'PENDING',
+  SUCCESS: 'SUCCESS',
+  FAILED: 'FAILED'
+} as const
+
+export type WebhookDeliveryStatus = (typeof WebhookDeliveryStatus)[keyof typeof WebhookDeliveryStatus]

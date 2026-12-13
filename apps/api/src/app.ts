@@ -23,6 +23,10 @@ import cuelinksRoutes from "./routes/cuelinks.routes";
 import analyticsRoutes from "./routes/analytics.routes";
 import commissionRoutes from "./routes/commission.routes";
 import { publicShopRouter, shopSettingsRouter } from "./routes/shop.routes";
+import teamRoutes from "./routes/team.routes";
+import auditRoutes from "./routes/audit.routes";
+import integrationsRoutes from "./routes/integrations.routes";
+import externalRoutes from "./routes/external.routes";
 import { redirectTrackedLinkController } from "./controllers/analytics.controller";
 
 import { notFoundHandler } from "./middleware/not-found.middleware";
@@ -107,6 +111,10 @@ app.use("/api/v1/analytics", analyticsRoutes);
 app.use("/api/v1/commissions", commissionRoutes);
 app.use("/api/v1/public/shop", publicShopRouter);
 app.use("/api/v1/settings", shopSettingsRouter);
+app.use("/api/v1/team", teamRoutes);
+app.use("/api/v1/audit-logs", auditRoutes);
+app.use("/api/v1/integrations", integrationsRoutes);
+app.use("/api/v1/external", externalRoutes);
 
 // Error handling must come after all routes.
 app.use(notFoundHandler);

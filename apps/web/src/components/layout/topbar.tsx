@@ -1,8 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import {
+  apiRequest,
+  getActiveWorkspaceOwnerId,
+  setActiveWorkspaceOwnerId,
+} from "@/lib/api-client";
 import {
   Plus,
   Menu,
@@ -36,6 +41,28 @@ export function Topbar() {
   const pathname = usePathname();
   const { user, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [workspaces, setWorkspaces] = useState<
+    Array<{ ownerUserId: string; label: string; role: string; isPersonal: boolean }>
+  >([]);
+  const [selectedWorkspaceId, setSelectedWorkspaceId] = useState<string>(
+    () => getActiveWorkspaceOwnerId() || ""
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+    apiRequest<
+      Array<{ ownerUserId: string; label: string; role: string; isPersonal: boolean }>
+    >("/team/workspaces")
+      .then((res) => {
+        if (!cancelled && res.data) {
+          setWorkspaces(res.data);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const getSectionTitle = () => {
     if (pathname.startsWith("/automations/new")) return "New Automation";
@@ -80,6 +107,26 @@ export function Topbar() {
         </div>
 
         <div className="flex items-center gap-3">
+          {workspaces.length > 1 && (
+            <select
+              aria-label="Switch workspace"
+              value={selectedWorkspaceId || workspaces[0]?.ownerUserId || ""}
+              onChange={(e) => {
+                const val = e.target.value;
+                const personal = workspaces.find((w) => w.isPersonal)?.ownerUserId;
+                setSelectedWorkspaceId(val);
+                setActiveWorkspaceOwnerId(val === personal ? null : val);
+                window.location.reload();
+              }}
+              className="hidden sm:block rounded-full border border-[#E6DFD8] bg-white px-3 py-1.5 text-xs font-semibold text-[#161413]"
+            >
+              {workspaces.map((w) => (
+                <option key={w.ownerUserId} value={w.ownerUserId}>
+                  {w.label} ({w.role})
+                </option>
+              ))}
+            </select>
+          )}
           <Link
             href="/automations/new"
             className="group inline-flex items-center gap-2 rounded-full bg-[#161413] pl-3.5 pr-1.5 py-1.5 text-xs font-semibold text-[#F7F1EC] hover:bg-[#2A2624] transition-colors whitespace-nowrap"

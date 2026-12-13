@@ -1,11 +1,8 @@
 import type { RequestHandler } from "express";
 import { z } from "zod";
-import {
-  getPublicShopBySlug,
-  getShopSettings,
-  ShopError,
-  updateShopSettings,
-} from "../services/shop.service";
+import { getPublicShopBySlug, getShopSettings, ShopError, updateShopSettings } from "../services/shop.service";
+import { getWorkspaceOwnerId, getWorkspaceRole } from "../middleware/rbac.middleware";
+import { recordAuditLog } from "../services/audit.service";
 
 const updateShopSchema = z.object({
   shopSlug: z.string().trim().min(2).max(60).nullable().optional(),
@@ -51,7 +48,16 @@ export const updateShopSettingsController: RequestHandler = async (req, res, nex
       });
       return;
     }
-    const data = await updateShopSettings(req.user!.id, parsed.data);
+    const data = await updateShopSettings(getWorkspaceOwnerId(req), parsed.data);
+    recordAuditLog({
+      workspaceOwnerId: getWorkspaceOwnerId(req),
+      actorUserId: req.user!.id,
+      actorRole: getWorkspaceRole(req),
+      action: "SETTINGS_UPDATED",
+      entityType: "ShopSettings",
+      metadata: parsed.data,
+      ipAddress: req.ip,
+    });
     res.status(200).json({ success: true, data });
   } catch (err) {
     if (err instanceof ShopError) {

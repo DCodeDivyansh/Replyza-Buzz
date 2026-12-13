@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { prisma } from "@replyza/database";
+import { dispatchOutboundWebhookEvent } from "./webhook-outbound.service";
 
 export type AnalyticsRange = "7d" | "30d" | "90d";
 
@@ -28,12 +29,19 @@ export async function recordTrackedClick(
       automationId: true,
       abVariant: true,
       destinationUrl: true,
+      automation: {
+        select: {
+          instagramAccount: {
+            select: { userId: true },
+          },
+        },
+      },
     },
   });
 
   if (!link) return null;
 
-  // Fire-and-forget click logging so redirect latency stays minimal
+  // Fire-and-forget click logging + outbound webhook dispatch
   void prisma.linkClick
     .create({
       data: {
@@ -45,6 +53,15 @@ export async function recordTrackedClick(
         referer: referer ? referer.slice(0, 500) : null,
       },
     })
+    .then(() =>
+      dispatchOutboundWebhookEvent(link.automation.instagramAccount.userId, "link.clicked", {
+        shortCode,
+        productId: link.productId,
+        automationId: link.automationId,
+        abVariant: link.abVariant,
+        destinationUrl: link.destinationUrl,
+      })
+    )
     .catch(() => {});
 
   return link.destinationUrl;
