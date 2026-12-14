@@ -4,8 +4,8 @@ import { ArrowLeft, Trash2, CheckCircle2 } from "lucide-react";
 import { BrandLogo } from "@/components/brand/brand-logo";
 
 export const metadata = {
-  title: "Data Deletion Instructions | Replyza",
-  description: "User Data Deletion Instructions and Status for Meta Platform Users",
+  title: "User Data Deletion Instructions | Replyza Buzz",
+  description: "User Data Deletion Instructions for Replyza Buzz (Operated by Dayal Enterprises)",
 };
 
 interface DataDeletionPageProps {
@@ -92,23 +92,28 @@ export default function DataDeletionPage({ searchParams }: DataDeletionPageProps
 
           <section className="space-y-3">
             <h3 className="text-xs font-semibold text-zinc-800 uppercase tracking-wider">
-              Option 2: Disconnect via Facebook / Instagram
+              Option 2: Revoke Access via Instagram Settings
             </h3>
             <ol className="list-decimal pl-5 space-y-1">
-              <li>Open your Facebook Account Settings &gt; <strong>Apps and Websites</strong>.</li>
-              <li>Find <strong>Replyza</strong> in your active apps list.</li>
-              <li>Click <strong>Remove</strong>.</li>
-              <li>When prompted, check the box to request data deletion. Facebook will trigger our automated Data Deletion Callback URL to erase your linked credentials.</li>
+              <li>Open the Instagram app or website and go to <strong>Instagram Settings &rarr; Apps and Websites</strong>.</li>
+              <li>Find <strong>Replyza Buzz</strong> under <strong>Active</strong> apps.</li>
+              <li>Click <strong>Remove</strong> to immediately revoke all Instagram permissions and access tokens.</li>
+              <li>If prompted via Meta account settings, confirm data deletion to trigger our automated Data Deletion Callback URL.</li>
             </ol>
           </section>
 
           <section className="space-y-3">
             <h3 className="text-xs font-semibold text-zinc-800 uppercase tracking-wider">
-              Option 3: Manual Email Request
+              Option 3: Email Data Deletion Request (48-Hour Turnaround)
             </h3>
             <p>
-              Send an email to <strong>privacy@replyza.buzz</strong> from your registered email address with the subject
-              &ldquo;Data Deletion Request&rdquo;. We will purge all associated database records within 48 hours and send you a confirmation code.
+              To request complete deletion of your account, connected Instagram credentials, automations, and activity logs,
+              email{" "}
+              <a href="mailto:support@replyza.buzz" className="text-indigo-600 underline font-medium">
+                support@replyza.buzz
+              </a>{" "}
+              from your registered email address with the subject &ldquo;Data Deletion Request&rdquo;. Dayal Enterprises
+              will purge all associated database records within <strong>48 hours</strong> and reply with a confirmation code.
             </p>
           </section>
         </div>
@@ -116,7 +121,8 @@ export default function DataDeletionPage({ searchParams }: DataDeletionPageProps
         <div className="border-t border-zinc-100 pt-6 text-[11px] text-zinc-400 flex flex-wrap gap-4">
           <Link href="/privacy" className="hover:text-zinc-600">Privacy Policy</Link>
           <Link href="/terms" className="hover:text-zinc-600">Terms of Service</Link>
-          <span>&copy; 2026 Replyza. All rights reserved.</span>
+          <a href="mailto:support@replyza.buzz" className="hover:text-zinc-600">support@replyza.buzz</a>
+          <span>&copy; 2026 Replyza Buzz — Operated by Dayal Enterprises.</span>
         </div>
       </div>
     </div>

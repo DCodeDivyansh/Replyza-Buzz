@@ -72,6 +72,12 @@ export function LandingFooter() {
           <p className="text-xs text-[#5C5B57]">
             Instagram comment-to-DM &amp; affiliate link automation built on official Meta APIs.
           </p>
+          <p className="text-[11px] text-[#5C5B57]">
+            &copy; 2026 Replyza Buzz — Operated by Dayal Enterprises · Registered in Uttar Pradesh, India ·{" "}
+            <a href="mailto:support@replyza.buzz" className="underline hover:text-[#141413]">
+              support@replyza.buzz
+            </a>
+          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-5 text-xs text-[#5C5B57]">

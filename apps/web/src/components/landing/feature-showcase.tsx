@@ -345,7 +345,7 @@ export function FeatureShowcase() {
 
           <div className="flex flex-wrap items-center justify-center gap-3">
             <a
-              href="#"
+              href="#workflow"
               className="group inline-flex items-center gap-2.5 rounded-full bg-[#161413] pl-5 pr-2 py-2 text-xs sm:text-sm font-semibold text-[#F7F1EC] hover:bg-[#2A2624] transition-colors"
             >
               <span>See live demo</span>

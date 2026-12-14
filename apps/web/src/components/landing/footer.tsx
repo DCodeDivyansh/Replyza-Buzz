@@ -90,6 +90,35 @@ export function LandingFooter() {
         </div>
       </div>
 
+      {/* Legal Ownership, Support & Compliance Bar */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 mt-10 pt-6 border-t border-white/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-white/90">
+        <div className="space-y-1">
+          <p className="font-semibold text-white">
+            &copy; 2026 Replyza Buzz — Operated by Dayal Enterprises
+          </p>
+          <p className="text-white/75">
+            Registered in Uttar Pradesh, India
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+          <a
+            href="mailto:support@replyza.buzz"
+            className="font-medium underline underline-offset-2 hover:text-white"
+          >
+            support@replyza.buzz
+          </a>
+          <Link href="/privacy" className="hover:underline">
+            Privacy Policy
+          </Link>
+          <Link href="/terms" className="hover:underline">
+            Terms of Service
+          </Link>
+          <Link href="/data-deletion" className="hover:underline">
+            User Data Deletion
+          </Link>
+        </div>
+      </div>
+
       {/* Edge-to-Edge Monumental Wordmark */}
       <div className="mt-12 sm:mt-16 w-full overflow-hidden select-none leading-none">
         <motion.div

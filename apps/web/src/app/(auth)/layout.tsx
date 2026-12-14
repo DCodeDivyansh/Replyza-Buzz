@@ -62,9 +62,25 @@ export default function AuthLayout({
           </ul>
         </div>
 
-        <p className="text-[11px] text-[#8C8A84]">
-          Replyza Buzz · Creator Commerce Workspace
-        </p>
+        <div className="space-y-2 text-[11px] text-[#8C8A84]">
+          <p>
+            &copy; 2026 Replyza Buzz — Operated by Dayal Enterprises · Registered in Uttar Pradesh, India
+          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <a href="mailto:support@replyza.buzz" className="hover:text-[#141413] underline">
+              support@replyza.buzz
+            </a>
+            <Link href="/privacy" className="hover:text-[#141413] hover:underline">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-[#141413] hover:underline">
+              Terms of Service
+            </Link>
+            <Link href="/data-deletion" className="hover:text-[#141413] hover:underline">
+              Data Deletion
+            </Link>
+          </div>
+        </div>
       </div>
 
       {/* Right Form Panel */}
