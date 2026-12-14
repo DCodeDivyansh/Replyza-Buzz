@@ -22,6 +22,7 @@ const envSchema = z
     META_WEBHOOK_VERIFY_TOKEN: z.string().min(32),
     META_APP_ID: z.string().min(1),
     META_LOGIN_CONFIG_ID: z.string().min(1),
+    META_UNIFIED_LOGIN_CONFIG_ID: z.string().optional().default(""),
     META_REDIRECT_URI: z.string().url(),
     META_GRAPH_API_VERSION: z.string().regex(/^v\d+\.\d+$/),
     META_TOKEN_ENCRYPTION_KEY: z.string().regex(/^[a-fA-F0-9]{64}$/),

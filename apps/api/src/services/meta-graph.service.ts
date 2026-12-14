@@ -41,10 +41,19 @@ export interface MetaTokenResponse {
 export interface MetaInstagramAccount {
   id: string;
   username?: string;
+  name?: string;
+  profile_picture_url?: string;
+  followers_count?: number;
+  media_count?: number;
 }
 
+const unifiedMetaGraphClient = new MetaGraphClient({ apiVersion: "v27.0" });
+
 export class MetaGraphService {
-  constructor(private readonly client: MetaGraphClient = defaultMetaGraphClient) {}
+  constructor(
+    private readonly client: MetaGraphClient = defaultMetaGraphClient,
+    private readonly unifiedClient: MetaGraphClient = unifiedMetaGraphClient
+  ) {}
 
   /**
    * Helper that checks if an error is an authentication error (Error 190) and marks
@@ -68,26 +77,33 @@ export class MetaGraphService {
   }
 
   /**
-   * Exchange an OAuth authorization code for a short-lived or long-lived access token.
+   * Exchange an OAuth authorization code for a short-lived, long-lived, or SUAT access token.
    */
   public async exchangeCode(code: string, redirectUri?: string): Promise<MetaTokenResponse> {
+    const useUnifiedLogin = Boolean(env.META_UNIFIED_LOGIN_CONFIG_ID?.trim());
     const params: Record<string, string | undefined> = {
       client_id: env.META_APP_ID,
       client_secret: env.META_APP_SECRET,
       code,
-      redirect_uri: redirectUri,
+      ...(useUnifiedLogin ? {} : { redirect_uri: redirectUri }),
     };
 
-    return this.client.get<MetaTokenResponse>("oauth/access_token", params, "");
+    const targetClient = useUnifiedLogin ? this.unifiedClient : this.client;
+    return targetClient.get<MetaTokenResponse>("oauth/access_token", params, "");
   }
 
   /**
-   * Discover assigned Instagram professional accounts linked to the user's Facebook account.
+   * Discover assigned Instagram professional accounts linked to the user's Meta/System User token.
    */
   public async getAssignedAccounts(accessToken: string): Promise<MetaInstagramAccount[]> {
-    const res = await this.client.get<{ data?: MetaInstagramAccount[] }>(
+    const useUnifiedLogin = Boolean(env.META_UNIFIED_LOGIN_CONFIG_ID?.trim());
+    const targetClient = useUnifiedLogin ? this.unifiedClient : this.client;
+    const fields = useUnifiedLogin
+      ? "id,username,name,profile_picture_url,followers_count,media_count"
+      : "id,username";
+    const res = await targetClient.get<{ data?: MetaInstagramAccount[] }>(
       "me/assigned_instagram_accounts",
-      { fields: "id,username" },
+      { fields },
       accessToken
     );
     return res.data || [];

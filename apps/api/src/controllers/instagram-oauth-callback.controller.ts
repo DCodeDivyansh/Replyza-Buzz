@@ -56,7 +56,10 @@ export const instagramOAuthCallback: RequestHandler = async (
     }
 
     try {
-        const tokenResponse = await exchangeInstagramCode(code, env.META_REDIRECT_URI);
+        const tokenResponse = await exchangeInstagramCode(
+            code,
+            env.META_UNIFIED_LOGIN_CONFIG_ID?.trim() ? undefined : env.META_REDIRECT_URI
+        );
         const accessToken = tokenResponse.access_token;
 
         if (!accessToken) {

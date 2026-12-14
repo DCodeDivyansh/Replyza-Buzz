@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { apiRequest, ApiClientError } from "@/lib/api-client";
-import { InstagramAccountInfo, FacebookPageInfo } from "@/types/automation";
+import { InstagramAccountInfo } from "@/types/automation";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ErrorAlert } from "@/components/feedback/error-alert";
@@ -23,10 +23,6 @@ interface OAuthStartResponse {
 export default function InstagramPage() {
   const [knownAccounts, setKnownAccounts] = useState<InstagramAccountInfo[]>([]);
   const [isLoadingAccounts, setIsLoadingAccounts] = useState(true);
-  const [facebookPages, setFacebookPages] = useState<FacebookPageInfo[]>([]);
-  const [isLoadingPages, setIsLoadingPages] = useState(true);
-  const [isStartingFbOAuth, setIsStartingFbOAuth] = useState(false);
-  const [disconnectingPageId, setDisconnectingPageId] = useState<string | null>(null);
   const [isStartingOAuth, setIsStartingOAuth] = useState(false);
   const [disconnectingId, setDisconnectingId] = useState<string | null>(null);
   const [subscribingId, setSubscribingId] = useState<string | null>(null);
@@ -60,58 +56,10 @@ export default function InstagramPage() {
     }
 
     fetchAccounts();
-    apiRequest<FacebookPageInfo[]>("/facebook/pages")
-      .then((res) => {
-        if (!ignore && res.data) {
-          setFacebookPages(res.data);
-        }
-      })
-      .catch(() => {})
-      .finally(() => {
-        if (!ignore) setIsLoadingPages(false);
-      });
     return () => {
       ignore = true;
     };
   }, []);
-
-  const handleStartFacebookOAuth = async () => {
-    setIsStartingFbOAuth(true);
-    setOauthError(null);
-    try {
-      const res = await apiRequest<{ authUrl?: string; url?: string }>("/facebook/oauth/start");
-      const targetUrl = res.data?.authUrl || res.data?.url;
-      if (targetUrl) {
-        window.location.href = targetUrl;
-      } else {
-        setOauthError("Facebook OAuth URL is not configured.");
-      }
-    } catch (err) {
-      if (err instanceof ApiClientError) {
-        setOauthError(err.message);
-      } else {
-        setOauthError("Failed to start Facebook OAuth flow.");
-      }
-    } finally {
-      setIsStartingFbOAuth(false);
-    }
-  };
-
-  const handleDisconnectPage = async (pageId: string) => {
-    setDisconnectingPageId(pageId);
-    try {
-      await apiRequest(`/facebook/pages/${pageId}`, { method: "DELETE" });
-      setFacebookPages((prev) => prev.filter((p) => p.id !== pageId));
-    } catch (err) {
-      if (err instanceof ApiClientError) {
-        setOauthError(err.message);
-      } else {
-        setOauthError("Failed to disconnect Facebook Page.");
-      }
-    } finally {
-      setDisconnectingPageId(null);
-    }
-  };
 
   const handleResubscribe = async (accountId: string) => {
     setSubscribingId(accountId);
@@ -331,65 +279,60 @@ export default function InstagramPage() {
             )}
           </div>
 
-          {/* OAuth Session Action */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-semibold text-zinc-800">
-              Initiate Meta Authorization
-            </h4>
-            <p className="text-xs text-zinc-500 leading-relaxed">
-              Clicking below contacts the backend to generate a secure HMAC-signed OAuth session and opens Meta&apos;s authorization flow. Once authorized, Meta assigns permissions to Replyza to detect comments and send direct messages.
-            </p>
+          {/* OAuth Session Action + Quick Checklist */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+            <div className="space-y-3">
+              <h4 className="text-sm font-semibold text-zinc-900">
+                Connect Instagram
+              </h4>
+              <p className="text-xs text-zinc-500 leading-relaxed">
+                Log in with Instagram or Meta — no Facebook Page required
+              </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Button
-                onClick={handleStartOAuth}
-                isLoading={isStartingOAuth}
-                className="gap-2 shadow-xs"
-              >
-                <InstagramIcon className="h-4 w-4" />
-                <span>Connect Instagram with Meta</span>
-              </Button>
-
-              {oauthSessionUrl && (
-                <a
-                  href={oauthSessionUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 hover:text-indigo-700 underline underline-offset-2"
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <Button
+                  onClick={handleStartOAuth}
+                  isLoading={isStartingOAuth}
+                  className="gap-2 shadow-xs"
                 >
-                  <span>Re-open Authorization Window</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              )}
-            </div>
-          </div>
+                  <InstagramIcon className="h-4 w-4" />
+                  <span>Connect Instagram</span>
+                </Button>
 
-          {/* Requirements & Guidelines */}
-          <div className="border-t border-zinc-100 pt-5 space-y-3">
-            <h4 className="text-xs font-semibold text-zinc-800 flex items-center gap-1.5">
-              <ShieldCheck className="h-4 w-4 text-indigo-600" />
-              Meta Prerequisites for Automation
-            </h4>
-            <ul className="space-y-2 text-xs text-zinc-600">
-              <li className="flex items-start gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-zinc-400 mt-1.5 shrink-0" />
-                <span>
-                  <strong>Professional Account:</strong> Your Instagram account must be set to <em>Creator</em> or <em>Business</em> (personal accounts do not support API automation).
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-zinc-400 mt-1.5 shrink-0" />
-                <span>
-                  <strong>Connected Facebook Page:</strong> The Instagram account must be linked to a Facebook Page where you have admin permissions.
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-zinc-400 mt-1.5 shrink-0" />
-                <span>
-                  <strong>Connected Tools Permission:</strong> In Instagram App settings, allow &quot;Access to Messages&quot; under <em>Settings &gt; Messages and story replies &gt; Message controls</em>.
-                </span>
-              </li>
-            </ul>
+                {oauthSessionUrl && (
+                  <a
+                    href={oauthSessionUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 hover:text-indigo-700 underline underline-offset-2"
+                  >
+                    <span>Re-open Authorization Window</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-4 space-y-2.5">
+              <h4 className="text-xs font-semibold text-zinc-800 flex items-center gap-1.5">
+                <ShieldCheck className="h-4 w-4 text-indigo-600" />
+                Quick Pre-Connect Checklist
+              </h4>
+              <ul className="space-y-2 text-xs text-zinc-600">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 mt-0.5 shrink-0" />
+                  <span>
+                    <strong>Instagram Professional account</strong> (Creator or Business)
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 mt-0.5 shrink-0" />
+                  <span>
+                    <strong>&ldquo;Allow access to messages&rdquo;</strong> enabled in Instagram Settings → Messages and story replies
+                  </span>
+                </li>
+              </ul>
+            </div>
           </div>
         </CardContent>
 
@@ -399,77 +342,6 @@ export default function InstagramPage() {
             Replyza encrypts all Meta access tokens with AES-256-GCM before database storage.
           </span>
         </CardFooter>
-      </Card>
-
-      {/* Facebook Pages Section */}
-      <Card>
-        <CardHeader>
-          <div className="flex items-center justify-between gap-4 flex-wrap">
-            <div>
-              <CardTitle className="text-base">Facebook Pages (Posts &amp; Reels)</CardTitle>
-              <CardDescription>
-                Connect your Facebook Pages to run comment-to-Messenger automations on Page Posts and Facebook Reels.
-              </CardDescription>
-            </div>
-            <Button
-              size="sm"
-              isLoading={isStartingFbOAuth}
-              onClick={handleStartFacebookOAuth}
-              className="gap-1.5"
-            >
-              <ExternalLink className="h-3.5 w-3.5" />
-              Connect Facebook Page
-            </Button>
-          </div>
-        </CardHeader>
-        <CardContent>
-          {isLoadingPages ? (
-            <div className="h-12 bg-zinc-100 rounded-lg animate-pulse" />
-          ) : facebookPages.length === 0 ? (
-            <p className="text-xs text-zinc-500">
-              No Facebook Pages connected yet. Click &quot;Connect Facebook Page&quot; to link a Page you manage.
-            </p>
-          ) : (
-            <div className="space-y-2">
-              {facebookPages.map((page) => (
-                <div
-                  key={page.id}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between p-3 bg-white rounded-lg border border-zinc-200 text-xs gap-3"
-                >
-                  <div>
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="px-1.5 py-0.5 text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 rounded">
-                        FB
-                      </span>
-                      <span className="font-semibold text-zinc-800">{page.pageName}</span>
-                      {page.webhookSubscribed ? (
-                        <span className="px-2 py-0.5 text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full">
-                          Webhooks Active
-                        </span>
-                      ) : (
-                        <span className="px-2 py-0.5 text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 rounded-full">
-                          Webhook Pending
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-[11px] text-zinc-400 font-mono mt-0.5">
-                      Page ID: {page.pageId}
-                    </p>
-                  </div>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    isLoading={disconnectingPageId === page.id}
-                    onClick={() => handleDisconnectPage(page.id)}
-                    className="text-red-600 hover:bg-red-50 border-red-200 h-7 text-xs self-end sm:self-auto"
-                  >
-                    Disconnect
-                  </Button>
-                </div>
-              ))}
-            </div>
-          )}
-        </CardContent>
       </Card>
     </div>
   );
