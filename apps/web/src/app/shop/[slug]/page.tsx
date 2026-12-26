@@ -106,10 +106,16 @@ function PublicShopContent() {
 
   if (error || !data) {
     return (
-      <div className="min-h-screen bg-[#FAF8F5] flex flex-col items-center justify-center p-6 text-center space-y-2">
+      <div className="min-h-screen bg-[#FAF8F5] flex flex-col items-center justify-center p-6 text-center space-y-3">
         <ShoppingBag className="h-8 w-8 text-[#E1306C]" />
         <h1 className="text-lg font-bold text-[#161413]">Shop Not Available</h1>
         <p className="text-xs text-[#6E655F]">{error || "This shop is not published."}</p>
+        <Link
+          href="/"
+          className="inline-flex items-center justify-center rounded-full bg-[#161413] px-4 py-2 text-xs font-semibold text-[#F7F1EC] hover:bg-[#2A2624] transition-colors"
+        >
+          Back to Home
+        </Link>
       </div>
     );
   }

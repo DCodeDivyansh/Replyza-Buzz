@@ -1,10 +1,9 @@
 import React from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { ArrowLeft, FileQuestion } from "lucide-react";
 
 export const metadata = {
-  title: "404 - Page Not Found | Replyza",
+  title: "404 - Page Not Found | Replyza Buzz",
   description: "The page you are looking for does not exist",
 };
 
@@ -26,16 +25,18 @@ export default function NotFound() {
         </div>
 
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <Link href="/dashboard" className="w-full sm:w-auto">
-            <Button size="sm" className="w-full gap-2">
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Return to Dashboard</span>
-            </Button>
+          <Link
+            href="/dashboard"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#161413] px-4 py-2 text-xs font-semibold text-[#F7F1EC] hover:bg-[#2A2624] transition-colors"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Return to Dashboard</span>
           </Link>
-          <Link href="/" className="w-full sm:w-auto">
-            <Button variant="outline" size="sm" className="w-full">
-              Homepage
-            </Button>
+          <Link
+            href="/"
+            className="w-full sm:w-auto inline-flex items-center justify-center rounded-full border border-[#161413]/15 bg-white px-4 py-2 text-xs font-semibold text-[#161413] hover:bg-[#EDE4DD] transition-colors"
+          >
+            Homepage
           </Link>
         </div>
       </div>

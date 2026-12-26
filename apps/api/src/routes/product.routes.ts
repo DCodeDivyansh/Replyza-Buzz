@@ -32,8 +32,8 @@ router.post("/bulk-import", requirePermission("products:write_links"), bulkImpor
 router.get("/:id", getProductController);
 router.patch("/:id", requirePermission("products:write_links"), updateProductController);
 router.patch("/:id/swap-link", requirePermission("products:write_links"), swapProductLinkController);
-router.post("/:id/check-link", checkProductLinkController);
-router.post("/:id/sync-now", syncProductNowController);
+router.post("/:id/check-link", requirePermission("products:write_links"), checkProductLinkController);
+router.post("/:id/sync-now", requirePermission("products:write_links"), syncProductNowController);
 router.post("/:id/duplicate", requirePermission("products:write_links"), duplicateProductController);
 router.delete("/:id", requirePermission("products:write_links"), deleteProductController);
 

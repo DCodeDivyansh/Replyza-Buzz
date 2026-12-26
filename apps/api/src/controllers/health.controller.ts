@@ -26,7 +26,15 @@ export async function getReadiness(
   }
 
   try {
-    const pong = await redisConnection.ping();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const pong = await Promise.race([
+      redisConnection.ping(),
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error("Redis ping timeout")), 1500);
+      }),
+    ]).finally(() => {
+      if (timer) clearTimeout(timer);
+    });
     redisOk = pong === "PONG";
     if (redisOk) {
       [automationQueueCounts, followCheckQueueCounts] = await Promise.all([

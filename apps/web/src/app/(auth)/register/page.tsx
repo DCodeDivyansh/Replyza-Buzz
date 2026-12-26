@@ -35,26 +35,26 @@ export default function RegisterPage() {
 
     if (!email.trim() || !email.includes("@")) {
       clientErrors.push({
-        field: "email",
+        field: "Email",
         message: "Please provide a valid email address",
       });
     }
 
     if (password.length < 12) {
       clientErrors.push({
-        field: "password",
+        field: "Password",
         message: "Password must contain at least 12 characters",
       });
     } else if (password.length > 128) {
       clientErrors.push({
-        field: "password",
+        field: "Password",
         message: "Password must not exceed 128 characters",
       });
     }
 
     if (password !== confirmPassword) {
       clientErrors.push({
-        field: "confirmPassword",
+        field: "Confirm Password",
         message: "Passwords do not match",
       });
     }
@@ -74,7 +74,17 @@ export default function RegisterPage() {
       if (err instanceof ApiClientError) {
         setErrorMessage(err.message);
         if (err.validationErrors) {
-          setValidationErrors(err.validationErrors);
+          const fieldLabels: Record<string, string> = {
+            email: "Email",
+            password: "Password",
+            confirmPassword: "Confirm Password",
+          };
+          setValidationErrors(
+            err.validationErrors.map((e) => ({
+              ...e,
+              field: e.field ? fieldLabels[e.field] ?? e.field : undefined,
+            }))
+          );
         }
       } else {
         setErrorMessage("An unexpected error occurred during registration.");

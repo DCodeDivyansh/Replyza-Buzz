@@ -147,9 +147,12 @@ export async function apiRequest<T = unknown>(
   }
 
   // Attach Bearer access token if available and not skipped.
-  // If token is missing on an authenticated route, attempt to acquire via session refresh first.
+  // If token is missing on an authenticated route, only attempt session refresh when a prior session existed.
   if (!skipAuth && !headers.has("Authorization") && !isPublicAuthRoute(path)) {
-    if (!currentAccessToken) {
+    const hadSession =
+      typeof window !== "undefined" &&
+      window.localStorage.getItem("replyza_had_session") === "1";
+    if (!currentAccessToken && hadSession) {
       await refreshSession();
     }
     if (currentAccessToken) {

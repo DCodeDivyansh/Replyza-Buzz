@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { rateLimit } from "express-rate-limit";
 import { recordSiteVisitController } from "../controllers/telemetry.controller";
-import { getClientIp } from "../middleware/rate-limit.middleware";
+import { getRateLimitKey } from "../middleware/rate-limit.middleware";
 
 const router = Router();
 
@@ -10,7 +10,7 @@ const telemetryRateLimiter = rateLimit({
   limit: 120,
   standardHeaders: "draft-8",
   legacyHeaders: false,
-  keyGenerator: getClientIp,
+  keyGenerator: getRateLimitKey,
 });
 
 router.post("/visit", telemetryRateLimiter, recordSiteVisitController);

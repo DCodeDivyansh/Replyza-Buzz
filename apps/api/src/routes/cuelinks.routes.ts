@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { authenticate } from "../middleware/auth.middleware";
+import { requirePermission } from "../middleware/rbac.middleware";
 import {
   convertCuelinksController,
   deleteCuelinksController,
@@ -12,8 +13,8 @@ const router = Router();
 router.use(authenticate);
 
 router.get("/", getCuelinksController);
-router.put("/", upsertCuelinksController);
-router.delete("/", deleteCuelinksController);
-router.post("/convert", convertCuelinksController);
+router.put("/", requirePermission("integrations:manage"), upsertCuelinksController);
+router.delete("/", requirePermission("integrations:manage"), deleteCuelinksController);
+router.post("/convert", requirePermission("products:write_links"), convertCuelinksController);
 
 export default router;

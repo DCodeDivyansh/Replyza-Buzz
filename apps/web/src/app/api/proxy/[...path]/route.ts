@@ -36,6 +36,11 @@ async function forwardRequest(
     forwardHeaders.set("cookie", cookie);
   }
 
+  const workspaceOwnerId = req.headers.get("x-workspace-owner-id");
+  if (workspaceOwnerId) {
+    forwardHeaders.set("x-workspace-owner-id", workspaceOwnerId);
+  }
+
   // Set CSRF header and Origin expected by backend csrf.middleware
   const csrf = req.headers.get("x-csrf-protection");
   if (csrf) {
@@ -73,6 +78,11 @@ async function forwardRequest(
     const contentTypeRes = backendRes.headers.get("content-type");
     if (contentTypeRes) {
       responseHeaders.set("content-type", contentTypeRes);
+    }
+
+    const contentDispositionRes = backendRes.headers.get("content-disposition");
+    if (contentDispositionRes) {
+      responseHeaders.set("content-disposition", contentDispositionRes);
     }
 
     // Forward Set-Cookie headers, adjusting Path to root so the frontend domain retains it

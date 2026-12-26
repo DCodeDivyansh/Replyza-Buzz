@@ -75,11 +75,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     async function initAuth() {
       try {
+        const hadSession =
+          typeof window !== "undefined" &&
+          window.localStorage.getItem("replyza_had_session") === "1";
+
+        if (!hadSession) {
+          updateToken(null);
+          setUser(null);
+          return;
+        }
+
         const token = await refreshSession();
         if (token) {
           updateToken(token);
           await fetchCurrentUser(token);
         } else {
+          if (typeof window !== "undefined") {
+            window.localStorage.removeItem("replyza_had_session");
+          }
           updateToken(null);
           setUser(null);
         }

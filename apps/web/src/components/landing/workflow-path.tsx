@@ -130,7 +130,6 @@ export function WorkflowPath() {
                   <span className="h-6 w-6 rounded-full bg-[#E1306C] text-white flex items-center justify-center text-[11px]">
                     {m.num}
                   </span>
-                  <span>STEP {m.num}</span>
                 </div>
 
                 <h3 className="font-editorial text-5xl lg:text-6xl uppercase text-[#161413]">

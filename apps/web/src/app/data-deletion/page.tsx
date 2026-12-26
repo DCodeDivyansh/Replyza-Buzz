@@ -24,7 +24,7 @@ async function ConfirmationStatus({ searchParams }: { searchParams: Promise<{ id
         <span>Data Deletion Request Processed</span>
       </div>
       <p className="text-xs text-emerald-700">
-        Your data deletion request was successfully processed by Replyza.
+        Your data deletion request was successfully processed by Replyza Buzz.
       </p>
       <p className="text-[11px] font-mono text-emerald-800 bg-white/70 p-2 rounded border border-emerald-200/60 inline-block">
         Confirmation Code: {confirmationCode}
@@ -46,7 +46,7 @@ export default function DataDeletionPage({ searchParams }: DataDeletionPageProps
             className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-zinc-800 transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
-            Back to Replyza
+            Back to Replyza Buzz
           </Link>
         </div>
 
@@ -70,10 +70,10 @@ export default function DataDeletionPage({ searchParams }: DataDeletionPageProps
         <div className="prose prose-zinc prose-sm text-xs leading-relaxed text-zinc-600 space-y-6">
           <section>
             <h2 className="text-sm font-semibold text-zinc-900">
-              How to Delete Your Data from Replyza
+              How to Delete Your Data from Replyza Buzz
             </h2>
             <p className="mt-1">
-              Replyza respects user privacy and complies with Meta Platform Data Deletion requirements.
+              Replyza Buzz respects user privacy and complies with Meta Platform Data Deletion requirements.
               You have multiple ways to request deletion of your personal data and connected Instagram credentials:
             </p>
           </section>
@@ -83,7 +83,7 @@ export default function DataDeletionPage({ searchParams }: DataDeletionPageProps
               Option 1: In-App Account Deletion
             </h3>
             <ol className="list-decimal pl-5 space-y-1">
-              <li>Log in to your Replyza account.</li>
+              <li>Log in to your Replyza Buzz account.</li>
               <li>Navigate to <strong>Settings</strong> from the dashboard sidebar.</li>
               <li>Under the <strong>Danger Zone</strong> section, click <strong>Delete Account</strong>.</li>
               <li>Confirm deletion. Your user record, encrypted Instagram tokens, automations, and execution history will be immediately and permanently removed.</li>

@@ -1,10 +1,6 @@
-
-import type {
-  ErrorRequestHandler
-} from "express";
+import type { ErrorRequestHandler } from "express";
 
 import { logger } from "../utils/logger";
-import { env } from "../config/env";
 
 export const errorHandler: ErrorRequestHandler = (
   err,
@@ -12,6 +8,21 @@ export const errorHandler: ErrorRequestHandler = (
   res,
   _next
 ) => {
+  if (
+    err instanceof SyntaxError &&
+    "status" in err &&
+    (err as { status?: unknown }).status === 400
+  ) {
+    res.status(400).json({
+      success: false,
+      error: {
+        code: "INVALID_JSON",
+        message: "Invalid JSON payload",
+      },
+    });
+    return;
+  }
+
   logger.error(
     { err },
     "Unhandled application error"
@@ -21,12 +32,7 @@ export const errorHandler: ErrorRequestHandler = (
     success: false,
     error: {
       code: "INTERNAL_SERVER_ERROR",
-      message:
-        env.NODE_ENV === "production"
-          ? "Something went wrong"
-          : err instanceof Error
-            ? err.message
-            : "Unknown error"
-    }
+      message: "Something went wrong",
+    },
   });
 };

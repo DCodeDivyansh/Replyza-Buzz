@@ -35,6 +35,11 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_APP_URL ||
+      process.env.FRONTEND_URL ||
+      "https://replyza.buzz"
+  ),
   title: "Replyza Buzz — Instagram Comment-to-DM & Product Automation",
   description:
     "Turn Instagram comments into trackable product DMs. Automated public replies, interactive buttons, and multi-product link delivery via official Meta APIs.",
