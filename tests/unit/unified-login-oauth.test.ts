@@ -1,7 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { env } from "../../apps/api/src/config/env";
 import { buildInstagramOAuthUrl } from "../../apps/api/src/controllers/instagram-oauth.controller";
-import { MetaGraphService } from "../../apps/api/src/services/meta-graph.service";
+import {
+  INSTAGRAM_WEBHOOK_SUBSCRIBED_FIELDS,
+  MetaGraphService,
+} from "../../apps/api/src/services/meta-graph.service";
 
 describe("Meta Instagram Unified Login OAuth", () => {
   const originalUnifiedConfigId = env.META_UNIFIED_LOGIN_CONFIG_ID;
@@ -122,5 +125,60 @@ describe("Meta Instagram Unified Login OAuth", () => {
       "legacy_token"
     );
     expect(unifiedClient.get).not.toHaveBeenCalled();
+  });
+
+  it("MetaGraphService.subscribeWebhooks never sends 'feed' and only sends allowed Instagram webhook fields", async () => {
+    const allowedInstagramFields = new Set([
+      "comment_poll_response",
+      "comments",
+      "follow",
+      "live_comments",
+      "mentions",
+      "message_edit",
+      "message_reactions",
+      "messages",
+      "messaging_optins",
+      "messaging_postbacks",
+      "messaging_referral",
+      "messaging_seen",
+      "onboarding_welcome_message_series",
+      "share_to_story",
+      "standby",
+      "story_insights",
+      "story_poll_response",
+    ]);
+
+    const legacyClient = {
+      get: vi.fn(),
+      post: vi.fn().mockResolvedValue({ success: true }),
+    };
+    const unifiedClient = { get: vi.fn(), post: vi.fn() };
+
+    const service = new MetaGraphService(
+      legacyClient as never,
+      unifiedClient as never
+    );
+
+    const result = await service.subscribeWebhooks("17841400001", "ig_token_123");
+    expect(result).toEqual({ success: true });
+    expect(legacyClient.post).toHaveBeenCalledTimes(1);
+
+    const [pathArg, bodyArg, tokenArg] = legacyClient.post.mock.calls[0] as [
+      string,
+      URLSearchParams,
+      string,
+    ];
+    expect(pathArg).toBe("17841400001/subscribed_apps");
+    expect(tokenArg).toBe("ig_token_123");
+
+    const fields = (bodyArg.get("subscribed_fields") ?? "")
+      .split(",")
+      .map((f) => f.trim())
+      .filter(Boolean);
+    expect(fields).toEqual([...INSTAGRAM_WEBHOOK_SUBSCRIBED_FIELDS]);
+    expect(fields).not.toContain("feed");
+    for (const field of fields) {
+      expect(allowedInstagramFields.has(field)).toBe(true);
+    }
   });
 });

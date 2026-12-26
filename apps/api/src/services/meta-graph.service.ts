@@ -47,6 +47,16 @@ export interface MetaInstagramAccount {
   media_count?: number;
 }
 
+export const INSTAGRAM_WEBHOOK_SUBSCRIBED_FIELDS = [
+  "comments",
+  "live_comments",
+  "messages",
+  "messaging_postbacks",
+  "messaging_optins",
+  "messaging_seen",
+  "mentions",
+] as const;
+
 const unifiedMetaGraphClient = new MetaGraphClient({ apiVersion: "v27.0" });
 
 export class MetaGraphService {
@@ -165,7 +175,7 @@ export class MetaGraphService {
   }
 
   /**
-   * Subscribe an account for Instagram webhook deliveries (comments, messages).
+   * Subscribe an account for Instagram webhook deliveries (comments, messages, postbacks, etc.).
    */
   public async subscribeWebhooks(
     instagramUserId: string,
@@ -173,8 +183,10 @@ export class MetaGraphService {
   ): Promise<{ success: boolean; error?: string }> {
     try {
       const res = await this.client.post<{ success?: boolean }>(
-        `${instagramUserId}/subscribed_apps`,
-        new URLSearchParams({ subscribed_fields: "feed,comments,messages,messaging_postbacks" }),
+        `${encodeURIComponent(instagramUserId)}/subscribed_apps`,
+        new URLSearchParams({
+          subscribed_fields: INSTAGRAM_WEBHOOK_SUBSCRIBED_FIELDS.join(","),
+        }),
         accessToken
       );
       return { success: res.success ?? true };
