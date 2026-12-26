@@ -85,7 +85,7 @@ export class MetaGraphService {
       client_id: env.META_APP_ID,
       client_secret: env.META_APP_SECRET,
       code,
-      ...(useUnifiedLogin ? {} : { redirect_uri: redirectUri }),
+      redirect_uri: redirectUri ?? env.META_REDIRECT_URI,
     };
 
     const targetClient = useUnifiedLogin ? this.unifiedClient : this.client;

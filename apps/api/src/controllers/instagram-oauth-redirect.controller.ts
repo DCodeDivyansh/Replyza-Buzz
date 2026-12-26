@@ -48,11 +48,11 @@ export const instagramOAuthRedirectCallback: RequestHandler = async (
   }
 
   try {
-    // For Unified Login (SUAT), redirect_uri is omitted from the token exchange;
-    // for legacy login, redirect_uri must match the login dialog.
+    // The redirect_uri must match the one sent on the OAuth dialog request
+    // for both Unified Login and legacy modes.
     const tokenResponse = await exchangeInstagramCode(
       code,
-      env.META_UNIFIED_LOGIN_CONFIG_ID?.trim() ? undefined : env.META_REDIRECT_URI
+      env.META_REDIRECT_URI
     );
     const accessToken = tokenResponse.access_token;
 

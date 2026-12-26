@@ -39,7 +39,7 @@ describe("Meta Instagram Unified Login OAuth", () => {
     expect(url.searchParams.get("prompt")).toBeNull();
   });
 
-  it("MetaGraphService uses unifiedClient (no redirect_uri, extended fields) when META_UNIFIED_LOGIN_CONFIG_ID is set", async () => {
+  it("MetaGraphService uses unifiedClient (with redirect_uri and extended fields) when META_UNIFIED_LOGIN_CONFIG_ID is set", async () => {
     env.META_UNIFIED_LOGIN_CONFIG_ID = "unified_cfg_999";
 
     const legacyClient = { get: vi.fn() };
@@ -66,6 +66,7 @@ describe("Meta Instagram Unified Login OAuth", () => {
         client_id: env.META_APP_ID,
         client_secret: env.META_APP_SECRET,
         code: "auth_code_1",
+        redirect_uri: env.META_REDIRECT_URI,
       },
       ""
     );
