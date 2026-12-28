@@ -200,6 +200,58 @@ export default function ActivityPage() {
   const [actingFlaggedId, setActingFlaggedId] = useState<string | null>(null);
   const [faqHandoffs, setFaqHandoffs] = useState<FaqHandoffRecord[]>([]);
   const [resolvingHandoffId, setResolvingHandoffId] = useState<string | null>(null);
+  const [replyTarget, setReplyTarget] = useState<ExecutionRecord | null>(null);
+  const [replyMessage, setReplyMessage] = useState("");
+  const [isSendingReply, setIsSendingReply] = useState(false);
+  const [replyError, setReplyError] = useState<string | null>(null);
+
+  const handleOpenReplyDm = (exec: ExecutionRecord) => {
+    setReplyTarget(exec);
+    setReplyMessage("");
+    setReplyError(null);
+  };
+
+  const handleSendDirectReply = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!replyTarget?.commenterIgsid || !replyTarget.automation.instagramAccount?.id) {
+      return;
+    }
+    const trimmed = replyMessage.trim();
+    if (!trimmed) {
+      setReplyError("Please enter a message to send.");
+      return;
+    }
+
+    setIsSendingReply(true);
+    setReplyError(null);
+    try {
+      await apiRequest(
+        `/instagram/accounts/${replyTarget.automation.instagramAccount.id}/send-dm`,
+        {
+          method: "POST",
+          body: JSON.stringify({
+            recipientIgsid: replyTarget.commenterIgsid,
+            message: trimmed,
+          }),
+        }
+      );
+      const handle = replyTarget.webhookEvent.commenterUsername
+        ? `@${replyTarget.webhookEvent.commenterUsername}`
+        : "Instagram User";
+      toast.success(`DM sent to ${handle}`);
+      setReplyTarget(null);
+      setReplyMessage("");
+    } catch (err) {
+      const msg =
+        err instanceof ApiClientError
+          ? err.message
+          : "Failed to send direct message via Meta Graph API.";
+      setReplyError(msg);
+      toast.error(msg);
+    } finally {
+      setIsSendingReply(false);
+    }
+  };
 
   const handleApproveFlagged = async (id: string) => {
     setActingFlaggedId(id);
@@ -657,13 +709,27 @@ export default function ActivityPage() {
                       </span>
                     )}
 
-                    <button
-                      type="button"
-                      onClick={() => setSelectedExec(exec)}
-                      className="ml-auto text-[11px] font-semibold text-[#E1306C] hover:underline cursor-pointer"
-                    >
-                      Inspect Timeline →
-                    </button>
+                    <div className="ml-auto flex items-center gap-3">
+                      {exec.automation.platform !== "FACEBOOK" &&
+                        exec.commenterIgsid &&
+                        exec.automation.instagramAccount?.id && (
+                          <button
+                            type="button"
+                            onClick={() => handleOpenReplyDm(exec)}
+                            className="inline-flex items-center gap-1 rounded-full border border-[#E6DFD8] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#161413] hover:border-[#E1306C] hover:text-[#E1306C] transition-colors cursor-pointer"
+                          >
+                            <Send className="h-3 w-3" />
+                            Reply in DM
+                          </button>
+                        )}
+                      <button
+                        type="button"
+                        onClick={() => setSelectedExec(exec)}
+                        className="text-[11px] font-semibold text-[#E1306C] hover:underline cursor-pointer"
+                      >
+                        Inspect Timeline →
+                      </button>
+                    </div>
                   </div>
 
                   {/* Explicit failure or unknown delivery notice */}
@@ -811,6 +877,93 @@ export default function ActivityPage() {
               </div>
             )}
           </div>
+        )}
+      </Modal>
+
+      {/* Live Reply in DM Modal */}
+      <Modal
+        isOpen={Boolean(replyTarget)}
+        onClose={() => {
+          if (!isSendingReply) {
+            setReplyTarget(null);
+            setReplyError(null);
+          }
+        }}
+        title={
+          replyTarget?.webhookEvent.commenterUsername
+            ? `Reply in DM to @${replyTarget.webhookEvent.commenterUsername}`
+            : "Reply in DM"
+        }
+        description={
+          replyTarget?.automation.instagramAccount?.username
+            ? `Sending from @${replyTarget.automation.instagramAccount.username} via Meta Instagram Graph API`
+            : "Sending via Meta Instagram Graph API"
+        }
+      >
+        {replyTarget && (
+          <form onSubmit={handleSendDirectReply} className="space-y-4 pt-2">
+            {replyError && (
+              <ErrorAlert
+                message={replyError}
+                onDismiss={() => setReplyError(null)}
+              />
+            )}
+
+            <div className="rounded-xl bg-[#F8F5F8] p-3 text-xs space-y-1">
+              <p className="font-semibold text-[#17131D]">
+                Recipient:{" "}
+                {replyTarget.webhookEvent.commenterUsername
+                  ? `@${replyTarget.webhookEvent.commenterUsername}`
+                  : "Instagram User"}
+              </p>
+              <p className="text-[11px] font-mono text-[#827D87] break-all">
+                IGSID: {replyTarget.commenterIgsid}
+              </p>
+            </div>
+
+            <div className="space-y-1.5">
+              <label
+                htmlFor="reply-dm-message"
+                className="block text-xs font-semibold text-[#17131D]"
+              >
+                Message
+              </label>
+              <textarea
+                id="reply-dm-message"
+                rows={4}
+                maxLength={1000}
+                value={replyMessage}
+                onChange={(e) => setReplyMessage(e.target.value)}
+                placeholder="Type your direct message..."
+                className="w-full rounded-xl border border-[#E6DFD8] bg-white px-3 py-2 text-xs text-[#161413] placeholder:text-[#9A918A] focus:border-[#E1306C] focus:outline-none"
+                required
+              />
+            </div>
+
+            <div className="flex items-center justify-end gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={isSendingReply}
+                onClick={() => {
+                  setReplyTarget(null);
+                  setReplyError(null);
+                }}
+              >
+                Cancel
+              </Button>
+              <Button
+                type="submit"
+                size="sm"
+                isLoading={isSendingReply}
+                className="gap-1.5"
+              >
+                <Send className="h-3.5 w-3.5" />
+                Send DM
+              </Button>
+            </div>
+          </form>
         )}
       </Modal>
     </div>

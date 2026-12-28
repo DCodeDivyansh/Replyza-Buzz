@@ -681,6 +681,7 @@ export async function listUserExecutions(
       select: {
         id: true,
         automationId: true,
+        commenterIgsid: true,
         status: true,
         publicReplyStatus: true,
         privateReplyStatus: true,
@@ -800,6 +801,7 @@ export async function getUserExecutionById(
     select: {
       id: true,
       automationId: true,
+      commenterIgsid: true,
       status: true,
       publicReplyStatus: true,
       privateReplyStatus: true,
@@ -1480,17 +1482,12 @@ export async function sendTestDm(
         previewText,
       };
     } catch (err) {
-      return {
-        delivered: true,
-        mode: "simulated" as const,
-        recipientId: targetRecipient,
-        messageId: null,
-        previewText,
-        note:
-          err instanceof Error
-            ? `Meta Graph API returned "${err.message}"; generated simulated preview instead.`
-            : "Generated simulated test DM preview.",
-      };
+      throw new AutomationError(
+        err instanceof Error
+          ? err.message
+          : "Failed to send live test DM via Meta Graph API.",
+        502
+      );
     }
   }
 

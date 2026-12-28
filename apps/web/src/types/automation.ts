@@ -539,6 +539,7 @@ export interface DeliveryActionRecord {
 export interface ExecutionRecord {
   id: string;
   automationId: string;
+  commenterIgsid?: string | null;
   status: ExecutionStatusType;
   conversationState?: ConversationStateType;
   publicReplyStatus: ActionStatusType;
